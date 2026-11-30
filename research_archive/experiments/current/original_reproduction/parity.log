@@ -1,0 +1,3 @@
+tseitin_v1364 {"engine":"CAELUM_native_0.4.1_parity_plus_GF2","n":2046,"m":5456,"xor_equations":1364,"native_clause_law_truth_table":"16/16","rank":1363,"all_rows_rhs_xor":1,"all_rows_odd_degree_variables":0,"cert_rows":1364,"verdict":"UNSAT_CERTIFIED","wall_ms":1.928} PASS
+tseitin_sat_v1364 {"engine":"CAELUM_native_0.4.1_parity_plus_GF2","n":2046,"m":5456,"xor_equations":1364,"native_clause_law_truth_table":"16/16","rank":1363,"all_rows_rhs_xor":0,"all_rows_odd_degree_variables":0,"cert_rows":0,"verdict":"SAT_MODEL_VERIFIED","wall_ms":6.010} PASS
+PARITY_202_CASES_PASS {'SAT': 100, 'UNSAT': 100} large=2 0.622 seconds

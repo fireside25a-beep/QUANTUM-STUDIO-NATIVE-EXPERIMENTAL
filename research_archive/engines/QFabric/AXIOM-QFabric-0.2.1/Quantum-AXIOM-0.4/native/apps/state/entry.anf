@@ -1,0 +1,460 @@
+# ANF64 AXQM05, exact bounded non-Clifford state, replay-selected measurement.
+# Ring Z[omega], omega=exp(i*pi/4), common denominator sqrt(2)^H.
+# Limits n<=8, H<=12, instructions<=1024. Refuses impossible branches.
+# THIS IS FULL multi-output state (bounded), not a large-qubit fast path.
+code
+label start
+addr 12 input
+imm 13 0
+label read_loop
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 65536
+sub 2 13
+syscall
+test 0 0
+jl reject
+jz parse_header
+add 13 0
+imm 3 65535
+cmp 13 3
+ja reject
+jmp read_loop
+label parse_header
+imm 3 64
+cmp 13 3
+jb reject
+addr 6 input
+load 0 6
+imm 3 58481571878977
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jb reject
+imm 3 8
+cmp 0 3
+ja reject
+addr 7 nqubits
+store 7 0
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jb reject
+imm 3 8
+cmp 0 3
+ja reject
+addr 7 ncbits
+store 7 0
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1024
+cmp 0 3
+ja reject
+addr 7 op_count
+store 7 0
+mov 1 0
+shl 1 5
+imm 3 64
+add 1 3
+cmp 1 13
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+cmp 0 13
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 3 6
+addr 7 payload_hash
+store 7 3
+# FNV-1a of exactly all 32-byte records; input 8th word is zero.
+addr 6 input
+imm 3 64
+add 6 3
+mov 1 13
+sub 1 3
+call fnv_bytes
+addr 6 payload_hash
+load 3 6
+cmp 0 3
+jnz reject
+# Validate operations first, including measurement outcomes and no aliases.
+imm 12 0
+label check_record
+addr 6 op_count
+load 3 6
+cmp 12 3
+jae checked
+mov 0 12
+shl 0 5
+addr 6 input
+imm 3 64
+add 6 3
+add 6 0
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+add 6 3
+load 11 6
+imm 3 1
+cmp 8 3
+jb reject
+imm 3 25
+cmp 8 3
+ja reject
+addr 6 nqubits
+load 3 6
+cmp 9 3
+jae reject
+imm 3 4
+cmp 8 3
+jz check_pair
+imm 3 10
+cmp 8 3
+jz check_pair
+imm 3 11
+cmp 8 3
+jz check_pair
+imm 3 12
+cmp 8 3
+jz check_triple
+imm 3 13
+cmp 8 3
+jz check_triple
+imm 3 14
+cmp 8 3
+jz check_class
+imm 3 15
+cmp 8 3
+jz check_class
+imm 3 16
+cmp 8 3
+jz check_if
+imm 3 17
+cmp 8 3
+jz check_if
+imm 3 18
+cmp 8 3
+jz check_if
+imm 3 19
+cmp 8 3
+jz check_if
+imm 3 20
+cmp 8 3
+jz check_if
+imm 3 21
+cmp 8 3
+jz check_if
+imm 3 22
+cmp 8 3
+jz check_if
+imm 3 23
+cmp 8 3
+jz check_if
+imm 3 24
+cmp 8 3
+jz check_if
+imm 3 25
+cmp 8 3
+jz check_if
+test 10 10
+jnz reject
+test 11 11
+jnz reject
+jmp next_check
+label check_pair
+addr 6 nqubits
+load 3 6
+cmp 10 3
+jae reject
+cmp 9 10
+jz reject
+test 11 11
+jnz reject
+jmp next_check
+label check_triple
+addr 6 nqubits
+load 3 6
+cmp 10 3
+jae reject
+cmp 11 3
+jae reject
+cmp 9 10
+jz reject
+cmp 9 11
+jz reject
+cmp 10 11
+jz reject
+jmp next_check
+label check_if
+test 11 11
+jnz reject
+jmp check_classbit
+label check_class
+imm 3 1
+cmp 11 3
+ja reject
+label check_classbit
+addr 6 ncbits
+load 3 6
+cmp 10 3
+jae reject
+label next_check
+inc 12
+jmp check_record
+label checked
+# Prepare finite mask bits and |0..0> in an exact ring.
+addr 6 nqubits
+load 1 6
+imm 0 1
+label compute_states
+shl 0 1
+dec 1
+jnz compute_states
+addr 6 nstates
+store 6 0
+addr 6 state
+imm 0 1
+store 6 0
+addr 6 masks
+imm 0 1
+imm 1 8
+imm 3 8
+label mask_next
+store 6 0
+shl 0 1
+add 6 3
+dec 1
+jnz mask_next
+imm 12 0
+label execute_next
+addr 6 op_count
+load 3 6
+cmp 12 3
+jae execution_complete
+mov 0 12
+shl 0 5
+addr 6 input
+imm 3 64
+add 6 3
+add 6 0
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+add 6 3
+load 11 6
+imm 3 1
+cmp 8 3
+jz gate_h
+imm 3 4
+cmp 8 3
+jz gate_cx
+imm 3 5
+cmp 8 3
+jz gate_x
+imm 3 6
+cmp 8 3
+jz gate_y
+imm 3 10
+cmp 8 3
+jz gate_cz
+imm 3 11
+cmp 8 3
+jz gate_swap
+imm 3 12
+cmp 8 3
+jz gate_ccz
+imm 3 13
+cmp 8 3
+jz gate_ccx
+imm 3 14
+cmp 8 3
+jz gate_measure
+imm 3 15
+cmp 8 3
+jz gate_reset
+imm 3 16
+cmp 8 3
+jz gate_if1x
+imm 3 17
+cmp 8 3
+jz gate_if0x
+imm 3 18
+cmp 8 3
+jz gate_if1t
+imm 3 19
+cmp 8 3
+jz gate_if0t
+imm 3 20
+cmp 8 3
+jz gate_if1tdg
+imm 3 21
+cmp 8 3
+jz gate_if0tdg
+imm 3 22
+cmp 8 3
+jz gate_if1h
+imm 3 23
+cmp 8 3
+jz gate_if0h
+imm 3 24
+cmp 8 3
+jz gate_if1z
+imm 3 25
+cmp 8 3
+jz gate_if0z
+imm 3 2
+cmp 8 3
+jz gate_s
+imm 3 3
+cmp 8 3
+jz gate_sdg
+imm 3 7
+cmp 8 3
+jz gate_z
+imm 3 8
+cmp 8 3
+jz gate_t
+imm 3 9
+cmp 8 3
+jz gate_tdg
+jmp reject
+label gate_done
+inc 12
+jmp execute_next
+label execution_complete
+# Final AXQO05 record: [64-byte header][4 signed i64 per basis][64-byte events].
+addr 6 output
+imm 0 58481605433409
+store 6 0
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+addr 7 nqubits
+load 0 7
+store 6 0
+add 6 3
+addr 7 op_count
+load 0 7
+store 6 0
+add 6 3
+addr 7 hcount
+load 0 7
+store 6 0
+add 6 3
+addr 7 nstates
+load 0 7
+store 6 0
+add 6 3
+addr 7 event_count
+load 0 7
+store 6 0
+# Assemble output payload and checksum.
+addr 7 nstates
+load 14 7
+shl 14 5
+addr 6 state
+addr 7 output
+imm 3 64
+add 7 3
+mov 15 14
+label copy_state
+load8 0 6
+store8 7 0
+inc 6
+inc 7
+dec 15
+jnz copy_state
+addr 6 events
+addr 3 event_count
+load 15 3
+shl 15 6
+mov 2 15
+test 2 2
+jz complete_payload
+label copy_events
+load8 0 6
+store8 7 0
+inc 6
+inc 7
+dec 2
+jnz copy_events
+label complete_payload
+mov 1 14
+add 1 15
+addr 6 output
+imm 3 64
+add 6 3
+call fnv_bytes
+addr 6 output
+imm 3 56
+add 6 3
+store 6 0
+addr 6 output
+mov 2 14
+add 2 15
+imm 3 64
+add 2 3
+call write_all
+imm 0 60
+imm 7 0
+syscall
+label fnv_bytes
+imm 0 14695981039346656037
+imm 3 1099511628211
+label fnv_loop
+test 1 1
+jz fnv_end
+load8 2 6
+xor 0 2
+mul 0 3
+inc 6
+dec 1
+jmp fnv_loop
+label fnv_end
+ret
+label write_all
+label write_again
+imm 0 1
+imm 7 1
+syscall
+test 0 0
+jle reject
+add 6 0
+sub 2 0
+jnz write_again
+ret
+label reject
+imm 0 60
+imm 7 65
+syscall

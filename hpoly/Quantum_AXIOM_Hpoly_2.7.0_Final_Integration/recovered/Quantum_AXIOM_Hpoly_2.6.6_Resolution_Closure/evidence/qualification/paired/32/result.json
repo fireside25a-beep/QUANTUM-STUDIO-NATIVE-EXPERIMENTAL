@@ -1,0 +1,1 @@
+{"backdoor":[],"cadical_ns":1555981,"complete":true,"free_backdoor":0,"k":32,"leaves":1,"m":64,"median_ns":410763,"n":33,"projection_stages":33,"resolution_pairs":1024,"route":"native_anf64_binary_projection","status":"SAT","times_ns":[766217,410763,354754,423425,287465],"witness":"0x1fffffffe"}

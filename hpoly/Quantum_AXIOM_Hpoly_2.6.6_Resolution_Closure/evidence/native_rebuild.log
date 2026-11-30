@@ -1,0 +1,4 @@
+7bae172cf15c4ae6be696f846bc91af99f9a1ed6bdadcfd94a3fb1445151a3bf  native_rebuild_266/resolution_generator.x86_64
+PASS native byte-identical rebuild resolution_generator
+3a8aa0b1d785e0c0144840b0c11acd7e5bc43a3269c824acf74cf55094a59af7  native_rebuild_266/resolution_subsumed.x86_64
+PASS native byte-identical rebuild resolution_subsumed

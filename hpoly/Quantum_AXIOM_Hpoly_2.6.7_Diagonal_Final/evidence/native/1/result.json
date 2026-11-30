@@ -1,0 +1,36 @@
+{
+  "k": 1,
+  "width": 3,
+  "clauses": 4,
+  "direct_witness": "0x7",
+  "direct_studio": {
+    "anf64_forward_inverse_exact": true,
+    "witness_valid": true,
+    "witness_X_gates": 3,
+    "native_affine_branch_replays": [],
+    "tableau_logical_width": 3,
+    "tableau_readouts": 3,
+    "tableau_operations": 6,
+    "tableau_output_sha256": "28e34c50c25c824c39ba58d97db2736f6cbb7933fcf4f2d8894f703ce7d16649",
+    "tableau_runtime_ns": 843316,
+    "original_axqir_compilation_sha256": "cf89614740d4158c5dfea40261dcc2ef6542d7e254b19877221347a44c676fc2",
+    "original_qvu_execution_sha256": "c44c95f925bb13580c7379be105548eed0775c4c904402614d3b4138692ee067",
+    "qvu_runtime_ns": 1864789
+  },
+  "cadical_ns": 15576465,
+  "certified_leaf_count": "2",
+  "recursive_native": {
+    "status": "SAT",
+    "route": "native_anf64_binary_projection",
+    "complete": true,
+    "backdoor": [
+      2
+    ],
+    "free_backdoor": 1,
+    "leaves": 2,
+    "projection_stages": 5,
+    "resolution_pairs": 3,
+    "witness": "0x4"
+  },
+  "native_runtime_ns": 914764
+}

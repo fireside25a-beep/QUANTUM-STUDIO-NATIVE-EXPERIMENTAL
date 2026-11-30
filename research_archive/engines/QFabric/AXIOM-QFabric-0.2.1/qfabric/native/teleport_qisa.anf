@@ -1,0 +1,35 @@
+# AXIOM QFabric first-party language example: quantum operations embedded in
+# the same ANF64 classical source. Compiler is ANF64 self-hosted fork.
+label cpu_program
+# Real CPU timestamp counter telemetry; never a coherence-time assertion.
+rdtsc
+imm 3 4294967295
+and 0 3
+shl 2 32
+or 0 2
+addr 6 cpu_tsc_start
+store 6 0
+qfabric
+imm 0 7
+imm 1 9
+add 0 1
+imm 3 16
+cmp 0 3
+jnz reject
+qh Q0
+qt Q0
+qh Q1
+qcx Q1 Q2
+qcx Q0 Q1
+qh Q0
+qmeas0 C0 Q0
+qmeas1 C1 Q1
+qif1 C1 qx Q2
+qif1 C0 qz Q2
+jmp finish_cpu
+
+# Compile-time native register-width configuration.
+label configured_width
+dq 3
+label configured_profile
+dq 0

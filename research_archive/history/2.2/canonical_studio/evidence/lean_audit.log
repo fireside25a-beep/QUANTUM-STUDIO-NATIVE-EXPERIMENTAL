@@ -1,0 +1,16 @@
+'QuantumAXIOM.pivot_satisfies' does not depend on any axioms
+'QuantumAXIOM.parity_unique' does not depend on any axioms
+'QuantumAXIOM.replace_same' depends on axioms: [propext]
+'QuantumAXIOM.replace_other' depends on axioms: [propext]
+'QuantumAXIOM.extension_preserves' depends on axioms: [propext]
+'QuantumAXIOM.fresh_pivot_step' depends on axioms: [propext]
+'QuantumAXIOM.relative_phase_positive' does not depend on any axioms
+'QuantumAXIOM.relative_phase_negative' does not depend on any axioms
+'QuantumAXIOM.common_factor_norm' does not depend on any axioms
+'QuantumAXIOM.refusal_before_measurement' does not depend on any axioms
+'QuantumAXIOM.refusal_second_transition' does not depend on any axioms
+'QuantumAXIOM.measured_reset' does not depend on any axioms
+'QuantumAXIOM.bounded_poll' depends on axioms: [propext, Quot.sound]
+'QuantumAXIOM.no_ack_no_accept' depends on axioms: [propext]
+'QuantumAXIOM.dead_refuses' does not depend on any axioms
+'QuantumAXIOM.explicit_reject_refuses' does not depend on any axioms

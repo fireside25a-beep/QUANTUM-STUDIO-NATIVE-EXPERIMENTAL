@@ -1,0 +1,79 @@
+[
+  {
+    "case": "history_bitflip_0",
+    "expected_exit": 65,
+    "actual_exit": 65,
+    "no_answer": true,
+    "pass": true
+  },
+  {
+    "case": "history_bitflip_64",
+    "expected_exit": 65,
+    "actual_exit": 65,
+    "no_answer": true,
+    "pass": true
+  },
+  {
+    "case": "history_bitflip_2000",
+    "expected_exit": 65,
+    "actual_exit": 65,
+    "no_answer": true,
+    "pass": true
+  },
+  {
+    "case": "history_bitflip_24960",
+    "expected_exit": 65,
+    "actual_exit": 65,
+    "no_answer": true,
+    "pass": true
+  },
+  {
+    "case": "history_truncated",
+    "expected_exit": 65,
+    "actual_exit": 65,
+    "no_answer": true,
+    "pass": true
+  },
+  {
+    "case": "history_appended",
+    "expected_exit": 65,
+    "actual_exit": 65,
+    "no_answer": true,
+    "pass": true
+  },
+  {
+    "case": "qseed_corrupt_0",
+    "expected_exit": 65,
+    "actual_exit": 65,
+    "no_answer": true,
+    "pass": true
+  },
+  {
+    "case": "qseed_corrupt_8",
+    "expected_exit": 65,
+    "actual_exit": 65,
+    "no_answer": true,
+    "pass": true
+  },
+  {
+    "case": "qseed_corrupt_12",
+    "expected_exit": 65,
+    "actual_exit": 65,
+    "no_answer": true,
+    "pass": true
+  },
+  {
+    "case": "qseed_corrupt_16",
+    "expected_exit": 65,
+    "actual_exit": 10,
+    "no_answer": false,
+    "pass": false
+  },
+  {
+    "case": "original_qvm_seed_integrity",
+    "expected_exit": 74,
+    "actual_exit": 74,
+    "no_answer": true,
+    "pass": true
+  }
+]

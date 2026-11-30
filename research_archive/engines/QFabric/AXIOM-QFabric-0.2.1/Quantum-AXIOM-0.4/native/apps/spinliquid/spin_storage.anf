@@ -1,0 +1,13 @@
+bss
+label input
+space 256
+label token
+space 64
+label replay_coin
+space 8
+label measure_stride
+space 8
+label op_count
+space 8
+label packet
+space 2100000

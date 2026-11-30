@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Explicit-Clause Quantum Decision for 3-CNF: A Finite-Angle Obstruction and a Revised Constructive Research Question"
+message: "Cite the release and distinguish the refuted OQ-1 from the open OQ-2."
+authors:
+  - family-names: Moraru
+    given-names: Alexandru
+version: "1.2.0"
+date-released: 2026-11-29
+type: software

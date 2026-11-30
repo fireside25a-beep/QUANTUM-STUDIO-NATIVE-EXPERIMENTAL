@@ -1,0 +1,21 @@
+{
+  "all_pass": true,
+  "files_compared": 43,
+  "canonical_bytes_identical": true,
+  "stage_wall_ns": {
+    "module1": 318370012,
+    "module2": 6233524756,
+    "module3": 72866691,
+    "negative_controls": 100464059,
+    "tableau_source_rebuild": 77178807,
+    "affine_source_rebuild": 607084189,
+    "lean_AffineSemantics": 2800452248,
+    "lean_VerifiedRankCertificates": 38471824703,
+    "lean_Audit": 642452710,
+    "lean_RankAudit": 615718919,
+    "figures": 1457002062,
+    "tables": 66959926
+  },
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "affine_source_rebuild": true
+}

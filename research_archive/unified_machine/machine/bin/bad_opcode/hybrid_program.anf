@@ -1,0 +1,48 @@
+label cpu_program
+rdtsc
+imm 3 4294967295
+and 0 3
+shl 2 32
+or 0 2
+addr 6 cpu_tsc_start
+store 6 0
+qfabric
+qh Q0
+qh Q1
+qx Q1
+qt Q0
+qt Q1
+qcx Q0 Q1
+qtdg Q1
+qcx Q0 Q1
+qx Q1
+qx Q0
+qtdg Q0
+qx Q0
+qh Q0
+qtdg Q0
+qtdg Q0
+qh Q0
+qh Q1
+qt Q1
+qt Q1
+qh Q1
+qh Q4
+qmeas C0 Q4
+imm 8 26
+imm 9 0
+imm 10 0
+imm 11 0
+call qsubmit
+addr 6 unified_parent_profile
+imm 0 2
+store 6 0
+addr 6 qubits_requested
+imm 0 80
+store 6 0
+qt Q0
+jmp finish_cpu
+label configured_width
+dq 5
+label configured_profile
+dq 0

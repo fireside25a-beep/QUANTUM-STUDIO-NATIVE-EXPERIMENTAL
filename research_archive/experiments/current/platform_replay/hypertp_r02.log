@@ -1,0 +1,14 @@
+HYPERTP_SEED_COMPILE_PASS: 8 cells 96 frames 96 replays
+BUILD_PASS: boot 512 stage 1455 capsule 24 image 1474560
+PASS=42 FAIL=0 EMULATOR=NOT_RUN
+Traceback (most recent call last):
+  File "/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/hypertp_r02/TESTS/verify.py", line 40, in <module>
+    verify('No source mutations in the archived original',hashlib.sha256((ROOT/'FOUNDATION/02_VINE_VM_V2_1.zip').read_bytes()).hexdigest()==hashlib.sha256(Path('/mnt/data/02_VINE_VM_V2_1.zip').read_bytes()).hexdigest())
+                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/02_VINE_VM_V2_1.zip'

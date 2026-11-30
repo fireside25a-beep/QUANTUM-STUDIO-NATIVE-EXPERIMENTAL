@@ -1,0 +1,18 @@
+CASE generic_unsat
+s VERIFIED UNSAT
+EXIT=0
+CASE n3_unsat
+s VERIFIED UNSAT
+EXIT=0
+CASE n5_unsat
+s VERIFIED UNSAT
+EXIT=0
+CASE n7_unsat
+s VERIFIED UNSAT
+EXIT=0
+CASE n9_unsat
+s VERIFIED UNSAT
+EXIT=0
+NEGATIVE_CONTROL
+c Checking failed at line: 7. Reason: clause not empty or singleton after reduction
+EXIT=0

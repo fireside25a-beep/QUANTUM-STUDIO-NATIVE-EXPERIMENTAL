@@ -1,0 +1,90 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2024
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 2.1.2
+c clang++-Clang 23.1.1 (https://github.com/llvm/llvm-project 6dfe1677ab8dffbc6ec13d53a1e0215d75147689)
+c Jan  1 1980 00:00:00
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write '/workspace/scratch/48e9cc21f825/work/unified/Quantum_AXIOM_Unified_Research_2.1/verification/certificates/chain_80_sat.lrat'
+c writing non-binary proof trace to '/workspace/scratch/48e9cc21f825/work/unified/Quantum_AXIOM_Unified_Research_2.1/verification/certificates/chain_80_sat.lrat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from '/workspace/scratch/48e9cc21f825/work/unified/Quantum_AXIOM_Unified_Research_2.1/verification/certificates/chain_80_sat.cnf'
+c opening file to read '/workspace/scratch/48e9cc21f825/work/unified/Quantum_AXIOM_Unified_Research_2.1/verification/certificates/chain_80_sat.cnf'
+c found 'p cnf 80 80' header
+c parsed 80 clauses in 0.00 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --binary=false                 (different from default 'true')
+c   --lrat=true                    (different from default 'false')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reductions  redundant irredundant
+c         MB    restarts       trail    variables
+c          level   conflicts       glue     remaining
+c 
+c *  0.00  3  0 0   0    0    0  0% 0    0   0  0%
+c l  0.00  3  0 0   0    0    0  0% 0    0   0  0%
+c 1  0.00  3  0 0   0    0    0  0% 0    0   0  0%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c LRAT proof file '/workspace/scratch/48e9cc21f825/work/unified/Quantum_AXIOM_Unified_Research_2.1/verification/certificates/chain_80_sat.lrat' closed
+c LRAT 79 added clauses 50.00%
+c LRAT 79 deleted clauses 50.00%
+c LRAT 2197 bytes (0.00 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s SATISFIABLE
+v 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+v 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53
+v 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78
+v 79 80 0
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.00   73.79% parse
+c         0.00   10.68% lucky
+c         0.00   10.68% search
+c         0.00    0.00% simplify
+c   =================================
+c         0.00   26.82% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c fixed:                        80       100.00 %  of all variables
+c lucky:                         1       100.00 %  of tried
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                      0         0.00 %  learned literals
+c minishrunken:                  0         0.00 %  learned literals
+c propagations:                 80         0.78 M  per second
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.00    seconds
+c total real time since initialization:            0.00    seconds
+c maximum resident set size of process:           11.12    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 10

@@ -1,0 +1,86 @@
+QVU_STEP step=0 op=1 q0=0 q1=0 c0=0 hash=50a8b97359007825 classical=0
+QVU_STEP step=1 op=1 q0=1 q1=0 c0=0 hash=419583d201413325 classical=0
+QVU_STEP step=2 op=1 q0=2 q1=0 c0=0 hash=3526a3b1018d9f25 classical=0
+QVU_STEP step=3 op=9 q0=1 q1=4 c0=0 hash=e352a9d71f3d9f25 classical=0
+QVU_STEP step=4 op=2 q0=0 q1=0 c0=0 hash=e352a9d71f3d9f25 classical=0
+QVU_STEP step=5 op=9 q0=0 q1=5 c0=0 hash=c3f70f2372eaa125 classical=0
+QVU_STEP step=6 op=2 q0=0 q1=0 c0=0 hash=edccc7dd66daa125 classical=0
+QVU_STEP step=7 op=2 q0=2 q1=0 c0=0 hash=edccc7dd66daa125 classical=0
+QVU_STEP step=8 op=9 q0=2 q1=6 c0=0 hash=a70d7ba7a1bbd525 classical=0
+QVU_STEP step=9 op=2 q0=2 q1=0 c0=0 hash=f3148f5c11bbd525 classical=0
+QVU_STEP step=10 op=2 q0=4 q1=0 c0=0 hash=a0287cb8c2697d25 classical=0
+QVU_STEP step=11 op=2 q0=5 q1=0 c0=0 hash=e5f4400efdd97d25 classical=0
+QVU_STEP step=12 op=2 q0=6 q1=0 c0=0 hash=685715e7cdd97d25 classical=0
+QVU_STEP step=13 op=1 q0=7 q1=0 c0=0 hash=a0b5dbad7281d3e5 classical=0
+QVU_STEP step=14 op=9 q0=5 q1=7 c0=0 hash=a0b5dbad7281d3e5 classical=0
+QVU_STEP step=15 op=8 q0=7 q1=0 c0=0 hash=7a1052f421e1d9a5 classical=0
+QVU_STEP step=16 op=9 q0=4 q1=7 c0=0 hash=f0d3aeed97b73ba5 classical=0
+QVU_STEP step=17 op=7 q0=7 q1=0 c0=0 hash=14c1ab49271fae65 classical=0
+QVU_STEP step=18 op=9 q0=5 q1=7 c0=0 hash=18d97b7979c77e35 classical=0
+QVU_STEP step=19 op=8 q0=7 q1=0 c0=0 hash=6bb3772e0e8dcf8d classical=0
+QVU_STEP step=20 op=9 q0=4 q1=7 c0=0 hash=8dd5a13ec43f24cd classical=0
+QVU_STEP step=21 op=7 q0=5 q1=0 c0=0 hash=f374dce7d0b4345d classical=0
+QVU_STEP step=22 op=7 q0=7 q1=0 c0=0 hash=2150546fdeeba745 classical=0
+QVU_STEP step=23 op=1 q0=7 q1=0 c0=0 hash=068c2b93d0c76385 classical=0
+QVU_STEP step=24 op=9 q0=4 q1=5 c0=0 hash=08805d3876138665 classical=0
+QVU_STEP step=25 op=7 q0=4 q1=0 c0=0 hash=e14f9e4a040f8cb5 classical=0
+QVU_STEP step=26 op=8 q0=5 q1=0 c0=0 hash=45196c4cafeae9c5 classical=0
+QVU_STEP step=27 op=9 q0=4 q1=5 c0=0 hash=ea4271b84674c165 classical=0
+QVU_STEP step=28 op=1 q0=3 q1=0 c0=0 hash=86ec858ec56786c5 classical=0
+QVU_STEP step=29 op=9 q0=6 q1=3 c0=0 hash=86ec858ec56786c5 classical=0
+QVU_STEP step=30 op=8 q0=3 q1=0 c0=0 hash=b7a9ab1c01a634ed classical=0
+QVU_STEP step=31 op=9 q0=7 q1=3 c0=0 hash=df97d65929bd5aed classical=0
+QVU_STEP step=32 op=7 q0=3 q1=0 c0=0 hash=c436b3653755375d classical=0
+QVU_STEP step=33 op=9 q0=6 q1=3 c0=0 hash=53982bbc8795a055 classical=0
+QVU_STEP step=34 op=8 q0=3 q1=0 c0=0 hash=18a34d24da42838b classical=0
+QVU_STEP step=35 op=9 q0=7 q1=3 c0=0 hash=51bdbc341f7ca3db classical=0
+QVU_STEP step=36 op=7 q0=6 q1=0 c0=0 hash=a22435ded450a425 classical=0
+QVU_STEP step=37 op=7 q0=3 q1=0 c0=0 hash=c6af65b839611949 classical=0
+QVU_STEP step=38 op=1 q0=3 q1=0 c0=0 hash=da35bd86bd6a7a8b classical=0
+QVU_STEP step=39 op=9 q0=7 q1=6 c0=0 hash=e0721d6ec441e8fb classical=0
+QVU_STEP step=40 op=7 q0=7 q1=0 c0=0 hash=fe46c146e2845159 classical=0
+QVU_STEP step=41 op=8 q0=6 q1=0 c0=0 hash=0b0a3456b748066f classical=0
+QVU_STEP step=42 op=9 q0=7 q1=6 c0=0 hash=4317723cb80a8e7f classical=0
+QVU_STEP step=43 op=1 q0=7 q1=0 c0=0 hash=06908e51b3db8aca classical=0
+QVU_STEP step=44 op=9 q0=5 q1=7 c0=0 hash=ec69c3363dc3f2fa classical=0
+QVU_STEP step=45 op=8 q0=7 q1=0 c0=0 hash=227edcb7242bd8c9 classical=0
+QVU_STEP step=46 op=9 q0=4 q1=7 c0=0 hash=5be388a2e55c6e61 classical=0
+QVU_STEP step=47 op=7 q0=7 q1=0 c0=0 hash=341e9b31fbaf0bcf classical=0
+QVU_STEP step=48 op=9 q0=5 q1=7 c0=0 hash=7f5d9dc9f88e787f classical=0
+QVU_STEP step=49 op=8 q0=7 q1=0 c0=0 hash=177a6eb6f752473b classical=0
+QVU_STEP step=50 op=9 q0=4 q1=7 c0=0 hash=586d9f4ee60e3ecb classical=0
+QVU_STEP step=51 op=7 q0=5 q1=0 c0=0 hash=9a6860edafa39873 classical=0
+QVU_STEP step=52 op=7 q0=7 q1=0 c0=0 hash=13e1e6722959b06f classical=0
+QVU_STEP step=53 op=1 q0=7 q1=0 c0=0 hash=ab89cef56649ebd8 classical=0
+QVU_STEP step=54 op=9 q0=4 q1=5 c0=0 hash=94b0181fc2909e50 classical=0
+QVU_STEP step=55 op=7 q0=4 q1=0 c0=0 hash=e1a562ae005c1ee5 classical=0
+QVU_STEP step=56 op=8 q0=5 q1=0 c0=0 hash=65e6e99249026bf6 classical=0
+QVU_STEP step=57 op=9 q0=4 q1=5 c0=0 hash=b276b19de0315f36 classical=0
+QVU_STEP step=58 op=2 q0=6 q1=0 c0=0 hash=181e3e9eea286566 classical=0
+QVU_STEP step=59 op=2 q0=5 q1=0 c0=0 hash=3c15abb640018b46 classical=0
+QVU_STEP step=60 op=2 q0=4 q1=0 c0=0 hash=e9f0d43c406824c6 classical=0
+QVU_STEP step=61 op=2 q0=2 q1=0 c0=0 hash=d0f2eec3746c71c6 classical=0
+QVU_STEP step=62 op=9 q0=2 q1=6 c0=0 hash=9f9eb0e7824e01f6 classical=0
+QVU_STEP step=63 op=2 q0=2 q1=0 c0=0 hash=cad31c06892b1476 classical=0
+QVU_STEP step=64 op=2 q0=0 q1=0 c0=0 hash=99a72e78266be7b6 classical=0
+QVU_STEP step=65 op=9 q0=0 q1=5 c0=0 hash=00aa1ff6bdd823d6 classical=0
+QVU_STEP step=66 op=2 q0=0 q1=0 c0=0 hash=a37ee5651f46db86 classical=0
+QVU_STEP step=67 op=9 q0=1 q1=4 c0=0 hash=a35f699f9830c3a6 classical=0
+QVU_FINAL qubits=8 cbits=1 operations=68 classical=0 norm=1152921447681273413 seedtag=0000000000000000
+QVU_AMP index=0 re=379625051 im=-8
+QVU_AMP index=1 re=379625054 im=-8
+QVU_AMP index=2 re=379625056 im=-8
+QVU_AMP index=3 re=379625052 im=-8
+QVU_AMP index=4 re=379625051 im=-8
+QVU_AMP index=5 re=1 im=-6
+QVU_AMP index=6 re=379625054 im=-8
+QVU_AMP index=7 re=379625049 im=-8
+QVU_AMP index=9 re=1 im=-2
+QVU_AMP index=13 re=379625058 im=-7
+QVU_AMP index=128 re=-2 im=0
+QVU_AMP index=129 re=-3 im=-10
+QVU_AMP index=130 re=0 im=1
+QVU_AMP index=133 re=-4 im=-10
+QVU_AMP index=134 re=1 im=1
+QVU_AMP index=137 re=-1 im=0
+QVU_AMP index=141 re=-1 im=-1

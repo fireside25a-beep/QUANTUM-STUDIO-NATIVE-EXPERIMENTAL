@@ -1,0 +1,1269 @@
+[
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/engine/native/selfhost/compiler.anf",
+    "sha256": "e455318210aea078e980e685fb9860455e5372be300b65733dd4adcce7046729",
+    "lines": 1902,
+    "start_page": 37,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/state/compiler.anf",
+    "sha256": "f9fd68ede67f0dfd7272f64f19b600304e328febb23a7c6b6b61cb74ba0cc8f3",
+    "lines": 296,
+    "start_page": 63,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/state/compiler_names.anf",
+    "sha256": "5218a2da6937b70f9987d85a3e647477d78e743c379395b22cce8b5c362ef7a4",
+    "lines": 361,
+    "start_page": 67,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/state/compiler_storage.anf",
+    "sha256": "f1e757c15226947e4cb2be242e175f6daa5a8bc6abee42f7dee140df00f1c592",
+    "lines": 21,
+    "start_page": 71,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/state/entry.anf",
+    "sha256": "914f2e6f3194954421f5e1d05b88c5db1a1831dc9037c1cb2fda97e629cc2207",
+    "lines": 460,
+    "start_page": 72,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/state/gates.anf",
+    "sha256": "483f0fa792707a7ce738b7aa7d76fbd357338ce6772ea2c939db84174244d516",
+    "lines": 483,
+    "start_page": 78,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/state/measurement.anf",
+    "sha256": "bb51ed8bc463eab03f9d4f33bef5d30cb60e46707ac4005f8268ca6e130f0070",
+    "lines": 208,
+    "start_page": 85,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/state/source_compiler.anf",
+    "sha256": "be8fab158ce022f8bd148a5b16afc222a86068ea34b17cb473249371ff05fb1b",
+    "lines": 270,
+    "start_page": 88,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/state/source_data.anf",
+    "sha256": "b620ec7a0ad524ae589cf43d812e797856576442c39ecf3bbb45191203fa5fde",
+    "lines": 553,
+    "start_page": 91,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/state/storage.anf",
+    "sha256": "9b51efe31f91f96c0b3b57312f3f8c65016dc61142b5b214aad6943124754b2d",
+    "lines": 49,
+    "start_page": 98,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/nonclifford_paths/core.anf",
+    "sha256": "dee81353f51dffceef1ce91d83b0e7edc5d015e257b1f813c811323aa13df2fe",
+    "lines": 646,
+    "start_page": 99,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/nonclifford_paths/exact_paths.anf",
+    "sha256": "609f1118ded790c6b1fd4e365c1f32a8a1adc8862d1bed1f0f7cf6a5401ef609",
+    "lines": 608,
+    "start_page": 108,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/nonclifford_paths/source/assemble.anf",
+    "sha256": "7326b35bab452f30429a27d4755260c61ba83ca6ddcc89b9133afe442469bb70",
+    "lines": 459,
+    "start_page": 116,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/nonclifford_paths/source/storage.anf",
+    "sha256": "f129b84e91b336405e343aa579100baf917434c8a360721e8e6a08896a04895b",
+    "lines": 21,
+    "start_page": 123,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/nonclifford_paths/storage.anf",
+    "sha256": "13784b3be0d4afb58b03bd3d492f749da78270242f75c85179f3518a4af85a0c",
+    "lines": 27,
+    "start_page": 123,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/path_compiler/data.anf",
+    "sha256": "a885b449f51dd83a248069e62229e23ae9d4d01f4d58cd207e7c6de2955bb699",
+    "lines": 369,
+    "start_page": 123,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/path_compiler/parse.anf",
+    "sha256": "d69c93c27ccc3e531ca699a4485cccc745732019f5c81a3ff85f5f7dfa860193",
+    "lines": 324,
+    "start_page": 128,
+    "section": "I. Native instruction synthesis and exact amplitude arithmetic"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/anf_qfabric_compiler.anf",
+    "sha256": "7d7d89f4897c908973463fd8f84724ec545504a802b7fc58c5363135f480ed5b",
+    "lines": 2339,
+    "start_page": 133,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/ccz8_qisa.anf",
+    "sha256": "9f149c20968d393c2d801a96ae4496a8c6ea1ca8558b84873e0210998636f9ff",
+    "lines": 21,
+    "start_page": 165,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/exact_gates_qfabric.anf",
+    "sha256": "ad50455bcf28a0dba8a17d2048ad8d0a28b1bc89eb358610274eea894136be7a",
+    "lines": 483,
+    "start_page": 165,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/exact_measurement_qfabric.anf",
+    "sha256": "48ff7f7afc54d2d8fc5a9392659ebd069dc611f8f77f90ef2615feba4f849c40",
+    "lines": 208,
+    "start_page": 172,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/programs/teleport_cpu_feedforward.anf",
+    "sha256": "ebdd16e3c822def355a5cf536862b98ebf4927021375fe6b19be8d3928230f0f",
+    "lines": 96,
+    "start_page": 175,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/programs/teleport_cpu_feedforward_qisa.anf",
+    "sha256": "8829b3c6e115376bf3ee0934fa71f325fe14997523eb5c2cbe43ffa64f01b6cc",
+    "lines": 52,
+    "start_page": 176,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/programs/teleport_phase_cpu_feedforward.anf",
+    "sha256": "bd4bd329535235fa4411c95f824901f55621276162b0861064f33d32e19a0d38",
+    "lines": 96,
+    "start_page": 177,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/programs/teleport_phase_cpu_feedforward_qisa.anf",
+    "sha256": "cef82e51e0d6b3ba6e49be2068f0e698cd3c0f76c6e2d06cd52e372e03f96811",
+    "lines": 52,
+    "start_page": 178,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/qfabric_runtime.anf",
+    "sha256": "57c7959e7b813f549bb8b4e8029408f0f737c592a39ac8e2ed1fa9fc4a1f9c49",
+    "lines": 1100,
+    "start_page": 179,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/qfabric_storage.anf",
+    "sha256": "7599166ea5bb6a1cba6076dc1981ec71366b57997ce835f1b6c3977a30ad0abd",
+    "lines": 39,
+    "start_page": 194,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/tableau_2048_qisa.anf",
+    "sha256": "9aa303a60983f00e0b14664c0e542665251279e2a465885aa73f99a22d76857a",
+    "lines": 23,
+    "start_page": 195,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/tableau_adapted.anf",
+    "sha256": "ae199a98166337735d453cfcec70cde7c462dd0b9878b291c85f617944f3ded9",
+    "lines": 746,
+    "start_page": 195,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/teleport_qisa.anf",
+    "sha256": "2d1bf2b1df9dd69a0b2bf6b94a763404adb226354034e24a281120fc3780fdc1",
+    "lines": 35,
+    "start_page": 205,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/qfabric/native/teleport_rdseed_qisa.anf",
+    "sha256": "2ae44eb4a5c8d22fded47a47db5bf401426146c11662453240bd102f16bdd734",
+    "lines": 35,
+    "start_page": 206,
+    "section": "II. QFabric instruction set, shared fabric and exact/tableau services"
+  },
+  {
+    "source": "canonical_studio/native/cellular_repair.anf",
+    "sha256": "cf792b0efbb8240f9edbfe5971d3b70e7c931ef5997089784cbef34f346c1865",
+    "lines": 307,
+    "start_page": 207,
+    "section": "III. Packed symplectic tableau and active cellular computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/spinliquid/plaquette_flux.anf",
+    "sha256": "f5ba59a9a33f47d6bc993bd2553ffec153711fa89f68fca479fd19a7a6fa4e8d",
+    "lines": 342,
+    "start_page": 211,
+    "section": "III. Packed symplectic tableau and active cellular computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/spinliquid/plaquette_flux_storage.anf",
+    "sha256": "6dcc619a4a9a3e3fe640cdbfeb4a0b23b09563270a2bb95ab97cd6c02435bde8",
+    "lines": 17,
+    "start_page": 216,
+    "section": "III. Packed symplectic tableau and active cellular computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/spinliquid/plaquette_measure_emitter.anf",
+    "sha256": "3cf24094ed56378b58b0bae5cfcf67df42ab2dc74845b91add5b54b0fc0517b2",
+    "lines": 351,
+    "start_page": 216,
+    "section": "III. Packed symplectic tableau and active cellular computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/spinliquid/plaquette_measure_storage.anf",
+    "sha256": "50d0116b61f549dc822fb854723137c540bd0441c1936463f971eba7362387b5",
+    "lines": 17,
+    "start_page": 221,
+    "section": "III. Packed symplectic tableau and active cellular computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/spinliquid/plaquette_render.anf",
+    "sha256": "565cf61a5d2ae08ab855321bbc7425315fae1927962974804713a396d7ae8969",
+    "lines": 283,
+    "start_page": 221,
+    "section": "III. Packed symplectic tableau and active cellular computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/spinliquid/spin_emitter.anf",
+    "sha256": "9555c49b28a795bd436a0cf318e37c8849ccdb5d12a849569e0b760f76f29e1e",
+    "lines": 264,
+    "start_page": 225,
+    "section": "III. Packed symplectic tableau and active cellular computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/spinliquid/spin_render.anf",
+    "sha256": "2fc1ed8752e794f96a51d8c999a432c7fe2d6f9a6beeb13030435ba44cdf16a1",
+    "lines": 323,
+    "start_page": 228,
+    "section": "III. Packed symplectic tableau and active cellular computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/spinliquid/spin_storage.anf",
+    "sha256": "574892be7804d2afff5bcc799aab2b8a08b60e8538ed59ae49574e776d89af37",
+    "lines": 13,
+    "start_page": 233,
+    "section": "III. Packed symplectic tableau and active cellular computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/optin_tableau_v2/01_entry.anf",
+    "sha256": "83a0fb96b1498cf91ba1f5dc7f8ae7e6b2274dc8235230ec9f4c83d89fb8d6f7",
+    "lines": 430,
+    "start_page": 233,
+    "section": "III. Packed symplectic tableau and active cellular computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/optin_tableau_v2/02_tableau.anf",
+    "sha256": "1890b3cb3decaf5fc5933daae5170ec4aa144ee1ef513e2bff01c0a11d6be7ed",
+    "lines": 539,
+    "start_page": 239,
+    "section": "III. Packed symplectic tableau and active cellular computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/optin_tableau_v2/03_storage.anf",
+    "sha256": "007924c6f479a35239b5f3d0f26ae6776ec184685b78bcd9c98174a4cda5f123",
+    "lines": 49,
+    "start_page": 246,
+    "section": "III. Packed symplectic tableau and active cellular computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/engine/native/dense/sdk/axiom_qvu.h",
+    "sha256": "e93bb52e829ca2c4e9d82b81b8b1e53497222eaad991659b89a964bd1f33b9ff",
+    "lines": 29,
+    "start_page": 248,
+    "section": "IV. QVU dense arithmetic, packet ABI and entropy"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/engine/native/dense/source/native_entropy_seed.S",
+    "sha256": "dd200a3c7671dc0f66e03ad7a2cd606019a743c3ae8621c5ef030576a69725ca",
+    "lines": 120,
+    "start_page": 248,
+    "section": "IV. QVU dense arithmetic, packet ABI and entropy"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/engine/native/dense/source/native_packet_abi.S",
+    "sha256": "7eb4e7bd00eacbd32a566024cdb5e8c91f86320a6ee34d9b77cd99e236ffb6c1",
+    "lines": 180,
+    "start_page": 250,
+    "section": "IV. QVU dense arithmetic, packet ABI and entropy"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/engine/native/dense/source/native_packet_inspect.S",
+    "sha256": "78b59d1d893eef5c7837bd7a2167cd3cbd85edac013c1fef1613b016d65dbb9c",
+    "lines": 158,
+    "start_page": 252,
+    "section": "IV. QVU dense arithmetic, packet ABI and entropy"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/engine/native/dense/source/native_q_compile.S",
+    "sha256": "8139fcdf17c3660e3979fdced0fc51b36b7857bb5b7c899cb37e0bc08beaa26d",
+    "lines": 752,
+    "start_page": 254,
+    "section": "IV. QVU dense arithmetic, packet ABI and entropy"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/engine/native/dense/source/native_q_execute.S",
+    "sha256": "04fa2cd0d22c46c2bf1c9bd27a2fba0e4c5e7aaa822e06d4a157072eafbd585e",
+    "lines": 1018,
+    "start_page": 264,
+    "section": "IV. QVU dense arithmetic, packet ABI and entropy"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/engine/native/seed/native_seed_emitter.S",
+    "sha256": "453c5be63312dda9f3c8cb42063c7a14bdef8751c39aeb4a3bfcca91c04da0c7",
+    "lines": 152,
+    "start_page": 276,
+    "section": "IV. QVU dense arithmetic, packet ABI and entropy"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/fine_iqft/iqft_binary_main.anf",
+    "sha256": "ac038f70ac34c520aa981f83191db220554772eab88b4006773d31b729d08c72",
+    "lines": 329,
+    "start_page": 279,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/fine_iqft/iqft_binary_storage.anf",
+    "sha256": "cd42e8f5fc7be4841f6e9e64c5c7e15ab9bb7d95a69d02e86d5454fe39e56544",
+    "lines": 15,
+    "start_page": 283,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/fine_iqft/iqft_gates.anf",
+    "sha256": "a62f82d9bbc0fa64311b40585b7789934dab9b54626b1d243aec3b421ecb5f3c",
+    "lines": 266,
+    "start_page": 284,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/fine_iqft/iqft_main.anf",
+    "sha256": "4ee2209acd940076cfc27c6293f575f511e84026cea5b5c9ffe0a7f534365c88",
+    "lines": 236,
+    "start_page": 287,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/fine_iqft/iqft_math.anf",
+    "sha256": "b18aa82ee494626ee9aa082ee55c00263f58e9d131c71a6b779a8b9fa5f1f717",
+    "lines": 104,
+    "start_page": 291,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/fine_iqft/iqft_output.anf",
+    "sha256": "faefaed99a420bdaea396d93be3fcda01d5872164660f1fc57d7f3bc07f1075b",
+    "lines": 111,
+    "start_page": 292,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/fine_iqft/iqft_period_bridge.anf",
+    "sha256": "ccf62375311c77bbcb8962598020e8ae3b65d5236f7d6d81343c32d992dd3113",
+    "lines": 187,
+    "start_page": 294,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/fine_iqft/iqft_period_storage.anf",
+    "sha256": "41f98251ae696643e1ee1cc06fe809d7e77ec5d45513dc6b1f928c9b01d49426",
+    "lines": 76,
+    "start_page": 296,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/fine_iqft/iqft_storage.anf",
+    "sha256": "17d79d1d18feb8d29edcc150ad028529d198561ca53722c69be260a9964dc5a8",
+    "lines": 137,
+    "start_page": 297,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/iqft_fft/iqft_core.anf",
+    "sha256": "7957d3f3fc7302dd8647b4a1ddb2deb9a7ee3fe7db782b4403d0180fe0ec5b65",
+    "lines": 983,
+    "start_page": 299,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/iqft_fft/iqft_emitter.anf",
+    "sha256": "552c8bdeb6c2f5df16e83f810204abbbe5a21b7ff054bcf696d8dea7e6da0acf",
+    "lines": 150,
+    "start_page": 312,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/iqft_fft/iqft_emitter_storage.anf",
+    "sha256": "54fa863c289f1fd0c7986f64ed9e086cff200370b3699e60d42f1caebbc5330e",
+    "lines": 37,
+    "start_page": 315,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/iqft_fft/iqft_storage.anf",
+    "sha256": "20f068d5c6a699d74fd6523e2a54b85e7538a5ecd40a75ce9e41b8e074c2c23d",
+    "lines": 135,
+    "start_page": 315,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/period_math.anf",
+    "sha256": "2e75e0eb996076cb0b839ce078e6b074424aad529fee937f291cdb2a5f828ba2",
+    "lines": 181,
+    "start_page": 317,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/qvu_trace.anf",
+    "sha256": "dc577035f96280bc83bafa9a8613dea63098b53aab1f8d803f065d022893314b",
+    "lines": 284,
+    "start_page": 319,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/qvu_trace_data.anf",
+    "sha256": "4c2fd630bdb7499dfbb011717de24bf387e7c24748764fa2ca8d06c7ecf1fff5",
+    "lines": 221,
+    "start_page": 323,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/resonance_main.anf",
+    "sha256": "c30458cb5da8f20064c8fda216b8a4e1c4137d75ffd1c3543ea1208ef61d4c4b",
+    "lines": 195,
+    "start_page": 326,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/apps/resonance/resonance_storage.anf",
+    "sha256": "47f11e006f2e51d5ef5ab7d587e3981fcafb13fdffcca947daf533265ad26a78",
+    "lines": 49,
+    "start_page": 329,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/hidden_shift_bent/bent_engine.anf",
+    "sha256": "c69bde583dab3fcf496da5f048670ecc7a7eebc049a10bcd4c0b2baccf34751c",
+    "lines": 452,
+    "start_page": 330,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/hidden_shift_bent/emitter_gates.anf",
+    "sha256": "6f7393628443ef40436b0838ac4f666dc72b5e4a0f17c64b347269c33b246439",
+    "lines": 318,
+    "start_page": 336,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/hidden_shift_bent/emitter_input.anf",
+    "sha256": "b61f2b42e20478d4e581b4f19309f76ea49789b974364ad77b0c3d13e9e6b778",
+    "lines": 219,
+    "start_page": 340,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/hidden_shift_bent/emitter_storage.anf",
+    "sha256": "ae242d1d5680e41603d069c4a27c37bfefd58924766a2d14fa34d564a3553a9c",
+    "lines": 27,
+    "start_page": 343,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/hidden_shift_bent/error_message.anf",
+    "sha256": "6761695d1cee1d3af58e57d43c021593e369dec41b31efe09466b6e29d6e8750",
+    "lines": 30,
+    "start_page": 344,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/hidden_shift_bent/mask_helper.anf",
+    "sha256": "e34992cdbb11a76b246516670c96d7eda8796229e93aaf8d9f3a7add35f748df",
+    "lines": 12,
+    "start_page": 344,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/hidden_shift_bent/packet_executor.anf",
+    "sha256": "7646a6a3c66a89c05fd5d54afa4784a55da3e7fdaae918e7c34df6fea058404d",
+    "lines": 525,
+    "start_page": 344,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/hidden_shift_bent/packet_executor_helpers.anf",
+    "sha256": "8bd8af79a742e312309881a603fa2dc390fa9b903276e998609361ac0064d1f4",
+    "lines": 106,
+    "start_page": 351,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/hidden_shift_bent/packet_executor_storage.anf",
+    "sha256": "fed2736aeb1a6e817d03e7bd93f6ec4701a64a9df24e4f110a223f2ba6f810a3",
+    "lines": 31,
+    "start_page": 353,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/hidden_shift_bent/packet_support.anf",
+    "sha256": "f3c0c7ceb547f5e8bce4c3ecb5eac613690f6fbf0f3f55ec885f6a21d2675c2f",
+    "lines": 45,
+    "start_page": 353,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/hidden_shift_bent/parse_helpers.anf",
+    "sha256": "78093fc24e3feaadd04171b8f116a335b0eda9443b25af81c1eddcc6f6a4f2d3",
+    "lines": 191,
+    "start_page": 354,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "engines/QFabric/AXIOM-QFabric-0.2.1/Quantum-AXIOM-0.4/native/hidden_shift_bent/storage.anf",
+    "sha256": "76fe73f19d2ef40a6c797311f2d2ca15c6cdf9bfa5cf30c229adbb67888a51a1",
+    "lines": 31,
+    "start_page": 357,
+    "section": "V. Resonance, inverse Fourier transform and hidden-shift computation"
+  },
+  {
+    "source": "canonical_studio/affine/formal/AffineSemantics.lean",
+    "sha256": "dae1046aafa89528da350a8a0405e75f3280d8453b23bbde1698e480aab82b83",
+    "lines": 53,
+    "start_page": 358,
+    "section": "VI. Portable MISA and native affine synthesis"
+  },
+  {
+    "source": "canonical_studio/affine/native/affine_bridge.S",
+    "sha256": "16ae8a3d03ff07f00f0ba23d200d7933b0b1445f7e1d9d25d0cbb292a2564e97",
+    "lines": 118,
+    "start_page": 359,
+    "section": "VI. Portable MISA and native affine synthesis"
+  },
+  {
+    "source": "canonical_studio/affine/native/affine_certificate_check.S",
+    "sha256": "96173be34964e7ba3ef2de1218eecd7169efe358504b6b2b255bd803546dc64f",
+    "lines": 177,
+    "start_page": 360,
+    "section": "VI. Portable MISA and native affine synthesis"
+  },
+  {
+    "source": "canonical_studio/affine/ports/affine.ll",
+    "sha256": "fcb69a32168a7df287b3d1bbe4ab1c9c389064f8b5d04ac5e9c211e1881752c7",
+    "lines": 377,
+    "start_page": 363,
+    "section": "VI. Portable MISA and native affine synthesis"
+  },
+  {
+    "source": "canonical_studio/formal/CanonicalSemantics.lean",
+    "sha256": "9982b8c6a738ba3f3854fe27ebd6194a9a75cdee2a827e56f1a495b38daad7b6",
+    "lines": 134,
+    "start_page": 367,
+    "section": "VI. Portable MISA and native affine synthesis"
+  },
+  {
+    "source": "canonical_studio/formal/PreludeProof.lean",
+    "sha256": "759f0528d753a60ab0fab746efc1cf7c5dda8fe329a8c2bd2c73c1223d9b3050",
+    "lines": 26,
+    "start_page": 370,
+    "section": "VI. Portable MISA and native affine synthesis"
+  },
+  {
+    "source": "canonical_studio/ports/misa.ll",
+    "sha256": "1e4ef7ecf8460349dd17af54b27a398ac9eedebdce82f56fac72b21637d2f090",
+    "lines": 132,
+    "start_page": 370,
+    "section": "VI. Portable MISA and native affine synthesis"
+  },
+  {
+    "source": "canonical_studio/native/parity_0.anf",
+    "sha256": "a7d16c67cee999d1d7331eab6a2533df05e21c30e3dae0ccf51bf46909517141",
+    "lines": 49,
+    "start_page": 373,
+    "section": "VII. Integrated native controller, journal and presentation"
+  },
+  {
+    "source": "canonical_studio/native/parity_1.anf",
+    "sha256": "d10eed96dde3c88e1edb95d8677605641d91109368f41beda31b4c4388aa57de",
+    "lines": 49,
+    "start_page": 374,
+    "section": "VII. Integrated native controller, journal and presentation"
+  },
+  {
+    "source": "canonical_studio/native/studio_console.S",
+    "sha256": "16ddc25edd4c216c49bfd99b51f142c7831cabef29e9140af3efdfcc3af36a99",
+    "lines": 136,
+    "start_page": 374,
+    "section": "VII. Integrated native controller, journal and presentation"
+  },
+  {
+    "source": "canonical_studio/native/studio_session.S",
+    "sha256": "9e4efa58d278ad8e20985e8d9c2945bb80fb833aee3d334887f712d71d3b21ad",
+    "lines": 983,
+    "start_page": 376,
+    "section": "VII. Integrated native controller, journal and presentation"
+  },
+  {
+    "source": "canonical_studio/native/teleport_phase_1.anf",
+    "sha256": "0626ec863d8f4fe62678c68de1408bea38ce31228d56def820beaf7dff89f509",
+    "lines": 52,
+    "start_page": 388,
+    "section": "VII. Integrated native controller, journal and presentation"
+  },
+  {
+    "source": "canonical_studio/native/vine_studio.S",
+    "sha256": "798ec9ce1afb02d550b4bb6008bb870ae90099123a8ea5e4ae5c381fd97c6138",
+    "lines": 174,
+    "start_page": 389,
+    "section": "VII. Integrated native controller, journal and presentation"
+  },
+  {
+    "source": "platforms/AXIOM_RECOVERY_SUPPLEMENT/QWATCH_RECOVERED_INPUTS_FROM_QFABRIC_033/qfabric/native/journal/qjournal_replay.anf",
+    "sha256": "5000f3a80bdbdda787595f4523cef32f7d84675b6dc479d14ad66efc7f2e4442",
+    "lines": 182,
+    "start_page": 391,
+    "section": "VII. Integrated native controller, journal and presentation"
+  },
+  {
+    "source": "platforms/AXIOM_RECOVERY_SUPPLEMENT/QWATCH_RECOVERED_INPUTS_FROM_QFABRIC_033/qfabric/native/journal/qjournal_seal.anf",
+    "sha256": "4c6f19d5df6c6d761a96ae99723d3f10e01874ec5cc59e102231f47c53b02618",
+    "lines": 184,
+    "start_page": 394,
+    "section": "VII. Integrated native controller, journal and presentation"
+  },
+  {
+    "source": "platforms/AXIOM_RECOVERY_SUPPLEMENT/QWATCH_RECOVERED_INPUTS_FROM_QFABRIC_033/qfabric/native/journal/qstudio_trace_inspector.anf",
+    "sha256": "a344be1deb97dc2edd6161c45bf7e115bfb7f18d9666168048a8de3409c8d6dd",
+    "lines": 349,
+    "start_page": 396,
+    "section": "VII. Integrated native controller, journal and presentation"
+  },
+  {
+    "source": "unified_machine/machine/bridges/qfm_to_qfcp.anf",
+    "sha256": "d27ca4db2480ea7f304c04e9eb4efd9c24df407412b0ff7204d1521c23a92c51",
+    "lines": 164,
+    "start_page": 401,
+    "section": "VII. Integrated native controller, journal and presentation"
+  },
+  {
+    "source": "unified_machine/machine/bridges/qfm_to_spin.anf",
+    "sha256": "9bba04674495ed08ca436f6a766c5db790c1e1beccef42458c26609137865c29",
+    "lines": 171,
+    "start_page": 403,
+    "section": "VII. Integrated native controller, journal and presentation"
+  },
+  {
+    "source": "unified_machine/studio/ring_renderer.anf",
+    "sha256": "1dbb1f72dd79dbf4cabb15a00e45e11d7afd4ce0408b200e585cf16068c01dba",
+    "lines": 8403,
+    "start_page": 406,
+    "section": "VII. Integrated native controller, journal and presentation"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/01_ORIGINAL_R02_SOURCE_AND_BOOT/QUANTUM_AXIOM_HYPERTP_NATIVE_CONTROL_R02_20261116/BOOT/boot16.S",
+    "sha256": "57ff28948790f9e53c928644eb6f0c6e9424edae79402a0f5c3923002a34a5e3",
+    "lines": 34,
+    "start_page": 511,
+    "section": "VIII. HyperTP and the real-mode firmware contract"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/01_ORIGINAL_R02_SOURCE_AND_BOOT/QUANTUM_AXIOM_HYPERTP_NATIVE_CONTROL_R02_20261116/BOOT/stage16.S",
+    "sha256": "38dbfcb3a6c856bdc2a29c2887b636ab1ab5491ce54cc265b623de669257694f",
+    "lines": 276,
+    "start_page": 511,
+    "section": "VIII. HyperTP and the real-mode firmware contract"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/01_ORIGINAL_R02_SOURCE_AND_BOOT/QUANTUM_AXIOM_HYPERTP_NATIVE_CONTROL_R02_20261116/CONTROL/monitor16.S",
+    "sha256": "e0baae90550489b2dfa8bd9e9a535a4ec778ea6a3314809d008d51f701107bf3",
+    "lines": 190,
+    "start_page": 515,
+    "section": "VIII. HyperTP and the real-mode firmware contract"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/01_VINE_IR/vine_ir.c",
+    "sha256": "c93702d73c171106ab18a8ac28d31e31f659fcf5c848380b3466059e2665aa55",
+    "lines": 90,
+    "start_page": 518,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/01_VINE_IR/vine_ir.h",
+    "sha256": "72a294369328413a6e95c1856eea3f32c2a6296a512dceb1af94339be5ce0237",
+    "lines": 73,
+    "start_page": 519,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/02_CANONICAL_FORMAT/canonical.c",
+    "sha256": "b86c4f072e41461b7c26a52c455506602d18beac4db5daffa85d9b54a2bb8d95",
+    "lines": 182,
+    "start_page": 520,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/02_CANONICAL_FORMAT/canonical.h",
+    "sha256": "64205bd2c06baeba7d028fde6861c54fe538631750fcec0c2606136b1455e7d2",
+    "lines": 14,
+    "start_page": 523,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/02_CANONICAL_FORMAT/merkle.c",
+    "sha256": "cee3ecf75e55643a33919326357dcaaa6456c24743da57513f6624d1c0fcf486",
+    "lines": 4,
+    "start_page": 523,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/02_CANONICAL_FORMAT/merkle.h",
+    "sha256": "b95e7810d689529c760cec9ce0e10420c5f6a7306ef7efb89f99a64dd3b112c6",
+    "lines": 7,
+    "start_page": 523,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/03_CRYPTOGRAPHIC_IDENTITY/crypto_identity.c",
+    "sha256": "a04c380d78ae0dc3df42f7ca4bd9aea98066e53a30e1fc58ea1e87b53f7e4b10",
+    "lines": 81,
+    "start_page": 523,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/03_CRYPTOGRAPHIC_IDENTITY/crypto_identity.h",
+    "sha256": "b65b217a202f6b2a5805ee50d5922049efda169f8c2985bf61f8cb68dee9b3d7",
+    "lines": 10,
+    "start_page": 525,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/03_CRYPTOGRAPHIC_IDENTITY/signed_package.c",
+    "sha256": "ed83bb574e2bc10e65a06d98b92fe9ce4daac3f5c0deed83dff20e69d3aaa696",
+    "lines": 24,
+    "start_page": 525,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/03_CRYPTOGRAPHIC_IDENTITY/signed_package.h",
+    "sha256": "180495431e2b1d9f3adf7ba10630b46729f4a5d091473e31d254ada57462eb2a",
+    "lines": 25,
+    "start_page": 526,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/03_CRYPTOGRAPHIC_IDENTITY/trust_policy.c",
+    "sha256": "c488f7823330dab54e3ac421628aaf0b2aef962f43c241427d2cd72017c2c3ba",
+    "lines": 6,
+    "start_page": 526,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/03_CRYPTOGRAPHIC_IDENTITY/trust_policy.h",
+    "sha256": "a23d9963947a4c80ff9a995a80b13512cd71c1c54aded0869baf6cceed752ac9",
+    "lines": 19,
+    "start_page": 527,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/04_HARDWARE_CONTRACT/hardware_contract.c",
+    "sha256": "49f6af9f7b66920a2230a46155628e6423faab3baafeb9573110eb5c3f844df9",
+    "lines": 23,
+    "start_page": 527,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/04_HARDWARE_CONTRACT/hardware_contract.h",
+    "sha256": "831433751642b5d8338eae3636aea4b02f64077c07d83628d428b23fd2bdcf9b",
+    "lines": 28,
+    "start_page": 527,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/05_DEVICE_BOUNDARY_RING/device_ring.c",
+    "sha256": "03889ef0ccc433bc85656d831907418aa9574f4e4def492c7395730cc8b3a7cf",
+    "lines": 26,
+    "start_page": 528,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/05_DEVICE_BOUNDARY_RING/device_ring.h",
+    "sha256": "47a057fcd711532957d6b9eb8a4a527c94a2cddeddf3e38626030b9fbb7dd25d",
+    "lines": 17,
+    "start_page": 528,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/06_MEMORY_SAFETY/memory_safety.c",
+    "sha256": "172e927ec925ab076b58025554cf7d6d92f9fe089eaefa811ce888e1bb1f607e",
+    "lines": 100,
+    "start_page": 529,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/06_MEMORY_SAFETY/memory_safety.h",
+    "sha256": "14a0b85bdf7940232db2477881b079da3f94408576a031d1725d02447227c1a0",
+    "lines": 31,
+    "start_page": 530,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/07_WAVE_SCHEDULER/wave_scheduler.c",
+    "sha256": "300af0a02b3f2fd49deda28e245173be927fd759dae7e6851e22700d4286709d",
+    "lines": 55,
+    "start_page": 531,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/07_WAVE_SCHEDULER/wave_scheduler.h",
+    "sha256": "52fae92cd90cefb821e2492b859eddc354e3992ec13f6b3bd40ede11b9c4a99d",
+    "lines": 16,
+    "start_page": 532,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/08_NATIVE_STORAGE/native_storage.c",
+    "sha256": "60f3f73c8f57825e0828b33204e43eeaad75b13cc95440cced13e8181b9ba77c",
+    "lines": 133,
+    "start_page": 532,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/08_NATIVE_STORAGE/native_storage.h",
+    "sha256": "4b1ecb5f7dcb218a71a781b05ddc40488773dba4d30ed60b315b5f930a74a994",
+    "lines": 26,
+    "start_page": 534,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/09_MICRO_BLUEPRINTS/micro_blueprints.c",
+    "sha256": "481c303c8dd6a2c302afa2e6da6cb9b8c60fa2096ff94d731b713208b97facef",
+    "lines": 8,
+    "start_page": 534,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/09_MICRO_BLUEPRINTS/micro_blueprints.h",
+    "sha256": "798c145573f56febf50e80fb0dace390318c12a0e4f29308de1eb8e9f5e11f9c",
+    "lines": 24,
+    "start_page": 535,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/10_SPATIAL_PAGING/spatial_paging.c",
+    "sha256": "ae7b2ece133022fc994133bc890149c26fb247d7be1136236b4ed9b9a4c3c525",
+    "lines": 34,
+    "start_page": 535,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/10_SPATIAL_PAGING/spatial_paging.h",
+    "sha256": "601da35166b2c715c49eef121859935c1387bc6f176fcff4593826bd320fac69",
+    "lines": 41,
+    "start_page": 536,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/11_PLACER_ROUTER/placement_artifact.c",
+    "sha256": "fa4b06f198393778d3ea3bd83ce67bb53fd3b534310c24a566670726e1f4ab9a",
+    "lines": 71,
+    "start_page": 537,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/11_PLACER_ROUTER/placement_artifact.h",
+    "sha256": "2b5addb68dc4ba65cd1fb2352477ed5c1998de5f502add1a65c08b271b56a382",
+    "lines": 24,
+    "start_page": 538,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/11_PLACER_ROUTER/placer_router.c",
+    "sha256": "fcb6fe9df51b150a2699e0addf71dc15dfb7aa89f280832c120bdf46b38c8f79",
+    "lines": 42,
+    "start_page": 538,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/11_PLACER_ROUTER/placer_router.h",
+    "sha256": "e2472080f77325cee018f05612e8c20373283aad698f926ca6a7282fccb67149",
+    "lines": 16,
+    "start_page": 539,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/12_SMART_HYPERVISOR/smart_hypervisor.c",
+    "sha256": "4ff213696433c69fa4e55074a0ad95ae69294373cd880b842bb93100f3b0f77b",
+    "lines": 72,
+    "start_page": 539,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/12_SMART_HYPERVISOR/smart_hypervisor.h",
+    "sha256": "6b623b028f7413f00b26e0051eaee18dde887a011f03c0a2edc4d69cd9e6165a",
+    "lines": 38,
+    "start_page": 541,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/13_LIVE_NATIVE_VM/live_vm.c",
+    "sha256": "6d321a76c9a9af88312cde054f0b98c31b31ce9e36cf259f26afad75c85805b2",
+    "lines": 670,
+    "start_page": 541,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/13_LIVE_NATIVE_VM/live_vm.h",
+    "sha256": "89a827a82fb74058257e3f6cec0ff839ccc73be3a803bbb2e869b7642658bafd",
+    "lines": 50,
+    "start_page": 551,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/13_LIVE_NATIVE_VM/vinevm.c",
+    "sha256": "ad98e04a26edcdbca1978206716e40581b956ee27e906edb22881c8632b83738",
+    "lines": 182,
+    "start_page": 552,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/14_EVENT_STREAMS/event_streams.c",
+    "sha256": "7bdd7b3b4d73fb719adfa9c2afc0060045f88b5bef871331a031b01ceeea9c42",
+    "lines": 5,
+    "start_page": 554,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/14_EVENT_STREAMS/event_streams.h",
+    "sha256": "8f95e61fbc1b5d26eb273c211c1633dde1838b4e05db98ba5f74f4b7e0eaf712",
+    "lines": 26,
+    "start_page": 555,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/15_SNAPSHOTS_REPLAY/snapshots.c",
+    "sha256": "0bb75db39c28ac2e0117831fbf3fd578e41de2a16faee46c5f4d5eea34760a3e",
+    "lines": 121,
+    "start_page": 555,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/15_SNAPSHOTS_REPLAY/snapshots.h",
+    "sha256": "c821f568979797adbe20d40cb5c08aa55998e8461b675c2f0ecd186c14cde263",
+    "lines": 34,
+    "start_page": 557,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/16_DEVICE_ACCESS/device_access.c",
+    "sha256": "2083387e2dc1b73e1ef1e9be7418c2a32db08cfac4deb94521be5ece68a6f215",
+    "lines": 3,
+    "start_page": 557,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/16_DEVICE_ACCESS/device_access.h",
+    "sha256": "4e0e53e339bcf99064f237b8c1e7847f0b4f27001387b603f03d83cc689dc616",
+    "lines": 8,
+    "start_page": 558,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/17_GRAPHICS_PRESENTATION/graphics.c",
+    "sha256": "d907ffa5386c37963a30358a909f55c07b3ec3ef24990a37b26d11c8823fa4c3",
+    "lines": 13,
+    "start_page": 558,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/17_GRAPHICS_PRESENTATION/graphics.h",
+    "sha256": "dd9e7df1b2dd74b494f9e88f9d09ff68bc0b92b4561235b4c0ccf6e787fe6a34",
+    "lines": 19,
+    "start_page": 558,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/18_X86_CRYSTALLIZER/x86_crystal_cli.c",
+    "sha256": "8b08e2a5032f800d70459bee7316d84a5ef86090f2bde8edc810b75cdb1bd81b",
+    "lines": 4,
+    "start_page": 559,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/18_X86_CRYSTALLIZER/x86_crystallizer.c",
+    "sha256": "9d180a88028f1c5b6f79e4c27097408abec2ab5bab6d0160d208eead313fca59",
+    "lines": 37,
+    "start_page": 559,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "platforms/AXIOM_MASTER_R02_ADDENDUM/02_VINE_VM_V2_1_FULL_TREE/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/18_X86_CRYSTALLIZER/x86_crystallizer.h",
+    "sha256": "f09d40598d7d21bf7958730ea30e7bdd61eb075fb44c9eb7108def54e4d9990d",
+    "lines": 18,
+    "start_page": 560,
+    "section": "IX. Vine hardware dataflow, trust, placement and persistence"
+  },
+  {
+    "source": "engines/SAT3_HIL/AXIOM_SAT3_NATIVE_HIL_20261121/native/anf64/01_input.anf",
+    "sha256": "f856ce9528dd117491980edb8819a5d8873c36051d264ccf1ec62c2aed84bdc3",
+    "lines": 338,
+    "start_page": 561,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "engines/SAT3_HIL/AXIOM_SAT3_NATIVE_HIL_20261121/native/anf64/02_walksat.anf",
+    "sha256": "26b2c18cd82ae026f8c9e965c4a87f0a8124830550c708c8c194030130a08001",
+    "lines": 469,
+    "start_page": 566,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "engines/SAT3_HIL/AXIOM_SAT3_NATIVE_HIL_20261121/native/anf64/03_dpll.anf",
+    "sha256": "d4f783864d7a4b6a61047d514bc61a6df4eaa9308a2e84f6ad4eeb42aef4cad8",
+    "lines": 405,
+    "start_page": 572,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "engines/SAT3_HIL/AXIOM_SAT3_NATIVE_HIL_20261121/native/anf64/04_journal.anf",
+    "sha256": "a1afe9ebeb62481c50ced480564f5410e0122f9da85c42ad210f93db500d9ec6",
+    "lines": 249,
+    "start_page": 578,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "engines/SAT3_HIL/AXIOM_SAT3_NATIVE_HIL_20261121/native/anf64/04_seed.anf",
+    "sha256": "4008580d3a1e05fc2008b3c3f4d602138d172881eb45f825e03a5451036d77e1",
+    "lines": 228,
+    "start_page": 581,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "engines/SAT3_HIL/AXIOM_SAT3_NATIVE_HIL_20261121/native/anf64/04_utils.anf",
+    "sha256": "7b514efb1ac6c0e68f373790bd798b7f679b54d0643b9ffeaacef0ae75bd4be7",
+    "lines": 252,
+    "start_page": 584,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "engines/SAT3_HIL/AXIOM_SAT3_NATIVE_HIL_20261121/native/anf64/05_data.anf",
+    "sha256": "2eb833f4b84c4409a2ca935f00de2f945ff6fa17ba4574c8532c5d2dd6e1499f",
+    "lines": 531,
+    "start_page": 588,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "engines/SAT3_HIL/AXIOM_SAT3_NATIVE_HIL_20261121/programs/QVM_QENTROPY_CIRCUIT.anf",
+    "sha256": "23d1b392ca63c6fead33a9779ff98c6002de1f7fe280be2085582c30b1f3690b",
+    "lines": 7,
+    "start_page": 595,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/00_MACHINE_SCOPE.dats",
+    "sha256": "141a8fa1c0531884242d0ad757a74840a8e9dc3b2910cf7af2cd9d32aa9c2189",
+    "lines": 25,
+    "start_page": 595,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/01_FRAMEWORK_CORE/src/nsdf.c",
+    "sha256": "c2b0fb4c244702f652685354988a3669c2f782d551e98b93569388e2d736d6bf",
+    "lines": 25,
+    "start_page": 595,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/01_FRAMEWORK_CORE/src/nsdf.h",
+    "sha256": "2ea00316986353c5c65f48de8bce1d4d6eeb4e24b812a2653d966b64e6b7f025",
+    "lines": 20,
+    "start_page": 596,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/01_SIGNAL_AND_CELL.dats",
+    "sha256": "cdba63c99b7141748523111c63e9281970ab70fe01037a79bd5a7e6977bdb54d",
+    "lines": 29,
+    "start_page": 596,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/02_CRYSTAL_GEOMETRY.dats",
+    "sha256": "3255a4de544704ec819e088657155699a7caebd0ce99a6424238981ee617403d",
+    "lines": 36,
+    "start_page": 597,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/03_PRIMITIVE_OPERATORS.dats",
+    "sha256": "3e77c418176213cafc14864368c74f96a769e5ce7b833b68d0fe32516fcd2bf6",
+    "lines": 47,
+    "start_page": 597,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/04_ACTION_CRYSTALS.dats",
+    "sha256": "2fedcac33fd65b3ceec5585a48373a9034c556cf6d777b74ef397f6b4d4c6452",
+    "lines": 80,
+    "start_page": 598,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/05_MACHINE_STATE.dats",
+    "sha256": "034186831daace46f6844fdc9ac4b9d2b4da85f8699731a7ad374c41e7d8fd22",
+    "lines": 31,
+    "start_page": 599,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/06_SURR_CRYSTAL.dats",
+    "sha256": "cbe7cb20341dd637445d94abe814870bb689b13f849dbb6558320fb3af79ca11",
+    "lines": 39,
+    "start_page": 599,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/07_NATIVE_ASSEMBLY.dats",
+    "sha256": "0b557f92f066e3ff2ca02088fdddb4114b8aa2e624fcbb717f8f43043711890b",
+    "lines": 30,
+    "start_page": 600,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/08_FIRST_MACHINE_PROGRAM.dats",
+    "sha256": "9b707657bbf3b860ac4d08e58e635b2844ee70e4100353ed1a4d4661aaac675d",
+    "lines": 25,
+    "start_page": 600,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/09_FPGA_ADAPTER_BOUNDARY.dats",
+    "sha256": "37e6d4b9530f23675d0069cc04970ce2fbbf57eeee55b21d6a99f255f2707d21",
+    "lines": 29,
+    "start_page": 601,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/10_CIRCUIT_TESTS.datsv",
+    "sha256": "6f917c4ea24a6dce188d3d89db3bc00e102e38cf8392d6a28c4eda956acdee13",
+    "lines": 39,
+    "start_page": 601,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/10_TIMING_WAVES_AND_HAZARDS.dats",
+    "sha256": "ef88d1d2886e52c4796b2dc861f214594806b7f91e15e9279881510df28f817e",
+    "lines": 38,
+    "start_page": 602,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/10_X86_CRYSTALLIZER/src/x86_ingest.c",
+    "sha256": "1fb45b6bcaf61158693f7b26572cd88807873146ddf1ce1e4ec419366bf70a8f",
+    "lines": 7,
+    "start_page": 602,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/11_VALIDATION/11_EXECUTION_TRACE_AND_VALIDATION.dats",
+    "sha256": "dc86e83d7b7edecb14e82b30f2fe4f307200e140f4390e8a914b248a776dd19f",
+    "lines": 64,
+    "start_page": 602,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/11_VALIDATION/11_FINITE_VALIDATION_MATRIX.datsv",
+    "sha256": "7eb616edf92bcca1052f574e0483ef23e2535e55a96d009ed045586c6fe98d28",
+    "lines": 106,
+    "start_page": 603,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/11_VALIDATION/11_TRANSACTION_SCHEDULER.dats",
+    "sha256": "25184c70c192f99faa4df9e67c8d443e575ab342f14bfebafcc477f1e4e6e29d",
+    "lines": 41,
+    "start_page": 605,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/12_FPGA_ADAPTER/12_ADAPTER_CONTRACT.dats",
+    "sha256": "a01bf0d7d6ed512b3765f969c70237990ea8b1de13db173c47cb2a41d208b76b",
+    "lines": 33,
+    "start_page": 605,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/12_FPGA_ADAPTER/dats_m1_cell.sv",
+    "sha256": "c146cb6d7e18b1844997075f767ca3f4bd098e58dbc6c4f556e8bdb1903e9cc2",
+    "lines": 121,
+    "start_page": 606,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/12_FPGA_ADAPTER/dats_m1_cell_tb.sv",
+    "sha256": "2121e9d17ebb57357c02a7e3ad30639835bd3fed63cfef01be25f60aa6d8731a",
+    "lines": 69,
+    "start_page": 607,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/13_NATIVE_VM/nsvm.c",
+    "sha256": "432ea40f415de9f0abc057aadf9a2b39df7ce22069c3b39756adc6e9b0309175",
+    "lines": 14,
+    "start_page": 608,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/13_V1_5_DATA_TIDIES.dats",
+    "sha256": "d30eaee919b95f35bc3186dbe8897f3b233f0b86b19d6a432df8005e4c3f8ca9",
+    "lines": 12,
+    "start_page": 609,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/13_V1_5_DATA_TIDIES.datsv",
+    "sha256": "fffd486a5cf4f600c9c37f68636f2109ce3e456b3337bce49f9cb56178cd8de3",
+    "lines": 13,
+    "start_page": 609,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  },
+  {
+    "source": "platforms/NS_NATIVE_DATAFLOW_OS_V1_5/15_NATIVE_GRAPHICS/ns_render.c",
+    "sha256": "91f4b78773639923525b829cfa5102f6964ab010f3c23164b23d3a45a8136edf",
+    "lines": 6,
+    "start_page": 609,
+    "section": "X. Native dataflow machine and independent SAT/HIL implementation"
+  }
+]

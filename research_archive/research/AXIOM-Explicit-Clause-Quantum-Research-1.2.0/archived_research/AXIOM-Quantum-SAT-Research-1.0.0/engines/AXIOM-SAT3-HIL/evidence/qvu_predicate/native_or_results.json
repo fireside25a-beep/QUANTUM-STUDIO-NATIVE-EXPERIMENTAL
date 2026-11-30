@@ -1,0 +1,277 @@
+{
+  "scope": "Correct reversible 2-clause 3-CNF predicate on original native AXIOM R3; not search/decision algorithm for arbitrary CNF",
+  "rows": [
+    {
+      "case": "boolean_or_disjoint_input0",
+      "expected_satisfied": false,
+      "status": "PASS",
+      "expected_basis": 64,
+      "dominant_basis": [
+        64,
+        1073741802,
+        -20
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 4.191092089703327e-15,
+      "main_error_q30": 22,
+      "gate_count": 261,
+      "native_execute_ms": 1.608,
+      "qvb_sha256": "6e44ca5608af5db5aa81f6ed6d89143502b6e830f13d5fbda880b160fd8708c8"
+    },
+    {
+      "case": "boolean_or_disjoint_input1",
+      "expected_satisfied": true,
+      "status": "PASS",
+      "expected_basis": 1,
+      "dominant_basis": [
+        1,
+        1073741782,
+        -27
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 6.712513015419448e-15,
+      "main_error_q30": 42,
+      "gate_count": 262,
+      "native_execute_ms": 1.092,
+      "qvb_sha256": "bb3f518e51bd36a9857e9baca031302b55508ee988c77579b1d01af1108b25a1"
+    },
+    {
+      "case": "boolean_or_disjoint_input2",
+      "expected_satisfied": true,
+      "status": "PASS",
+      "expected_basis": 2,
+      "dominant_basis": [
+        2,
+        1073741782,
+        -27
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 6.712513015419448e-15,
+      "main_error_q30": 42,
+      "gate_count": 262,
+      "native_execute_ms": 0.993,
+      "qvb_sha256": "e6867418a4d5a2eb3699858cfbe86f99123a1a2ab3f25e3172d119be75103cba"
+    },
+    {
+      "case": "boolean_or_disjoint_input3",
+      "expected_satisfied": true,
+      "status": "PASS",
+      "expected_basis": 3,
+      "dominant_basis": [
+        3,
+        1073741791,
+        -25
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 4.145122000635973e-15,
+      "main_error_q30": 33,
+      "gate_count": 263,
+      "native_execute_ms": 1.104,
+      "qvb_sha256": "be1986fa12ea25afcbd79a33269b9ccb8c91a1492d1a247410cc5220ccc0c51a"
+    },
+    {
+      "case": "boolean_or_disjoint_input4",
+      "expected_satisfied": true,
+      "status": "PASS",
+      "expected_basis": 4,
+      "dominant_basis": [
+        4,
+        1073741797,
+        -25
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 4.1624691899428085e-15,
+      "main_error_q30": 27,
+      "gate_count": 262,
+      "native_execute_ms": 0.86,
+      "qvb_sha256": "9d39bdaaf76ed183d20f28e0fada0919fc4ffd89096f1230fe3364c068eefc70"
+    },
+    {
+      "case": "boolean_or_disjoint_input5",
+      "expected_satisfied": true,
+      "status": "PASS",
+      "expected_basis": 5,
+      "dominant_basis": [
+        5,
+        1073741788,
+        -27
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 7.211245973187247e-15,
+      "main_error_q30": 36,
+      "gate_count": 263,
+      "native_execute_ms": 0.884,
+      "qvb_sha256": "b439bffb045fb309a72900411c6b7a1d9bf495f288b8426cc249fe977c88418e"
+    },
+    {
+      "case": "boolean_or_disjoint_input6",
+      "expected_satisfied": true,
+      "status": "PASS",
+      "expected_basis": 6,
+      "dominant_basis": [
+        6,
+        1073741788,
+        -27
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 7.211245973187247e-15,
+      "main_error_q30": 36,
+      "gate_count": 263,
+      "native_execute_ms": 0.905,
+      "qvb_sha256": "ddf90ab97b58c9ab5f04da88b10dbccf78a32dbb7766599668e800282e96fc72"
+    },
+    {
+      "case": "boolean_or_disjoint_input7",
+      "expected_satisfied": false,
+      "status": "PASS",
+      "expected_basis": 71,
+      "dominant_basis": [
+        71,
+        1073741801,
+        -22
+      ],
+      "residual_amplitudes": 14,
+      "leakage_probability": 2.1337099668613904e-15,
+      "main_error_q30": 23,
+      "gate_count": 264,
+      "native_execute_ms": 0.932,
+      "qvb_sha256": "700a34de6ed7c9dcf4fade2dfd9ff068e725cab14775e71dce1b1b982c5d1891"
+    },
+    {
+      "case": "boolean_or_overlap_input0",
+      "expected_satisfied": false,
+      "status": "PASS",
+      "expected_basis": 64,
+      "dominant_basis": [
+        64,
+        1073741799,
+        -9
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 6.3777111564140054e-15,
+      "main_error_q30": 25,
+      "gate_count": 273,
+      "native_execute_ms": 0.982,
+      "qvb_sha256": "35ff82a3a995bb93aa9e318a450a86150f1130182deb75a59dedac4183a573ab"
+    },
+    {
+      "case": "boolean_or_overlap_input1",
+      "expected_satisfied": true,
+      "status": "PASS",
+      "expected_basis": 1,
+      "dominant_basis": [
+        1,
+        1073741778,
+        -26
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 7.140122438898133e-15,
+      "main_error_q30": 46,
+      "gate_count": 274,
+      "native_execute_ms": 0.971,
+      "qvb_sha256": "5847b5fc5e48763d3f4902fa5a5344b3909efaf6fc79792d9b72ffb6bfe084f8"
+    },
+    {
+      "case": "boolean_or_overlap_input2",
+      "expected_satisfied": true,
+      "status": "PASS",
+      "expected_basis": 2,
+      "dominant_basis": [
+        2,
+        1073741778,
+        -26
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 7.140122438898133e-15,
+      "main_error_q30": 46,
+      "gate_count": 274,
+      "native_execute_ms": 0.99,
+      "qvb_sha256": "28dcb319beb04051b641070af6263b1a1c50ed0b8bb676aa55ef0326ef097978"
+    },
+    {
+      "case": "boolean_or_overlap_input3",
+      "expected_satisfied": true,
+      "status": "PASS",
+      "expected_basis": 3,
+      "dominant_basis": [
+        3,
+        1073741791,
+        -29
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 3.777360601123596e-15,
+      "main_error_q30": 33,
+      "gate_count": 275,
+      "native_execute_ms": 0.895,
+      "qvb_sha256": "498af81b5b3642d4282558665139e6156b2a2214b605b1b940998ba090beb4c0"
+    },
+    {
+      "case": "boolean_or_overlap_input4",
+      "expected_satisfied": true,
+      "status": "PASS",
+      "expected_basis": 4,
+      "dominant_basis": [
+        4,
+        1073741792,
+        -14
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 5.0957505144122386e-15,
+      "main_error_q30": 32,
+      "gate_count": 274,
+      "native_execute_ms": 0.949,
+      "qvb_sha256": "f59bfcafd3fa8848cffe9d3c8f580c8da18ef565a5903a9d92dd7c134497a9f5"
+    },
+    {
+      "case": "boolean_or_overlap_input5",
+      "expected_satisfied": true,
+      "status": "PASS",
+      "expected_basis": 5,
+      "dominant_basis": [
+        5,
+        1073741797,
+        -30
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 6.613633584770542e-15,
+      "main_error_q30": 27,
+      "gate_count": 275,
+      "native_execute_ms": 1.114,
+      "qvb_sha256": "5e4d9b713fd77dc95198f1566b6c7580094aac203dc5e67cab3c89159fd7fbae"
+    },
+    {
+      "case": "boolean_or_overlap_input6",
+      "expected_satisfied": true,
+      "status": "PASS",
+      "expected_basis": 6,
+      "dominant_basis": [
+        6,
+        1073741797,
+        -30
+      ],
+      "residual_amplitudes": 15,
+      "leakage_probability": 6.613633584770542e-15,
+      "main_error_q30": 27,
+      "gate_count": 275,
+      "native_execute_ms": 0.908,
+      "qvb_sha256": "62181b49215926988fd5dadd591c9b2365b0a236aaf8201b9c22ff31acc554a7"
+    },
+    {
+      "case": "boolean_or_overlap_input7",
+      "expected_satisfied": true,
+      "status": "PASS",
+      "expected_basis": 7,
+      "dominant_basis": [
+        7,
+        1073741801,
+        -29
+      ],
+      "residual_amplitudes": 3,
+      "leakage_probability": 2.3505504106481207e-16,
+      "main_error_q30": 23,
+      "gate_count": 276,
+      "native_execute_ms": 0.943,
+      "qvb_sha256": "234f2293cb5cb3c73ccc09d7a3a7d04edc13808b26d8e8737caf71a9f515b0aa"
+    }
+  ]
+}

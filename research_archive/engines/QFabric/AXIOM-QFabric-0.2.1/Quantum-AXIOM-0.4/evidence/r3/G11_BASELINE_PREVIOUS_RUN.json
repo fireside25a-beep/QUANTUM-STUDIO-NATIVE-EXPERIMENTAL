@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "signed_engine_files": 308,
+  "baseline_exit_code": 0,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "log_sha256": "1503cee03527a4eb17a49ff689d35986383dda1f62589ab635db9c2c4ffbe49f",
+  "classification": "Previously executed full G11 baseline; retained evidence, not a new R3 full-suite run.",
+  "identity_receipt": "BASELINE_IDENTITY.json"
+}

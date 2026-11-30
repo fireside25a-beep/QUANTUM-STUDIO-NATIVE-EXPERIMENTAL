@@ -1,0 +1,15 @@
+{
+  "all_pass": true,
+  "identical_files": 9,
+  "sha256": {
+    "affine_tensor_core.axqo": "91d430457b5816f20818f2505d53c64f9a803d17520174c49494c0a9103e6f75",
+    "nonaffine_local_program.json": "3bad3c04f376e7e1ffc3de726fd3eaad172d6ce901024566a012bade12cc6563",
+    "nonaffine_local_register_receipt.json": "48fadc33d12d759379cc7f948a287d2c7dd91aaf46e646b338ae92216b46d0e4",
+    "result.json": "e6ec65a81f4b5f0cba4e04d357b4bcca13a5af249bb7402981cca107a93e3614",
+    "affine_tensor_core.axqs": "38b353869d329fe49850101f9f408cd6a6006e74788563bc657434cb5e8bf925",
+    "nonaffine_local_predicate.json": "ae157416f6e1ea6d9c0d43c52570f18306506e85161c20bfb2732922b7f12b59",
+    "cadical.stdout": "b51133e68b4e3cd518a7df8986a193f5d61873e2cf50bf6db7d154888a91eb15",
+    "hybrid.cnf": "b2ec1c8de153cee13dff44454cd0b235f4b719e4601146f466f4524a160b4227",
+    "nonaffine_local_plan.json": "24ddb8e6c963214a767e611c548eb626096febb1c0313dbbcee7827dda349817"
+  }
+}

@@ -1,0 +1,6 @@
+2026-11-13T08:39:58Z
+Linux bb3057710579 6.18.57 #1 SMP Tue Oct 20 21:56:04 UTC 2026 x86_64 GNU/Linux
+/usr/bin/sha256sum
+/opt/pyvenv/bin/python3
+/mnt/data/QUANTUM_AXIOM_R4_6_2_VERTICAL_IQFT_CONTINUATION_20261113/WORK/Quantum-AXIOM/build/r4_6_1/fine_iqft_binary.x86_64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, no section header
+/mnt/data/QUANTUM_AXIOM_R4_6_2_VERTICAL_IQFT_CONTINUATION_20261113/WORK/Quantum-AXIOM/build/r4_6_2/iqft_fft.x86_64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, no section header

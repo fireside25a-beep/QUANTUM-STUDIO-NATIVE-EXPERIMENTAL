@@ -1,0 +1,20 @@
+{
+  "case": "chain_12_06_00_04",
+  "data_qubits": 2,
+  "width": 4,
+  "clauses": 2,
+  "layers": 1,
+  "qfabric_hadamards": 4,
+  "ideal_mass": 0.2499999999999999,
+  "qfabric": "PASS",
+  "qfabric_coefficients": 64,
+  "qfabric_ms": 2.118229,
+  "r3": "PASS",
+  "r3_gates": 20,
+  "r3_hadamards": 4,
+  "r3_amplitudes": 4,
+  "max_abs_error": 2.9451005370086937e-09,
+  "ancilla_leak": 0,
+  "norm_defect": 3.0278306528686016e-09,
+  "r3_ms": 1.656919
+}

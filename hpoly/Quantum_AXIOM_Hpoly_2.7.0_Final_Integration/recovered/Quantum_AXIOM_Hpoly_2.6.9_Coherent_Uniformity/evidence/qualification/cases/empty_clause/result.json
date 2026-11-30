@@ -1,0 +1,13 @@
+{
+  "name": "empty_clause",
+  "n": 0,
+  "clauses": [
+    []
+  ],
+  "models": 0,
+  "tickets": 1,
+  "native_ns": 787033,
+  "cadical_ns": 2330432,
+  "cakelpr_ns": 2114219,
+  "encoded_bytes": 3
+}

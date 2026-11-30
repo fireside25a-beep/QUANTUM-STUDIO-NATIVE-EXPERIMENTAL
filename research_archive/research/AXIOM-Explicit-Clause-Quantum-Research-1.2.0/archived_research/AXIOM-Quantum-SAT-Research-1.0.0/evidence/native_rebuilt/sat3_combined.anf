@@ -1,0 +1,2472 @@
+# AXIOM SAT3 / ANF64 first-party native component: DIMACS intake
+# Limits: n<=2048, clauses<=25000, each clause exactly three literals.
+# Variables are 1-based. R14=n, R15=m. No external solver/library.
+code
+label start
+# Usage: SAT3 [--exact] [--seed QSEED | --journal AXHST]; no libraries.
+load 0 4
+imm 3 1
+cmp 0 3
+jz entry_default
+imm 3 2
+cmp 0 3
+jz cli_two
+imm 3 3
+cmp 0 3
+jz cli_three
+imm 3 4
+cmp 0 3
+jz cli_four
+jmp reject
+label cli_two
+mov 6 4
+imm 3 16
+add 6 3
+load 6 6
+call match_exact
+addr 3 exact_mode
+imm 0 1
+store 3 0
+jmp entry_default
+label cli_three
+mov 6 4
+imm 3 16
+add 6 3
+load 6 6
+call match_seed_or_journal
+mov 6 4
+imm 3 24
+add 6 3
+load 6 6
+addr 3 seed_path
+store 3 6
+jmp entry_default
+label cli_four
+mov 6 4
+imm 3 16
+add 6 3
+load 6 6
+call match_exact
+addr 3 exact_mode
+imm 0 1
+store 3 0
+mov 6 4
+imm 3 24
+add 6 3
+load 6 6
+call match_seed_or_journal
+mov 6 4
+imm 3 32
+add 6 3
+load 6 6
+addr 3 seed_path
+store 3 6
+label entry_default
+addr 12 input_buffer
+imm 13 0
+label stdin_read
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 2097153
+sub 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz stdin_read
+test 0 0
+jl reject
+jz stdin_done
+add 13 0
+imm 3 2097152
+cmp 13 3
+ja reject
+jmp stdin_read
+label stdin_done
+add 13 12
+# Locate a DIMACS header, skipping comment lines. Only p cnf accepted.
+addr 12 input_buffer
+label seek_header
+cmp 12 13
+jae reject
+load8 0 12
+imm 3 112
+cmp 0 3
+jz found_p
+# Skip any line before p (comments and whitespace).
+label seek_line_end
+cmp 12 13
+jae reject
+load8 0 12
+inc 12
+imm 3 10
+cmp 0 3
+jnz seek_line_end
+jmp seek_header
+label found_p
+inc 12
+label header_blanks
+load8 0 12
+imm 3 32
+cmp 0 3
+ja header_nonblank
+inc 12
+jmp header_blanks
+label header_nonblank
+# Require 'cnf' literal
+load8 0 12
+imm 3 99
+cmp 0 3
+jnz reject
+inc 12
+load8 0 12
+imm 3 110
+cmp 0 3
+jnz reject
+inc 12
+load8 0 12
+imm 3 102
+cmp 0 3
+jnz reject
+inc 12
+call next_int
+mov 14 0
+imm 3 1
+cmp 14 3
+jb reject
+imm 3 2048
+cmp 14 3
+ja reject
+call next_int
+mov 15 0
+imm 3 1
+cmp 15 3
+jb reject
+imm 3 25000
+cmp 15 3
+ja reject
+addr 6 m_decl
+store 6 15
+# Parse exactly 3 signed literals then zero per clause.
+imm 10 0
+label parse_clause
+cmp 10 15
+jae parse_done
+imm 11 0
+label parse_lit
+call next_int
+test 0 0
+jz reject
+# abs(literal) in R8, reject > n or zero
+mov 8 0
+test 8 8
+jge abs_ok
+neg 8
+label abs_ok
+cmp 8 14
+ja reject
+# Store literal into clause table: 8*(3*clause_idx+slot)
+addr 6 literals
+mov 9 10
+mov 3 10
+shl 9 1
+add 9 3
+add 9 11
+shl 9 3
+add 6 9
+store 6 0
+# occurrence node idx+1; heads[var] -> linked indices
+addr 7 heads
+mov 9 8
+shl 9 3
+add 7 9
+load 9 7
+addr 6 occ_next
+mov 3 10
+shl 3 1
+add 3 10
+add 3 11
+shl 3 3
+add 6 3
+store 6 9
+# update head = 3*clause+slot+1
+mov 3 10
+mov 9 10
+shl 3 1
+add 3 9
+add 3 11
+inc 3
+store 7 3
+# var activity counter
+addr 6 weights
+mov 3 8
+shl 3 3
+add 6 3
+load 3 6
+inc 3
+store 6 3
+inc 11
+imm 3 3
+cmp 11 3
+jb parse_lit
+call next_int
+test 0 0
+jnz reject
+inc 10
+jmp parse_clause
+label parse_done
+# Reject extra numerics and non-comment garbage after all declared clauses.
+call skip_blanks
+cmp 12 13
+jb reject
+# Keep count and initialize native entropy experiment.
+addr 3 seed_path
+load 0 3
+test 0 0
+jz direct_entropy
+addr 3 seed_mode
+load 0 3
+imm 3 2
+cmp 0 3
+jz load_quantum_history
+call entropy_from_seed_file
+jmp entropy_ready
+label load_quantum_history
+call entropy_from_journal
+jmp entropy_ready
+label direct_entropy
+call entropy_init
+label entropy_ready
+addr 3 exact_mode
+load 0 3
+test 0 0
+jnz dpll_start
+call walksat_start
+# SAT found through randomized local search or bounded no-proof UNKNOWN.
+label unknown
+call emit_stats
+addr 6 unknown_msg
+imm 2 10
+call write_static
+imm 7 0
+imm 0 60
+syscall
+label reject
+addr 6 reject_msg
+imm 2 18
+call write_error
+imm 7 65
+imm 0 60
+syscall
+# Skip spaces, tabs, line breaks and DIMACS c comments.
+label skip_blanks
+cmp 12 13
+jae blanks_done
+load8 0 12
+imm 3 32
+cmp 0 3
+jbe skip_space
+# comment must start immediately after a line break or spaces.
+imm 3 99
+cmp 0 3
+jnz blanks_done
+label skip_comment
+cmp 12 13
+jae blanks_done
+load8 0 12
+inc 12
+imm 3 10
+cmp 0 3
+jnz skip_comment
+jmp skip_blanks
+label skip_space
+inc 12
+jmp skip_blanks
+label blanks_done
+ret
+# next_int returns signed RAX. Advances cursor to first non-digit.
+label next_int
+call skip_blanks
+cmp 12 13
+jae reject
+imm 8 0
+imm 9 0
+load8 0 12
+imm 3 45
+cmp 0 3
+jnz parse_digit_first
+imm 9 1
+inc 12
+label parse_digit_first
+cmp 12 13
+jae reject
+load8 0 12
+imm 3 48
+cmp 0 3
+jb reject
+imm 3 57
+cmp 0 3
+ja reject
+label parse_digit_loop
+cmp 12 13
+jae parse_num_done
+load8 0 12
+imm 3 48
+cmp 0 3
+jb parse_num_done
+imm 3 57
+cmp 0 3
+ja parse_num_done
+imm 3 48
+sub 0 3
+imm 3 10
+mul 8 3
+add 8 0
+# prevent overflow (DIMACS only small ints required)
+imm 3 2000000000
+cmp 8 3
+ja reject
+inc 12
+jmp parse_digit_loop
+label parse_num_done
+mov 0 8
+test 9 9
+jz pos_num_done
+neg 0
+label pos_num_done
+ret
+# AXIOM native bounded 3-SAT search: make/break clause-guided WalkSAT.
+# Search is NOT brute-force assignment enumeration; is not a P=NP proof.
+# SAT emitted only after independent native whole-formula verification.
+# UNKNOWN on incomplete attempts; never assert UNSAT from stochastic search.
+label walksat_start
+addr 3 walk_total_flips
+imm 0 0
+store 3 0
+addr 3 walk_uphill
+store 3 0
+# Work budget per restart min(3000*n, 900000); restart count 8.
+mov 0 14
+imm 3 3000
+mul 0 3
+imm 3 900000
+cmp 0 3
+jbe walksat_budget_ok
+mov 0 3
+label walksat_budget_ok
+addr 3 max_flips
+store 3 0
+addr 3 max_restarts
+imm 0 8
+store 3 0
+addr 3 restart_counter
+imm 0 0
+store 3 0
+label walksat_restart
+addr 3 restart_counter
+load 0 3
+addr 6 max_restarts
+load 1 6
+cmp 0 1
+jae dpll_start
+call random_initialize
+call build_unsat
+addr 3 flip_counter
+imm 0 0
+store 3 0
+label walksat_loop
+addr 3 unsat_size
+load 0 3
+test 0 0
+jz output_sat
+addr 3 flip_counter
+load 0 3
+addr 6 max_flips
+load 1 6
+cmp 0 1
+jae walksat_next_restart
+call select_unsat_clause
+call choose_flip_var
+addr 3 unsat_size
+load 0 3
+addr 3 walk_unsat_before
+store 3 0
+call flip_update
+addr 3 walk_total_flips
+load 0 3
+inc 0
+store 3 0
+addr 3 walk_unsat_before
+load 8 3
+addr 3 unsat_size
+load 0 3
+cmp 0 8
+jbe walk_not_uphill
+addr 3 walk_uphill
+load 0 3
+inc 0
+store 3 0
+label walk_not_uphill
+addr 3 flip_counter
+load 0 3
+inc 0
+store 3 0
+jmp walksat_loop
+label walksat_next_restart
+addr 3 restart_counter
+load 0 3
+inc 0
+store 3 0
+jmp walksat_restart
+# Fresh pseudo-random assignment; RNG seeded from real CPUID-gated RDSEED
+# attempt, with a deterministic seed fallback. Correctness independent.
+label random_initialize
+addr 3 init_i
+imm 0 1
+store 3 0
+label assign_loop
+addr 3 init_i
+load 9 3
+cmp 9 14
+ja init_done
+call next_random
+imm 3 1
+and 0 3
+addr 6 assignment
+add 6 9
+store8 6 0
+addr 3 init_i
+load 0 3
+inc 0
+store 3 0
+jmp assign_loop
+label init_done
+ret
+# Build unsatisfied clause set O(3*m) and per-clause sat counts.
+label build_unsat
+addr 3 unsat_size
+imm 0 0
+store 3 0
+addr 3 scan_idx
+store 3 0
+label init_clause_loop
+addr 3 scan_idx
+load 8 3
+cmp 8 15
+jae init_clause_done
+mov 0 8
+call eval_clause
+addr 3 scan_idx
+load 8 3
+addr 6 sat_count
+add 6 8
+store8 6 0
+test 0 0
+jnz init_clause_continue
+mov 0 8
+call bag_add
+label init_clause_continue
+addr 3 scan_idx
+load 0 3
+inc 0
+store 3 0
+jmp init_clause_loop
+label init_clause_done
+ret
+# bag_add: RAX=clause index, not already present.
+label bag_add
+addr 3 unsat_size
+load 8 3
+addr 6 unsat_bag
+mov 9 8
+shl 9 3
+add 6 9
+store 6 0
+addr 6 unsat_pos
+mov 9 0
+shl 9 3
+add 6 9
+inc 8
+store 6 8
+store 3 8
+ret
+# bag_remove: RAX=clause index in bag. Swap-delete.
+label bag_remove
+addr 6 unsat_pos
+mov 9 0
+shl 9 3
+add 6 9
+load 8 6
+test 8 8
+jz reject
+imm 9 0
+store 6 9
+dec 8
+addr 3 unsat_size
+load 9 3
+dec 9
+store 3 9
+addr 6 unsat_bag
+mov 1 9
+shl 1 3
+add 6 1
+load 11 6
+addr 6 unsat_bag
+mov 1 8
+shl 1 3
+add 6 1
+store 6 11
+addr 6 unsat_pos
+mov 1 11
+shl 1 3
+add 6 1
+inc 8
+store 6 8
+ret
+label select_unsat_clause
+call next_random
+addr 3 unsat_size
+load 9 3
+xor 2 2
+div 9
+addr 6 unsat_bag
+shl 2 3
+add 6 2
+load 0 6
+addr 3 sel_clause
+store 3 0
+ret
+# Choose 1 of 3 variables; greedily minimize break count,
+# with 43.75 percent random walks to escape local minima.
+label choose_flip_var
+addr 3 sel_best
+imm 0 0
+store 3 0
+addr 3 sel_score
+imm 0 9223372036854775807
+store 3 0
+addr 3 loop_var
+imm 0 0
+store 3 0
+label choose_variable_loop
+addr 3 loop_var
+load 9 3
+imm 3 3
+cmp 9 3
+jae choose_variable_done
+addr 3 sel_clause
+load 0 3
+shl 0 1
+addr 6 sel_clause
+load 3 6
+add 0 3
+add 0 9
+shl 0 3
+addr 6 literals
+add 6 0
+load 0 6
+test 0 0
+jge choose_var_abs
+neg 0
+label choose_var_abs
+addr 3 sel_var
+store 3 0
+call calculate_break
+addr 3 sel_score
+load 1 3
+cmp 0 1
+jae choose_variable_continue
+store 3 0
+addr 6 sel_var
+load 0 6
+addr 6 sel_best
+store 6 0
+label choose_variable_continue
+addr 3 loop_var
+load 0 3
+inc 0
+store 3 0
+jmp choose_variable_loop
+label choose_variable_done
+# If any free move found, always use it.
+addr 3 sel_score
+load 0 3
+test 0 0
+jz select_greedy
+call next_random
+imm 3 15
+and 0 3
+imm 3 7
+cmp 0 3
+ja select_greedy
+# random walk among three literals
+call next_random
+xor 2 2
+imm 9 3
+div 9
+addr 3 sel_clause
+load 0 3
+mov 9 0
+shl 9 1
+add 0 9
+add 0 2
+shl 0 3
+addr 6 literals
+add 6 0
+load 0 6
+test 0 0
+jge choose_random_abs
+neg 0
+label choose_random_abs
+addr 3 sel_best
+store 3 0
+label select_greedy
+addr 3 sel_best
+load 0 3
+addr 3 sel_var
+store 3 0
+ret
+# Toggle selected candidate temporarily, inspect all incident clauses.
+# visit_epoch avoids duplicated variable occurrences in a clause.
+label calculate_break
+addr 3 sel_var
+load 8 3
+addr 6 assignment
+add 6 8
+load8 0 6
+imm 3 1
+xor 0 3
+store8 6 0
+addr 3 sel_break
+imm 0 0
+store 3 0
+call reset_visit_epoch
+addr 3 sel_var
+load 0 3
+shl 0 3
+addr 6 heads
+add 6 0
+load 0 6
+addr 3 occ_cursor
+store 3 0
+label break_occ_loop
+addr 3 occ_cursor
+load 0 3
+test 0 0
+jz break_done
+dec 0
+xor 2 2
+imm 9 3
+div 9
+addr 3 eval_clause_idx
+store 3 0
+call should_visit
+# RAX=1 if new clause, else 0
+test 0 0
+jz break_occ_next
+addr 3 eval_clause_idx
+load 0 3
+call eval_clause
+test 0 0
+jnz break_occ_next
+# Current hypothetical zero, and original was nonzero.
+addr 3 eval_clause_idx
+load 8 3
+addr 6 sat_count
+add 6 8
+load8 0 6
+test 0 0
+jz break_occ_next
+addr 6 sel_break
+load 0 6
+inc 0
+store 6 0
+label break_occ_next
+call occurrence_advance
+jmp break_occ_loop
+label break_done
+addr 3 sel_var
+load 8 3
+addr 6 assignment
+add 6 8
+load8 0 6
+imm 3 1
+xor 0 3
+store8 6 0
+addr 3 sel_break
+load 0 3
+ret
+# Flip selected variable permanently; update only clauses incident to it.
+label flip_update
+addr 3 sel_var
+load 8 3
+addr 6 assignment
+add 6 8
+load8 0 6
+imm 3 1
+xor 0 3
+store8 6 0
+call reset_visit_epoch
+addr 3 sel_var
+load 0 3
+shl 0 3
+addr 6 heads
+add 6 0
+load 0 6
+addr 3 occ_cursor
+store 3 0
+label flip_occ_loop
+addr 3 occ_cursor
+load 0 3
+test 0 0
+jz flip_done
+dec 0
+xor 2 2
+imm 9 3
+div 9
+addr 3 eval_clause_idx
+store 3 0
+call should_visit
+test 0 0
+jz flip_occ_next
+addr 3 eval_clause_idx
+load 0 3
+call eval_clause
+addr 3 new_count
+store 3 0
+addr 3 eval_clause_idx
+load 8 3
+addr 6 sat_count
+add 6 8
+load8 0 6
+addr 3 old_count
+store 3 0
+addr 3 new_count
+load 0 3
+store8 6 0
+addr 3 old_count
+load 0 3
+test 0 0
+jz was_unsat
+addr 3 new_count
+load 0 3
+test 0 0
+jnz flip_occ_next
+addr 3 eval_clause_idx
+load 0 3
+call bag_add
+jmp flip_occ_next
+label was_unsat
+addr 3 new_count
+load 0 3
+test 0 0
+jz flip_occ_next
+addr 3 eval_clause_idx
+load 0 3
+call bag_remove
+label flip_occ_next
+call occurrence_advance
+jmp flip_occ_loop
+label flip_done
+ret
+# New epoch, compare visit epoch for clause id global eval_clause_idx.
+label reset_visit_epoch
+addr 3 epoch
+load 0 3
+inc 0
+store 3 0
+ret
+label should_visit
+addr 3 eval_clause_idx
+load 0 3
+shl 0 3
+addr 6 visit_epoch
+add 6 0
+load 8 6
+addr 3 epoch
+load 0 3
+cmp 8 0
+jz already_seen
+store 6 0
+imm 0 1
+ret
+label already_seen
+imm 0 0
+ret
+# Linked 1-based occurrence node -> next occurrence.
+label occurrence_advance
+addr 3 occ_cursor
+load 0 3
+dec 0
+shl 0 3
+addr 6 occ_next
+add 6 0
+load 0 6
+store 3 0
+ret
+# AXIOM SAT3 native exact fallback: DPLL with fixed-point unit propagation.
+# This is a COMPLETE logical search only if its declared scan budget finishes.
+# No brute-force 2^n assignment table, no guessed UNSAT on timeout.
+label dpll_start
+addr 3 d_mode
+imm 0 1
+store 3 0
+addr 3 d_nodes
+imm 0 0
+store 3 0
+addr 3 d_conflicts
+store 3 0
+addr 3 d_depth
+imm 0 0
+store 3 0
+addr 3 d_trail_top
+store 3 0
+addr 3 d_scans
+store 3 0
+# Bound exact search: 20000 clause sweeps <=50, 250000 <=200, 100000 beyond.
+imm 0 20000
+imm 3 50
+cmp 14 3
+jbe dpll_cap_ok
+imm 0 250000
+imm 3 200
+cmp 14 3
+jbe dpll_cap_ok
+imm 0 100000
+label dpll_cap_ok
+addr 3 d_scan_limit
+store 3 0
+addr 3 d_reset_var
+imm 0 1
+store 3 0
+label dpll_clear_assign
+addr 3 d_reset_var
+load 8 3
+cmp 8 14
+ja dpll_round
+addr 6 d_values
+add 6 8
+imm 0 0
+store8 6 0
+inc 8
+store 3 8
+jmp dpll_clear_assign
+label dpll_round
+call dpll_propagate
+imm 3 2
+cmp 0 3
+jz unknown
+test 0 0
+jz dpll_conflict_entry
+call dpll_choose
+# 0 if all variables assigned, else variable number
+ test 0 0
+jz dpll_sat
+# Push branching frame and assign first phase
+addr 3 d_nodes
+load 8 3
+inc 8
+store 3 8
+addr 3 d_depth
+load 8 3
+inc 8
+store 3 8
+addr 6 d_br_var
+mov 1 8
+shl 1 3
+add 6 1
+store 6 0
+addr 6 d_br_mark
+mov 1 8
+shl 1 3
+add 6 1
+addr 1 d_trail_top
+load 9 1
+store 6 9
+addr 6 d_br_second
+mov 1 8
+shl 1 3
+add 6 1
+imm 9 0
+store8 6 9
+call next_random
+imm 3 1
+and 0 3
+inc 0
+# output 1(false) or 2(true)
+addr 3 d_depth
+load 8 3
+addr 6 d_br_first
+shl 8 3
+add 6 8
+store8 6 0
+mov 9 0
+addr 6 d_depth
+load 8 6
+addr 6 d_br_var
+shl 8 3
+add 6 8
+load 8 6
+call dpll_assign
+jmp dpll_round
+label dpll_conflict_entry
+addr 3 d_conflicts
+load 0 3
+inc 0
+store 3 0
+jmp dpll_backtrack
+# Backtrack, try opposite phase exactly once at each decision level.
+label dpll_backtrack
+addr 3 d_depth
+load 8 3
+test 8 8
+jz dpll_unsat
+addr 6 d_br_mark
+mov 1 8
+shl 1 3
+add 6 1
+load 0 6
+addr 6 d_rollback_target
+store 6 0
+label dpll_rollback
+addr 3 d_trail_top
+load 8 3
+addr 6 d_rollback_target
+load 9 6
+cmp 8 9
+jbe dpll_alt_check
+dec 8
+store 3 8
+addr 6 d_trail_vars
+mov 1 8
+shl 1 3
+add 6 1
+load 8 6
+addr 6 d_values
+add 6 8
+imm 0 0
+store8 6 0
+jmp dpll_rollback
+label dpll_alt_check
+addr 3 d_depth
+load 8 3
+addr 6 d_br_second
+mov 1 8
+shl 1 3
+add 6 1
+load8 0 6
+test 0 0
+jnz dpll_drop_frame
+imm 0 1
+store8 6 0
+addr 6 d_br_first
+mov 1 8
+shl 1 3
+add 6 1
+load8 0 6
+# opposite 1 <-> 2
+imm 3 3
+sub 3 0
+mov 9 3
+addr 6 d_br_var
+mov 1 8
+shl 1 3
+add 6 1
+load 8 6
+call dpll_assign
+jmp dpll_round
+label dpll_drop_frame
+addr 3 d_depth
+load 8 3
+dec 8
+store 3 8
+jmp dpll_backtrack
+# Value vector is total; convert to 0/1 assignment and verify before SAT claim.
+label dpll_sat
+addr 3 d_reset_var
+imm 0 1
+store 3 0
+label dpll_copy_model
+addr 3 d_reset_var
+load 8 3
+cmp 8 14
+ja output_sat
+addr 6 d_values
+add 6 8
+load8 0 6
+imm 3 2
+cmp 0 3
+jz dpll_true
+imm 0 0
+jmp dpll_store_model
+label dpll_true
+imm 0 1
+label dpll_store_model
+addr 6 assignment
+add 6 8
+store8 6 0
+addr 3 d_reset_var
+load 8 3
+inc 8
+store 3 8
+jmp dpll_copy_model
+label dpll_unsat
+call emit_stats
+addr 6 unsat_msg
+imm 2 16
+call write_static
+imm 7 20
+imm 0 60
+syscall
+# Assign value 1(false) / 2(true) to variable R8, trail push.
+label dpll_assign
+addr 6 d_values
+add 6 8
+store8 6 9
+addr 3 d_trail_top
+load 1 3
+addr 6 d_trail_vars
+mov 0 1
+shl 0 3
+add 6 0
+store 6 8
+inc 1
+store 3 1
+ret
+# Select highest occurrence variable among unassigned.
+label dpll_choose
+addr 3 d_select_var
+imm 0 0
+store 3 0
+addr 3 d_select_weight
+store 3 0
+addr 3 d_choose_i
+imm 0 1
+store 3 0
+label dpll_choose_loop
+addr 3 d_choose_i
+load 8 3
+cmp 8 14
+ja dpll_choose_done
+addr 6 d_values
+add 6 8
+load8 0 6
+test 0 0
+jnz dpll_choose_next
+addr 6 weights
+mov 1 8
+shl 1 3
+add 6 1
+load 0 6
+addr 3 d_select_weight
+load 9 3
+cmp 0 9
+jbe dpll_choose_next
+store 3 0
+addr 6 d_select_var
+store 6 8
+label dpll_choose_next
+addr 3 d_choose_i
+load 8 3
+inc 8
+store 3 8
+jmp dpll_choose_loop
+label dpll_choose_done
+addr 3 d_select_var
+load 0 3
+ret
+# Exact unit propagation via repeated clause sweeps until fixed point.
+# Return RAX=0 conflict, 1 no conflict, 2 budget exceeded.
+label dpll_propagate
+label dpll_sweep
+addr 3 d_scans
+load 0 3
+inc 0
+store 3 0
+addr 6 d_scan_limit
+load 1 6
+cmp 0 1
+ja dpll_out_budget
+addr 3 d_changed
+imm 0 0
+store 3 0
+addr 3 d_clause
+store 3 0
+label dpll_clause_loop
+addr 3 d_clause
+load 8 3
+cmp 8 15
+jae dpll_sweep_end
+addr 3 d_slot
+imm 0 0
+store 3 0
+addr 3 d_unassigned
+store 3 0
+addr 3 d_satisfied
+store 3 0
+label dpll_lit_loop
+addr 3 d_slot
+load 9 3
+imm 3 3
+cmp 9 3
+jae dpll_evaluate_clause
+addr 3 d_clause
+load 0 3
+mov 1 0
+shl 0 1
+add 0 1
+add 0 9
+shl 0 3
+addr 6 literals
+add 6 0
+load 0 6
+addr 3 d_current_lit
+store 3 0
+mov 8 0
+test 8 8
+jge dpll_abs
+neg 8
+label dpll_abs
+addr 6 d_values
+add 6 8
+load8 9 6
+test 9 9
+jz dpll_unassigned_lit
+# if positive lit: dval 2 true; if neg: dval1 true.
+addr 3 d_current_lit
+load 0 3
+test 0 0
+jl dpll_check_neg
+imm 3 2
+cmp 9 3
+jz dpll_mark_sat
+jmp dpll_lit_next
+label dpll_check_neg
+imm 3 1
+cmp 9 3
+jnz dpll_lit_next
+label dpll_mark_sat
+addr 3 d_satisfied
+imm 0 1
+store 3 0
+jmp dpll_lit_next
+label dpll_unassigned_lit
+addr 3 d_unassigned
+load 0 3
+inc 0
+store 3 0
+addr 3 d_current_lit
+load 0 3
+addr 3 d_unit_lit
+store 3 0
+label dpll_lit_next
+addr 3 d_slot
+load 0 3
+inc 0
+store 3 0
+jmp dpll_lit_loop
+label dpll_evaluate_clause
+addr 3 d_satisfied
+load 0 3
+test 0 0
+jnz dpll_clause_next
+addr 3 d_unassigned
+load 0 3
+test 0 0
+jz dpll_out_conflict
+imm 3 1
+cmp 0 3
+jnz dpll_clause_next
+# A forced unit literal: assign its variable and append trail.
+addr 3 d_unit_lit
+load 8 3
+imm 9 2
+test 8 8
+jge dpll_unit_abs
+neg 8
+imm 9 1
+label dpll_unit_abs
+call dpll_assign
+addr 3 d_changed
+imm 0 1
+store 3 0
+label dpll_clause_next
+addr 3 d_clause
+load 0 3
+inc 0
+store 3 0
+jmp dpll_clause_loop
+label dpll_sweep_end
+addr 3 d_changed
+load 0 3
+test 0 0
+jnz dpll_sweep
+imm 0 1
+ret
+label dpll_out_conflict
+imm 0 0
+ret
+label dpll_out_budget
+imm 0 2
+ret
+# Hardware HIL provenance bridge using original AXIOM native_q_seed x86-64
+# qseed header must show getrandom + CPUID + RDSEED carry-success.
+# This consumes ORIGINAL first-party native 64-byte seed; no fake entropy.
+label match_exact
+# R6 points to zero-terminated argument --exact
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 101
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 120
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 97
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 99
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 116
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+test 0 0
+jnz reject
+ret
+label match_seed_or_journal
+# Accept original qseed or original canonical history, distinct profiles.
+mov 8 6
+inc 8
+inc 8
+load8 0 8
+imm 3 106
+cmp 0 3
+jz match_journal_and_mark
+call match_seed
+addr 3 seed_mode
+imm 0 1
+store 3 0
+ret
+label match_journal_and_mark
+call match_journal
+addr 3 seed_mode
+imm 0 2
+store 3 0
+ret
+label match_journal
+# Exact --journal, 9 byte flag.
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 106
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 111
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 117
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 114
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 110
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 97
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 108
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+test 0 0
+jnz reject
+ret
+label match_seed
+# R6 points to --seed
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 115
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 101
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 101
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 100
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+test 0 0
+jnz reject
+ret
+label entropy_from_seed_file
+# openat(AT_FDCWD,path,O_RDONLY)
+imm 0 257
+imm 7 -100
+addr 3 seed_path
+load 6 3
+imm 2 0
+imm 10 0
+syscall
+test 0 0
+jl reject
+addr 3 seed_fd
+store 3 0
+addr 3 seed_read_count
+imm 0 0
+store 3 0
+label read_seed_loop
+addr 3 seed_read_count
+load 8 3
+imm 3 64
+cmp 8 3
+jae seed_read_complete
+imm 0 0
+addr 3 seed_fd
+load 7 3
+addr 6 seed_bytes
+add 6 8
+imm 2 64
+sub 2 8
+syscall
+test 0 0
+jle reject
+addr 3 seed_read_count
+load 8 3
+add 8 0
+store 3 8
+jmp read_seed_loop
+label seed_read_complete
+# Close original file descriptor before admission.
+imm 0 3
+addr 3 seed_fd
+load 7 3
+syscall
+# Require QSEED01\0 at 0, version1 at +8, flags7 at +12.
+addr 6 seed_bytes
+load 0 6
+imm 3 13845343636902737
+# exact little-endian magic 0x0031304445455351
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 4294967295
+mov 1 0
+and 1 3
+imm 3 1
+cmp 1 3
+jnz reject
+shr 0 32
+imm 3 7
+and 0 3
+cmp 0 3
+jnz reject
+# Mix actual bytes of the native machine seed into solver PRNG state.
+addr 6 seed_bytes
+imm 3 16
+add 6 3
+load 0 6
+imm 3 13907095936298285211
+xor 0 3
+addr 6 rng_state
+store 6 0
+addr 6 hw_status
+imm 0 2
+store 6 0
+addr 6 hw_qseed_msg
+imm 2 35
+call write_error
+ret
+# Native AXIOM reversible machine journal -> SAT entropy bridge.
+# Requires canonical forward AXHST11 with valid payload FNV1a64 and bounds.
+# Journal is emitted by ORIGINAL quantum_machine.x86_64 executing QENTROPY.
+# It does NOT prove physical qubits, only native CPU->QVM->CPU HIL data flow.
+label entropy_from_journal
+# openat(AT_FDCWD, argv path, O_RDONLY)
+imm 0 257
+imm 7 -100
+addr 3 seed_path
+load 6 3
+imm 2 0
+imm 10 0
+syscall
+test 0 0
+jl reject
+addr 3 hist_fd
+store 3 0
+addr 3 hist_got
+imm 0 0
+store 3 0
+label hist_header_read
+addr 3 hist_got
+load 8 3
+imm 3 64
+cmp 8 3
+jae hist_header_done
+imm 0 0
+addr 3 hist_fd
+load 7 3
+addr 6 hist_header
+add 6 8
+imm 2 64
+sub 2 8
+syscall
+test 0 0
+jle reject
+addr 3 hist_got
+load 8 3
+add 8 0
+store 3 8
+jmp hist_header_read
+label hist_header_done
+# magic 'AXHST11\0'
+addr 6 hist_header
+load 0 6
+imm 3 13846512103086145
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz reject
+# count 2..1026 frames
+imm 3 8
+add 6 3
+load 0 6
+imm 3 2
+cmp 0 3
+jb reject
+imm 3 1026
+cmp 0 3
+ja reject
+addr 3 hist_count
+store 3 0
+# width4096
+addr 6 hist_header
+imm 3 24
+add 6 3
+load 0 6
+imm 3 4096
+cmp 0 3
+jnz reject
+# original seed length min4192, max36928, multiple of 32 offset4160
+addr 6 hist_header
+imm 3 32
+add 6 3
+load 0 6
+imm 3 4192
+cmp 0 3
+jb reject
+imm 3 36928
+cmp 0 3
+ja reject
+addr 3 hist_seedlen
+store 3 0
+mov 1 0
+imm 3 4160
+sub 1 3
+imm 3 31
+and 1 3
+test 1 1
+jnz reject
+# recorded FNV1a64 of payload
+addr 6 hist_header
+imm 3 40
+add 6 3
+load 0 6
+addr 3 hist_expected
+store 3 0
+addr 6 hist_header
+imm 3 48
+add 6 3
+load 0 6
+test 0 0
+jnz reject
+addr 6 hist_header
+imm 3 56
+add 6 3
+load 0 6
+test 0 0
+jnz reject
+# init FNV1a64 basis
+addr 3 hist_hash
+imm 0 14695981039346656037
+store 3 0
+addr 3 hist_count
+load 0 3
+shl 0 12
+addr 3 hist_seedlen
+load 1 3
+add 0 1
+addr 3 hist_remain
+store 3 0
+label hist_hash_read_loop
+addr 3 hist_remain
+load 8 3
+test 8 8
+jz hist_hash_done
+imm 3 4096
+cmp 8 3
+jbe hist_read_small
+mov 8 3
+label hist_read_small
+imm 0 0
+addr 3 hist_fd
+load 7 3
+addr 6 hist_buf
+mov 2 8
+syscall
+test 0 0
+jle reject
+addr 3 hist_got
+store 3 0
+addr 3 hist_idx
+imm 0 0
+store 3 0
+label hist_hash_byte_loop
+addr 3 hist_idx
+load 8 3
+addr 6 hist_got
+load 9 6
+cmp 8 9
+jae hist_hash_advance
+addr 6 hist_buf
+add 6 8
+load8 8 6
+addr 3 hist_hash
+load 0 3
+xor 0 8
+imm 9 1099511628211
+mul 0 9
+store 3 0
+addr 3 hist_idx
+load 8 3
+inc 8
+store 3 8
+jmp hist_hash_byte_loop
+label hist_hash_advance
+addr 3 hist_remain
+load 0 3
+addr 6 hist_got
+load 1 6
+sub 0 1
+store 3 0
+jmp hist_hash_read_loop
+label hist_hash_done
+# no trailer allowed
+imm 0 0
+addr 3 hist_fd
+load 7 3
+addr 6 hist_buf
+imm 2 1
+syscall
+test 0 0
+jnz reject
+addr 3 hist_hash
+load 0 3
+addr 6 hist_expected
+load 1 6
+cmp 0 1
+jnz reject
+# Calculate offset of final journal state entropy word:
+# 64 + original_seed_length + (frame_count-1)*4096 + 32
+addr 3 hist_count
+load 0 3
+dec 0
+shl 0 12
+addr 3 hist_seedlen
+load 1 3
+add 0 1
+imm 3 96
+add 0 3
+addr 3 hist_offset
+store 3 0
+# seek(fd, offset, SEEK_SET)
+mov 6 0
+imm 0 8
+addr 3 hist_fd
+load 7 3
+imm 2 0
+syscall
+test 0 0
+jl reject
+addr 3 hist_offset
+load 1 3
+cmp 0 1
+jnz reject
+# read retained hardware entropy word
+imm 0 0
+addr 3 hist_fd
+load 7 3
+addr 6 hist_entropy_word
+imm 2 8
+syscall
+imm 3 8
+cmp 0 3
+jnz reject
+imm 0 3
+addr 3 hist_fd
+load 7 3
+syscall
+addr 3 hist_entropy_word
+load 0 3
+# RDSEED word must be nonzero to distinguish absent retained sample.
+test 0 0
+jz reject
+imm 3 13907095936298285211
+xor 0 3
+addr 3 rng_state
+store 3 0
+addr 3 hw_status
+imm 0 3
+store 3 0
+addr 6 hw_journal_msg
+imm 2 41
+call write_error
+ret
+# AXIOM native SAT3 utilities: genuine CPU CPUID/RDSEED attempt, RNG,
+# output, variable/literal evaluation. No OS RNG substituted.
+label entropy_init
+# Original AXIOM quantum_machine.anf also branches on RDSEED CF using jb.
+# CPUID(0) checks maximum basic leaf, CPUID(7,0): EBX[18] RDSEED.
+imm 0 0
+cpuid
+imm 3 7
+cmp 0 3
+jb entropy_unsupported
+imm 0 7
+imm 1 0
+cpuid
+imm 0 262144
+and 3 0
+test 3 3
+jz entropy_unsupported
+imm 8 16
+label entropy_rdseed_retry
+rdseed 0
+jb entropy_rdseed_success
+dec 8
+jnz entropy_rdseed_retry
+jmp entropy_unsupported
+label entropy_rdseed_success
+addr 6 hw_status
+imm 3 1
+store 6 3
+addr 6 rng_state
+store 6 0
+addr 6 hw_rdseed_msg
+imm 2 33
+call write_error
+jmp entropy_seeded
+label entropy_unsupported
+imm 0 20261121
+addr 6 rng_state
+store 6 0
+addr 6 hw_fallback_msg
+imm 2 36
+call write_error
+label entropy_seeded
+# Mix real RDSEED or declared deterministic fallback with nonzero constant.
+addr 6 rng_state
+load 0 6
+imm 3 13907095936298285211
+xor 0 3
+addr 6 rng_state
+store 6 0
+ret
+# next_random: xorshift64; native CPU, not a quantum measurement.
+label next_random
+addr 3 rng_state
+load 0 3
+mov 1 0
+shl 1 13
+xor 0 1
+mov 1 0
+shr 1 7
+xor 0 1
+mov 1 0
+shl 1 17
+xor 0 1
+store 3 0
+ret
+# eval_literal: RAX signed literal, RAX=1 iff literal holds.
+# destroys R8,RBX,RCX, RDX. R9-R15 preserved.
+label eval_literal
+mov 8 0
+mov 1 0
+test 1 1
+jge eval_var_abs
+neg 1
+label eval_var_abs
+addr 3 assignment
+add 3 1
+load8 0 3
+# true positive literal iff assignment bit 1; negated iff bit 0.
+test 8 8
+jge eval_done
+imm 3 1
+xor 0 3
+label eval_done
+ret
+# eval_clause: RAX = clause id (zero based), RAX = count true literals.
+# destroys R8-R11, RCX, RBX, RDX, RSI, RDI.
+label eval_clause
+mov 10 0
+imm 11 0
+imm 9 0
+label clause_eval_loop
+addr 6 literals
+mov 0 10
+shl 0 1
+add 0 10
+add 0 9
+shl 0 3
+add 6 0
+load 0 6
+call eval_literal
+add 11 0
+inc 9
+imm 3 3
+cmp 9 3
+jb clause_eval_loop
+mov 0 11
+ret
+# write_static: RSI address, RDX count, stdout
+label write_static
+imm 0 1
+imm 7 1
+syscall
+ret
+# write_error: RSI address, RDX count, stderr
+label write_error
+imm 0 1
+imm 7 2
+syscall
+ret
+# out_char RAX ASCII byte to output buffer via R10 output index
+label out_char
+addr 6 output_buffer
+add 6 10
+store8 6 0
+inc 10
+ret
+# out_num RAX signed positive 1..2048. Pushes digits to stack, pop reversed.
+label out_num
+imm 11 0
+mov 9 0
+label num_push
+xor 2 2
+imm 3 10
+div 3
+imm 3 48
+add 2 3
+push 2
+inc 11
+test 0 0
+jnz num_push
+label num_pop
+pop 0
+call out_char
+dec 11
+jnz num_pop
+ret
+# Emit algorithmic work counters to stderr; not wall clock or gate count.
+label emit_stats
+addr 3 d_mode
+load 0 3
+test 0 0
+jnz emit_dpll_stats
+addr 6 walk_flip_msg
+imm 2 23
+call write_error
+addr 3 walk_total_flips
+load 0 3
+call emit_num_error
+addr 6 walk_uphill_msg
+imm 2 24
+call write_error
+addr 3 walk_uphill
+load 0 3
+call emit_num_error
+addr 6 walk_restart_msg
+imm 2 26
+call write_error
+addr 3 restart_counter
+load 0 3
+call emit_num_error
+ret
+label emit_dpll_stats
+addr 6 dpll_sweeps_msg
+imm 2 21
+call write_error
+addr 3 d_scans
+load 0 3
+call emit_num_error
+addr 6 dpll_nodes_msg
+imm 2 24
+call write_error
+addr 3 d_nodes
+load 0 3
+call emit_num_error
+addr 6 dpll_conflicts_msg
+imm 2 24
+call write_error
+addr 3 d_conflicts
+load 0 3
+call emit_num_error
+ret
+label emit_num_error
+imm 10 0
+call out_num
+imm 0 10
+call out_char
+addr 6 output_buffer
+mov 2 10
+call write_error
+ret
+# sat output, 1-based signed DIMACS witness, verified internally.
+label output_sat
+# check each clause natively BEFORE SAT claim
+imm 12 0
+label sat_check_loop
+cmp 12 15
+jae sat_check_complete
+mov 0 12
+call eval_clause
+test 0 0
+jz reject
+inc 12
+jmp sat_check_loop
+label sat_check_complete
+call emit_stats
+addr 6 sat_msg
+imm 2 14
+call write_static
+imm 10 0
+imm 0 118
+call out_char
+imm 0 32
+call out_char
+imm 12 1
+label witness_loop
+cmp 12 14
+ja witness_complete
+addr 6 assignment
+add 6 12
+load8 0 6
+test 0 0
+jnz witness_positive
+imm 0 45
+call out_char
+label witness_positive
+mov 0 12
+call out_num
+imm 0 32
+call out_char
+inc 12
+jmp witness_loop
+label witness_complete
+imm 0 48
+call out_char
+imm 0 10
+call out_char
+addr 6 output_buffer
+mov 2 10
+call write_static
+imm 7 10
+imm 0 60
+syscall
+# Storage: total BSS below ANF64 native 8 MiB cap.
+code
+label hw_rdseed_msg
+db 99
+db 32
+db 82
+db 68
+db 83
+db 69
+db 69
+db 68
+db 32
+db 67
+db 80
+db 85
+db 32
+db 104
+db 97
+db 114
+db 100
+db 119
+db 97
+db 114
+db 101
+db 32
+db 67
+db 70
+db 32
+db 115
+db 117
+db 99
+db 99
+db 101
+db 115
+db 115
+db 10
+label hw_fallback_msg
+db 99
+db 32
+db 82
+db 68
+db 83
+db 69
+db 69
+db 68
+db 32
+db 97
+db 98
+db 115
+db 101
+db 110
+db 116
+db 59
+db 32
+db 100
+db 101
+db 116
+db 101
+db 114
+db 109
+db 105
+db 110
+db 105
+db 115
+db 116
+db 105
+db 99
+db 32
+db 115
+db 101
+db 101
+db 100
+db 10
+label hw_qseed_msg
+db 99
+db 32
+db 81
+db 83
+db 69
+db 69
+db 68
+db 32
+db 104
+db 101
+db 97
+db 100
+db 101
+db 114
+db 32
+db 102
+db 108
+db 97
+db 103
+db 115
+db 32
+db 97
+db 99
+db 99
+db 101
+db 112
+db 116
+db 101
+db 100
+db 32
+db 111
+db 110
+db 108
+db 121
+db 10
+label hw_journal_msg
+db 99
+db 32
+db 81
+db 86
+db 77
+db 32
+db 99
+db 97
+db 110
+db 111
+db 110
+db 105
+db 99
+db 97
+db 108
+db 32
+db 106
+db 111
+db 117
+db 114
+db 110
+db 97
+db 108
+db 32
+db 101
+db 110
+db 116
+db 114
+db 111
+db 112
+db 121
+db 32
+db 99
+db 111
+db 110
+db 115
+db 117
+db 109
+db 101
+db 100
+db 10
+label walk_flip_msg
+db 99
+db 32
+db 65
+db 88
+db 73
+db 79
+db 77
+db 95
+db 87
+db 65
+db 76
+db 75
+db 83
+db 65
+db 84
+db 32
+db 102
+db 108
+db 105
+db 112
+db 115
+db 61
+db 32
+label walk_uphill_msg
+db 99
+db 32
+db 65
+db 88
+db 73
+db 79
+db 77
+db 95
+db 87
+db 65
+db 76
+db 75
+db 83
+db 65
+db 84
+db 32
+db 117
+db 112
+db 104
+db 105
+db 108
+db 108
+db 61
+db 32
+label walk_restart_msg
+db 99
+db 32
+db 65
+db 88
+db 73
+db 79
+db 77
+db 95
+db 87
+db 65
+db 76
+db 75
+db 83
+db 65
+db 84
+db 32
+db 114
+db 101
+db 115
+db 116
+db 97
+db 114
+db 116
+db 115
+db 61
+db 32
+label dpll_sweeps_msg
+db 99
+db 32
+db 65
+db 88
+db 73
+db 79
+db 77
+db 95
+db 68
+db 80
+db 76
+db 76
+db 32
+db 115
+db 119
+db 101
+db 101
+db 112
+db 115
+db 61
+db 32
+label dpll_nodes_msg
+db 99
+db 32
+db 65
+db 88
+db 73
+db 79
+db 77
+db 95
+db 68
+db 80
+db 76
+db 76
+db 32
+db 100
+db 101
+db 99
+db 105
+db 115
+db 105
+db 111
+db 110
+db 115
+db 61
+db 32
+label dpll_conflicts_msg
+db 99
+db 32
+db 65
+db 88
+db 73
+db 79
+db 77
+db 95
+db 68
+db 80
+db 76
+db 76
+db 32
+db 99
+db 111
+db 110
+db 102
+db 108
+db 105
+db 99
+db 116
+db 115
+db 61
+db 32
+label sat_msg
+db 115
+db 32
+db 83
+db 65
+db 84
+db 73
+db 83
+db 70
+db 73
+db 65
+db 66
+db 76
+db 69
+db 10
+label unsat_msg
+db 115
+db 32
+db 85
+db 78
+db 83
+db 65
+db 84
+db 73
+db 83
+db 70
+db 73
+db 65
+db 66
+db 76
+db 69
+db 10
+label unknown_msg
+db 115
+db 32
+db 85
+db 78
+db 75
+db 78
+db 79
+db 87
+db 78
+db 10
+label reject_msg
+db 69
+db 82
+db 82
+db 79
+db 82
+db 32
+db 68
+db 73
+db 77
+db 65
+db 67
+db 83
+db 32
+db 73
+db 78
+db 80
+db 85
+db 84
+# seed/witness output
+bss
+label input_buffer
+space 2097153
+label output_buffer
+space 35000
+label literals
+space 600000
+label heads
+space 32776
+label occ_next
+space 600000
+label weights
+space 32776
+label assignment
+space 4100
+label sat_count
+space 25008
+label unsat_bag
+space 200000
+label unsat_pos
+space 200000
+label visit_epoch
+space 200000
+label m_decl
+space 8
+label hw_status
+space 8
+label rng_state
+space 8
+label unsat_size
+space 8
+label epoch
+space 8
+label sel_clause
+space 8
+label sel_var
+space 8
+label sel_best
+space 8
+label sel_score
+space 8
+label sel_break
+space 8
+label sel_noise
+space 8
+label chosen_occ
+space 8
+label occ_cursor
+space 8
+label eval_var
+space 8
+label eval_clause_idx
+space 8
+label scan_idx
+space 8
+label init_i
+space 8
+label flip_counter
+space 8
+label restart_counter
+space 8
+label max_flips
+space 8
+label max_restarts
+space 8
+label loop_var
+space 8
+label loop_clause
+space 8
+label old_count
+space 8
+label new_count
+space 8
+label tmp_word
+space 8
+label d_values
+space 4100
+label d_trail_vars
+space 32776
+label d_trail_top
+space 8
+label d_depth
+space 8
+label d_br_var
+space 32776
+label d_br_mark
+space 32776
+label d_br_second
+space 4100
+label d_br_first
+space 4100
+label d_rollback_target
+space 8
+label d_scans
+space 8
+label d_scan_limit
+space 8
+label d_reset_var
+space 8
+label d_changed
+space 8
+label d_clause
+space 8
+label d_slot
+space 8
+label d_unassigned
+space 8
+label d_satisfied
+space 8
+label d_current_lit
+space 8
+label d_unit_lit
+space 8
+label d_select_var
+space 8
+label d_select_weight
+space 8
+label d_choose_i
+space 8
+
+label exact_mode
+space 8
+label seed_path
+space 8
+label seed_fd
+space 8
+label seed_bytes
+space 64
+label seed_read_count
+space 8
+label seed_mode
+space 8
+label hist_fd
+space 8
+label hist_header
+space 64
+label hist_buf
+space 4096
+label hist_count
+space 8
+label hist_seedlen
+space 8
+label hist_expected
+space 8
+label hist_hash
+space 8
+label hist_remain
+space 8
+label hist_got
+space 8
+label hist_idx
+space 8
+label hist_offset
+space 8
+label hist_entropy_word
+space 8
+
+label walk_total_flips
+space 8
+label walk_uphill
+space 8
+label walk_unsat_before
+space 8
+label d_mode
+space 8
+label d_nodes
+space 8
+label d_conflicts
+space 8

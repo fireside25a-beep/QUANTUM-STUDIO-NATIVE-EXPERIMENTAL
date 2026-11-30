@@ -1,0 +1,126 @@
+{
+  "model": "native R3 dense, two CCZ phase clauses on 3-bit basis",
+  "formula": "(-1)^((x0 AND x1 AND x2) XOR ((NOT x0) AND x1 AND x2)) = (-1)^(x1 AND x2)",
+  "tests": [
+    {
+      "x": 0,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "0",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "returncode": 0,
+      "seconds": 0.002948238001408754,
+      "pass_test": true,
+      "sha256": "eb0415712ee4c5ce36d1c656b89c15e865e87bac8019481e879bfbd7b34bde3b"
+    },
+    {
+      "x": 1,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "1",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "returncode": 0,
+      "seconds": 0.001637581999602844,
+      "pass_test": true,
+      "sha256": "98134e284b0c741bf1b74ddd74d3779105867f652de9bd78a578f2aa1750331a"
+    },
+    {
+      "x": 2,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "2",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "returncode": 0,
+      "seconds": 0.0017705440004647244,
+      "pass_test": true,
+      "sha256": "b71c585f42a8286c9ca735a7980c2aab55c545438568c8763314174fa9e939f9"
+    },
+    {
+      "x": 3,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "3",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "returncode": 0,
+      "seconds": 0.0016255390000878833,
+      "pass_test": true,
+      "sha256": "ac5de4a5bdf2cbe6593cdc5ddd5260d6d59a47d4335f79e5a826eff143256faa"
+    },
+    {
+      "x": 4,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "4",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "returncode": 0,
+      "seconds": 0.004802540999662597,
+      "pass_test": true,
+      "sha256": "4a05c8bafdba70ec460ae2823c871475a746acbd5b21e1fa86f4710dc6ca0848"
+    },
+    {
+      "x": 5,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "5",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "returncode": 0,
+      "seconds": 0.0017910670012497576,
+      "pass_test": true,
+      "sha256": "8ed0cca2994e8ecc2cc6ea38fd6994c9caea1a4d85661e97c09e8b94b69930be"
+    },
+    {
+      "x": 6,
+      "expected_sign": -1,
+      "observed": [
+        [
+          "6",
+          "-1073741825",
+          "0"
+        ]
+      ],
+      "returncode": 0,
+      "seconds": 0.002097753000271041,
+      "pass_test": true,
+      "sha256": "141f27e1973a893f2c552479bf760bf96ffdbaeddaef56cf12e0f109d4de2933"
+    },
+    {
+      "x": 7,
+      "expected_sign": -1,
+      "observed": [
+        [
+          "7",
+          "-1073741827",
+          "0"
+        ]
+      ],
+      "returncode": 0,
+      "seconds": 0.0021717029994761106,
+      "pass_test": true,
+      "sha256": "fbbfeaca41ed837f444994581c6edc725430cba69dc89681908d8e78941ea7f3"
+    }
+  ]
+}

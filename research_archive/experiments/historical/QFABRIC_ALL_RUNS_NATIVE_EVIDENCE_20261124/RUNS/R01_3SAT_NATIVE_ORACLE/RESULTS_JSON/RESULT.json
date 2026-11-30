@@ -1,0 +1,75 @@
+{
+  "source_version": "Quantum-AXIOM-R3-NATIVE-CHECKPOINT-20261113",
+  "experiment": "3-variable single-clause 3-SAT phase oracle: (-1)^(x0*x1*x2)",
+  "native_compiler": "build/r3/axqirc.x86_64",
+  "native_executor": "engine/native/dense/bin/native_q_execute",
+  "all_basis_states_pass": true,
+  "rows": [
+    {
+      "input": 0,
+      "observed_index": 0,
+      "re": 1073741824,
+      "im": 0,
+      "expected_sign": 1,
+      "pass_sign": true
+    },
+    {
+      "input": 1,
+      "observed_index": 1,
+      "re": 1073741824,
+      "im": 0,
+      "expected_sign": 1,
+      "pass_sign": true
+    },
+    {
+      "input": 2,
+      "observed_index": 2,
+      "re": 1073741824,
+      "im": 0,
+      "expected_sign": 1,
+      "pass_sign": true
+    },
+    {
+      "input": 3,
+      "observed_index": 3,
+      "re": 1073741824,
+      "im": 0,
+      "expected_sign": 1,
+      "pass_sign": true
+    },
+    {
+      "input": 4,
+      "observed_index": 4,
+      "re": 1073741824,
+      "im": 0,
+      "expected_sign": 1,
+      "pass_sign": true
+    },
+    {
+      "input": 5,
+      "observed_index": 5,
+      "re": 1073741824,
+      "im": 0,
+      "expected_sign": 1,
+      "pass_sign": true
+    },
+    {
+      "input": 6,
+      "observed_index": 6,
+      "re": 1073741824,
+      "im": 0,
+      "expected_sign": 1,
+      "pass_sign": true
+    },
+    {
+      "input": 7,
+      "observed_index": 7,
+      "re": -1073741825,
+      "im": 0,
+      "expected_sign": -1,
+      "pass_sign": true
+    }
+  ],
+  "limits": "R3 3-qubit dense software execution; not proof of HIL/2048 qubits or general SAT speedup",
+  "complexity": "Single 3-literal phase clause: 7 T/TDG + 10 CX; n variable full oracle O(m) gates plus O(n) init and reversible clause routing; 3-SAT search amplification still O(sqrt(2^n/M)) oracle calls; exact dense state executor O(2^n) memory"
+}

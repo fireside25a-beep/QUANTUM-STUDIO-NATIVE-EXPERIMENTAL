@@ -1,0 +1,50 @@
+{
+  "baseline": {
+    "max": 10643983,
+    "mean": 3350791.306930693,
+    "median": 2545608,
+    "min": 1198743,
+    "n": 101,
+    "p05": 1320894.0,
+    "p25": 1762901.0,
+    "p75": 4673651.0,
+    "p95": 7137618.0,
+    "p99": 8659352.0,
+    "sample_stddev": 2034494.9406226045,
+    "unit": "ns"
+  },
+  "environment": {
+    "clock": "clock_gettime(CLOCK_MONOTONIC)",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "kernel": "6.18.57",
+    "machine": "x86_64",
+    "python": "3.12.14"
+  },
+  "median_ratio": 1.5598776416606615,
+  "method": "wall clock around subprocess incl startup, input, output; interleaved, no exclusions",
+  "optimized": {
+    "max": 5700954,
+    "mean": 1967339.702970297,
+    "median": 1631928,
+    "min": 643034,
+    "n": 101,
+    "p05": 754055.0,
+    "p25": 981736.0,
+    "p75": 2724376.0,
+    "p95": 4288859.0,
+    "p99": 5075401.0,
+    "sample_stddev": 1191925.5923085597,
+    "unit": "ns"
+  }
+}

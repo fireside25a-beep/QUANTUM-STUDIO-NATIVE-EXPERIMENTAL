@@ -1,0 +1,61 @@
+{
+  "original_r02_archive_sha256": "68489e3f39478e1aa177f25dde2bedff40106aeaf565eaf832ac3cf8cc784e9d",
+  "recursive_archive_containers": 50,
+  "recursive_member_entries": 12709,
+  "unique_new_contents_vs_original_master": 223,
+  "anchor_matches": [
+    {
+      "archive": "01-STUDIO_QUANTUM_AXIOM_HYPERTP_R02_COMPLETE_20261116.zip",
+      "path": "QUANTUM_AXIOM_HYPERTP_NATIVE_CONTROL_R02_20261116/FOUNDATION/02_VINE_VM_V2_1.zip",
+      "sha256": "a49ea9763d46bb7aa2da59cc8007a6d0903aecd04d89fe34198675c617412d9d",
+      "bytes": 722342,
+      "already_in_master": false,
+      "identity": "Vine VM original"
+    },
+    {
+      "archive": "01-STUDIO_QUANTUM_AXIOM_HYPERTP_R02_COMPLETE_20261116.zip",
+      "path": "QUANTUM_AXIOM_HYPERTP_NATIVE_CONTROL_R02_20261116/FOUNDATION/STUDIO_QUANTUM_AXIOM_R1_AXTM1_NATIVE_UPDATED_FULL_20261116.zip",
+      "sha256": "976790c1c512f9c63b4db4be25716f0d2f78cea416dcc5627410b01c059eb666",
+      "bytes": 173046315,
+      "already_in_master": false,
+      "identity": "Studio R1 AXTM1 R02 foundation"
+    }
+  ],
+  "manifest_checks": [
+    {
+      "archive": "01-STUDIO_QUANTUM_AXIOM_HYPERTP_R02_COMPLETE_20261116.zip!/QUANTUM_AXIOM_HYPERTP_NATIVE_CONTROL_R02_20261116/FOUNDATION/02_VINE_VM_V2_1.zip!/02_VINE_VM_V2_1/NS_VINE_LIVE_VM/COMPONENT_ZIPS/00_PRESERVED_BASELINE.zip!/00_PRESERVED_BASELINE/NS_NATIVE_DATAFLOW_OS_V1_5_FINAL.zip",
+      "manifest": "NS_NATIVE_DATAFLOW_OS_V1_5/SHA256SUMS.txt",
+      "entries": 55,
+      "matches": 55,
+      "missing": [],
+      "wrong": []
+    },
+    {
+      "archive": "01-STUDIO_QUANTUM_AXIOM_HYPERTP_R02_COMPLETE_20261116.zip!/QUANTUM_AXIOM_HYPERTP_NATIVE_CONTROL_R02_20261116/FOUNDATION/STUDIO_QUANTUM_AXIOM_R1_AXTM1_NATIVE_UPDATED_FULL_20261116.zip!/STUDIO_QUANTUM_AXIOM_R1_LAUNCH_20261116/Studio Quantum AXIOM/AXIOM-QFabric-0.3.3/PRESERVED_CANONICAL_ARCHIVES/AXIOM-QFabric-0.3.0-NATIVE-BASIN-FULL-CANONICAL.zip!/AXIOM-QFabric-0.3.0/PRESERVED_CANONICAL_ARCHIVES/AXIOM_QUANTUM_NATIVE_COMPILER_MASTER_PLAN_R3_20261113.zip",
+      "manifest": "AXIOM_QUANTUM_NATIVE_PLAN_R3_20261113/SHA256SUMS",
+      "entries": 12,
+      "matches": 12,
+      "missing": [],
+      "wrong": []
+    },
+    {
+      "archive": "01-STUDIO_QUANTUM_AXIOM_HYPERTP_R02_COMPLETE_20261116.zip",
+      "manifest": "QUANTUM_AXIOM_HYPERTP_NATIVE_CONTROL_R02_20261116/SHA256SUMS.txt",
+      "entries": 40,
+      "matches": 40,
+      "missing": [],
+      "wrong": []
+    }
+  ],
+  "original_r02_boot_rebuild_byte_identical": true,
+  "fresh_static_pass": 42,
+  "fresh_reproducibility_pass": 31,
+  "test_scope": "Only static and build verification, no Bochs/QEMU guest boot. Disposable test copy replaced one archived /mnt/data reference with the documented original Vine SHA-256.",
+  "missing": [
+    "QFabric 0.3.4 runtime + exact archive",
+    "PolyCell R0.9.1 full release",
+    "PolyCell R1.0 bare-metal integrated",
+    "PolyCell R1.1 self-host compiler"
+  ],
+  "new_content_coverage_except_user_supplied_studio_container": true
+}

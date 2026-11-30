@@ -1,0 +1,13 @@
+{
+  "compiler_image_sha256": "b4a95db093773eabe43d3310ad45441556fb8a5b1f8bdac640e7b37a9acce7f6",
+  "compiler_source_sha256": "f03cbc90d98fb3d73c98690a7501f416925a53f1c681e29e0f21ec45abd3fedd",
+  "duration_seconds": 0.1514,
+  "executor_image_sha256": "bdf15a28ca79f97a5f944863e226d1c92e5573782461a05a6abca6e45a9c47ce",
+  "fuzz_cases": 200,
+  "native_compiler": "AXIOM ANF64",
+  "native_executor": "AXIOM ANF64",
+  "refused_sources_and_fuzz_inputs": 219,
+  "scope": "AXQIR 2 PATH opt-in exact one-target amplitude; high-level language, full wavefunction and dynamic measurement not claimed",
+  "status": "VERIFIED_EXACT_BOUNDED",
+  "valid_compiled_and_executed": 173
+}

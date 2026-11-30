@@ -1,0 +1,83 @@
+{
+  "refusals": [
+    {
+      "name": "0",
+      "exit": 65,
+      "stdout_length": 0
+    },
+    {
+      "name": "1",
+      "exit": 65,
+      "stdout_length": 0
+    },
+    {
+      "name": "2",
+      "exit": 65,
+      "stdout_length": 0
+    },
+    {
+      "name": "3",
+      "exit": 65,
+      "stdout_length": 0
+    },
+    {
+      "name": "4",
+      "exit": 65,
+      "stdout_length": 0
+    },
+    {
+      "name": "5",
+      "exit": 65,
+      "stdout_length": 0
+    },
+    {
+      "name": "6",
+      "exit": 65,
+      "stdout_length": 0
+    }
+  ],
+  "wide": [
+    {
+      "k": 16,
+      "same_witness": true,
+      "old_pairs": 256,
+      "new_pairs": 16
+    },
+    {
+      "k": 18,
+      "same_witness": true,
+      "old_pairs": 324,
+      "new_pairs": 18
+    },
+    {
+      "k": 32,
+      "same_witness": true,
+      "old_pairs": 1024,
+      "new_pairs": 32
+    },
+    {
+      "k": 128,
+      "same_witness": true,
+      "old_pairs": 16384,
+      "new_pairs": 128
+    },
+    {
+      "k": 1024,
+      "same_witness": true,
+      "old_pairs": 1048576,
+      "new_pairs": 1024
+    },
+    {
+      "k": 2046,
+      "same_witness": true,
+      "old_pairs": 4186116,
+      "new_pairs": 2046
+    },
+    {
+      "k": 2047,
+      "same_witness": true,
+      "old_pairs": 4190209,
+      "new_pairs": 2047
+    }
+  ]
+}

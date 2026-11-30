@@ -1,0 +1,985 @@
+{
+  "valid": {
+    "guest_instructions_including_delay": 3150666,
+    "decoded_steps": 5034,
+    "vga_string_operations": 37427,
+    "disk_reads": [
+      {
+        "sector": 2,
+        "count": 17,
+        "destination": 65536,
+        "sha256": "5229ac4a4a76c31e7bade53afb9d846bc0b7913e01aeb17318e8914b760d0ae6"
+      }
+    ],
+    "guest_capsule_valid": 1,
+    "frame": 1,
+    "cell_result": 57,
+    "guest_status_text": "QJ1 3Q 3 EVENTS = 111",
+    "halted": true,
+    "vga_sha256": "7a1b5717a82c99f72a4e16a04262b4f095b63bef7968c43fab60e3b49caa7dae",
+    "malformed_capsules_refused": 192,
+    "read_only_disk": true
+  },
+  "negative": [
+    {
+      "byte": 0,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 0,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 0,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 0,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 0,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 0,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 0,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 0,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 1,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 1,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 1,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 1,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 1,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 1,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 1,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 1,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 2,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 2,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 2,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 2,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 2,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 2,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 2,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 2,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 3,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 3,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 3,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 3,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 3,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 3,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 3,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 3,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 4,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 4,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 4,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 4,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 4,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 4,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 4,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 4,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 5,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 5,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 5,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 5,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 5,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 5,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 5,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 5,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 6,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 6,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 6,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 6,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 6,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 6,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 6,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 6,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 7,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 7,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 7,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 7,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 7,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 7,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 7,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 7,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 8,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 8,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 8,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 8,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 8,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 8,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 8,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 8,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 9,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 9,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 9,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 9,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 9,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 9,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 9,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 9,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 10,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 10,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 10,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 10,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 10,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 10,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 10,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 10,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 11,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 11,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 11,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 11,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 11,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 11,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 11,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 11,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 12,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 12,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 12,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 12,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 12,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 12,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 12,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 12,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 13,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 13,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 13,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 13,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 13,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 13,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 13,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 13,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 14,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 14,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 14,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 14,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 14,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 14,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 14,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 14,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 15,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 15,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 15,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 15,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 15,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 15,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 15,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 15,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 16,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 16,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 16,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 16,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 16,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 16,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 16,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 16,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 17,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 17,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 17,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 17,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 17,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 17,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 17,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 17,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 18,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 18,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 18,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 18,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 18,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 18,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 18,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 18,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 19,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 19,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 19,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 19,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 19,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 19,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 19,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 19,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 20,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 20,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 20,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 20,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 20,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 20,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 20,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 20,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 21,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 21,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 21,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 21,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 21,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 21,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 21,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 21,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 22,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 22,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 22,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 22,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 22,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 22,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 22,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 22,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 23,
+      "bit": 0,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 23,
+      "bit": 1,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 23,
+      "bit": 2,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 23,
+      "bit": 3,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 23,
+      "bit": 4,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 23,
+      "bit": 5,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 23,
+      "bit": 6,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    },
+    {
+      "byte": 23,
+      "bit": 7,
+      "verdict": "QJ1 CAPSULE REJECTED"
+    }
+  ]
+}

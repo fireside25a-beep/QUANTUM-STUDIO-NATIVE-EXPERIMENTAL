@@ -1,0 +1,76 @@
+{
+  "cells": [
+    {
+      "name": "SOURCE",
+      "op": "FRAME",
+      "args": [
+        "7"
+      ]
+    },
+    {
+      "name": "SPIN",
+      "op": "FRAME",
+      "args": [
+        "19"
+      ]
+    },
+    {
+      "name": "BRAID",
+      "op": "XOR",
+      "args": [
+        "SOURCE",
+        "SPIN"
+      ]
+    },
+    {
+      "name": "FIELD",
+      "op": "CONST",
+      "args": [
+        "13"
+      ]
+    },
+    {
+      "name": "WAVE",
+      "op": "ADD",
+      "args": [
+        "BRAID",
+        "FIELD"
+      ]
+    },
+    {
+      "name": "PHASE",
+      "op": "XOR",
+      "args": [
+        "WAVE",
+        "SOURCE"
+      ]
+    },
+    {
+      "name": "RELAY",
+      "op": "TRANSFER",
+      "args": [
+        "PHASE",
+        "FIRST",
+        "NEXT"
+      ]
+    },
+    {
+      "name": "RESULT",
+      "op": "ADD",
+      "args": [
+        "RELAY",
+        "SPIN"
+      ]
+    }
+  ],
+  "regions": {
+    "FIRST": 1,
+    "NEXT": 1
+  },
+  "caps": [
+    "DISPLAY",
+    "TRANSFER"
+  ],
+  "frames": 96,
+  "output": "RESULT"
+}

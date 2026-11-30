@@ -1,0 +1,7 @@
+ja refuse
+label number_return
+ret
+label refuse
+imm 0 1
+imm 7 2
+addr 6 error_textANF64 compiler refused input

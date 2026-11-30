@@ -1,0 +1,24 @@
+{
+  "version": "g11.1",
+  "engine": "G11",
+  "assets": [
+    {
+      "file": "axiom-g11.1-linux-x86_64.zip",
+      "sha256": "b9936d7c12d0714459a5e667b078bcc5e24fa2f3fff5f28c2f48b89ea1fa0c8d",
+      "zip_bytes": 98797,
+      "files": 113,
+      "uncompressed_bytes": 368539,
+      "kind": "linux-x86_64"
+    },
+    {
+      "file": "axiom-g11.1-complete.zip",
+      "sha256": "0d83e72445a8832550122854fbfac31029099a0db6bd2a305ad3e343cb3d49d6",
+      "zip_bytes": 503874,
+      "files": 339,
+      "uncompressed_bytes": 2231384,
+      "kind": "complete"
+    }
+  ],
+  "presentation_in_app_asset": false,
+  "presentation_in_complete_asset": true
+}

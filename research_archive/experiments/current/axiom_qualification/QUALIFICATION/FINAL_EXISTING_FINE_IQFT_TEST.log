@@ -1,0 +1,23 @@
+PASS small width 1 full state comparisons 2
+PASS small width 2 full state comparisons 4
+PASS small width 3 full state comparisons 7
+PASS small width 4 full state comparisons 7
+PASS small width 5 full state comparisons 11
+PASS small width 6 full state comparisons 10
+PASS small width 7 full state comparisons 11
+PASS small width 8 full state comparisons 11
+PASS small width 9 full state comparisons 9
+PASS small width 10 full state comparisons 11
+PASS small width 11 full state comparisons 11
+PASS small width 12 full state comparisons 11
+PASS wide width 13 cases 8
+PASS wide width 14 cases 8
+PASS wide width 15 cases 8
+PASS wide width 16 cases 8
+PASS wide width 17 cases 8
+PASS wide width 18 cases 8
+PASS wide width 19 cases 8
+PASS wide width 20 cases 8
+PASS full 20-qubit IQFT -> native binary bridge -> ANF64 continued fractions 7
+PASS native invalid inputs and semantic packet rejects 11 16
+PASS ALL 169 native QFT calculations with independent oracles, sampled periods, and refusal cases

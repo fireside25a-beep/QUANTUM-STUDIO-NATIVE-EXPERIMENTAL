@@ -1,0 +1,32 @@
+{
+  "name": "repeat_anchor",
+  "n": 2,
+  "clauses": [
+    [
+      2,
+      -1,
+      -1
+    ],
+    [
+      2,
+      -1,
+      1
+    ],
+    [
+      2,
+      1,
+      -1
+    ],
+    [
+      2,
+      1,
+      1
+    ]
+  ],
+  "models": 2,
+  "tickets": 4,
+  "native_ns": 1287203,
+  "cadical_ns": 2207213,
+  "cakelpr_ns": 0,
+  "encoded_bytes": 19
+}

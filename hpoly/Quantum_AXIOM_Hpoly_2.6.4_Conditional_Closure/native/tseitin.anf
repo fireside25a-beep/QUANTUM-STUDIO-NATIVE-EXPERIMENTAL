@@ -1,0 +1,254 @@
+# QAX Tseitin lowering ABI (QAXT1). All parsing, admission and clause
+# emission execute in the existing ANF64 native instruction path.
+# Input qwords [magic, input_width, gates, output_wire], then
+# (opcode, a, b) for each gate; 1=NOT (b=0), 2=AND. Zero-based wires.
+# Output [magic, total_width, clause_count], then signed DIMACS triples
+# (zero padding). All input validated before emitting even the header.
+code
+label start
+addr 12 header
+imm 13 32
+call read_exact
+addr 12 header
+load 0 12
+imm 3 1363235889
+cmp 0 3
+jnz fail
+imm 3 8
+add 12 3
+load 14 12
+imm 0 4294967295
+cmp 14 0
+ja fail
+add 12 3
+load 15 12
+cmp 15 0
+ja fail
+mov 5 14
+add 5 15
+cmp 5 0
+ja fail
+add 12 3
+load 0 12
+cmp 0 5
+jae fail
+# mmap exact gate packet (plus one byte for empty packet)
+mov 6 15
+imm 0 24
+mul 6 0
+addr 12 bytes
+store 12 6
+inc 6
+imm 0 9
+imm 7 0
+imm 2 3
+imm 10 34
+imm 8 -1
+imm 9 0
+syscall
+imm 3 -4095
+cmp 0 3
+jae fail
+addr 12 records
+store 12 0
+mov 12 0
+addr 13 bytes
+load 13 13
+call read_exact
+addr 12 eofbuf
+label eof_read
+imm 0 0
+imm 7 0
+mov 6 12
+imm 2 1
+syscall
+imm 3 -4
+cmp 0 3
+jz eof_read
+test 0 0
+jnz fail
+# 5 = pointer; 14 current number of available wires; 15 remaining gates
+addr 5 records
+load 5 5
+imm 9 1
+label validate
+test 15 15
+jz validated
+load 0 5
+imm 3 8
+mov 8 5
+add 8 3
+load 6 8
+cmp 6 14
+jae fail
+add 8 3
+load 6 8
+imm 3 1
+cmp 0 3
+jz validate_not
+imm 3 2
+cmp 0 3
+jnz fail
+cmp 6 14
+jae fail
+inc 9
+jmp validate_common
+label validate_not
+test 6 6
+jnz fail
+label validate_common
+inc 9
+inc 9
+imm 3 24
+add 5 3
+inc 14
+dec 15
+jmp validate
+label validated
+addr 12 output_header
+imm 0 1363235889
+store 12 0
+imm 3 8
+add 12 3
+store 12 14
+add 12 3
+store 12 9
+addr 12 output_header
+imm 13 24
+call write_exact
+addr 12 header
+imm 3 8
+add 12 3
+load 14 12
+add 12 3
+load 15 12
+addr 5 records
+load 5 5
+label emit
+test 15 15
+jz final_unit
+load 0 5
+imm 3 8
+mov 8 5
+add 8 3
+load 9 8
+inc 9
+add 8 3
+load 10 8
+inc 10
+inc 14
+imm 3 1
+cmp 0 3
+jz emit_not
+# AND: (a or -y), (b or -y), (-a or -b or y).
+mov 8 14
+neg 8
+mov 0 9
+mov 1 8
+imm 2 0
+call emit_clause
+mov 0 10
+mov 1 8
+imm 2 0
+call emit_clause
+mov 0 9
+neg 0
+mov 1 10
+neg 1
+mov 2 14
+call emit_clause
+jmp next
+label emit_not
+# NOT: (a or y), (-a or -y)
+mov 0 9
+mov 1 14
+imm 2 0
+call emit_clause
+mov 0 9
+neg 0
+mov 1 14
+neg 1
+imm 2 0
+call emit_clause
+label next
+imm 3 24
+add 5 3
+dec 15
+jmp emit
+label final_unit
+addr 12 header
+imm 3 24
+add 12 3
+load 0 12
+inc 0
+imm 1 0
+imm 2 0
+call emit_clause
+imm 0 60
+imm 7 0
+syscall
+label emit_clause
+addr 12 clause
+store 12 0
+imm 3 8
+add 12 3
+store 12 1
+add 12 3
+store 12 2
+addr 12 clause
+imm 13 24
+call write_exact
+ret
+label read_exact
+test 13 13
+jz read_done
+imm 0 0
+imm 7 0
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_exact
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jmp read_exact
+label read_done
+ret
+label write_exact
+test 13 13
+jz write_done
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_exact
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jmp write_exact
+label write_done
+ret
+label fail
+imm 0 60
+imm 7 65
+syscall
+bss
+label header
+space 32
+label output_header
+space 24
+label clause
+space 24
+label eofbuf
+space 8
+label records
+space 8
+label bytes
+space 8

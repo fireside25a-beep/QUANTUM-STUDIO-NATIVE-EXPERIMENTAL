@@ -1,0 +1,90 @@
+# Unit propagation exact subclass: F=x0 AND (NOT x0 OR x1) AND ...
+# The sequential ideal local cost phase on a still-unfixed next qubit is
+# diag(-i,1) up to phase (S); mixer H Sdg H up to phase.
+# With the previous fixed bit=1, the controlled implication reduces exactly
+# on the occupied subspace. H S H Sdg H maps |0> to |1> up to global phase
+# and its inverse is the same gate list. Each qubit is checked explicitly.
+label chain_begin
+addr 6 chain_phase
+imm 0 0
+store 6 0
+addr 6 chain_index
+imm 0 0
+store 6 0
+label chain_gate_next
+addr 6 chain_index
+load 0 6
+imm 3 2048
+cmp 0 3
+jae chain_measure_begin
+# H,S,H,Sdg,H. All native ring operations, not assigned answer bits.
+imm 8 1
+call chain_submit_single
+imm 8 11
+call chain_submit_single
+imm 8 1
+call chain_submit_single
+imm 8 12
+call chain_submit_single
+imm 8 1
+call chain_submit_single
+addr 6 chain_index
+load 0 6
+inc 0
+store 6 0
+jmp chain_gate_next
+label chain_submit_single
+addr 6 chain_phase
+load 0 6
+test 0 0
+jz chain_forward_index
+addr 6 chain_index
+load 0 6
+imm 9 2047
+sub 9 0
+jmp chain_index_ready
+label chain_forward_index
+addr 6 chain_index
+load 9 6
+label chain_index_ready
+imm 10 0
+imm 11 0
+call qsubmit
+ret
+label chain_measure_begin
+addr 6 chain_index
+imm 0 0
+store 6 0
+label chain_measure_next
+addr 6 chain_index
+load 9 6
+imm 3 2048
+cmp 9 3
+jae chain_measure_complete
+mov 10 9
+imm 3 31
+and 10 3
+imm 3 8
+add 10 3
+addr 6 chain_phase
+load 0 6
+imm 11 1
+sub 11 0
+imm 8 8
+call qsubmit
+addr 6 chain_index
+load 0 6
+inc 0
+store 6 0
+jmp chain_measure_next
+label chain_measure_complete
+addr 6 chain_phase
+load 0 6
+test 0 0
+jnz spin_read_begin
+imm 0 1
+store 6 0
+addr 6 chain_index
+imm 0 0
+store 6 0
+jmp chain_gate_next

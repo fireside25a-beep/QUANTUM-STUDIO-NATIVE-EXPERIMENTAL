@@ -1,0 +1,98 @@
+[
+  {
+    "module": "AdditionalBounds",
+    "delivered_sha256": "2402cce2b6518f55f82e600cc4097d981ba3d1d5aa64e3f7561081d3e1a4076d",
+    "clean_recheck_sha256": "2402cce2b6518f55f82e600cc4097d981ba3d1d5aa64e3f7561081d3e1a4076d",
+    "identical": true
+  },
+  {
+    "module": "Amplification",
+    "delivered_sha256": "4ee12284fb2cefa5d1789663c25da11fd2238364b6578ee55bf1e15d84052364",
+    "clean_recheck_sha256": "4ee12284fb2cefa5d1789663c25da11fd2238364b6578ee55bf1e15d84052364",
+    "identical": true
+  },
+  {
+    "module": "BasisPreparation",
+    "delivered_sha256": "1b11075c00b9865936febbded058fa38b0ac6260cb16e6f84a8e89d687b05cf9",
+    "clean_recheck_sha256": "1b11075c00b9865936febbded058fa38b0ac6260cb16e6f84a8e89d687b05cf9",
+    "identical": true
+  },
+  {
+    "module": "Complexity",
+    "delivered_sha256": "409e71e738bd684560666db503e5c3d6a5b75e87509695a27fbd3b0975eb2bf9",
+    "clean_recheck_sha256": "409e71e738bd684560666db503e5c3d6a5b75e87509695a27fbd3b0975eb2bf9",
+    "identical": true
+  },
+  {
+    "module": "ConditionalClosure",
+    "delivered_sha256": "b5bcd28bab55e4dc2998121862c1f922d88faee11008247ad66d0555075f0e9a",
+    "clean_recheck_sha256": "b5bcd28bab55e4dc2998121862c1f922d88faee11008247ad66d0555075f0e9a",
+    "identical": true
+  },
+  {
+    "module": "HornCNF",
+    "delivered_sha256": "64206d9079d26426cfce4b107010feac937e20be0b53cd7ecb7c2e60d2ca0565",
+    "clean_recheck_sha256": "64206d9079d26426cfce4b107010feac937e20be0b53cd7ecb7c2e60d2ca0565",
+    "identical": true
+  },
+  {
+    "module": "HornClosure",
+    "delivered_sha256": "59d7b6b36e9381f9fb35ef2d0a6316fa37f79e9497094fe834c6776bf611eb98",
+    "clean_recheck_sha256": "59d7b6b36e9381f9fb35ef2d0a6316fa37f79e9497094fe834c6776bf611eb98",
+    "identical": true
+  },
+  {
+    "module": "HornCosted",
+    "delivered_sha256": "10518b4262c1047e7861e45f302008fcd0885b33b23f96a0162b109a196eb2f4",
+    "clean_recheck_sha256": "10518b4262c1047e7861e45f302008fcd0885b33b23f96a0162b109a196eb2f4",
+    "identical": true
+  },
+  {
+    "module": "HornGenerator",
+    "delivered_sha256": "b1933ca8967ebace1266bd41f5f488cdee7cb2c1e32b58c4d668d1c82c2395c9",
+    "clean_recheck_sha256": "b1933ca8967ebace1266bd41f5f488cdee7cb2c1e32b58c4d668d1c82c2395c9",
+    "identical": true
+  },
+  {
+    "module": "HornTotalBudget",
+    "delivered_sha256": "083a386ca2fd8e24dc9e2772935bfd01f1b901688d4e9acc4adfd9295f3bf4e3",
+    "clean_recheck_sha256": "083a386ca2fd8e24dc9e2772935bfd01f1b901688d4e9acc4adfd9295f3bf4e3",
+    "identical": true
+  },
+  {
+    "module": "HpolySemantics",
+    "delivered_sha256": "968f67b2639d42cebd145a1750102715c100f7cefcff59f2cf3f745a1af7b6ae",
+    "clean_recheck_sha256": "968f67b2639d42cebd145a1750102715c100f7cefcff59f2cf3f745a1af7b6ae",
+    "identical": true
+  },
+  {
+    "module": "ProtocolResource",
+    "delivered_sha256": "905813c0c36b3347a8be69f145150d2012fd657a8226bd15ed65fb6136dbb50b",
+    "clean_recheck_sha256": "905813c0c36b3347a8be69f145150d2012fd657a8226bd15ed65fb6136dbb50b",
+    "identical": true
+  },
+  {
+    "module": "Reversible",
+    "delivered_sha256": "c530be99c69c3a8cce3d7cf8eaf05b7106f11fb9af6dd7e2cf1b7d9853f9791a",
+    "clean_recheck_sha256": "c530be99c69c3a8cce3d7cf8eaf05b7106f11fb9af6dd7e2cf1b7d9853f9791a",
+    "identical": true
+  },
+  {
+    "module": "ThreeCNF",
+    "delivered_sha256": "8d2ce0b44078552f7644167394ab4b7fd56787f6d68321302bf4b167733bef3b",
+    "clean_recheck_sha256": "8d2ce0b44078552f7644167394ab4b7fd56787f6d68321302bf4b167733bef3b",
+    "identical": true
+  },
+  {
+    "module": "Tseitin",
+    "delivered_sha256": "ca75cede81ef69d3d43a4988f5e0babdad0bbda428af24b0760197a510bbf51b",
+    "clean_recheck_sha256": "ca75cede81ef69d3d43a4988f5e0babdad0bbda428af24b0760197a510bbf51b",
+    "identical": true
+  },
+  {
+    "module": "TseitinEncoding",
+    "delivered_sha256": "39701bc109ae91ce7a8145a772b68cd4be8e3139f77c92da3d0932950f76d1d2",
+    "clean_recheck_sha256": "39701bc109ae91ce7a8145a772b68cd4be8e3139f77c92da3d0932950f76d1d2",
+    "identical": true
+  }
+]

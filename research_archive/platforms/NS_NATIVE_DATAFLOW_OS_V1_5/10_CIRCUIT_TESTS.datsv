@@ -1,0 +1,39 @@
+test signal-totality
+  inputs − · +
+  expected exactly-one-rail each
+
+test opposition
+  input − expected +
+  input · expected ·
+  input + expected −
+
+test irreducibility
+  equal state and relation
+  different witness history
+  expected non-reconstructible
+
+test boundary
+  N6 outward shift
+  expected boundary-event
+  expected no implicit neutral
+
+test conflict
+  same target CREATE −
+  same target CREATE +
+  expected conflicting
+
+test forward-wave
+  disjoint writes
+  expected one deterministic wave
+
+test overlap
+  overlapping writes without commutation-proof
+  expected conflicting
+
+test surreal-origin
+  left { } right { }
+  expected canonical-zero-node
+
+test surreal-invalid
+  left option positive right option negative
+  expected unresolved

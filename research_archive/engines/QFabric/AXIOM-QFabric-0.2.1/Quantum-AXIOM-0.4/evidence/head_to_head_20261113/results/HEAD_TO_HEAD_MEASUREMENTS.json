@@ -1,0 +1,838 @@
+{
+  "date": "2026-11-13T16:47:07.553012+00:00",
+  "failures": [],
+  "method": "same packet and outcomes; cold process=exec with warm OS file cache; backend compute excludes setup where reported",
+  "negative_tests": [
+    {
+      "exit_code": 65,
+      "file": "invalid_56q_checksum.axqp",
+      "native_rejected": true,
+      "output_bytes": 0,
+      "reason": "checksum"
+    },
+    {
+      "exit_code": 65,
+      "file": "invalid_56q_semantic.axqp",
+      "native_rejected": true,
+      "output_bytes": 0,
+      "reason": "checksum-valid semantic mutation"
+    },
+    {
+      "exit_code": 74,
+      "file": "mutated_spin_packet",
+      "native_rejected": true,
+      "output_bytes": 0
+    }
+  ],
+  "rss_samples": [
+    {
+      "label": "native_56q",
+      "max_rss_kib_as_reported_by_time": 0,
+      "measurement_note": "0 KiB or 0.00 s means tool resolution/short process, not zero resource usage",
+      "wall_s_resolution_0_01": 0.0
+    },
+    {
+      "label": "c_24q",
+      "max_rss_kib_as_reported_by_time": 262656,
+      "measurement_note": "0 KiB or 0.00 s means tool resolution/short process, not zero resource usage",
+      "wall_s_resolution_0_01": 3.26
+    },
+    {
+      "label": "native_spin",
+      "max_rss_kib_as_reported_by_time": 2816,
+      "measurement_note": "0 KiB or 0.00 s means tool resolution/short process, not zero resource usage",
+      "wall_s_resolution_0_01": 0.51
+    }
+  ],
+  "status": "PASS_WITH_EXPLICIT_UNAVAILABLE_BASELINES",
+  "suites": {
+    "suite1": {
+      "c_o0": {
+        "12": {
+          "compute_ms_median": 0.709625,
+          "norm": 1,
+          "repeats": 2,
+          "source": "identical emitted packet",
+          "spawn_to_output_ms_median": 1.512784,
+          "target_probability": 1
+        },
+        "16": {
+          "compute_ms_median": 19.438081,
+          "norm": 1,
+          "repeats": 2,
+          "source": "identical emitted packet",
+          "spawn_to_output_ms_median": 21.132976,
+          "target_probability": 1
+        },
+        "4": {
+          "compute_ms_median": 0.00332,
+          "norm": 1,
+          "repeats": 2,
+          "source": "identical emitted packet",
+          "spawn_to_output_ms_median": 0.97449,
+          "target_probability": 1
+        },
+        "6": {
+          "compute_ms_median": 0.009764,
+          "norm": 1,
+          "repeats": 2,
+          "source": "identical emitted packet",
+          "spawn_to_output_ms_median": 1.018017,
+          "target_probability": 1
+        },
+        "8": {
+          "compute_ms_median": 0.057976,
+          "norm": 1,
+          "repeats": 2,
+          "source": "identical emitted packet",
+          "spawn_to_output_ms_median": 0.973502,
+          "target_probability": 1
+        }
+      },
+      "c_o3": {
+        "12": {
+          "compute_ms_median": 0.142681,
+          "norm": 1,
+          "repeats": 3,
+          "source": "identical emitted packet",
+          "spawn_to_output_ms_median": 1.121209,
+          "target_probability": 1
+        },
+        "16": {
+          "compute_ms_median": 5.919738,
+          "norm": 1,
+          "repeats": 3,
+          "source": "identical emitted packet",
+          "spawn_to_output_ms_median": 6.991303,
+          "target_probability": 1
+        },
+        "20": {
+          "compute_ms_median": 93.337088,
+          "norm": 1,
+          "repeats": 2,
+          "source": "identical emitted packet",
+          "spawn_to_output_ms_median": 96.215685,
+          "target_probability": 1
+        },
+        "24": {
+          "compute_ms_median": 3054.820516,
+          "norm": 1,
+          "repeats": 1,
+          "source": "identical emitted packet",
+          "spawn_to_output_ms_median": 3082.86028,
+          "target_probability": 1
+        },
+        "4": {
+          "compute_ms_median": 0.001713,
+          "norm": 1,
+          "repeats": 3,
+          "source": "identical emitted packet",
+          "spawn_to_output_ms_median": 0.915074,
+          "target_probability": 1
+        },
+        "6": {
+          "compute_ms_median": 0.003925,
+          "norm": 1,
+          "repeats": 3,
+          "source": "identical emitted packet",
+          "spawn_to_output_ms_median": 0.886472,
+          "target_probability": 1
+        },
+        "8": {
+          "compute_ms_median": 0.009224,
+          "norm": 1,
+          "repeats": 3,
+          "source": "identical emitted packet",
+          "spawn_to_output_ms_median": 0.874333,
+          "target_probability": 1
+        }
+      },
+      "dense_state_bytes": {
+        "12": 65536,
+        "16": 1048576,
+        "20": 16777216,
+        "24": 268435456,
+        "30": 17179869184,
+        "4": 256,
+        "56": 1152921504606846976,
+        "6": 1024,
+        "8": 4096
+      },
+      "name": "AXQP03 native theorem-family vs identical dense AXQP03 packets",
+      "native": {
+        "12": {
+          "repeats": 6,
+          "spawn_to_output_ms_max": 0.859882,
+          "spawn_to_output_ms_median": 0.387684,
+          "spawn_to_output_ms_min": 0.307665,
+          "stderr_tail": "",
+          "stdout_sha256": "bec2eb882df348d326a85b9f4a27f08a31b7a08a142c4feed887dffccb005bff",
+          "times_ms": [
+            0.560269,
+            0.345662,
+            0.859882,
+            0.352812,
+            0.422555,
+            0.307665
+          ]
+        },
+        "16": {
+          "repeats": 6,
+          "spawn_to_output_ms_max": 0.579898,
+          "spawn_to_output_ms_median": 0.370914,
+          "spawn_to_output_ms_min": 0.248849,
+          "stderr_tail": "",
+          "stdout_sha256": "2944bdf6ec99f2c67ee983374d0aa893ad3393d0aa603ef8e037165183f339d9",
+          "times_ms": [
+            0.579898,
+            0.365601,
+            0.387463,
+            0.376226,
+            0.269619,
+            0.248849
+          ]
+        },
+        "20": {
+          "repeats": 6,
+          "spawn_to_output_ms_max": 1.321304,
+          "spawn_to_output_ms_median": 0.401949,
+          "spawn_to_output_ms_min": 0.338731,
+          "stderr_tail": "",
+          "stdout_sha256": "720c1dba2d162edab4d1dd8d4c641eb8bfe0c14894c2db55180b1616bbbb245e",
+          "times_ms": [
+            1.321304,
+            0.603783,
+            0.37177,
+            0.413251,
+            0.338731,
+            0.390648
+          ]
+        },
+        "24": {
+          "repeats": 6,
+          "spawn_to_output_ms_max": 0.751812,
+          "spawn_to_output_ms_median": 0.465959,
+          "spawn_to_output_ms_min": 0.270841,
+          "stderr_tail": "",
+          "stdout_sha256": "626375910aaecac3f06b323176c536c7694b63df9ac78e0989767ad009e33bc6",
+          "times_ms": [
+            0.557055,
+            0.303309,
+            0.602972,
+            0.374864,
+            0.751812,
+            0.270841
+          ]
+        },
+        "30": {
+          "repeats": 6,
+          "spawn_to_output_ms_max": 0.634829,
+          "spawn_to_output_ms_median": 0.465373,
+          "spawn_to_output_ms_min": 0.330779,
+          "stderr_tail": "",
+          "stdout_sha256": "06e9517bc47b12f57102f3e86d4b5c5468feac197f5cb5e5a874e635e38e297b",
+          "times_ms": [
+            0.548141,
+            0.634829,
+            0.477867,
+            0.447162,
+            0.45288,
+            0.330779
+          ]
+        },
+        "4": {
+          "repeats": 6,
+          "spawn_to_output_ms_max": 0.504266,
+          "spawn_to_output_ms_median": 0.406377,
+          "spawn_to_output_ms_min": 0.348465,
+          "stderr_tail": "",
+          "stdout_sha256": "76acd43f855b95566b536ccfc790ac4e900b028c17c4ae81bb435fd9647c4787",
+          "times_ms": [
+            0.42558,
+            0.429425,
+            0.373292,
+            0.504266,
+            0.348465,
+            0.387173
+          ]
+        },
+        "56": {
+          "repeats": 70,
+          "spawn_to_output_ms_max": 2.207115,
+          "spawn_to_output_ms_median": 0.374985,
+          "spawn_to_output_ms_min": 0.240006,
+          "stderr_tail": "",
+          "stdout_sha256": "4c1b89cd4fcaa7fd34a0792709443945841d67359d6d7ede65855ac9cb32dd16",
+          "times_ms": [
+            0.437488,
+            0.501642,
+            0.410267,
+            0.411589,
+            0.406121,
+            0.376327,
+            0.573148,
+            0.618555,
+            0.409746,
+            0.387203,
+            0.417027,
+            0.356057,
+            2.207115,
+            0.824349,
+            1.019619,
+            0.398369,
+            0.386643,
+            0.316759,
+            0.343889,
+            0.407242,
+            0.302377,
+            0.335977,
+            0.337629,
+            0.32473,
+            0.379802,
+            0.509303,
+            0.303879,
+            0.450176,
+            0.321486,
+            0.402445,
+            0.402876,
+            0.498698,
+            0.425669,
+            0.379561,
+            0.367734,
+            0.362286,
+            0.289518,
+            0.375326,
+            0.321215,
+            0.296609,
+            0.685354,
+            0.293785,
+            0.439741,
+            0.443596,
+            0.390779,
+            0.385601,
+            0.319182,
+            0.58165,
+            0.387854,
+            0.36528,
+            0.294986,
+            0.374644,
+            0.366923,
+            0.322246,
+            0.259154,
+            0.317229,
+            0.253085,
+            0.240006,
+            0.280225,
+            0.260465,
+            0.256469,
+            0.656662,
+            0.348215,
+            0.31137,
+            0.373753,
+            0.285262,
+            0.280415,
+            0.349807,
+            0.473801,
+            0.288837
+          ]
+        },
+        "6": {
+          "repeats": 6,
+          "spawn_to_output_ms_max": 0.491457,
+          "spawn_to_output_ms_median": 0.393642,
+          "spawn_to_output_ms_min": 0.323519,
+          "stderr_tail": "",
+          "stdout_sha256": "06f43be20b2c131b41ed1d52b20a5fcb6ab6d989c7bc0630e7988eb3d9bcd392",
+          "times_ms": [
+            0.491457,
+            0.485318,
+            0.400392,
+            0.323519,
+            0.386892,
+            0.351771
+          ]
+        },
+        "8": {
+          "repeats": 6,
+          "spawn_to_output_ms_max": 0.350518,
+          "spawn_to_output_ms_median": 0.278808,
+          "spawn_to_output_ms_min": 0.20266,
+          "stderr_tail": "",
+          "stdout_sha256": "966c604c1f59cfedf9e889fd602888f5d75588849f5b152cd8d45bb79a24e9c6",
+          "times_ms": [
+            0.29007,
+            0.20266,
+            0.267546,
+            0.204091,
+            0.338391,
+            0.350518
+          ]
+        }
+      },
+      "not_run": [
+        {
+          "backend": "dense",
+          "qubits": 28,
+          "reason": "unbounded dense allocation intentionally not attempted on this host",
+          "theoretical_bytes": 4294967296
+        },
+        {
+          "backend": "dense",
+          "qubits": 30,
+          "reason": "unbounded dense allocation intentionally not attempted on this host",
+          "theoretical_bytes": 17179869184
+        },
+        {
+          "backend": "dense",
+          "qubits": 56,
+          "reason": "unbounded dense allocation intentionally not attempted on this host",
+          "theoretical_bytes": 1152921504606846976
+        }
+      ],
+      "numpy": {
+        "12": {
+          "batch_total_spawn_to_output_ms": 619.702049,
+          "compute_ms": 1.357028,
+          "method": "in-process one import per backend; batch total includes import",
+          "norm": 1.0000000000000027,
+          "target_probability": 1.0000000000000027
+        },
+        "16": {
+          "batch_total_spawn_to_output_ms": 619.702049,
+          "compute_ms": 20.309709,
+          "method": "in-process one import per backend; batch total includes import",
+          "norm": 1.0000000000000027,
+          "target_probability": 1.0000000000000027
+        },
+        "4": {
+          "batch_total_spawn_to_output_ms": 619.702049,
+          "compute_ms": 0.298852,
+          "method": "in-process one import per backend; batch total includes import",
+          "norm": 1.0000000000000004,
+          "target_probability": 1.0000000000000004
+        },
+        "8": {
+          "batch_total_spawn_to_output_ms": 619.702049,
+          "compute_ms": 0.314426,
+          "method": "in-process one import per backend; batch total includes import",
+          "norm": 1.0000000000000013,
+          "target_probability": 1.0000000000000013
+        }
+      },
+      "python_theorem": {
+        "16": {
+          "compute_ms_median": 0.034721,
+          "gate_count": 106,
+          "repeats": 5,
+          "spawn_to_output_ms_max": 681.880475,
+          "spawn_to_output_ms_median": 666.953117,
+          "spawn_to_output_ms_min": 571.887002,
+          "target_probability": 1
+        },
+        "4": {
+          "compute_ms_median": 0.016014,
+          "gate_count": 24,
+          "repeats": 5,
+          "spawn_to_output_ms_max": 723.407964,
+          "spawn_to_output_ms_median": 691.655848,
+          "spawn_to_output_ms_min": 614.390988,
+          "target_probability": 1
+        },
+        "56": {
+          "compute_ms_median": 0.090434,
+          "gate_count": 364,
+          "repeats": 5,
+          "spawn_to_output_ms_max": 820.241444,
+          "spawn_to_output_ms_median": 689.768927,
+          "spawn_to_output_ms_min": 662.320674,
+          "target_probability": 1
+        }
+      },
+      "torch": {
+        "12": {
+          "batch_total_spawn_to_output_ms": 1690.526853,
+          "compute_ms": 2.319282,
+          "method": "in-process one import per backend; batch total includes import",
+          "norm": 1.0000000000000013,
+          "target_probability": 1.0000000000000013
+        },
+        "4": {
+          "batch_total_spawn_to_output_ms": 1690.526853,
+          "compute_ms": 1.192585,
+          "method": "in-process one import per backend; batch total includes import",
+          "norm": 1.0000000000000004,
+          "target_probability": 1.0000000000000004
+        },
+        "8": {
+          "batch_total_spawn_to_output_ms": 1690.526853,
+          "compute_ms": 1.11562,
+          "method": "in-process one import per backend; batch total includes import",
+          "norm": 1.0000000000000004,
+          "target_probability": 1.0000000000000004
+        }
+      }
+    },
+    "suite2": {
+      "byte_identical": {
+        "frame_sha256": "d54ee21ec6be104eebbc25a4907d7ae64d30d874c479821ac3ced782ff0bcb84",
+        "input_gate_count": 24896,
+        "measurement_records": 512,
+        "render_resolution": "1920x1080",
+        "tableau_sha256": "33c66b9fd60f6217d9de855cc0db3fd9ef8f8ac638f8c765198cd4252369532f"
+      },
+      "comparisons": {
+        "axiom_renderer": {
+          "repeats": 3,
+          "spawn_to_output_ms_max": 38.516117,
+          "spawn_to_output_ms_median": 25.387952,
+          "spawn_to_output_ms_min": 22.273274,
+          "stderr_tail": "",
+          "stdout_sha256": "d54ee21ec6be104eebbc25a4907d7ae64d30d874c479821ac3ced782ff0bcb84",
+          "times_ms": [
+            38.516117,
+            25.387952,
+            22.273274
+          ]
+        },
+        "axiom_tableau": {
+          "repeats": 3,
+          "spawn_to_output_ms_max": 586.771491,
+          "spawn_to_output_ms_median": 557.280536,
+          "spawn_to_output_ms_min": 540.131515,
+          "stderr_tail": "",
+          "stdout_sha256": "33c66b9fd60f6217d9de855cc0db3fd9ef8f8ac638f8c765198cd4252369532f",
+          "times_ms": [
+            586.771491,
+            557.280536,
+            540.131515
+          ]
+        },
+        "c_o0_renderer": {
+          "byte_identical": true,
+          "compute_ms_median": 2.937155,
+          "repeats": 2,
+          "spawn_to_output_ms_median": 9.946519
+        },
+        "c_o0_tableau": {
+          "byte_identical": true,
+          "compute_ms_median": 607.821327,
+          "repeats": 2,
+          "spawn_to_output_ms_median": 622.567424
+        },
+        "c_o3_renderer": {
+          "byte_identical": true,
+          "compute_ms_median": 0.808276,
+          "repeats": 2,
+          "spawn_to_output_ms_median": 7.068202
+        },
+        "c_o3_tableau": {
+          "byte_identical": true,
+          "compute_ms_median": 261.282223,
+          "repeats": 2,
+          "spawn_to_output_ms_median": 267.262384
+        }
+      },
+      "name": "Identical 2048-site AXQS02 24896 instructions + native measurement events and 1080p render"
+    },
+    "suite3": {
+      "cases": {
+        "state_ccz_feedback": {
+          "c_float64": {
+            "backend": "c_float64",
+            "compute_ms": 0.000741,
+            "events": 1,
+            "first_branch_probability": 0.5,
+            "gates": 7,
+            "n": 3,
+            "post_branch_norm": 0.5,
+            "selected_branch_probability": 0.5,
+            "spawn_to_output_ms": 0.929465
+          },
+          "native_compile": {
+            "repeats": 12,
+            "spawn_to_output_ms_max": 0.644513,
+            "spawn_to_output_ms_median": 0.213286,
+            "spawn_to_output_ms_min": 0.156862,
+            "stderr_tail": "",
+            "stdout_sha256": "95a2f8047e504520fa0f920da75d2cba05b39a08e395413f8c6d5adeab245634",
+            "times_ms": [
+              0.644513,
+              0.483175,
+              0.335746,
+              0.224312,
+              0.24311,
+              0.185815,
+              0.169631,
+              0.163222,
+              0.159256,
+              0.156862,
+              0.258092,
+              0.202259
+            ]
+          },
+          "native_execute": {
+            "repeats": 30,
+            "spawn_to_output_ms_max": 1.072646,
+            "spawn_to_output_ms_median": 0.210031,
+            "spawn_to_output_ms_min": 0.159616,
+            "stderr_tail": "",
+            "stdout_sha256": "4e7765234fc8a615659c4812caf42665ffcd637bcfde153467b0075ba2434970",
+            "times_ms": [
+              0.253916,
+              1.072646,
+              0.353083,
+              0.27693,
+              0.259193,
+              0.221598,
+              0.252703,
+              0.185955,
+              0.172956,
+              0.172656,
+              0.167087,
+              0.200817,
+              0.179375,
+              0.194357,
+              0.171774,
+              0.284381,
+              0.295177,
+              0.172425,
+              0.163082,
+              0.160768,
+              0.159616,
+              0.241567,
+              0.267055,
+              0.180658,
+              0.199425,
+              0.438058,
+              0.306022,
+              0.219244,
+              0.504156,
+              0.199426
+            ]
+          },
+          "sympy_exact": {
+            "backend": "sympy_exact",
+            "branch_probabilities": [
+              "1/2"
+            ],
+            "compute_ms": 74.982075,
+            "events": 1,
+            "gates": 7,
+            "native_full_state_agreement": "PASS",
+            "post_branch_norm": 0.5,
+            "post_branch_norm_exact": "1/2",
+            "qubits": 3,
+            "selected_probability": 0.5,
+            "spawn_to_output_ms": 1047.077555
+          }
+        },
+        "state_ht_h_branch0": {
+          "c_float64": {
+            "backend": "c_float64",
+            "compute_ms": 0.000530999,
+            "events": 1,
+            "first_branch_probability": 0.853553390593274,
+            "gates": 5,
+            "n": 1,
+            "post_branch_norm": 0.853553390593274,
+            "selected_branch_probability": 0.853553390593274,
+            "spawn_to_output_ms": 1.219424
+          },
+          "native_compile": {
+            "repeats": 12,
+            "spawn_to_output_ms_max": 1.539318,
+            "spawn_to_output_ms_median": 0.237116,
+            "spawn_to_output_ms_min": 0.175039,
+            "stderr_tail": "",
+            "stdout_sha256": "6cd315f319bed634d13df27624d4e94219bd5a4d358a08c7d4966fe0a5b0348a",
+            "times_ms": [
+              1.539318,
+              0.288877,
+              0.374714,
+              0.327254,
+              0.258332,
+              0.194689,
+              0.224753,
+              0.241578,
+              0.213345,
+              0.175039,
+              0.232654,
+              0.177633
+            ]
+          },
+          "native_execute": {
+            "repeats": 30,
+            "spawn_to_output_ms_max": 0.304741,
+            "spawn_to_output_ms_median": 0.159597,
+            "spawn_to_output_ms_min": 0.142631,
+            "stderr_tail": "",
+            "stdout_sha256": "4a8290045b20136f242cb2d8153783f73be70b77c9bf75e1d6a7ba47b12aea87",
+            "times_ms": [
+              0.258573,
+              0.176681,
+              0.16221,
+              0.203831,
+              0.161379,
+              0.184883,
+              0.159787,
+              0.152345,
+              0.147819,
+              0.15569,
+              0.185104,
+              0.192745,
+              0.157362,
+              0.182791,
+              0.160598,
+              0.148249,
+              0.142882,
+              0.167628,
+              0.159406,
+              0.152706,
+              0.147668,
+              0.143943,
+              0.142931,
+              0.142631,
+              0.268798,
+              0.163993,
+              0.152997,
+              0.149291,
+              0.152065,
+              0.304741
+            ]
+          },
+          "sympy_exact": {
+            "backend": "sympy_exact",
+            "branch_probabilities": [
+              "sqrt(2)/4 + 1/2"
+            ],
+            "compute_ms": 106.72448,
+            "events": 1,
+            "gates": 5,
+            "native_full_state_agreement": "PASS",
+            "post_branch_norm": 0.8535533905932737,
+            "post_branch_norm_exact": "sqrt(2)/4 + 1/2",
+            "qubits": 1,
+            "selected_probability": 0.8535533905932737,
+            "spawn_to_output_ms": 1224.194438
+          }
+        },
+        "state_ht_h_branch1": {
+          "c_float64": {
+            "backend": "c_float64",
+            "compute_ms": 0.000431,
+            "events": 1,
+            "first_branch_probability": 0.146446609406726,
+            "gates": 5,
+            "n": 1,
+            "post_branch_norm": 0.146446609406726,
+            "selected_branch_probability": 0.146446609406726,
+            "spawn_to_output_ms": 1.01327
+          },
+          "native_compile": {
+            "repeats": 12,
+            "spawn_to_output_ms_max": 0.785241,
+            "spawn_to_output_ms_median": 0.281726,
+            "spawn_to_output_ms_min": 0.184793,
+            "stderr_tail": "",
+            "stdout_sha256": "f8210fffa11587f47870e4ad3d5662023e2e6762cabe724b228f8cafff3fc88c",
+            "times_ms": [
+              0.785241,
+              0.414604,
+              0.265042,
+              0.297921,
+              0.196731,
+              0.360323,
+              0.281396,
+              0.410367,
+              0.282057,
+              0.24283,
+              0.20991,
+              0.184793
+            ]
+          },
+          "native_execute": {
+            "repeats": 30,
+            "spawn_to_output_ms_max": 0.653998,
+            "spawn_to_output_ms_median": 0.306833,
+            "spawn_to_output_ms_min": 0.214878,
+            "stderr_tail": "",
+            "stdout_sha256": "5c251c2b1a46e6f50d2bdd5cc4634a0ee5ac9c24db31e9772759b80d83c2db29",
+            "times_ms": [
+              0.38476,
+              0.265233,
+              0.33185,
+              0.43288,
+              0.278382,
+              0.27032,
+              0.31754,
+              0.25032,
+              0.252313,
+              0.404449,
+              0.343728,
+              0.349336,
+              0.414674,
+              0.347204,
+              0.269208,
+              0.312333,
+              0.402515,
+              0.261056,
+              0.312552,
+              0.255548,
+              0.294256,
+              0.305912,
+              0.265032,
+              0.214878,
+              0.292663,
+              0.375736,
+              0.266013,
+              0.653998,
+              0.307755,
+              0.254116
+            ]
+          },
+          "sympy_exact": {
+            "backend": "sympy_exact",
+            "branch_probabilities": [
+              "1/2 - sqrt(2)/4"
+            ],
+            "compute_ms": 108.635356,
+            "events": 1,
+            "gates": 5,
+            "native_full_state_agreement": "PASS",
+            "post_branch_norm": 0.14644660940672624,
+            "post_branch_norm_exact": "1/2 - sqrt(2)/4",
+            "qubits": 1,
+            "selected_probability": 0.14644660940672624,
+            "spawn_to_output_ms": 1136.726446
+          }
+        }
+      },
+      "name": "AXQM05 exact cyclotomic branching vs matched float64 and exact SymPy"
+    }
+  },
+  "system": {
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "cpu": "Architecture:                            x86_64\nCPU(s):                                  5\nModel name:                              AMD EPYC 9V74 80-Core Processor\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext cpuid_fault vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm arch_capabilities",
+    "kernel": "Linux 601f0da884d0 6.18.57 #1 SMP Tue Oct 20 21:56:04 UTC 2026 x86_64 GNU/Linux",
+    "memory_avail_kib": 4755744,
+    "native_binary_sha256": {
+      "hidden-shift-emitter": "77a195ca3b93635694c52505cbd36a539060fe80ae18220ef0b11cdb54374d48",
+      "hidden-shift-executor": "b9b3984e0f7eb12fa3d3267b202351cc0f63db4deb3b083606df70dbd648f52b",
+      "quantum-state": "10d205107a995ed71adcda828a21d5a8187dd273275ca3ef242043fce750c834",
+      "quantum-state-compiler": "02ae56b391c2e02b86c3bc3a509b549e76d7fae8e2ba5dbd89374d5d70483e04",
+      "spin-render": "3bd26eb01c2e90df5a81d46fcf5a7519b81b598c3c9600f6d7301147017edc65",
+      "spin-tableau": "c7c74411f31f155467508ae0a0fc83f93e509ea7b687261df394b2c0a9ed1a8d"
+    },
+    "numpy_version": "2.3.5",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "qiskit_aer_version": "UNAVAILABLE",
+    "qiskit_version": "UNAVAILABLE",
+    "stim_version": "UNAVAILABLE",
+    "sympy_version": "1.14.0",
+    "torch_version": "2.10.0+cpu"
+  },
+  "unavailable": [
+    "qiskit_aer",
+    "stim"
+  ]
+}

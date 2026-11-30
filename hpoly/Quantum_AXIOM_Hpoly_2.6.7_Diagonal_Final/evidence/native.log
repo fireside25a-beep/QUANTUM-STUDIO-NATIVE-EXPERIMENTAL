@@ -1,0 +1,7 @@
+1 width 3 readouts 3 recursion 2
+2 width 4 readouts 4 recursion 4
+3 width 5 readouts 5 recursion 8
+4 width 6 readouts 6 recursion 16
+8 width 10 readouts 10 recursion 256
+10 width 12 readouts 12 recursion 1024
+2046 width 2048 readouts 2048 recursion not executed

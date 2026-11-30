@@ -1,0 +1,247 @@
+# Quantum AXIOM native Horn closure, QAHORN1 ABI.
+# All packet validation, monotone sweeps and SAT/UNSAT decisions are native ANF64.
+# Input little-endian qwords: magic, n, m, then m tuples (head,a,b,c).
+# n is a sentinel for an absent head or antecedent; sentinel input is true.
+# Output: status (1 SAT / 0 UNSAT), sweep count, n assignment qwords.
+code
+label start
+addr 12 header
+imm 13 24
+call read_exact
+addr 12 header
+load 0 12
+imm 3 1314013521
+cmp 0 3
+jnz fail
+imm 3 8
+add 12 3
+load 0 12
+imm 1 4294967295
+cmp 0 1
+ja fail
+addr 15 n
+store 15 0
+add 12 3
+load 0 12
+cmp 0 1
+ja fail
+addr 15 m
+store 15 0
+shl 0 5
+addr 15 bytes
+store 15 0
+mov 6 0
+addr 15 n
+load 0 15
+inc 0
+shl 0 3
+add 6 0
+imm 0 9
+imm 7 0
+imm 2 3
+imm 10 34
+imm 8 -1
+imm 9 0
+syscall
+imm 3 -4095
+cmp 0 3
+jae fail
+addr 15 rules
+store 15 0
+mov 12 0
+addr 15 bytes
+load 13 15
+add 0 13
+addr 15 values
+store 15 0
+call read_exact
+addr 12 eofbuf
+label eof_read
+imm 0 0
+imm 7 0
+mov 6 12
+imm 2 1
+syscall
+imm 3 -4
+cmp 0 3
+jz eof_read
+test 0 0
+jnz fail
+# Initialize sentinel value to true; mapped assignment is otherwise zero.
+addr 15 n
+load 11 15
+addr 15 values
+load 10 15
+mov 12 11
+shl 12 3
+add 12 10
+imm 0 1
+store 12 0
+# Validate every record before execution, allowing at most three literals.
+addr 15 rules
+load 12 15
+addr 15 m
+load 13 15
+label validate_next
+test 13 13
+jz first_sweep
+load 0 12
+cmp 0 11
+ja fail
+mov 14 0
+imm 1 3
+imm 3 8
+add 12 3
+label validate_body
+load 0 12
+cmp 0 11
+ja fail
+add 12 3
+dec 1
+jnz validate_body
+cmp 14 11
+jz validate_ok
+cmp 0 11
+jnz fail
+label validate_ok
+dec 13
+jmp validate_next
+label first_sweep
+addr 15 sweeps
+imm 0 0
+store 15 0
+label sweep
+addr 15 sweeps
+load 0 15
+inc 0
+store 15 0
+mov 1 11
+inc 1
+cmp 0 1
+ja fail
+imm 14 0
+addr 15 rules
+load 12 15
+addr 15 m
+load 13 15
+label clause
+test 13 13
+jz sweep_end
+# Body fields read from assignment; missing fields use sentinel.
+imm 3 8
+mov 9 12
+add 9 3
+imm 1 3
+label body
+load 6 9
+shl 6 3
+add 6 10
+load 0 6
+test 0 0
+jz next_clause
+add 9 3
+dec 1
+jnz body
+# Body true: a head-less rule is contradiction; else set its head.
+load 6 12
+cmp 6 11
+jz unsat
+shl 6 3
+add 6 10
+load 0 6
+test 0 0
+jnz next_clause
+imm 0 1
+store 6 0
+imm 14 1
+label next_clause
+imm 3 32
+add 12 3
+dec 13
+jmp clause
+label sweep_end
+test 14 14
+jnz sweep
+imm 0 1
+jmp output
+label unsat
+imm 0 0
+label output
+addr 12 result
+store 12 0
+imm 3 8
+add 12 3
+addr 15 sweeps
+load 0 15
+store 12 0
+addr 12 result
+imm 13 16
+call write_exact
+addr 15 values
+load 12 15
+addr 15 n
+load 13 15
+shl 13 3
+call write_exact
+imm 0 60
+imm 7 0
+syscall
+label read_exact
+test 13 13
+jz read_done
+imm 0 0
+imm 7 0
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_exact
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jmp read_exact
+label read_done
+ret
+label write_exact
+test 13 13
+jz write_done
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_exact
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jmp write_exact
+label write_done
+ret
+label fail
+imm 0 60
+imm 7 65
+syscall
+bss
+label header
+space 24
+label result
+space 16
+label eofbuf
+space 8
+label n
+space 8
+label m
+space 8
+label rules
+space 8
+label bytes
+space 8
+label values
+space 8
+label sweeps
+space 8

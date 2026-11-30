@@ -1,0 +1,22 @@
+{
+  "name": "repeat_anchor",
+  "n": 2,
+  "m": 4,
+  "models": 2,
+  "free": 0,
+  "native_ns": 440366,
+  "cadical_ns": 1957481,
+  "cakelpr_ns": 0,
+  "reversible": 4,
+  "status": "SAT",
+  "route": "native_anf64_binary_projection",
+  "complete": true,
+  "backdoor": [
+    1
+  ],
+  "free_backdoor": 0,
+  "leaves": 1,
+  "projection_stages": 2,
+  "resolution_pairs": 0,
+  "witness": "0x2"
+}

@@ -1,0 +1,34 @@
+{
+  "G11_full_historical_suite_this_turn": "NOT_COMPLETE_EXECUTION_TIMEOUT_IN_CLIFFORD_RANDOMIZED_ORACLE",
+  "G11_original_files_byte_identical": true,
+  "canonical_current_compiler": "build/r4/axqir_path.x86_64",
+  "canonical_current_executor": "build/r4/exact_paths.x86_64",
+  "complete_milestones": 0,
+  "core_implementation_language": "AXIOM ANF64",
+  "four_native_ANF64_compiler_generations_byte_identical": true,
+  "historical_binary_still_present": "build/r4/axqp03.x86_64 (stale R4.2; no current test may target it)",
+  "new_native_exact_oracle_cases": 1787,
+  "new_native_gates": [
+    "CCZ",
+    "CCX"
+  ],
+  "new_native_invalid_semantic_packets": 23,
+  "new_native_invalid_sources": 8,
+  "not_claimed": [
+    "complete general high-level AXIOM compiler",
+    "general non-Clifford midcircuit measurement or feedback",
+    "full wavefunction output at 2048 qubits",
+    "full R2/R3 scope completion",
+    "physical quantum coherence",
+    "completed full G11 historical suite in this turn",
+    "100% code/branch coverage",
+    "P19/Q17 release"
+  ],
+  "original_G11_signed_identity_verified": true,
+  "partial_verified_milestones": 12,
+  "release_revision": "R4.3",
+  "source_link_unresolved_symbols": 0,
+  "status": "VERIFIED_BOUNDED_PARTIAL_IMPLEMENTATION",
+  "total_milestones": 38,
+  "user_optin_clifford_only": true
+}

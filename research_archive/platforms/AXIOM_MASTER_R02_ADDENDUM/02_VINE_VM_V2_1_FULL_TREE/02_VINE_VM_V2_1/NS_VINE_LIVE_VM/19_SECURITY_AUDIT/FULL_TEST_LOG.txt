@@ -1,0 +1,94 @@
+build/vine-tests
+GATE 01 PASS native graph validity
+GATE 02 PASS canonical graph determinism
+GATE 03 PASS cryptographic graph identity
+GATE 04 PASS Merkle canonical package identity and tamper sensitivity
+GATE 05 PASS publisher signature verification
+GATE 06 PASS trusted publisher package acceptance
+GATE 07 PASS publisher revocation rejection
+GATE 08 PASS hardware contract validation
+GATE 09 PASS device boundary capability firewall
+GATE 10 PASS bounded capability memory access
+GATE 11 PASS revoke scrub stale-handle rejection
+GATE 12 PASS quarantine delayed reuse
+GATE 13 PASS wave-scheduled dataflow execution
+GATE 14 PASS scheduler capability enforcement
+GATE 15 PASS native content-addressed object store
+GATE 16 PASS micro-blueprint registry
+GATE 17 PASS spatial zone activation
+GATE 18 PASS quiescence blocks in-flight swap
+GATE 19 PASS swap nonce replay rejection
+GATE 20 PASS staged swap rollback
+GATE 21 PASS atomic epoch blueprint commit
+GATE 22 PASS deterministic placement validity
+GATE 23 PASS separate diversification seed changes placement
+GATE 24 PASS signed placement artifact verification
+GATE 25 PASS placement artifact tamper rejection
+GATE 26 PASS causal append-only event stream
+GATE 27 PASS invalid event ancestry rejection
+GATE 28 PASS dynamic live graph loading
+GATE 29 PASS persistent live VM state transition
+GATE 30 PASS snapshot capture and integrity
+GATE 31 PASS snapshot restore rollback
+GATE 32 PASS deterministic event replay
+GATE 33 PASS portable persistent VM state
+GATE 34 PASS native storage restart persistence
+GATE 35 PASS native storage payload tamper rejection
+GATE 36 PASS deterministic forward rendering
+GATE 37 PASS capability-gated graphics presentation
+GATE 38 PASS legal host graphics boundary probe
+GATE 39 PASS x86 arithmetic crystallizes to native graph
+GATE 40 PASS unsupported x86 control flow fails closed
+GATE 41 PASS ELF64 executable-container intake
+GATE 42 PASS signed package save/load verification
+GATE 43 PASS signed package trailing-data rejection
+GATE 44 PASS signed package tamper rejection
+GATE 45 PASS bounded forward-recursive child activation
+GATE 46 PASS recursive authority cannot increase
+GATE 47 PASS snapshot tamper detection
+GATE 48 PASS snapshot memory tamper detection
+GATE 49 PASS snapshot spatial-state tamper detection
+GATE 50 PASS incompatible blueprint schema rejection
+GATE 51 PASS diversified placements preserve logical result
+GATE 52 PASS deterministic persistence byte identity
+GATE 53 PASS whole VM state digest tamper rejection
+GATE 54 PASS deterministic frame identity
+GATE 55 PASS invalid dependency graph rejection
+GATE 56 PASS typed native input endpoint
+GATE 57 PASS blueprint canonical identity
+GATE 58 PASS memory bounds rejection
+GATE 59 PASS stale epoch swap rejection
+GATE 60 PASS defined 32-bit wrap arithmetic
+GATE 61 PASS storage capacity fail-closed
+GATE 62 PASS VM refuses execution before graph load
+GATE 63 PASS package capability mismatch rejection
+GATE 64 PASS deterministic Merkle root
+GATE 65 PASS signature algorithm agility fail-closed
+GATE 66 PASS trusted publisher policy
+GATE 67 PASS package rollback protection
+GATE 68 PASS key revocation enforcement
+GATE 69 PASS signed per-device placement artifact
+GATE 70 PASS placement artifact seed commitment tamper rejection
+GATE 71 PASS forward-recursive graph execution
+GATE 72 PASS recursive graph cycle rejection
+GATE 73 PASS trusted signed package live loading
+GATE 74 PASS live VM blueprint swap event commit
+GATE 75 PASS snapshot restores historical graph identity
+GATE 76 PASS duplicate zone activation rejection
+GATE 77 PASS source-order invariant placement snapshot and persistence
+GATE 78 PASS resource budget extreme-value underflow rejection
+ALL 78 ACCEPTANCE GATES PASSED
+SDL2=1 VULKAN=1
+build/vinevm demo test_out
+VINE_LIVE_VM_OK logical_time=2 output=22 snapshot=0 zone_epoch=2
+ARTIFACT state=test_out/vine_state.bin
+ARTIFACT storage=test_out/vine_store.bin
+ARTIFACT frame=test_out/vine_frame.ppm
+ARTIFACT package=test_out/vine_app.vpkg
+build/vinevm resume test_out/vine_state.bin 11
+VINE_RESUME_OK logical_time=3 output=30
+build/vine-performance
+iterations=200000 elapsed_ns=6973233 ns_per_wave=34.87 sink=4096
+build/vine-energy
+result=24 activated_cells=4 scheduler_waves=1 deterministic_work_units=5
+joules=UNAVAILABLE reason=no_host_energy_counter

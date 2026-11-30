@@ -1,0 +1,2372 @@
+{
+  "archive": "Quantum_AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit(1).zip",
+  "sha256": "2e1a09252b716c72aabf1f1ad8f7a0dddabe882d2f595ce684d05c81be284417",
+  "archive_bytes": 6055720,
+  "files": 129,
+  "directories": 10,
+  "source_entries": [
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/",
+      "type": "directory",
+      "size": 0,
+      "sha256": null,
+      "external_attr": 1106051088,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        16,
+        40
+      ],
+      "crc32": "00000000"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/",
+      "type": "directory",
+      "size": 0,
+      "sha256": null,
+      "external_attr": 1106051088,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        16,
+        40
+      ],
+      "crc32": "00000000"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/recheck.sh",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/recheck.sh",
+      "type": "file",
+      "size": 830,
+      "sha256": "209ea686eef2d043e0293ac79fc33403c364e1b95295ecedeff4f21f819cea74",
+      "external_attr": 2179792896,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        16,
+        40
+      ],
+      "crc32": "563f1af3"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/ReverseInclusionAudit.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/ReverseInclusionAudit.olean",
+      "type": "file",
+      "size": 392600,
+      "sha256": "6e9d08e588daba757b25a9a6748b465a77b24472b894cafebc178b06febe2035",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        16,
+        40
+      ],
+      "crc32": "4a44c78f"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/README.md",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/README.md",
+      "type": "file",
+      "size": 2858,
+      "sha256": "ebef4b2308167b31ee066b88760b67263a5a0c5c6ff4d941961efd453fa68dee",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        16,
+        40
+      ],
+      "crc32": "91b0378a"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/prerequisites_recompiled.log",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/prerequisites_recompiled.log",
+      "type": "file",
+      "size": 34972,
+      "sha256": "2904b98ae34ab71ec94b8238a277a8567740cc80f0c7caaf2068718ca243fd4e",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        16,
+        40
+      ],
+      "crc32": "31d7e65e"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/compile.log",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/compile.log",
+      "type": "file",
+      "size": 902,
+      "sha256": "c011b215a5f2debcdc3019ba2a625faa182e756ef05a48d0cb0158193d920b98",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        16,
+        40
+      ],
+      "crc32": "1714aa22"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/ReverseInclusionAuditCheck.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/ReverseInclusionAuditCheck.lean",
+      "type": "file",
+      "size": 1661,
+      "sha256": "bc85548780e5c2a6c1bbdf9258515c650799ae83b8b1f7acad9f0507071cdc52",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        16,
+        40
+      ],
+      "crc32": "a2410967"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/ReverseInclusionAudit.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/ReverseInclusionAudit.lean",
+      "type": "file",
+      "size": 8153,
+      "sha256": "99a2e007ff496dec744c44ab9682cdfe6413f0dc648f8f16ee1c907a35bf6ab1",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        16,
+        40
+      ],
+      "crc32": "3c38a463"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/ReverseInclusionAuditCheck.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/ReverseInclusionAuditCheck.olean",
+      "type": "file",
+      "size": 86352,
+      "sha256": "1d49b54b685fe31a9097cc2d4183a4734b8556e103139e9601784c5740328f38",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        16,
+        40
+      ],
+      "crc32": "a491207d"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/runtime.log",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/reverse_inclusion/runtime.log",
+      "type": "file",
+      "size": 590,
+      "sha256": "6012b0a50831db205ced2d50e1b1529ec53022ec9e68e69bf337e5a228852af4",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        16,
+        40
+      ],
+      "crc32": "88577612"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/formal/",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/formal/",
+      "type": "directory",
+      "size": 0,
+      "sha256": null,
+      "external_attr": 1106051088,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        10
+      ],
+      "crc32": "00000000"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/formal/ClassInclusion.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/formal/ClassInclusion.lean",
+      "type": "file",
+      "size": 12911,
+      "sha256": "2cc1e1b6b247a39dd62c99379cbd65a38effc6d69881781c23b22190b200d836",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        16,
+        59,
+        24
+      ],
+      "crc32": "ac138c0e"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/formal/ClassInclusion.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/formal/ClassInclusion.olean",
+      "type": "file",
+      "size": 625024,
+      "sha256": "917471c02e5858eabfa78b176e409bba42b6741ab1b47c0d1cbbb3b09fefb758",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "e621a01e"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/formal/ClassAudit.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/formal/ClassAudit.lean",
+      "type": "file",
+      "size": 2411,
+      "sha256": "1623cd45f5a0a6fe65c307d551ec2e394064b7942c70c09263a2fe2e74bf4a95",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        10
+      ],
+      "crc32": "f5c356ef"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/README.md",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/README.md",
+      "type": "file",
+      "size": 3774,
+      "sha256": "f7b49f9ec76e04a72a63066b73d68b290b8641081c8f02fec93a30d7a6b6fd56",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        1,
+        10
+      ],
+      "crc32": "f210e79d"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/",
+      "type": "directory",
+      "size": 0,
+      "sha256": null,
+      "external_attr": 1106051088,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        46
+      ],
+      "crc32": "00000000"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/kernel.log",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/kernel.log",
+      "type": "file",
+      "size": 696,
+      "sha256": "c97a28c0870bc49fc4a5725c246f4949aa5dae701b49a137e2bbc397543424c2",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        46
+      ],
+      "crc32": "764bb571"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/",
+      "type": "directory",
+      "size": 0,
+      "sha256": null,
+      "external_attr": 1106051088,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "00000000"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/",
+      "type": "directory",
+      "size": 0,
+      "sha256": null,
+      "external_attr": 1106051088,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "00000000"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/unsat.log",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/unsat.log",
+      "type": "file",
+      "size": 16,
+      "sha256": "bde6e1eede96772c07c8ce29fd18088863815bd043aa59a06f11f5838cf8a162",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "7c0ebf01"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/wrong-output.lrat",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/wrong-output.lrat",
+      "type": "file",
+      "size": 124,
+      "sha256": "fa9d73d5f50204b165db4c83432b8555abdde9ec67a5c5c0c2d7bbc93cc01272",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "51024ec5"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/model.log",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/model.log",
+      "type": "file",
+      "size": 34,
+      "sha256": "ed9518af3b91f5518c18d0a423f1dccda700db5250cd85c52e3bbf9b752a7403",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "a28a3b66"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/wrong-output.cnf",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/wrong-output.cnf",
+      "type": "file",
+      "size": 105,
+      "sha256": "114f855509f95447f00c9e8e694f8c95280fc74c7da658f0f6bce8415ae966f2",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "c6adae8f"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/clauses",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/clauses",
+      "type": "file",
+      "size": 90,
+      "sha256": "2e52a527703c0465ea15624167113526df10dffc09fcc4b23656bde259aacc71",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "18bf077d"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/check.log",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/check.log",
+      "type": "file",
+      "size": 17,
+      "sha256": "c680d3bd38a04c7beee7d54999f8f00b43051f75a53cf2bd170ae0cc5f99eb5f",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "c3c4bcac"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/circuit.cnf",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/0/circuit.cnf",
+      "type": "file",
+      "size": 101,
+      "sha256": "641914528d9dd959f0fc03479b16281ad169e9c9a33919c9007b7cfe54632f76",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "d3dcfcc3"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/",
+      "type": "directory",
+      "size": 0,
+      "sha256": null,
+      "external_attr": 1106051088,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "00000000"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/unsat.log",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/unsat.log",
+      "type": "file",
+      "size": 16,
+      "sha256": "bde6e1eede96772c07c8ce29fd18088863815bd043aa59a06f11f5838cf8a162",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "7c0ebf01"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/wrong-output.lrat",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/wrong-output.lrat",
+      "type": "file",
+      "size": 123,
+      "sha256": "5acb5c91b7b7daa479de0ffe24613bb9070bc007b137b9f8673d6bad54619e80",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "69cdcfe1"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/model.log",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/model.log",
+      "type": "file",
+      "size": 33,
+      "sha256": "34d9b33ed580cd393bf2915ba3ad52930cf434440a3891b859e180d2a048ebce",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "f15da0b0"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/wrong-output.cnf",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/wrong-output.cnf",
+      "type": "file",
+      "size": 106,
+      "sha256": "be071637614caac4c312671c6d0c6b99c7589bf5ef80b5703265ad7c8c84cb3d",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "fa57f753"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/clauses",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/clauses",
+      "type": "file",
+      "size": 90,
+      "sha256": "813f78063e140a4e94b610aa03d61b35a41a8092cc74178209934b860dbd7136",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "60262153"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/check.log",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/check.log",
+      "type": "file",
+      "size": 17,
+      "sha256": "c680d3bd38a04c7beee7d54999f8f00b43051f75a53cf2bd170ae0cc5f99eb5f",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "c3c4bcac"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/circuit.cnf",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent/1/circuit.cnf",
+      "type": "file",
+      "size": 101,
+      "sha256": "e8ff5d5a61452d2a4b4dbe3d124ca6dd25153e279ea99fb6f35af818ede804f3",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "ab45daed"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/clean_rebuild.log",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/clean_rebuild.log",
+      "type": "file",
+      "size": 34972,
+      "sha256": "2904b98ae34ab71ec94b8238a277a8567740cc80f0c7caaf2068718ca243fd4e",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        1,
+        40
+      ],
+      "crc32": "31d7e65e"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent.log",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/independent.log",
+      "type": "file",
+      "size": 190,
+      "sha256": "a1784a85b5001f74eebfb1e4bbfd7ca86e04ffe0e459fd6442cbb78b00be339d",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "bbacca4c"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/machine_audit.log",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/evidence/machine_audit.log",
+      "type": "file",
+      "size": 304,
+      "sha256": "57845e35f430b9380c1443054b934507e7408ba284c01f16ec2f17d2cf7df5a0",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        12
+      ],
+      "crc32": "2a5c9045"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/SHA256SUMS_RECURSIVE",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/SHA256SUMS_RECURSIVE",
+      "type": "file",
+      "size": 950,
+      "sha256": "3eec72a0fb9a72ac153ee2eb1391b6b7c53839e2807a682a67c9010c8b9556ab",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        16,
+        40
+      ],
+      "crc32": "c05b217d"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/SHA256SUMS",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/SHA256SUMS",
+      "type": "file",
+      "size": 11876,
+      "sha256": "15e3f5d3db1c7ac11e02710e6eb6298ed080afcefddb5425beae8858effc25b6",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        1,
+        48
+      ],
+      "crc32": "f996311e"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/",
+      "type": "directory",
+      "size": 0,
+      "sha256": null,
+      "external_attr": 1106051088,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "00000000"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Amplification.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Amplification.olean",
+      "type": "file",
+      "size": 260520,
+      "sha256": "4ee12284fb2cefa5d1789663c25da11fd2238364b6578ee55bf1e15d84052364",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "b65b19dc"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ResolutionAudit.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ResolutionAudit.olean",
+      "type": "file",
+      "size": 48512,
+      "sha256": "9afd45a469aa2649922f1a46990b44977a3c80e6a672db54fc4703bd8205a450",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "04fc4c3d"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/PrunedAudit.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/PrunedAudit.lean",
+      "type": "file",
+      "size": 5984,
+      "sha256": "fc2a91bad143eeef8cce3ff3c4c4c6fcae0403ce0af599c13caea58ce18a72fe",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "769512cd"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/MarkedCircuit.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/MarkedCircuit.olean",
+      "type": "file",
+      "size": 359952,
+      "sha256": "3a86836ae7a3607cc49bdf0fee734620cd310354081f2f380d0b375a80ac7ccf",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "301c3920"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/DimacsAudit.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/DimacsAudit.olean",
+      "type": "file",
+      "size": 135176,
+      "sha256": "a113c202d791c0590f8b5c37feafda0e558d8dde20b0d9fad5aff9028a0c29f7",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "8f01ff26"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornClosure.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornClosure.olean",
+      "type": "file",
+      "size": 457824,
+      "sha256": "59d7b6b36e9381f9fb35ef2d0a6316fa37f79e9497094fe834c6776bf611eb98",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "ccbd9d86"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/GeneralAudit.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/GeneralAudit.lean",
+      "type": "file",
+      "size": 3287,
+      "sha256": "4ffc2b254efb6d594c769670af31e0cf339e61568b81fcf867225f07388397e7",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "c5889dc6"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/AdditionalBounds.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/AdditionalBounds.lean",
+      "type": "file",
+      "size": 3896,
+      "sha256": "fe5485c6c5e0d08b4012172f22928c6c649a0d29e86376d1a59b2a9c3aa29d13",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "14f6c346"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornCosted.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornCosted.olean",
+      "type": "file",
+      "size": 183184,
+      "sha256": "10518b4262c1047e7861e45f302008fcd0885b33b23f96a0162b109a196eb2f4",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "9a230dcb"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Complexity.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Complexity.lean",
+      "type": "file",
+      "size": 10519,
+      "sha256": "2e1f85fe2a5cf579b98b093d96851fb23b2d00113af62d48f6b65e7b3dc6e16e",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "d17db56b"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/FinalGenerator.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/FinalGenerator.olean",
+      "type": "file",
+      "size": 86584,
+      "sha256": "e43d5fd7690750f99d7def3ebc939301c8f6eb002a716844958f007fc529cb09",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "bea909d8"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HpolySemantics.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HpolySemantics.olean",
+      "type": "file",
+      "size": 243616,
+      "sha256": "968f67b2639d42cebd145a1750102715c100f7cefcff59f2cf3f745a1af7b6ae",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "a76b7b38"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveFinalAudit.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveFinalAudit.olean",
+      "type": "file",
+      "size": 17360,
+      "sha256": "907408ed6d8417e167681582c621e5af9e6e134cb2db263c1c200a79d33bc968",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "643d6f74"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/FinalAudit.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/FinalAudit.olean",
+      "type": "file",
+      "size": 17248,
+      "sha256": "0d8d11508881c96c3e074128feffbe8e77fab96563a606e88a38119b601561f1",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "a59f7eef"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/NativeOracle.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/NativeOracle.olean",
+      "type": "file",
+      "size": 556576,
+      "sha256": "cc3ded0b3f80584246265c1347126169f38ea17b7d2ffa5c71f497099b36ff85",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "d0e7cb3c"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/TseitinEncoding.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/TseitinEncoding.lean",
+      "type": "file",
+      "size": 2427,
+      "sha256": "7aeb251ed93f78af2b2b0bf30fa3b871c9dd8f9d870a10fc6a2755661ada8d43",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "0535e346"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/QuantumOracle.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/QuantumOracle.olean",
+      "type": "file",
+      "size": 183216,
+      "sha256": "32d9a9e4fcb5dea56cfc3b1041690cf7d4c2870bba4c18338ff5333b10c182d7",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "04654747"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ResolutionFinal.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ResolutionFinal.olean",
+      "type": "file",
+      "size": 425240,
+      "sha256": "89ff13b5c34d5efa67a4636c24c90e8272428d4a06c3edd258d1f5ce1f7bafbf",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "822bf2d7"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ResolutionFinal.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ResolutionFinal.lean",
+      "type": "file",
+      "size": 7982,
+      "sha256": "61eece5ca7b02b3ae31da18f1003e00459f52adb875be07db4a0cabf7fded5b8",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "744f84dc"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/DimacsAudit.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/DimacsAudit.lean",
+      "type": "file",
+      "size": 1149,
+      "sha256": "642ef6ea231cc927e4104ca02aa6d1f4cb4924d68efbe84e38e10ca0cd720bd3",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "e8b91634"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BasisPreparation.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BasisPreparation.lean",
+      "type": "file",
+      "size": 5967,
+      "sha256": "a997218f693936b6d30ff819a634731c7357e3c02c79a650d8f310c97d7bbeb6",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "62a922b2"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ProtocolResource.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ProtocolResource.olean",
+      "type": "file",
+      "size": 143856,
+      "sha256": "905813c0c36b3347a8be69f145150d2012fd657a8226bd15ed65fb6136dbb50b",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "a0cca48f"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BinaryProjection.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BinaryProjection.lean",
+      "type": "file",
+      "size": 8811,
+      "sha256": "071fbf3ace39d493edeb9ba7f4e21f99efc830e7c020117c62c5b884eb2b4495",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "75cb03c3"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/OneRoundFinal.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/OneRoundFinal.olean",
+      "type": "file",
+      "size": 184904,
+      "sha256": "824997ddb0798ff1405ae0dff1742b44c15e26f0fbbb4dec573ca3bbb8b4393f",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "4be8e5c1"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveConnection.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveConnection.lean",
+      "type": "file",
+      "size": 8010,
+      "sha256": "dd0adb22318bb1f93eeba0da38756f7abf219988981b8055ba1c5a88fb52b658",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "072a34ad"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/UniversalResourceAudit.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/UniversalResourceAudit.lean",
+      "type": "file",
+      "size": 3769,
+      "sha256": "c47382ab0349cee34eae7a18b03d1f5ca20a54bd6fdcfb6c922a576716088b22",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "8fd3aa8a"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/CoherentUniformity.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/CoherentUniformity.olean",
+      "type": "file",
+      "size": 683160,
+      "sha256": "1521e68c7e1004cabeb250221c7c8efe66466327ca7659bb6a1278cbdac264a1",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "a08c1aa8"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Amplification.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Amplification.lean",
+      "type": "file",
+      "size": 5808,
+      "sha256": "eaa5456fc3aa005ebc8883be3f2d5338c451f6ef253d9c17076567ec83b5d895",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "b69fe10f"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/UniversalResourceAudit.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/UniversalResourceAudit.olean",
+      "type": "file",
+      "size": 266216,
+      "sha256": "608cae754b5b1e01b0dd3338b385d8eb15768be2025000c28a1ca3c3d51d873c",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "0f46e779"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/FinalGenerator.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/FinalGenerator.lean",
+      "type": "file",
+      "size": 3263,
+      "sha256": "59f1fff709f4562ea8988e3568e74e223ac196b8965961ba4553605717ad23fc",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "8f023c26"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornCosted.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornCosted.lean",
+      "type": "file",
+      "size": 2256,
+      "sha256": "086e1cd35ec4325c19bf604e98ba90825eaaf8dcb49be840adc31da43e068b36",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "82cd69d0"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BinaryResource.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BinaryResource.olean",
+      "type": "file",
+      "size": 497792,
+      "sha256": "7ceca545d7729e2b16a181c2f33f1f0854395ac947d9fe8ebf18ad462cb16269",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "4b3a2611"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/IntegratedFinal.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/IntegratedFinal.olean",
+      "type": "file",
+      "size": 315008,
+      "sha256": "55b5ae247004add6004fa154548dca1f4b8cd918ca342936117caedca234d1f8",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "982ab84f"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BasisPreparation.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BasisPreparation.olean",
+      "type": "file",
+      "size": 242728,
+      "sha256": "1b11075c00b9865936febbded058fa38b0ac6260cb16e6f84a8e89d687b05cf9",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "3673281a"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/FormulaNetwork.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/FormulaNetwork.lean",
+      "type": "file",
+      "size": 6387,
+      "sha256": "f7acb53990dec83b8a139dd6b99e7781b88dcd9631f34cbbd6d86b5e2f74fd31",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "b7384479"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Complexity.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Complexity.olean",
+      "type": "file",
+      "size": 789616,
+      "sha256": "409e71e738bd684560666db503e5c3d6a5b75e87509695a27fbd3b0975eb2bf9",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "c4109a71"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/IntegratedFinal.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/IntegratedFinal.lean",
+      "type": "file",
+      "size": 4246,
+      "sha256": "12fd08bd951ad0d887fe2f0301500d30cc455aef893449b887ed42966e6649a7",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "405eaee1"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HpolySemantics.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HpolySemantics.lean",
+      "type": "file",
+      "size": 3555,
+      "sha256": "bfebdb2bfc330bde42a8ebb5fdb18616776a5f9f589d45d931c190b7a4265e1f",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "995d8574"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ForcedBranch.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ForcedBranch.lean",
+      "type": "file",
+      "size": 3781,
+      "sha256": "03c0bcac9173d1c522fe4d7eab5c035ca5096fb14313c058cbf109a836587b06",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "c8cfa80b"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveSearch.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveSearch.lean",
+      "type": "file",
+      "size": 6976,
+      "sha256": "4b5cb9095a6cd8c8a1566817d841cc6df93de0f62a71f2fa3ac10a50b2f10bf8",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "23fe21b8"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveGenerator.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveGenerator.olean",
+      "type": "file",
+      "size": 368016,
+      "sha256": "df3883b0cb52b9ee6a1071de7c8bc2149bbce8913a7397abd5cd370bb9b2a9c9",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "78ee5c0f"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ProtocolResource.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ProtocolResource.lean",
+      "type": "file",
+      "size": 2845,
+      "sha256": "e30c0411b06442a9a51e17e33b6a94bea738d1184ec86a98fd9f295d273a5910",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "29499f97"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BinaryCanonical.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BinaryCanonical.olean",
+      "type": "file",
+      "size": 382992,
+      "sha256": "4a45fd1ea9b7cc5d069505e880782856d7ba9443167da8c287af600a25c92dfa",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "d78c45c3"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BinaryProjection.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BinaryProjection.olean",
+      "type": "file",
+      "size": 363568,
+      "sha256": "75441c830939f5821298bcab1ed4700a41b7174e1377743b7d076eddfd5135d5",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "e6a96b29"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BinaryResource.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BinaryResource.lean",
+      "type": "file",
+      "size": 8408,
+      "sha256": "437ab28d770222607c61592422cf17b3a049adfc2cc333a4510a202e4b523e6f",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "c216e5c8"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/DiagonalFinal.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/DiagonalFinal.olean",
+      "type": "file",
+      "size": 760168,
+      "sha256": "f78560714aa17e72abcc3c63cb67537e55d082e3bb4f57d7b62d566e6d79d49b",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "3912bf47"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/TernaryBackdoor.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/TernaryBackdoor.olean",
+      "type": "file",
+      "size": 481008,
+      "sha256": "4fcfd7c2feac7e760124878cd77debc70ccc81a0864f6dc667c19bc0924cb956",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "cf6511b8"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Tseitin.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Tseitin.lean",
+      "type": "file",
+      "size": 6715,
+      "sha256": "f25141f3d5e31225418f27047b8f2a2b0b683f220cd1a984fd61c07fbaf6e57b",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "58c59622"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BinaryCanonical.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BinaryCanonical.lean",
+      "type": "file",
+      "size": 8735,
+      "sha256": "9fe690e6181f836937fe98bd09836c9c46fe0e49d70d3be88bd346b44a2e2dfd",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "429c70a1"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/DiagonalFinal.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/DiagonalFinal.lean",
+      "type": "file",
+      "size": 15194,
+      "sha256": "4cc535558b976781585a8b2f4094a3cc419e7d5cda10e46e4fa9189fb4153a57",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "df882cd1"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ConditionalClosure.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ConditionalClosure.olean",
+      "type": "file",
+      "size": 358248,
+      "sha256": "b5bcd28bab55e4dc2998121862c1f922d88faee11008247ad66d0555075f0e9a",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "70dbbcfa"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/TernaryBackdoor.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/TernaryBackdoor.lean",
+      "type": "file",
+      "size": 10072,
+      "sha256": "05f5c90d83722a5a7d25e7395d38313927c80f7c98ee341e1c0b756b9d9bb9fa",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "ff1af983"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ResolutionAudit.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ResolutionAudit.lean",
+      "type": "file",
+      "size": 483,
+      "sha256": "a12720337642e2ec65e182f72cc3c95e86ed6649e4f8aef5ba708c6a915acdc2",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "191190c3"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornGenerator.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornGenerator.lean",
+      "type": "file",
+      "size": 3308,
+      "sha256": "833984c4657eef597c345ec17bafa7cf3ab093f4549ce429c25676bd80af7cfe",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "3cb7b6d3"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Reversible.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Reversible.lean",
+      "type": "file",
+      "size": 2746,
+      "sha256": "881bfa5b3c7609d28caca12736f3aad37fd2bccf02475eded305f3631b753886",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "b343d8e4"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/MarkedCircuit.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/MarkedCircuit.lean",
+      "type": "file",
+      "size": 9339,
+      "sha256": "4fce14e83e980fa503b43edddb06bc42365e92f1a99e2baa15ad52607d9063ee",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "6f0ca61e"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornClosure.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornClosure.lean",
+      "type": "file",
+      "size": 9033,
+      "sha256": "ee7de6cb41b41294d3df1ee6cf0ced48c86873a093fcea2426da6e08e9353d39",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "3ead00bf"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/UnitSubsumption.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/UnitSubsumption.olean",
+      "type": "file",
+      "size": 56568,
+      "sha256": "53b7b7cdd7f1f48021ff6de366ca718137348d9e6e37504d1c35e22de633d618",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "93042020"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveFinalAudit.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveFinalAudit.lean",
+      "type": "file",
+      "size": 1376,
+      "sha256": "85202e8af4cc56717ee0d2f25d843590364bef8673af41158645c8f3b06bb81b",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "5e485797"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/UnitPruning.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/UnitPruning.olean",
+      "type": "file",
+      "size": 170816,
+      "sha256": "031b3df759aa668192dd392b9b836e0019af9d72be8034621aaaaa9f956d4004",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "dcd09861"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/GeneralAudit.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/GeneralAudit.olean",
+      "type": "file",
+      "size": 54384,
+      "sha256": "755cbf2f6c357b611628c4b282c442954b72be439b347943c50eec04089d0c5d",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "5faa3d8b"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/TseitinEncoding.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/TseitinEncoding.olean",
+      "type": "file",
+      "size": 259960,
+      "sha256": "39701bc109ae91ce7a8145a772b68cd4be8e3139f77c92da3d0932950f76d1d2",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "01da80df"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/UnitSubsumption.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/UnitSubsumption.lean",
+      "type": "file",
+      "size": 1737,
+      "sha256": "a0dbaf513c6b0899be58a6f2990fbd567d16a24d5acaec8ae02ede69b7eea835",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "b4f552c6"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ThreeCNF.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ThreeCNF.olean",
+      "type": "file",
+      "size": 297304,
+      "sha256": "8d2ce0b44078552f7644167394ab4b7fd56787f6d68321302bf4b167733bef3b",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "d24be954"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveBudget.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveBudget.lean",
+      "type": "file",
+      "size": 5552,
+      "sha256": "f7e52e47fa92d76b613a49e41a428682e3b90bc048ef8e3ac8d9054932083335",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "66310aec"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/CoherentUniformity.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/CoherentUniformity.lean",
+      "type": "file",
+      "size": 15500,
+      "sha256": "d238549840ddc7bae5d0a2dba228deed8c4c641326218e5b26e8206c8eb5dac7",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "0921ea20"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveConnection.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveConnection.olean",
+      "type": "file",
+      "size": 238488,
+      "sha256": "ebc86c096dd760129988724d40142d40b56b56f3f07ea816b0c66f0244df204b",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "2e02874b"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveSearch.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveSearch.olean",
+      "type": "file",
+      "size": 307968,
+      "sha256": "c4c2cd170f357cce32046fc4347eeb1fcc5e0e4b0fbdd29ec49b9c0618f769be",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "384d8c07"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/NativeOracle.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/NativeOracle.lean",
+      "type": "file",
+      "size": 7402,
+      "sha256": "f41c852fca53d8839fa4122c8befab9814bc19c05c4ba07288ab5490dfec38f1",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "2bde40da"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ForcedFamily.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ForcedFamily.lean",
+      "type": "file",
+      "size": 3527,
+      "sha256": "66b38a1ae03e8b4d5bcf03c837103a956b23287ac93e6d7cd1d88f4d3fd747df",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "76bc4e63"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveBudget.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveBudget.olean",
+      "type": "file",
+      "size": 306696,
+      "sha256": "8e39a745ec0b002475087dd22f675d8a7523932d5208885b5df64f16bfd2f962",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "1c8ce2f8"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Tseitin.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Tseitin.olean",
+      "type": "file",
+      "size": 511472,
+      "sha256": "ca75cede81ef69d3d43a4988f5e0babdad0bbda428af24b0760197a510bbf51b",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "c5a8b796"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/QuantumOracle.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/QuantumOracle.lean",
+      "type": "file",
+      "size": 6018,
+      "sha256": "0964d1c38aee8e92edf0279d94581edcc9137d25fd972d137549de2a20d4dad4",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "93618f87"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ThreeCNF.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ThreeCNF.lean",
+      "type": "file",
+      "size": 4243,
+      "sha256": "9c746cbe8d86f2acf26e60d1aba254b7158543d284042890bbb0e6d1fcf2b09d",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "9ec92933"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ForcedFamily.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ForcedFamily.olean",
+      "type": "file",
+      "size": 238296,
+      "sha256": "91cb70bb9bae28be435cfcfa61526863a6af4889e9421c5f7cb0328527c983aa",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "187b9236"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornCNF.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornCNF.olean",
+      "type": "file",
+      "size": 163368,
+      "sha256": "64206d9079d26426cfce4b107010feac937e20be0b53cd7ecb7c2e60d2ca0565",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "24859580"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ForcedBranch.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ForcedBranch.olean",
+      "type": "file",
+      "size": 129280,
+      "sha256": "63003a0526db6c13d49d942cb7e537f3898bb55312c227e42ff1792285f4436d",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "083f2221"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ConditionalClosure.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/ConditionalClosure.lean",
+      "type": "file",
+      "size": 9662,
+      "sha256": "b31b54618235a4b6e05bd24956362cdcb575a28213bc70225e5d31b64b50f58a",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "7d3d5a50"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Reversible.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/Reversible.olean",
+      "type": "file",
+      "size": 163144,
+      "sha256": "c530be99c69c3a8cce3d7cf8eaf05b7106f11fb9af6dd7e2cf1b7d9853f9791a",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "c44ada74"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornTotalBudget.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornTotalBudget.lean",
+      "type": "file",
+      "size": 4180,
+      "sha256": "4f2a4f230013e61d34bdaf813d241e75fe5c3f84806afae12d92d766564811cf",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "24d47796"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornCNF.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornCNF.lean",
+      "type": "file",
+      "size": 2402,
+      "sha256": "ae7882c3c43b99dc375404e11e4b14c4ebc26e19c06e9eb35c560d0cff227d8f",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "ccc40d85"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/UnitPruning.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/UnitPruning.lean",
+      "type": "file",
+      "size": 5257,
+      "sha256": "5f8319064b88e76a78f7e30572f727bb8c3e12d6d51e26af03423ace59f014c3",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "c5728ff3"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/PrunedAudit.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/PrunedAudit.olean",
+      "type": "file",
+      "size": 384976,
+      "sha256": "3edd004bbee8fa9e8cd30bd91086b991bd36417914572fd16a2aafa368e4cf1c",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "d9f8d9f5"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveGenerator.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/RecursiveGenerator.lean",
+      "type": "file",
+      "size": 8008,
+      "sha256": "5f2809860c57bc38b6e722a3540aa7fec6a8762f56d3257d9701a2d776a1ea84",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "b11438f0"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BlockClosure.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BlockClosure.olean",
+      "type": "file",
+      "size": 565104,
+      "sha256": "8c5dc71b14e7fa412238c0c5645155bf50831cc69c4458e14da5d9acb0d74af2",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "988cc811"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/FinalAudit.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/FinalAudit.lean",
+      "type": "file",
+      "size": 1377,
+      "sha256": "4c1df76c5f7fb2acb4be6cc8c4e5a84cbc1ac517165e74c611cec337b2133e41",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "2ae92403"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BlockClosure.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/BlockClosure.lean",
+      "type": "file",
+      "size": 12067,
+      "sha256": "9a9a2898a7fbc0c00bfd90e17c888c69c05a5dfa37101336eea3126cd33f4f35",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "f0663c15"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/OneRoundFinal.lean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/OneRoundFinal.lean",
+      "type": "file",
+      "size": 6642,
+      "sha256": "4a01ac232163cbee7000e77ef3429fb4a083ec4dc0695a1085a39faa4a5c40a2",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "2817c00b"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/AdditionalBounds.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/AdditionalBounds.olean",
+      "type": "file",
+      "size": 232384,
+      "sha256": "2402cce2b6518f55f82e600cc4097d981ba3d1d5aa64e3f7561081d3e1a4076d",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "56560e9a"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornTotalBudget.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornTotalBudget.olean",
+      "type": "file",
+      "size": 291632,
+      "sha256": "083a386ca2fd8e24dc9e2772935bfd01f1b901688d4e9acc4adfd9295f3bf4e3",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "187545f9"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornGenerator.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/HornGenerator.olean",
+      "type": "file",
+      "size": 193792,
+      "sha256": "b1933ca8967ebace1266bd41f5f488cdee7cb2c1e32b58c4d668d1c82c2395c9",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "52ca4996"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/FormulaNetwork.olean",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/dependencies/FormulaNetwork.olean",
+      "type": "file",
+      "size": 890136,
+      "sha256": "5a341e99e1e7ca8b0a232d1058c8efd593f536ebfbe2107db6052fa1b6822cdc",
+      "external_attr": 2175008768,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        44
+      ],
+      "crc32": "a3db60da"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/verifiers/",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/verifiers/",
+      "type": "directory",
+      "size": 0,
+      "sha256": null,
+      "external_attr": 1106051088,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        46
+      ],
+      "crc32": "00000000"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/verifiers/circuit_sat.sh",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/verifiers/circuit_sat.sh",
+      "type": "file",
+      "size": 1525,
+      "sha256": "dbfcf2f3b0cccc3deb6b68fe0c096ae1853ecb0bcf199939dd980eb4cfdb28c1",
+      "external_attr": 2179792896,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "15567636"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/verifiers/recheck.sh",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/verifiers/recheck.sh",
+      "type": "file",
+      "size": 1364,
+      "sha256": "5f7313b4e4eb195153f35e0ae0bb04ed582f0e7f96b7d77c91db7bdcd8324d15",
+      "external_attr": 2179792896,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        46
+      ],
+      "crc32": "5e2f3fe7"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/verifiers/bin/",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/verifiers/bin/",
+      "type": "directory",
+      "size": 0,
+      "sha256": null,
+      "external_attr": 1106051088,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "00000000"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/verifiers/bin/cadical-2.1.3-linux-x86_64",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/verifiers/bin/cadical-2.1.3-linux-x86_64",
+      "type": "file",
+      "size": 1405384,
+      "sha256": "3c7d860b0492309be6ebb54d60e68841a06d2cf92e833ef033d13aa666e1a80c",
+      "external_attr": 2179792896,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "c83f5aca"
+    },
+    {
+      "source_entry": "AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/verifiers/bin/cake_lpr-linux-x86_64",
+      "release_path": "hpoly/AXIOM_Hpoly_2.7.4_Recursive_Decision_Audit/verifiers/bin/cake_lpr-linux-x86_64",
+      "type": "file",
+      "size": 657328,
+      "sha256": "688e465d65451c089fb6509785b4e929e8725d81e3cb1d689b3ec5c600f96ea9",
+      "external_attr": 2179792896,
+      "zip_date": [
+        2026,
+        11,
+        30,
+        17,
+        0,
+        28
+      ],
+      "crc32": "8f49bfb2"
+    }
+  ]
+}

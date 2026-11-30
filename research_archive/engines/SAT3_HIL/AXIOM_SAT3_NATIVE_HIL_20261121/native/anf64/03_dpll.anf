@@ -1,0 +1,405 @@
+# AXIOM SAT3 native exact fallback: DPLL with fixed-point unit propagation.
+# This is a COMPLETE logical search only if its declared scan budget finishes.
+# No brute-force 2^n assignment table, no guessed UNSAT on timeout.
+label dpll_start
+addr 3 d_mode
+imm 0 1
+store 3 0
+addr 3 d_nodes
+imm 0 0
+store 3 0
+addr 3 d_conflicts
+store 3 0
+addr 3 d_depth
+imm 0 0
+store 3 0
+addr 3 d_trail_top
+store 3 0
+addr 3 d_scans
+store 3 0
+# Bound exact search: 20000 clause sweeps <=50, 250000 <=200, 100000 beyond.
+imm 0 20000
+imm 3 50
+cmp 14 3
+jbe dpll_cap_ok
+imm 0 250000
+imm 3 200
+cmp 14 3
+jbe dpll_cap_ok
+imm 0 100000
+label dpll_cap_ok
+addr 3 d_scan_limit
+store 3 0
+addr 3 d_reset_var
+imm 0 1
+store 3 0
+label dpll_clear_assign
+addr 3 d_reset_var
+load 8 3
+cmp 8 14
+ja dpll_round
+addr 6 d_values
+add 6 8
+imm 0 0
+store8 6 0
+inc 8
+store 3 8
+jmp dpll_clear_assign
+label dpll_round
+call dpll_propagate
+imm 3 2
+cmp 0 3
+jz unknown
+test 0 0
+jz dpll_conflict_entry
+call dpll_choose
+# 0 if all variables assigned, else variable number
+ test 0 0
+jz dpll_sat
+# Push branching frame and assign first phase
+addr 3 d_nodes
+load 8 3
+inc 8
+store 3 8
+addr 3 d_depth
+load 8 3
+inc 8
+store 3 8
+addr 6 d_br_var
+mov 1 8
+shl 1 3
+add 6 1
+store 6 0
+addr 6 d_br_mark
+mov 1 8
+shl 1 3
+add 6 1
+addr 1 d_trail_top
+load 9 1
+store 6 9
+addr 6 d_br_second
+mov 1 8
+shl 1 3
+add 6 1
+imm 9 0
+store8 6 9
+call next_random
+imm 3 1
+and 0 3
+inc 0
+# output 1(false) or 2(true)
+addr 3 d_depth
+load 8 3
+addr 6 d_br_first
+shl 8 3
+add 6 8
+store8 6 0
+mov 9 0
+addr 6 d_depth
+load 8 6
+addr 6 d_br_var
+shl 8 3
+add 6 8
+load 8 6
+call dpll_assign
+jmp dpll_round
+label dpll_conflict_entry
+addr 3 d_conflicts
+load 0 3
+inc 0
+store 3 0
+jmp dpll_backtrack
+# Backtrack, try opposite phase exactly once at each decision level.
+label dpll_backtrack
+addr 3 d_depth
+load 8 3
+test 8 8
+jz dpll_unsat
+addr 6 d_br_mark
+mov 1 8
+shl 1 3
+add 6 1
+load 0 6
+addr 6 d_rollback_target
+store 6 0
+label dpll_rollback
+addr 3 d_trail_top
+load 8 3
+addr 6 d_rollback_target
+load 9 6
+cmp 8 9
+jbe dpll_alt_check
+dec 8
+store 3 8
+addr 6 d_trail_vars
+mov 1 8
+shl 1 3
+add 6 1
+load 8 6
+addr 6 d_values
+add 6 8
+imm 0 0
+store8 6 0
+jmp dpll_rollback
+label dpll_alt_check
+addr 3 d_depth
+load 8 3
+addr 6 d_br_second
+mov 1 8
+shl 1 3
+add 6 1
+load8 0 6
+test 0 0
+jnz dpll_drop_frame
+imm 0 1
+store8 6 0
+addr 6 d_br_first
+mov 1 8
+shl 1 3
+add 6 1
+load8 0 6
+# opposite 1 <-> 2
+imm 3 3
+sub 3 0
+mov 9 3
+addr 6 d_br_var
+mov 1 8
+shl 1 3
+add 6 1
+load 8 6
+call dpll_assign
+jmp dpll_round
+label dpll_drop_frame
+addr 3 d_depth
+load 8 3
+dec 8
+store 3 8
+jmp dpll_backtrack
+# Value vector is total; convert to 0/1 assignment and verify before SAT claim.
+label dpll_sat
+addr 3 d_reset_var
+imm 0 1
+store 3 0
+label dpll_copy_model
+addr 3 d_reset_var
+load 8 3
+cmp 8 14
+ja output_sat
+addr 6 d_values
+add 6 8
+load8 0 6
+imm 3 2
+cmp 0 3
+jz dpll_true
+imm 0 0
+jmp dpll_store_model
+label dpll_true
+imm 0 1
+label dpll_store_model
+addr 6 assignment
+add 6 8
+store8 6 0
+addr 3 d_reset_var
+load 8 3
+inc 8
+store 3 8
+jmp dpll_copy_model
+label dpll_unsat
+call emit_stats
+addr 6 unsat_msg
+imm 2 16
+call write_static
+imm 7 20
+imm 0 60
+syscall
+# Assign value 1(false) / 2(true) to variable R8, trail push.
+label dpll_assign
+addr 6 d_values
+add 6 8
+store8 6 9
+addr 3 d_trail_top
+load 1 3
+addr 6 d_trail_vars
+mov 0 1
+shl 0 3
+add 6 0
+store 6 8
+inc 1
+store 3 1
+ret
+# Select highest occurrence variable among unassigned.
+label dpll_choose
+addr 3 d_select_var
+imm 0 0
+store 3 0
+addr 3 d_select_weight
+store 3 0
+addr 3 d_choose_i
+imm 0 1
+store 3 0
+label dpll_choose_loop
+addr 3 d_choose_i
+load 8 3
+cmp 8 14
+ja dpll_choose_done
+addr 6 d_values
+add 6 8
+load8 0 6
+test 0 0
+jnz dpll_choose_next
+addr 6 weights
+mov 1 8
+shl 1 3
+add 6 1
+load 0 6
+addr 3 d_select_weight
+load 9 3
+cmp 0 9
+jbe dpll_choose_next
+store 3 0
+addr 6 d_select_var
+store 6 8
+label dpll_choose_next
+addr 3 d_choose_i
+load 8 3
+inc 8
+store 3 8
+jmp dpll_choose_loop
+label dpll_choose_done
+addr 3 d_select_var
+load 0 3
+ret
+# Exact unit propagation via repeated clause sweeps until fixed point.
+# Return RAX=0 conflict, 1 no conflict, 2 budget exceeded.
+label dpll_propagate
+label dpll_sweep
+addr 3 d_scans
+load 0 3
+inc 0
+store 3 0
+addr 6 d_scan_limit
+load 1 6
+cmp 0 1
+ja dpll_out_budget
+addr 3 d_changed
+imm 0 0
+store 3 0
+addr 3 d_clause
+store 3 0
+label dpll_clause_loop
+addr 3 d_clause
+load 8 3
+cmp 8 15
+jae dpll_sweep_end
+addr 3 d_slot
+imm 0 0
+store 3 0
+addr 3 d_unassigned
+store 3 0
+addr 3 d_satisfied
+store 3 0
+label dpll_lit_loop
+addr 3 d_slot
+load 9 3
+imm 3 3
+cmp 9 3
+jae dpll_evaluate_clause
+addr 3 d_clause
+load 0 3
+mov 1 0
+shl 0 1
+add 0 1
+add 0 9
+shl 0 3
+addr 6 literals
+add 6 0
+load 0 6
+addr 3 d_current_lit
+store 3 0
+mov 8 0
+test 8 8
+jge dpll_abs
+neg 8
+label dpll_abs
+addr 6 d_values
+add 6 8
+load8 9 6
+test 9 9
+jz dpll_unassigned_lit
+# if positive lit: dval 2 true; if neg: dval1 true.
+addr 3 d_current_lit
+load 0 3
+test 0 0
+jl dpll_check_neg
+imm 3 2
+cmp 9 3
+jz dpll_mark_sat
+jmp dpll_lit_next
+label dpll_check_neg
+imm 3 1
+cmp 9 3
+jnz dpll_lit_next
+label dpll_mark_sat
+addr 3 d_satisfied
+imm 0 1
+store 3 0
+jmp dpll_lit_next
+label dpll_unassigned_lit
+addr 3 d_unassigned
+load 0 3
+inc 0
+store 3 0
+addr 3 d_current_lit
+load 0 3
+addr 3 d_unit_lit
+store 3 0
+label dpll_lit_next
+addr 3 d_slot
+load 0 3
+inc 0
+store 3 0
+jmp dpll_lit_loop
+label dpll_evaluate_clause
+addr 3 d_satisfied
+load 0 3
+test 0 0
+jnz dpll_clause_next
+addr 3 d_unassigned
+load 0 3
+test 0 0
+jz dpll_out_conflict
+imm 3 1
+cmp 0 3
+jnz dpll_clause_next
+# A forced unit literal: assign its variable and append trail.
+addr 3 d_unit_lit
+load 8 3
+imm 9 2
+test 8 8
+jge dpll_unit_abs
+neg 8
+imm 9 1
+label dpll_unit_abs
+call dpll_assign
+addr 3 d_changed
+imm 0 1
+store 3 0
+label dpll_clause_next
+addr 3 d_clause
+load 0 3
+inc 0
+store 3 0
+jmp dpll_clause_loop
+label dpll_sweep_end
+addr 3 d_changed
+load 0 3
+test 0 0
+jnz dpll_sweep
+imm 0 1
+ret
+label dpll_out_conflict
+imm 0 0
+ret
+label dpll_out_budget
+imm 0 2
+ret

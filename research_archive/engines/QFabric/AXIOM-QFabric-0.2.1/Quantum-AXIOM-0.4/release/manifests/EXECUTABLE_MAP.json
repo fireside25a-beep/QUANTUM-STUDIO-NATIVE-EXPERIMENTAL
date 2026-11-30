@@ -1,0 +1,127 @@
+{
+  "product": "Quantum AXIOM",
+  "version": "0.4.0",
+  "rule": "All bin files are byte-identical copies of compiled sources; verify after every build",
+  "executables": [
+    {
+      "name": "anf-compiler",
+      "source_file": "engine/native/selfhost/anf_stage3.x86_64",
+      "description": "Self-hosted ANF64 compiler; native ELF emission"
+    },
+    {
+      "name": "quantum-path-compiler",
+      "source_file": "build/r4/axqir_path.x86_64",
+      "description": "AXQIR2 PATH text-to-binary compiler"
+    },
+    {
+      "name": "quantum-exact-paths",
+      "source_file": "build/r4/exact_paths.x86_64",
+      "description": "Exact targeted non-Clifford amplitudes through a bounded path sum"
+    },
+    {
+      "name": "quantum-state-compiler",
+      "source_file": "build/r4_5/state_compiler.x86_64",
+      "description": "AXQM05 bounded full-state source compiler"
+    },
+    {
+      "name": "quantum-state",
+      "source_file": "build/r4_5/exact_state.x86_64",
+      "description": "Bounded multi-output, measurement and conditional feedback"
+    },
+    {
+      "name": "quantum-tableau-optin",
+      "source_file": "build/r4/tableau/tableau.x86_64",
+      "description": "Optional explicit 2048+ site stabilizer tableau"
+    },
+    {
+      "name": "hidden-shift-emitter",
+      "source_file": "build/r4_4/axhs_emitter.x86_64",
+      "description": "Native source emitter for exact hidden-shift family"
+    },
+    {
+      "name": "hidden-shift-executor",
+      "source_file": "build/r4_4/packet_executor.x86_64",
+      "description": "Packet-validated native 56-qubit family executor"
+    },
+    {
+      "name": "hidden-shift-reducer",
+      "source_file": "build/r4_4/phase_walsh.x86_64",
+      "description": "Family-specific symbolic dual-phase evaluator"
+    },
+    {
+      "name": "spin-emitter",
+      "source_file": "build/r4_5/spin_emitter.x86_64",
+      "description": "2048-site spin circuit source emitter"
+    },
+    {
+      "name": "spin-tableau",
+      "source_file": "build/r4_5/spin_tableau.x86_64",
+      "description": "Opt-in native spin tableau executor"
+    },
+    {
+      "name": "spin-render",
+      "source_file": "build/r4_5/spin_render.x86_64",
+      "description": "Measured lattice records to native PPM frames"
+    },
+    {
+      "name": "spin-plaquette-flux",
+      "source_file": "build/r4_6/plaquette_flux.x86_64",
+      "description": "Native hexagon commutation and syndrome kernel"
+    },
+    {
+      "name": "spin-plaquette-emitter",
+      "source_file": "build/r4_6_1/plaquette_measure.x86_64",
+      "description": "3072-site ancilla-assisted plaquette packet emitter"
+    },
+    {
+      "name": "spin-plaquette-tableau",
+      "source_file": "build/r4_6_1/plaquette_tableau.x86_64",
+      "description": "Opt-in 3072-site measurement executor"
+    },
+    {
+      "name": "spin-plaquette-render",
+      "source_file": "build/r4_6_1/plaquette_render.x86_64",
+      "description": "Native plaquette-measurement visualization"
+    },
+    {
+      "name": "resonance-period",
+      "source_file": "build/r4_5/resonance.x86_64",
+      "description": "Native exact integer period/convergent analyzer"
+    },
+    {
+      "name": "resonance-trace",
+      "source_file": "build/r4_5/qvu_trace.x86_64",
+      "description": "Native QVU1 trace to period packet bridge"
+    },
+    {
+      "name": "resonance-iqft",
+      "source_file": "build/r4_6_1/fine_iqft.x86_64",
+      "description": "20q dense Q30 inverse-QFT source mode"
+    },
+    {
+      "name": "resonance-iqft-binary",
+      "source_file": "build/r4_6_1/fine_iqft_binary.x86_64",
+      "description": "20q arbitrary complex supplied-state IQFT"
+    },
+    {
+      "name": "resonance-iqft-fft",
+      "source_file": "build/r4_6_2/iqft_fft.x86_64",
+      "description": "Independent radix-two full complex-state IQFT"
+    },
+    {
+      "name": "resonance-iqft-emitter",
+      "source_file": "build/r4_6_2/iqft_fft_emitter.x86_64",
+      "description": "Native FFT IQFT input packet source emitter"
+    },
+    {
+      "name": "resonance-iqft-period-bridge",
+      "source_file": "build/r4_6_1/iqft_bridge.x86_64",
+      "description": "Native IQFT result to period candidate bridge"
+    },
+    {
+      "name": "g11-dense",
+      "source_file": "engine/native/dense/bin/native_q_execute",
+      "description": "Signed G11 QVU1 dense compatibility runner"
+    }
+  ]
+}

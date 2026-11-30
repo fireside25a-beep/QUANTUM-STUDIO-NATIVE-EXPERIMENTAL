@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "suite": "native semantic compatibility slice",
+  "tests": 7,
+  "seconds": 0.6100312359994859,
+  "checks": {
+    "dense_release_packets": 29,
+    "machine_release_packets_and_history": 3,
+    "bootstrap_generations": [
+      "a7abb2690dc7d1216443a89cbbe46696566ed68629959e4facb9db0d41fb7c9f",
+      "a7abb2690dc7d1216443a89cbbe46696566ed68629959e4facb9db0d41fb7c9f",
+      "a7abb2690dc7d1216443a89cbbe46696566ed68629959e4facb9db0d41fb7c9f"
+    ],
+    "dense_random_programs": 80,
+    "dense_random_operations": 3200,
+    "machine_random_programs": 80,
+    "machine_random_operations": 4080,
+    "malformed_sources_refused": 49
+  },
+  "native_binary_sha256": "3294fdab7f2e57ac0cd018ba1795c6b345e56321f15c22abe8daae9c30d03f0e",
+  "source_sha256": {
+    "native/axqir/data.anf": "bbbb7ff3cb21cc9ff59568772254ee3585755334c6b5701134ac344c4f1b7837",
+    "native/axqir/dense.anf": "2ec1b8df9e662420ebfa07d746227989aa49eb13c0f4c793aadc06e2143c4d61",
+    "native/axqir/machine.anf": "f98e5004dfe5f46b3d89a40186a274919f3d5c9ec1c9b22c6a8e73cf5439c99f",
+    "native/axqir/parse.anf": "7aeeb8c159d52d6476eb23226c04c05f05e8701a45b4e2c72040f19ed5dfb8f4",
+    "native/axqir/support.anf": "0db9002ae684eab8c9cf0c7f111f35272f6811ec84db44e57e073a5d7972c5ab"
+  },
+  "scope": "Existing G11 compatibility targets only; Q02 and P01 partial. New language self-hosting and scalable tableau not claimed."
+}

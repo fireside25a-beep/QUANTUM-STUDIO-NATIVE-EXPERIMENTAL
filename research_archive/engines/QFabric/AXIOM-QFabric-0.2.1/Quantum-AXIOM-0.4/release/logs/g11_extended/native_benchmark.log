@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "scope": "process creation, packet I/O, allocation, five native gates, final output, termination",
+  "controls": "same executable, seed fixture and five-gate schedule; sites varied",
+  "rss_method": "per-child wait4 resource usage, KiB on Linux; process high-water metric",
+  "exclusions": [
+    "not an isolated kernel benchmark",
+    "CPU frequency/thermal state not controlled",
+    "no quantum-speedup comparison"
+  ],
+  "cases": [
+    {
+      "sites": 4,
+      "complex_state_slots": 16,
+      "state_buffer_bytes": 256,
+      "operations": 5,
+      "repetitions": 5,
+      "elapsed_ns": [
+        1184414,
+        1229171,
+        1047518,
+        909319,
+        1205266
+      ],
+      "median_elapsed_ns": 1184414,
+      "peak_rss_kib": [
+        96020,
+        96020,
+        96020,
+        96020,
+        96020
+      ],
+      "maximum_peak_rss_kib": 96020
+    },
+    {
+      "sites": 8,
+      "complex_state_slots": 256,
+      "state_buffer_bytes": 4096,
+      "operations": 5,
+      "repetitions": 5,
+      "elapsed_ns": [
+        904392,
+        1036711,
+        906385,
+        952454,
+        916760
+      ],
+      "median_elapsed_ns": 916760,
+      "peak_rss_kib": [
+        96020,
+        96020,
+        96020,
+        96020,
+        96020
+      ],
+      "maximum_peak_rss_kib": 96020
+    },
+    {
+      "sites": 12,
+      "complex_state_slots": 4096,
+      "state_buffer_bytes": 65536,
+      "operations": 5,
+      "repetitions": 5,
+      "elapsed_ns": [
+        1064643,
+        1134629,
+        966155,
+        1334400,
+        1157273
+      ],
+      "median_elapsed_ns": 1134629,
+      "peak_rss_kib": [
+        96020,
+        96020,
+        96020,
+        96020,
+        96020
+      ],
+      "maximum_peak_rss_kib": 96020
+    },
+    {
+      "sites": 16,
+      "complex_state_slots": 65536,
+      "state_buffer_bytes": 1048576,
+      "operations": 5,
+      "repetitions": 5,
+      "elapsed_ns": [
+        2810463,
+        2587607,
+        2442369,
+        2513465,
+        2322388
+      ],
+      "median_elapsed_ns": 2513465,
+      "peak_rss_kib": [
+        96020,
+        96020,
+        96020,
+        96020,
+        96020
+      ],
+      "maximum_peak_rss_kib": 96020
+    },
+    {
+      "sites": 20,
+      "complex_state_slots": 1048576,
+      "state_buffer_bytes": 16777216,
+      "operations": 5,
+      "repetitions": 5,
+      "elapsed_ns": [
+        25690103,
+        26593004,
+        36803141,
+        29553763,
+        27752920
+      ],
+      "median_elapsed_ns": 27752920,
+      "peak_rss_kib": [
+        96020,
+        96020,
+        96020,
+        96020,
+        96020
+      ],
+      "maximum_peak_rss_kib": 96020
+    }
+  ]
+}

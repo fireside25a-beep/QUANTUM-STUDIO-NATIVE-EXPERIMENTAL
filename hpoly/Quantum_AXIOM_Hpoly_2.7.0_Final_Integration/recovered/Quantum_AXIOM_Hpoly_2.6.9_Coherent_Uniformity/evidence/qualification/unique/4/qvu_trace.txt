@@ -1,0 +1,21 @@
+QVU_STEP step=0 op=1 q0=0 q1=0 c0=0 hash=2d3b5969aa44cc25 classical=0
+QVU_STEP step=1 op=1 q0=1 q1=0 c0=0 hash=5824e1d799b18725 classical=0
+QVU_STEP step=2 op=1 q0=2 q1=0 c0=0 hash=7b60c8a3fcadf325 classical=0
+QVU_STEP step=3 op=1 q0=3 q1=0 c0=0 hash=ccc0eeba20c3dbe5 classical=0
+QVU_FINAL qubits=4 cbits=4 operations=4 classical=0 norm=1152921496016912400 seedtag=0000000000000000
+QVU_AMP index=0 re=268435455 im=0
+QVU_AMP index=1 re=268435455 im=0
+QVU_AMP index=2 re=268435455 im=0
+QVU_AMP index=3 re=268435455 im=0
+QVU_AMP index=4 re=268435455 im=0
+QVU_AMP index=5 re=268435455 im=0
+QVU_AMP index=6 re=268435455 im=0
+QVU_AMP index=7 re=268435455 im=0
+QVU_AMP index=8 re=268435455 im=0
+QVU_AMP index=9 re=268435455 im=0
+QVU_AMP index=10 re=268435455 im=0
+QVU_AMP index=11 re=268435455 im=0
+QVU_AMP index=12 re=268435455 im=0
+QVU_AMP index=13 re=268435455 im=0
+QVU_AMP index=14 re=268435455 im=0
+QVU_AMP index=15 re=268435455 im=0

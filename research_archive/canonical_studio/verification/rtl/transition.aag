@@ -1,0 +1,40 @@
+aag 20 9 0 4 11
+2
+4
+6
+8
+10
+12
+14
+16
+18
+32
+34
+38
+41
+20 4 2
+22 20 6
+24 22 8
+26 24 10
+28 26 12
+30 28 17
+32 30 19
+34 32 14
+36 19 17
+38 37 12
+40 36 32
+i0 exact_profile
+i1 measured_once
+i2 width_five
+i3 operands_zero
+i4 sequence_valid
+i5 worker_alive
+i6 snapshot_committed
+i7 worker_failed
+i8 parent_reject
+o0 permit_transition
+o1 publish_ack
+o2 must_reap
+o3 reject
+c
+Quantum AXIOM measured transition contract

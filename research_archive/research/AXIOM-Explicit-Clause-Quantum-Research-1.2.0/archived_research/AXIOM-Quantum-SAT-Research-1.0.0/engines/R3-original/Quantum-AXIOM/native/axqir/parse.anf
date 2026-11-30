@@ -1,0 +1,185 @@
+# Native AXQIR compatibility compiler, implemented in ANF64.
+# stdin semantic IR; stdout complete G11 machine seed or dense QVU1 packet.
+# No output until parsing and semantic admission complete.
+code
+label start
+addr 12 input
+imm 14 0
+label read_loop
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 14
+imm 2 131073
+sub 2 14
+syscall
+imm 3 -4
+cmp 0 3
+jz read_loop
+test 0 0
+jl refuse
+jz read_done
+add 14 0
+imm 3 131072
+cmp 14 3
+ja refuse
+jmp read_loop
+label read_done
+mov 13 12
+add 13 14
+call required_token
+call lookup
+imm 3 100
+cmp 0 3
+jnz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jnz refuse
+call required_token
+call lookup
+imm 3 101
+cmp 0 3
+jz header_machine
+imm 3 102
+cmp 0 3
+jnz refuse
+imm 0 2
+jmp header_target
+label header_machine
+imm 0 1
+label header_target
+addr 6 target
+store 6 0
+call unsigned_number
+addr 6 width
+store 6 0
+call unsigned_number
+addr 6 aux
+store 6 0
+call unsigned_number
+addr 6 seedtag
+store 6 0
+addr 3 target
+load 0 3
+imm 3 1
+cmp 0 3
+jz machine_header
+addr 3 width
+load 0 3
+test 0 0
+jz refuse
+imm 3 20
+cmp 0 3
+ja refuse
+addr 3 aux
+load 0 3
+test 0 0
+jz refuse
+imm 3 32
+cmp 0 3
+ja refuse
+jmp parse_start
+label machine_header
+addr 3 width
+load 0 3
+imm 3 32
+cmp 0 3
+jnz refuse
+addr 3 aux
+load 0 3
+test 0 0
+jz refuse
+imm 3 1024
+cmp 0 3
+ja refuse
+addr 3 seedtag
+load 0 3
+test 0 0
+jnz refuse
+label parse_start
+imm 14 0
+label parse_record
+call required_token
+call lookup
+imm 3 103
+cmp 0 3
+jz parse_end
+imm 3 255
+cmp 0 3
+jz refuse
+mov 8 0
+imm 3 4096
+cmp 14 3
+jae refuse
+call unsigned_number
+mov 9 0
+call unsigned_number
+mov 10 0
+call signed_number
+mov 11 0
+addr 15 records
+mov 0 14
+shl 0 5
+add 15 0
+store 15 8
+imm 3 8
+add 15 3
+store 15 9
+add 15 3
+store 15 10
+add 15 3
+store 15 11
+inc 14
+jmp parse_record
+label parse_end
+test 14 14
+jz refuse
+addr 6 count
+store 6 14
+call next_token
+test 0 0
+jnz refuse
+addr 3 target
+load 0 3
+imm 3 1
+cmp 0 3
+jz machine_count
+jmp validate_start
+label machine_count
+imm 3 1024
+cmp 14 3
+ja refuse
+label validate_start
+imm 14 0
+addr 15 records
+label validate_loop
+load 8 15
+mov 6 15
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+add 6 3
+load 11 6
+addr 3 target
+load 0 3
+imm 3 1
+cmp 0 3
+jz validate_machine
+jmp validate_dense
+label admitted
+inc 14
+imm 3 32
+add 15 3
+addr 3 count
+load 0 3
+cmp 14 0
+jb validate_loop
+addr 3 target
+load 0 3
+imm 3 1
+cmp 0 3
+jz lower_machine
+jmp lower_dense

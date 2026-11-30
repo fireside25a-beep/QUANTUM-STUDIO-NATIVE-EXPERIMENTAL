@@ -1,0 +1,181 @@
+# ANF64 native exact unsigned restoring division and continued fractions.
+# No C/Rust/Python implementation core. Exact bounded 64-bit arithmetic.
+# Q=2^N, 1<=N<=52, 0<=Y<Q, 1<=MAX_DEN<=2^32.
+# Mode 1: reconstruct a best continued-fraction approximant p/q to Y/Q
+#         with q <= MAX_DEN.  q is a CANDIDATE, NOT necessarily period.
+# Mode 2: exact cyclic shift order of k modulo Q, Q/gcd(k,Q).
+label u64_divmod
+# input R0 dividend, R1 divisor; output R0 quotient, R1 remainder
+push 8
+push 9
+push 10
+push 11
+mov 8 0
+mov 9 1
+test 9 9
+jz refuse
+imm 10 0
+imm 11 0
+imm 2 64
+label div_next
+mov 3 10
+shr 3 63
+shl 10 1
+mov 0 8
+shr 0 63
+or 10 0
+shl 8 1
+shl 11 1
+test 3 3
+jnz div_take
+cmp 10 9
+jb div_skip
+label div_take
+sub 10 9
+inc 11
+label div_skip
+dec 2
+jnz div_next
+mov 0 11
+mov 1 10
+pop 11
+pop 10
+pop 9
+pop 8
+ret
+label run_cf
+addr 6 phase_y
+load 0 6
+addr 6 euclid_a
+store 6 0
+addr 6 Q
+load 0 6
+addr 6 euclid_b
+store 6 0
+imm 0 0
+addr 6 p_minus2
+store 6 0
+imm 0 1
+addr 6 p_minus1
+store 6 0
+addr 6 q_minus2
+store 6 0
+imm 0 0
+addr 6 q_minus1
+store 6 0
+label cf_step
+addr 6 euclid_b
+load 1 6
+test 1 1
+jz cf_done
+addr 6 euclid_a
+load 0 6
+call u64_divmod
+addr 6 partial_c
+store 6 0
+addr 6 remainder
+store 6 1
+# p = c*p_minus1 + p_minus2; q= c*q_minus1 +q_minus2
+addr 6 p_minus1
+load 0 6
+addr 7 partial_c
+load 1 7
+mul 0 1
+addr 7 p_minus2
+load 1 7
+add 0 1
+addr 6 new_p
+store 6 0
+addr 6 q_minus1
+load 0 6
+addr 7 partial_c
+load 1 7
+mul 0 1
+addr 7 q_minus2
+load 1 7
+add 0 1
+addr 6 new_q
+store 6 0
+addr 7 max_den
+load 1 7
+cmp 0 1
+ja cf_done
+addr 6 p_minus1
+load 0 6
+addr 7 p_minus2
+store 7 0
+addr 7 new_p
+load 0 7
+addr 6 p_minus1
+store 6 0
+addr 6 q_minus1
+load 0 6
+addr 7 q_minus2
+store 7 0
+addr 7 new_q
+load 0 7
+addr 6 q_minus1
+store 6 0
+addr 6 euclid_b
+load 0 6
+addr 7 euclid_a
+store 7 0
+addr 6 remainder
+load 0 6
+addr 7 euclid_b
+store 7 0
+jmp cf_step
+label cf_done
+addr 6 q_minus1
+load 0 6
+test 0 0
+jz refuse
+addr 6 answer
+store 6 0
+addr 6 denominator
+store 6 0
+addr 6 p_minus1
+load 0 6
+addr 6 numerator
+store 6 0
+ret
+label run_shift
+addr 6 shift_k
+load 0 6
+addr 6 Q
+load 1 6
+# Shift k is reduced modulo Q; Q is power of two.
+mov 3 1
+dec 3
+and 0 3
+addr 6 euclid_a
+store 6 1
+addr 6 euclid_b
+store 6 0
+label gcd_loop
+addr 6 euclid_b
+load 1 6
+test 1 1
+jz gcd_done
+addr 6 euclid_a
+load 0 6
+call u64_divmod
+addr 6 euclid_b
+load 0 6
+addr 6 euclid_a
+store 6 0
+addr 6 euclid_b
+store 6 1
+jmp gcd_loop
+label gcd_done
+addr 6 Q
+load 0 6
+addr 6 euclid_a
+load 1 6
+call u64_divmod
+test 1 1
+jnz refuse
+addr 6 answer
+store 6 0
+# No measured phase: numerator and denominator remain zero.
+ret

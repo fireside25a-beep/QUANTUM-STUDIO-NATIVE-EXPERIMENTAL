@@ -1,0 +1,22 @@
+{
+  "name": "block_-1_13",
+  "n": 3,
+  "m": 3,
+  "models": 5,
+  "free": 1,
+  "native_ns": 527381,
+  "cadical_ns": 1828344,
+  "cakelpr_ns": 0,
+  "reversible": 8,
+  "status": "SAT",
+  "route": "native_anf64_binary_projection",
+  "complete": true,
+  "backdoor": [
+    2
+  ],
+  "free_backdoor": 1,
+  "leaves": 1,
+  "projection_stages": 3,
+  "resolution_pairs": 0,
+  "witness": "0x0"
+}

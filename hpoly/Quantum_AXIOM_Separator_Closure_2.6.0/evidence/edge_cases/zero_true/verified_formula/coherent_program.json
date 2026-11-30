@@ -1,0 +1,1 @@
+{"data_wires":0,"inverse_records":0,"logical_wires":0,"max_control_width":0,"reversible_compute_records":0,"rotations":0,"rows":[],"schedule":"For each variable, apply controlled rotation for each listed nonzero row. Compute equality flag, rotate, reverse equality gates. Omitted row is identity.","status":"PREPARE","templates":{},"unoptimized_rotations":0,"workspace_wires":0}

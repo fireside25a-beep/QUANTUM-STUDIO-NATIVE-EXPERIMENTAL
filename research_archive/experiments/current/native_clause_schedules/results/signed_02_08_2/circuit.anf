@@ -1,0 +1,23 @@
+label cpu_program
+qfabric
+qh Q0
+qh Q1
+qh Q2
+qx Q0
+qx Q2
+qccz Q0 Q1 Q2
+qx Q0
+qx Q2
+qh Q0
+qtdg Q0
+qtdg Q0
+qtdg Q0
+qh Q0
+qh Q2
+qtdg Q2
+qh Q2
+jmp finish_cpu
+label configured_width
+dq 5
+label configured_profile
+dq 0

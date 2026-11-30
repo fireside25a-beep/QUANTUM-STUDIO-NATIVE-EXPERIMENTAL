@@ -1,0 +1,2 @@
+PASS corpus=237 valuations=18078 clean inverses=18078 models=2980 SAT=149 UNSAT=88
+PASS archived independent model counts match 237/237

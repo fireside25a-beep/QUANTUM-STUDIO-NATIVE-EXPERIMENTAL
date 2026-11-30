@@ -1,0 +1,244 @@
+usage: con-leche [--verified|--trusted] [--jobs=<n>] [--progress[=<stride>]] FILE.ndjson
+       con-leche --help
+
+  --verified        the default, and the mode the main theorem is
+                    about: the graded model with the annotation-
+                    gated checks.  The validated-annotation beta
+                    gate skips per-redex argument certificates at
+                    provably non-Prop binders, and the io-graded
+                    knot skips the per-argument application
+                    certificate under the same licence; every other
+                    certificate family runs.  The theorem: if the
+                    declaration fold accepts a stream in this mode
+                    (checkDecls .verified ds = .ok env), the
+                    environment env holds no constant whose type is
+                    False (ConLeche.no_proof_of_False,
+                    ConLeche/MainTheorem.lean)
+  --trusted         the unverified mode: the SAME checker bodies as
+                    --verified, instantiated at the mode with the
+                    certification-only work switched off (the
+                    verifiedChecks and certs mode functions false):
+                    the annotation validations, the lambda-codomain
+                    sort check, and the certificate families the
+                    reference kernel does not run (the beta/io
+                    argument certificates, the iota/eta/unit/K
+                    telescope certificates, the projection
+                    certificate) are omitted; every check the
+                    official kernel performs stays.  Everything
+                    believed necessary for SOUNDNESS stays, which is
+                    not the same as necessary for the soundness
+                    proof to go through: an accept in this mode is
+                    outside the theorem.  The mode is never
+                    optimized on its own — it is the verified mode
+                    with certain steps omitted
+  --jobs=<n>        the number of worker threads for the check phase
+                    (default: the machine's hardware thread count).
+                    The run has two phases: the INSTALL phase reads
+                    the records in order and installs every one of
+                    them in a single thread (a definition, theorem or
+                    opaque is annotated and pushed with its check
+                    recorded; everything else is checked in full as it
+                    is installed), and the CHECK phase checks every
+                    recorded declaration against the prefix of the
+                    installed environment it was installed at, from a
+                    fresh memo state.  The recorded checks are
+                    independent of one another, so the check phase
+                    runs on <n> threads: long-lived workers claim
+                    one record at a time off one shared counter, so
+                    that a cluster of heavy declarations is spread
+                    over the pool, and the results are merged by record
+                    index and walked in record order, so the verdict
+                    -- and the declaration a rejection names, the
+                    first failing one in fold order -- is the same at
+                    every <n>.  Without the flag <n> is the machine's
+                    hardware thread count; --jobs=1 checks in the
+                    main thread with no thread and no shared state
+                    at all (the sequential lane a measurement is
+                    made on).  0 or a non-numeral is a usage error.
+                    The install phase is never parallel: it is the
+                    parse and the fold's serial floor.  ADDRESS
+                    SPACE: each worker thread reserves about 1 GiB
+                    of address space (its stack reservation, lazily
+                    committed; the resident set grows by about
+                    25 MB per worker), so a run under an address-
+                    space limit (ulimit -v) must lower the count to
+                    what the limit affords -- about ten workers
+                    under 16 GB, four under 8 GB; past it the
+                    runtime cannot create the thread and aborts
+                    ('failed to create thread', exit 134).
+                    At <n> of 2 or more the installed environment is
+                    marked PERSISTENT once at the phase boundary: it
+                    is read-only from there on, and the mark removes
+                    the atomic reference counting the workers would
+                    otherwise pay on every object of it -- worth
+                    18-32 % of wall time, growing with <n>.
+                    --jobs=1 never marks: single-threaded the
+                    counting is nearly free and the mark costs more
+                    than it saves.
+  --no-mark-persistent
+                    turn that mark off.  It changes no verdict --
+                    the marked graph is read-only from the boundary
+                    on -- so this is a MEASUREMENT switch: it is how
+                    the mark's effect is measured on the shipped
+                    binary.  At --jobs=1 there is no mark to turn
+                    off and the flag does nothing.
+  --progress[=<stride>]
+                    opt-in progress heartbeat on STDERR, one line
+                    shape per phase:
+                      con-leche: parse done: <N> fold records ... t=<s>s
+                      con-leche: install <i>/<N> <decl> t=<s>s
+                      con-leche: install done: <N>/<N> ..., <M> checks pending t=<s>s
+                      con-leche: check <done>/<M> <decl> t=<s>s
+                      con-leche: check done: <M>/<M> t=<s>s
+                      con-leche: done: parse <p>s, install <i>s, check <c>s, <n> workers
+                    An install line is printed BEFORE every
+                    <stride>-th declaration is installed (<i> is its
+                    FOLD position, which the stream's record index
+                    sits near but not at a fixed offset above), so a
+                    run that dies in the install phase names the
+                    declaration it died in on its last line.  A check
+                    line is printed AFTER every <stride>-th COMPLETED
+                    check: <done> counts completed checks -- in the
+                    pool, from whichever worker finished, monotone --
+                    and <decl> is the one just completed; <M>, the
+                    number of recorded checks, is below <N>.  t= is
+                    the time since the run started, so a declaration
+                    that sits for minutes is visible as a gap between
+                    two lines.  On a failure the phase's closing line
+                    says so ('install failed at', 'check failed at')
+                    and the summary still prints.  Bare --progress is
+                    stride 1 (every declaration announced, every
+                    check reported).  Without the flag there is no
+                    heartbeat; a stride that is not a decimal numeral,
+                    or 0, is a usage error.  The flag may come before
+                    or after the other flags.
+
+                    The heartbeat is printed by the ONE driver: it
+                    installs every record, then checks every recorded
+                    declaration -- in one thread or on the pool --
+                    and returns its environment with the proof that
+                    checkDecls (the function the main theorem
+                    ConLeche.no_proof_of_False is about) returns it;
+                    what it prints in between does not touch that
+                    type, so a run with the flag is covered exactly
+                    as a run without it, and so is a run on the pool.
+  --help            print this text on STDOUT and exit 0, in any
+                    argument position; no input is read.
+
+  CON_LECHE_ROUTE_TRACE=1
+                    the install-route audit (task #193): one
+                    'con-leche: route <block> <struct|sum|fix|inmodel|modeled>'
+                    line
+                    on STDERR per inductive block, naming the route
+                    the checker takes for it (the fixed-point route
+                    (task #188/#210), the in-process model (task
+                    #200), a pinned basis block, or 'modeled' — a
+                    block on NO route, which declines).
+                    tests/route-census.sh pins the per-route counts
+                    over every good fixture: no block may read
+                    'modeled'.
+                    Printed by the install phase of the one
+                    driver, beside the --progress heartbeat.
+
+  CON_LECHE_INMODEL=0    turn the IN-PROCESS MODELLER off (task #200).  By
+                    default every mutual or nested inductive block
+                    gets a model generated at parse time
+                    (ConLeche/Frontend/InModel/*) and pushed ahead of
+                    the block; the generated records are checked by
+                    the fold like any declaration -- and counted as
+                    what they are, declarations of the fold rather
+                    than records of the file, so the verdict line
+                    reports the file's own count (task #219).  A
+                    generator decline is the run's decline, naming
+                    the class.  The route trace reads `inmodel` for
+                    such a block.  DEBUG SWITCH ONLY: the in-process
+                    modeller is the checker's only model source --
+                    a stream record named `T._model` is an ordinary
+                    declaration and routes nothing (task #219) -- so
+                    with the flag off
+                    every mutual or nested block reaches the fold
+                    bare and the run declines with 'no install
+                    route for'.
+                    A verdict produced with it set is not the
+                    checker's verdict on the stream.
+  CON_LECHE_INMODEL_CENSUS=1
+                    report every mutual or nested block's modelling
+                    outcome and STOP AFTER THE PARSE.  The fold does
+                    not run, so nothing is checked and the run
+                    always EXITS 2 (declined) -- exit 0 is reserved
+                    for a stream the fold accepted, and a census run
+                    obtains no such verdict.
+  CON_LECHE_INMODEL_DUMP=OUT
+                    write a copy of the raw input with the generated
+                    records spliced in ahead of each modelled block
+                    (lean4export format; the generator's debug gate,
+                    tests/inmodel.sh).
+
+  CON_LECHE_VERBOSE=1    add one stderr line beside the verdict giving the
+                    ENVIRONMENT-CONSTANT count and the fold's record
+                    count.  The verdict line counts the STREAM's
+                    accepted declaration RECORDS: one per
+                    def/theorem/opaque/axiom/inductive record the
+                    stream declared and the fold consumed.  The
+                    built-in prelude's own records are not counted,
+                    and a stream record dropped as an identical copy
+                    of a prelude record is (it is installed, from the
+                    prelude).  That count is a property of the INPUT.
+                    The constant count is not: an inductive record
+                    installs several constants (type former,
+                    constructors, recursor, projection table), so it
+                    moves when the representation moves.  NB the
+                    official kernel's 'Accepted N declarations' is a
+                    THIRD unit — its parsed constMap, where an
+                    inductive record counts as its members — also a
+                    function of the file, just a larger one;
+                    scripts/stream-census.py derives both from a
+                    stream.
+
+THE BUILT-IN PRELUDE (task #191).  Every run installs, first and
+unconditionally, the checker's own little prelude — the six pinned
+basis blocks (Eq, Nat, PUnit, Empty, False, Quot) and the toolchain's
+Bool block (pins/<toolchain>.prelude.ndjson, embedded at build time;
+ConLeche/Frontend/Prelude.lean) — so the pin-certified Nat operations
+find their ground whatever order the export chose.  A stream's own
+copy of a prelude declaration is dropped when it is the same
+declaration and DECLINES the run (exit 2, naming it) when it differs;
+a mismatching basis block still REJECTS (reserved name), as before.
+A pinned operation's stream-certified structural ground (Nat.ble,
+Nat.sub, Nat.mul — spelled into the certificate statements, not
+reachable from the operation's own value) is HOISTED ahead of the
+operation when the stream declares it later (ConLeche/Frontend/
+NatOpGround.lean): a dependency-closed reorder of the parsed list,
+reported on stderr.  Both are pure transformations of the parsed
+list below the verified fold; the main theorem is about the fold
+over prelude ++ stream.
+
+NO PREPROCESSOR (task #207).  The input is a RAW lean4export stream:
+there is no external tool, no dependency and no spawn.  Every
+inductive block is installed by the fixed-point route — structures,
+sums, indexed families, finitary fixed points and reflexive blocks —
+or through a `_model` family the frontend generates IN-PROCESS at
+parse time and then checks as ordinary declarations.  No model is
+ever read from the input (task #219): a stream record whose name
+carries a `_model` component is an ordinary declaration with no
+effect on any block.  The generator is not trusted: a wrong record
+is rejected or declined by the fold, never accepted; it decides
+coverage only.  A block no route takes declines (exit 2) naming
+its class.
+
+There is ONE core at two modes and one parse: the verified mode
+(--verified, the default) and the unverified trusted mode
+(--trusted).  The stream is read directly to the cached
+representation and checked by the one driver, which returns its
+environment together with the proof that the fold checkDecls — the
+function the main theorem ConLeche.no_proof_of_False
+(ConLeche/MainTheorem.lean) is stated on — returns it.
+
+RETIRED FLAGS.  --set-model, --set-model=p, --set-model=r,
+--no-model, --tt-model, --yolo, --infer-only, --pre, --core,
+--core=<c>, --install-only, --check-range and --check-range=<r>
+are not part of the synopsis and are never silent aliases: each is
+rejected with a message naming what stands in its place, and the
+run exits 3 without reading the input, so a verdict's provenance
+is readable off the invocation.
+exit=0

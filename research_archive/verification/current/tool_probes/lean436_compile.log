@@ -1,0 +1,2 @@
+work/current_runs/tool_probes/probe.lean:1:0: error: failed to open file '/workspace/scratch/31f18da0dd4d/sources/verification/extracted/Verification_Engines_2026-11-24/lean-4.36.0-linux/lib/lean/Init.olean.private': No such file or directory
+exit=1

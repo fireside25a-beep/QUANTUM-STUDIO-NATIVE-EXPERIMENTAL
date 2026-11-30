@@ -1,0 +1,12 @@
+{"n": 3, "m": 7, "satisfying_assignments": 1, "native_width": 6, "gates": 1381, "P_nonzero": 0.43750018379103883, "ideal": 0.4375, "ancilla_leak": 6.277640920779414e-13, "wall_ms": 12.36}
+{"n": 3, "m": 8, "satisfying_assignments": 0, "native_width": 6, "gates": 1563, "P_nonzero": 7.264189250122399e-13, "ideal": 0.0, "ancilla_leak": 7.26151001838463e-13, "wall_ms": 4.19}
+{"n": 5, "m": 9, "satisfying_assignments": 1, "native_width": 9, "gates": 1685, "P_nonzero": 0.12109391664961844, "ideal": 0.12109375, "ancilla_leak": 1.6125491658875215e-11, "wall_ms": 8.8}
+{"n": 5, "m": 10, "satisfying_assignments": 0, "native_width": 9, "gates": 1897, "P_nonzero": 2.0906609776716323e-11, "ideal": 0.0, "ancilla_leak": 2.090218308526954e-11, "wall_ms": 12.81}
+{"n": 7, "m": 11, "satisfying_assignments": 1, "native_width": 13, "gates": 2783, "P_nonzero": 0.0310059992784939, "ideal": 0.031005859375, "ancilla_leak": 4.955157565033442e-10, "wall_ms": 167.76}
+{"n": 7, "m": 12, "satisfying_assignments": 0, "native_width": 13, "gates": 3085, "P_nonzero": 6.222861115290357e-10, "ideal": 0.0, "ancilla_leak": 6.221551993585037e-10, "wall_ms": 127.66}
+{"n": 9, "m": 13, "satisfying_assignments": 1, "native_width": 15, "gates": 3055, "P_nonzero": 0.007797319005430459, "ideal": 0.0077972412109375, "ancilla_leak": 2.2939365633506858e-09, "wall_ms": 458.81}
+{"n": 9, "m": 14, "satisfying_assignments": 0, "native_width": 15, "gates": 3357, "P_nonzero": 2.8396108797679176e-09, "ideal": 0.0, "ancilla_leak": 2.8389959281106976e-09, "wall_ms": 534.56}
+{"n": 3, "m": 3, "satisfying_assignments": 5, "native_width": 7, "gates": 689, "P_nonzero": 0.9374999376013926, "ideal": 0.9375, "ancilla_leak": 6.154973603278558e-13, "wall_ms": 3.57}
+{"n": 4, "m": 3, "satisfying_assignments": 0, "native_width": 8, "gates": 331, "P_nonzero": 1.6764367671839864e-13, "ideal": 0.0, "ancilla_leak": 1.6635917781722996e-13, "wall_ms": 3.02}
+{"n": 3, "m": 1, "satisfying_assignments": 8, "native_width": 6, "gates": 11, "P_nonzero": 0.0, "ideal": 0.0, "ancilla_leak": 2.168404340932041e-17, "wall_ms": 2.31}
+{"n": 4, "m": 4, "satisfying_assignments": 7, "native_width": 10, "gates": 1175, "P_nonzero": 0.9843750858489162, "ideal": 0.984375, "ancilla_leak": 9.844781543547879e-12, "wall_ms": 11.6}

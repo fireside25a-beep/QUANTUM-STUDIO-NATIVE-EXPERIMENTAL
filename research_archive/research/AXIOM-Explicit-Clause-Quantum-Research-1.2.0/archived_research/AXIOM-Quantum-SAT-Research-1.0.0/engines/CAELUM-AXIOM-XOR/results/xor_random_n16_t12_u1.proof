@@ -1,0 +1,3 @@
+# Independent check: XOR selected equation rows; every variable cancels, RHS is 1.
+# Zero-based block indices from the input, each block is four 3-CNF clauses.
+UNSAT_ROWS 0 32 0

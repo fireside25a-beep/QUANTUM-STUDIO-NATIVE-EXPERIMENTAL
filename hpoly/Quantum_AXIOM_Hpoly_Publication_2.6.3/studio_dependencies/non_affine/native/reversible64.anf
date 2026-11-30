@@ -1,0 +1,175 @@
+# Quantum AXIOM ANF64 native 64-lane reversible Boolean gate executor.
+# Input: magic, wire count, gate count, then wire words and four-qword gates.
+# X, CX, CCX. The caller can send reversed gates for exact inverse.
+code
+label start
+addr 12 input
+imm 13 0
+label read_more
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 4194305
+sub 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_more
+test 0 0
+jl fail
+jz parse
+add 13 0
+imm 3 4194304
+cmp 13 3
+ja fail
+jmp read_more
+label parse
+imm 3 24
+cmp 13 3
+jb fail
+load 0 12
+imm 3 1262566993
+cmp 0 3
+jnz fail
+mov 6 12
+imm 3 8
+add 6 3
+load 11 6
+test 11 11
+jz fail
+imm 3 65536
+cmp 11 3
+ja fail
+imm 3 8
+add 6 3
+load 15 6
+imm 3 120000
+cmp 15 3
+ja fail
+imm 3 24
+mov 10 12
+add 10 3
+mov 14 11
+add 14 14
+add 14 14
+add 14 14
+mov 9 14
+add 14 10
+mov 8 15
+add 8 8
+add 8 8
+add 8 8
+add 8 8
+add 8 8
+add 8 9
+imm 3 24
+add 8 3
+cmp 8 13
+jnz fail
+imm 13 0
+label next_gate
+cmp 13 15
+jae output
+load 8 14
+mov 6 14
+imm 3 8
+add 6 3
+load 0 6
+add 6 3
+load 1 6
+add 6 3
+load 2 6
+cmp 2 11
+jae fail
+imm 3 1
+cmp 8 3
+jz gate_x
+imm 3 2
+cmp 8 3
+jz gate_cx
+imm 3 3
+cmp 8 3
+jnz fail
+cmp 1 11
+jae fail
+cmp 1 0
+jz fail
+cmp 1 2
+jz fail
+jmp common_control
+label gate_cx
+test 1 1
+jnz fail
+label common_control
+cmp 0 11
+jae fail
+cmp 0 2
+jz fail
+mov 6 0
+add 6 6
+add 6 6
+add 6 6
+add 6 10
+load 7 6
+imm 3 2
+cmp 8 3
+jz update
+mov 6 1
+add 6 6
+add 6 6
+add 6 6
+add 6 10
+load 0 6
+and 7 0
+jmp update
+label gate_x
+test 0 0
+jnz fail
+test 1 1
+jnz fail
+imm 7 -1
+label update
+mov 6 2
+add 6 6
+add 6 6
+add 6 6
+add 6 10
+load 0 6
+xor 0 7
+store 6 0
+imm 3 32
+add 14 3
+imm 3 1
+add 13 3
+jmp next_gate
+label output
+mov 13 9
+mov 12 10
+label write_more
+test 13 13
+jz finished
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_more
+test 0 0
+jle fail
+sub 13 0
+add 12 0
+jmp write_more
+label finished
+imm 0 60
+imm 7 0
+syscall
+label fail
+imm 0 60
+imm 7 65
+syscall
+bss
+label input
+space 4194305

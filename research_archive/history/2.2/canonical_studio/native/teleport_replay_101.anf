@@ -1,0 +1,52 @@
+# AXIOM QFabric ANF64-Q. Independent CPU program using native QISA source.
+# Quantum gates are encoded as QISA compiler micro-op emissions, NOT C/Python.
+# The CPU reads the actual shared worker measurement word (+32), then branches.
+label cpu_program
+rdtsc
+imm 3 4294967295
+and 0 3
+shl 2 32
+or 0 2
+addr 6 cpu_tsc_start
+store 6 0
+qfabric
+# Bell resource
+qh Q1
+qcx Q1 Q2
+# payload
+qh Q0
+qtdg Q0
+# Bell projection
+qcx Q0 Q1
+qh Q0
+# Independent hardware-entropy measurement of C0 and C1
+qmeas0 C0 Q0
+qmeas1 C1 Q1
+# Synchronous qsubmit means C0/C1 are available in shared state.
+addr 6 shared_ptr
+load 6 6
+imm 3 32
+add 6 3
+load 0 6
+imm 3 2
+and 0 3
+test 0 0
+jz teleport_skip_x
+qx Q2
+label teleport_skip_x
+addr 6 shared_ptr
+load 6 6
+imm 3 32
+add 6 3
+load 0 6
+imm 3 1
+and 0 3
+test 0 0
+jz teleport_skip_z
+qz Q2
+label teleport_skip_z
+jmp finish_cpu
+label configured_width
+dq 3
+label configured_profile
+dq 0

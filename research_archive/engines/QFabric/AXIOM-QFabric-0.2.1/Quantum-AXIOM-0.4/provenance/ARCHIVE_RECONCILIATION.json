@@ -1,0 +1,16 @@
+{
+  "historical_source_root": "/mnt/data/QUANTUM_AXIOM_R4_6_2_VERTICAL_IQFT_CONTINUATION_20261113",
+  "original_release": "R4.6.2",
+  "consolidated_release": "0.4",
+  "archive_versions_not_included": [
+    "R4.2",
+    "R4.3",
+    "R4.4",
+    "R4.5",
+    "parallel-R4.6.1"
+  ],
+  "r4_2_historical_archive_pins": [
+    "2e30088142688d95d0cbfc76e862407e41bf1ee1785c26dd33f9817e1e2ae143  ../INPUT_ARCHIVES/QUANTUM_AXIOM_R4_2_VERIFIED_FULL_VOLUME_20261113.zip"
+  ],
+  "reason": "duplicate historical complete snapshots excluded; canonical functional source retained; signed engine and controlling requirements retained; independent execution tests preserved"
+}

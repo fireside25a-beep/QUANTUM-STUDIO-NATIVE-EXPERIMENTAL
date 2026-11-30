@@ -1,0 +1,14 @@
+'AXIOM.Hpoly.ReverseInclusionAudit.evalBack_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.ReverseInclusionAudit.leaves_exact' depends on axioms: [propext]
+'AXIOM.Hpoly.ReverseInclusionAudit.acceptedMass_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.ReverseInclusionAudit.recursiveDecision_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.ReverseInclusionAudit.BQP_has_exact_recursive_decision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.ReverseInclusionAudit.marked_recursion_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.ReverseInclusionAudit.no_polynomial_for_literal_recursion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.ReverseInclusionAudit.no_polynomial_in_circuit_encoding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

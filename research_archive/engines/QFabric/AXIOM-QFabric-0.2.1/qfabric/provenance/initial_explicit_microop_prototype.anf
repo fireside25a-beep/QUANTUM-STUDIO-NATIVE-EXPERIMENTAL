@@ -1,0 +1,93 @@
+# Native CPU program mixed with quantum micro-op dispatch in one ELF.
+# Correct three-qubit teleportation: H0,T0; Bell(1,2); CX0,1; H0;
+# Bell measurements C0,C1; conditional X2 / Z2 feedforward.
+# Runtime must reject impossible measurement branch and malformed op.
+label cpu_program
+# Classical control arithmetic really executes in the same native ELF.
+imm 0 7
+imm 1 9
+add 0 1
+imm 3 16
+cmp 0 3
+jnz reject
+# H q0
+imm 8 1
+imm 9 0
+imm 10 0
+imm 11 0
+call qsubmit
+# T q0 (non-Clifford)
+imm 8 2
+imm 9 0
+imm 10 0
+imm 11 0
+call qsubmit
+# H q1
+imm 8 1
+imm 9 1
+imm 10 0
+imm 11 0
+call qsubmit
+# CX q1 q2
+imm 8 4
+imm 9 1
+imm 10 2
+imm 11 0
+call qsubmit
+# CX q0 q1
+imm 8 4
+imm 9 0
+imm 10 1
+imm 11 0
+call qsubmit
+# H q0
+imm 8 1
+imm 9 0
+imm 10 0
+imm 11 0
+call qsubmit
+# MEAS q0 -> C0, replay outcome 0 (test variants modify this)
+imm 8 8
+imm 9 0
+imm 10 0
+imm 11 0
+call qsubmit
+# MEAS q1 -> C1, replay outcome 1 (test variants modify this)
+imm 8 8
+imm 9 1
+imm 10 1
+imm 11 1
+call qsubmit
+# Classical feedback reads *actual worker-measured C1*, not configured outcome.
+addr 6 shared_ptr
+load 6 6
+imm 3 32
+add 6 3
+load 0 6
+imm 3 2
+and 0 3
+test 0 0
+jz skip_x
+imm 8 5
+imm 9 2
+imm 10 0
+imm 11 0
+call qsubmit
+label skip_x
+# If C0==1, apply Z on q2.
+addr 6 shared_ptr
+load 6 6
+imm 3 32
+add 6 3
+load 0 6
+imm 3 1
+and 0 3
+test 0 0
+jz skip_z
+imm 8 6
+imm 9 2
+imm 10 0
+imm 11 0
+call qsubmit
+label skip_z
+jmp finish_cpu

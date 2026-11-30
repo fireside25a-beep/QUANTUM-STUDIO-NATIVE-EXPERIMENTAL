@@ -1,0 +1,5 @@
+C_COMPILER=cc (Debian 14.2.0-19) 14.2.0
+OPENSSL=OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+HOST_KERNEL=Linux 6.18.35 x86_64
+STRICT_FLAGS=-std=c11 -O2 -Wall -Wextra -Werror -pedantic
+SANITIZER_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer

@@ -1,0 +1,1 @@
+{"engine":"CAELUM_native_0.4.1_parity_plus_GF2","n":150,"m":400,"xor_equations":100,"native_clause_law_truth_table":"16/16","rank":99,"all_rows_rhs_xor":0,"all_rows_odd_degree_variables":0,"cert_rows":0,"verdict":"SAT_MODEL_VERIFIED","wall_ms":0.197}

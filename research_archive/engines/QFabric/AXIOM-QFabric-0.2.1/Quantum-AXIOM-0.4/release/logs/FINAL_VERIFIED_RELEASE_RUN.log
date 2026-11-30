@@ -1,0 +1,17 @@
+Quantum AXIOM 0.4.0: final native release verification
+Fresh extracted original payload: 1327 files / 1326 signed-off SHA-256 manifest entries (before updated run receipts)
+Observed exit code: 0
+PASS: R4.6.2 native gate IQFT + native FFT IQFT + 20q arbitrary states + 3072-site plaquette measurements + R4.5.1/G11/R4.3/R4.4 qualification
+PASS: Quantum AXIOM 0.4 full native release verification, 56q hidden-shift regression, general non-Clifford, two IQFTs, SpinLiquid, Resonance, signature, binary identities
+PASS: all 24 canonical native executables copied and compared with actual build outputs
+RELEASE CONTENT INVENTORY PASS files= 306
+ED25519 signature verified, SHA256 inventory verified. Public-key DER fingerprint: e9ed0f5fd0a775d58612d3aa929fb22c67a54137fc0adc307f454fb78b08f385
+PASS R4.3: G11 signed inventory, R3/R4 regressions, 4-stage compiler determinism, native CCZ/CCX exact oracle. Full G11 extended historical suite separately tracked.
+PASS R4.4.3: native exact 56q 378-case matrix, binary hashes, and historical R4.3 source pins
+PASS 13 native dual-algorithm full-vector comparisons + 7 native emitter runs + 4 negative cases
+PASS 8 native 3072-qubit tableau circuits; total actual measurement events: 16384 negative: 8
+PASS R4.5.1: ANF64 native compiler+exact state, all 25 ops, SpinLiquid modes 1/2, Resonance arithmetic, native measured phase bridge, G11/R4.3/R4.4 inheritance
+Original signed G11 tree unchanged; engine/, native/, bin/, tests/, scripts/ byte-identical to previous 0.4 release.
+Corrected stale historical R4.3 ledger pin only in active manifest; historical pin preserved verbatim.
+No new quantum-core implementation or new implementation language introduced.
+P/Q scope remains 12 partial verified, 26 planned, 0 completed.

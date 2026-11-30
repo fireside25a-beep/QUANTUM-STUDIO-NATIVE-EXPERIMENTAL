@@ -1,0 +1,16 @@
+HYPERTP_SEED_COMPILE_PASS: 8 cells 96 frames 96 replays
+BUILD_PASS: boot 512 stage 1455 capsule 24 image 1474560
+PASS=42 FAIL=0 EMULATOR=NOT_RUN
+{
+  "summary": {
+    "passed": 31,
+    "failed": 0,
+    "not_run": 4
+  },
+  "not_run": [
+    "QEMU/Bochs guest boot (not installed)",
+    "Real hardware startup (forbidden pending external safety review)",
+    "VM privilege separation/hardware emulation verified",
+    "Native graphics framebuffer screenshot (requires guest execution)"
+  ]
+}

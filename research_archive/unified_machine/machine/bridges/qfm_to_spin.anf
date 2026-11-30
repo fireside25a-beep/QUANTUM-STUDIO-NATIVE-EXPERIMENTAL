@@ -1,0 +1,171 @@
+# Native readout adapter QFM4 -> AXQO02. Input is actual complete machine
+# output; format conversion only, not quantum evaluation.
+code
+label start
+addr 12 input
+imm 13 0
+label read_next
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 296537
+sub 2 13
+syscall
+test 0 0
+jl fail
+jz validate
+add 13 0
+imm 3 296536
+cmp 13 3
+ja fail
+jmp read_next
+label validate
+imm 3 296536
+cmp 13 3
+jnz fail
+addr 6 input
+load 0 6
+imm 3 355110488238
+cmp 0 3
+jnz fail
+imm 3 8
+add 6 3
+load 0 6
+imm 2 4
+cmp 0 2
+jnz fail
+add 6 3
+load 0 6
+imm 2 2048
+cmp 0 2
+jnz fail
+add 6 3
+load 0 6
+imm 2 57695
+cmp 0 2
+jnz fail
+add 6 3
+load 0 6
+imm 2 4616
+cmp 0 2
+jnz fail
+# Output header with final actual packed-tableau digest.
+addr 6 output
+imm 0 55183070550081
+store 6 0
+imm 3 8
+add 6 3
+imm 0 2
+store 6 0
+add 6 3
+imm 0 2048
+store 6 0
+add 6 3
+imm 0 24896
+store 6 0
+add 6 3
+imm 0 512
+store 6 0
+add 6 3
+addr 7 input
+imm 2 1104
+add 7 2
+load 0 7
+store 6 0
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+imm 0 2129920
+store 6 0
+imm 14 0
+label each_event
+mov 0 14
+shl 0 6
+addr 6 input
+imm 3 263768
+add 6 3
+add 6 0
+load 8 6
+mov 0 14
+imm 3 57182
+add 0 3
+cmp 8 0
+jnz fail
+imm 3 8
+add 6 3
+load 9 6
+mov 0 14
+shl 0 2
+cmp 9 0
+jnz fail
+add 6 3
+load 10 6
+mov 0 14
+imm 3 31
+and 0 3
+imm 3 8
+add 0 3
+cmp 10 0
+jnz fail
+add 6 3
+load 10 6
+imm 3 1
+cmp 10 3
+ja fail
+imm 3 8
+add 6 3
+load 11 6
+imm 3 1
+cmp 11 3
+jb fail
+imm 3 2
+cmp 11 3
+ja fail
+mov 0 14
+shl 0 5
+addr 7 output
+imm 3 64
+add 7 3
+add 7 0
+mov 0 14
+imm 3 24384
+add 0 3
+store 7 0
+imm 3 8
+add 7 3
+store 7 9
+add 7 3
+store 7 10
+add 7 3
+store 7 11
+inc 14
+imm 3 512
+cmp 14 3
+jb each_event
+addr 12 output
+imm 13 16448
+label write_next
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jnz write_next
+imm 0 60
+imm 7 0
+syscall
+label fail
+imm 0 60
+imm 7 65
+syscall
+bss
+label input
+space 296537
+label output
+space 16448

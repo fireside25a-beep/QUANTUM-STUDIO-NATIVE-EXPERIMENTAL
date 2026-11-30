@@ -1,0 +1,27 @@
+bss
+label input
+space 132000
+label basis
+space 256
+label masks
+space 512
+label output
+space 96
+label coeff
+space 32
+label nqubits
+space 8
+label op_count
+space 8
+label nwords
+space 8
+label hcount
+space 8
+label path_count
+space 8
+label matched
+space 8
+label target_ptr
+space 8
+label payload_hash
+space 8

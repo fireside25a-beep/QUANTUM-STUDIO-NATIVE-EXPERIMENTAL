@@ -1,0 +1,27 @@
+{
+  "amplitudes_checked": 1114,
+  "case_count": 4,
+  "elapsed_seconds": 0.277,
+  "native_binary_sha256": "bdf15a28ca79f97a5f944863e226d1c92e5573782461a05a6abca6e45a9c47ce",
+  "native_source_sha256": {
+    "native/nonclifford_paths/core.anf": "dee81353f51dffceef1ce91d83b0e7edc5d015e257b1f813c811323aa13df2fe",
+    "native/nonclifford_paths/exact_paths.anf": "609f1118ded790c6b1fd4e365c1f32a8a1adc8862d1bed1f0f7cf6a5401ef609",
+    "native/nonclifford_paths/storage.anf": "13784b3be0d4afb58b03bd3d492f749da78270242f75c85179f3518a4af85a0c"
+  },
+  "negative_packets_refused": 19,
+  "oracle": "independent exact dense full-state dictionary, cyclotomic ring Z[w]/(w^4+1)",
+  "random_circuits": 140,
+  "runtime": "ANF64-native x86-64 Linux ELF, test Python is not runtime dependency",
+  "status": "PASS",
+  "widths_tested": [
+    5,
+    31,
+    64,
+    65,
+    128,
+    256,
+    511,
+    1024,
+    2048
+  ]
+}

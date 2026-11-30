@@ -1,0 +1,18 @@
+{
+  "case": "overlap_11",
+  "data_qubits": 6,
+  "width": 8,
+  "clauses": 6,
+  "layers": 1,
+  "qfabric_hadamards": 32,
+  "ideal_mass": 0,
+  "qfabric": "PROFILE_NOT_APPLICABLE",
+  "r3": "PASS",
+  "r3_gates": 224,
+  "r3_hadamards": 32,
+  "r3_amplitudes": 64,
+  "max_abs_error": 4.673980249754687e-08,
+  "ancilla_leak": 6.176656408563019e-14,
+  "norm_defect": 1.801363302966763e-08,
+  "r3_ms": 9.603906
+}

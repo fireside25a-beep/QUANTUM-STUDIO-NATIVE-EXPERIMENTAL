@@ -1,0 +1,1118 @@
+# AXIOM R4.6.1 native, complete dense inverse quantum Fourier transformation.
+# Separate ANF64 executable, leaves signed QVU1 and its opcode contract untouched.
+# IQFT = normalized radix-two inverse FFT of an arbitrary complex state vector.
+# This is mathematical gate-equivalent to H/controlled-phase/IQFT bit reversals.
+# Values are signed complex Q30. All + / - / multiply / shift on native x86-64.
+# Theorem: Cooley-Tukey factorization; stage twiddles built from ALL binary
+# fractions 2*pi/2^k (k=2..20), including finer than T, with no outcome table.
+# Packet AXIQFT06, 64 bytes: magic,ver,n,mode,param,payload_length,payload_fnv,header_fnv.
+# Mode1 basis |param>, mode2 normalized periodic comb spacing param power2,
+# mode3 normalized +Fourier eigenphase state of param (independent state construction),
+# mode4 arbitrary normalized binary complex-Q30 state (16*2^n bytes after header).
+# Output 96-byte AXIQO06 record, optional 16*2^n dense state when flag bit
+# 0x100 of mode is set. Full amplitudes allow external independent oracles.
+# No unverified output claiming exact real-number arithmetic: rounding Q30.
+code
+label start
+# Read canonical 64-byte header with short-read handling.
+imm 12 0
+label header_read
+imm 0 0
+imm 7 0
+addr 6 packet_header
+add 6 12
+imm 2 64
+sub 2 12
+syscall
+test 0 0
+jle refuse
+add 12 0
+imm 3 64
+cmp 12 3
+jb header_read
+# Verify header magic/version and hash.
+addr 6 packet_header
+load 0 6
+imm 3 3904713537918425153
+cmp 0 3
+jnz refuse
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz refuse
+addr 6 packet_header
+imm 2 56
+call fnv_bytes
+addr 6 packet_header
+imm 3 56
+add 6 3
+load 1 6
+cmp 0 1
+jnz refuse
+addr 6 packet_header
+imm 3 16
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 20
+cmp 0 3
+ja refuse
+addr 6 nq
+store 6 0
+imm 1 1
+mov 2 0
+label dim_power_next
+test 2 2
+jz dim_power_done
+shl 1 1
+dec 2
+jmp dim_power_next
+label dim_power_done
+addr 6 dimension
+store 6 1
+call alloc_native
+addr 6 packet_header
+imm 3 24
+add 6 3
+load 0 6
+addr 7 packet_mode
+store 7 0
+mov 1 0
+imm 3 255
+and 1 3
+imm 3 1
+cmp 1 3
+jb refuse
+imm 3 4
+cmp 1 3
+ja refuse
+addr 7 mode_base
+store 7 1
+mov 2 0
+imm 3 256
+and 2 3
+addr 7 full_output
+store 7 2
+# unknown mode flags rejected
+imm 3 511
+and 0 3
+addr 7 packet_mode
+load 1 7
+cmp 0 1
+jnz refuse
+addr 6 packet_header
+imm 3 32
+add 6 3
+load 0 6
+addr 7 parameter
+store 7 0
+addr 6 mode_base
+load 2 6
+imm 3 4
+cmp 2 3
+jz raw_mode
+addr 6 dimension
+load 1 6
+imm 3 2
+cmp 2 3
+jz period_param_check
+cmp 0 1
+jae refuse
+jmp nonraw_payload
+# mode2 parameter must be positive power of 2 <=2^n
+label period_param_check
+addr 6 parameter
+load 0 6
+test 0 0
+jz refuse
+cmp 0 1
+ja refuse
+mov 3 0
+dec 3
+and 3 0
+test 3 3
+jnz refuse
+label nonraw_payload
+addr 6 packet_header
+imm 3 40
+add 6 3
+load 0 6
+test 0 0
+jnz refuse
+imm 3 8
+add 6 3
+load 0 6
+test 0 0
+jnz refuse
+call require_eof
+jmp create_twiddles
+label raw_mode
+addr 6 parameter
+load 0 6
+test 0 0
+jnz refuse
+addr 6 dimension
+load 1 6
+shl 1 4
+addr 6 payload_len
+store 6 1
+addr 6 packet_header
+imm 3 40
+add 6 3
+load 0 6
+cmp 0 1
+jnz refuse
+# Read entire state payload in ANF64. Not an external interpreter.
+imm 12 0
+label payload_read
+addr 6 payload_len
+load 3 6
+cmp 12 3
+jae payload_complete
+imm 0 0
+imm 7 0
+addr 6 amp_ptr
+load 6 6
+add 6 12
+mov 2 3
+sub 2 12
+syscall
+test 0 0
+jle refuse
+add 12 0
+jmp payload_read
+label payload_complete
+addr 6 amp_ptr
+load 6 6
+addr 7 payload_len
+load 2 7
+call fnv_bytes
+addr 6 packet_header
+imm 3 48
+add 6 3
+load 1 6
+cmp 0 1
+jnz refuse
+call require_eof
+call validate_raw_normalized
+jmp create_twiddles
+# Each W_N^k built by exact bit decomposition of binary fractional angles,
+# no accumulative k-step complex recurrence and no hardcoded result / case.
+label create_twiddles
+imm 14 0
+label twiddle_next
+addr 6 dimension
+load 3 6
+shr 3 1
+cmp 14 3
+jae twiddle_done
+imm 8 1073741824
+imm 9 0
+mov 10 14
+addr 6 nq
+load 11 6
+label twiddle_bits
+test 10 10
+jz twiddle_store
+mov 2 10
+imm 3 1
+and 2 3
+test 2 2
+jz twiddle_skip
+# load precomputed primitive cos/sin of -2pi/2^11
+addr 6 rotation_cos
+mov 2 11
+shl 2 3
+add 6 2
+load 0 6
+addr 6 rotation_sin
+add 6 2
+load 1 6
+# re' = (re*c - im*s) >> 30 ; im'=(re*s+im*c)>>30
+mov 2 8
+mul 2 0
+mov 3 9
+mul 3 1
+sub 2 3
+imm 3 30
+sar 2 30
+mov 6 8
+mul 6 1
+mov 7 9
+mul 7 0
+add 6 7
+sar 6 30
+mov 8 2
+mov 9 6
+label twiddle_skip
+shr 10 1
+dec 11
+jmp twiddle_bits
+label twiddle_store
+addr 6 tw_ptr
+load 6 6
+mov 2 14
+shl 2 4
+add 6 2
+store 6 8
+imm 3 8
+add 6 3
+store 6 9
+inc 14
+jmp twiddle_next
+label twiddle_done
+addr 6 mode_base
+load 0 6
+imm 3 4
+cmp 0 3
+jz initial_complete
+imm 3 1
+cmp 0 3
+jz init_basis
+imm 3 2
+cmp 0 3
+jz init_comb
+jmp init_fourier
+label init_basis
+addr 6 parameter
+load 0 6
+shl 0 4
+addr 6 amp_ptr
+load 6 6
+add 6 0
+imm 0 1073741824
+store 6 0
+jmp initial_complete
+label init_comb
+# positive normalized comb |0>+|r>+... ; K=2^(n-log2(r))
+addr 6 parameter
+load 0 6
+addr 6 dimension
+load 1 6
+label log_count
+cmp 1 0
+jz comb_log_done
+shr 1 1
+jmp log_count
+label comb_log_done
+# find log2(K)
+imm 2 0
+label comb_kbits
+imm 3 1
+cmp 1 3
+jbe comb_kdone
+shr 1 1
+inc 2
+jmp comb_kbits
+label comb_kdone
+# previous loop produced log2(r) count; n - log2(r) -> logK
+addr 6 nq
+load 3 6
+sub 3 2
+mov 8 3
+imm 1 1
+and 8 1
+shr 3 1
+imm 0 1073741824
+test 8 8
+jz comb_even
+imm 0 759250125
+label comb_even
+label comb_scale_step
+test 3 3
+jz comb_scale_done
+shr 0 1
+dec 3
+jmp comb_scale_step
+label comb_scale_done
+addr 6 init_amp
+store 6 0
+imm 14 0
+label comb_fill
+addr 6 dimension
+load 3 6
+cmp 14 3
+jae initial_complete
+addr 6 amp_ptr
+load 6 6
+mov 3 14
+shl 3 4
+add 6 3
+addr 7 init_amp
+load 0 7
+store 6 0
+addr 6 parameter
+load 3 6
+add 14 3
+jmp comb_fill
+# Phase basis: a[x]=exp(+2pi i x*y/N)/sqrt(N).
+# Constructed independently of inverse-QFT butterflies; product-state Fourier
+# spectrum guarantees |y> at output if rotations and ordering are correct.
+label init_fourier
+addr 6 nq
+load 1 6
+mov 2 1
+imm 3 1
+and 2 3
+shr 1 1
+imm 8 1073741824
+test 2 2
+jz four_even
+imm 8 759250125
+label four_even
+label four_scale_step
+test 1 1
+jz four_scale_done
+shr 8 1
+dec 1
+jmp four_scale_step
+label four_scale_done
+addr 6 init_amp
+store 6 8
+imm 14 0
+label four_fill
+addr 6 dimension
+load 3 6
+cmp 14 3
+jae initial_complete
+mov 0 14
+addr 6 parameter
+load 1 6
+mul 0 1
+addr 6 dimension
+load 3 6
+dec 3
+and 0 3
+# half circle table: for 0<k<N/2, conjugate of negative-angle table;
+# for k>N/2, direct table[N-k] (because phase is positive wrapped).
+mov 1 0
+addr 6 dimension
+load 3 6
+shr 3 1
+cmp 1 3
+jb four_conjugate
+jz four_pi
+addr 6 dimension
+load 3 6
+sub 3 1
+mov 1 3
+addr 6 tw_ptr
+load 6 6
+shl 1 4
+add 6 1
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+jmp four_mul
+label four_pi
+imm 8 -1073741824
+imm 9 0
+jmp four_mul
+label four_conjugate
+shl 1 4
+addr 6 tw_ptr
+load 6 6
+add 6 1
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+neg 9
+label four_mul
+addr 6 init_amp
+load 0 6
+mul 8 0
+mul 9 0
+imm 3 30
+sar 8 30
+sar 9 30
+addr 6 amp_ptr
+load 6 6
+mov 3 14
+shl 3 4
+add 6 3
+store 6 8
+imm 3 8
+add 6 3
+store 6 9
+inc 14
+jmp four_fill
+label initial_complete
+call bit_reverse_state
+call inverse_transform
+call scan_result
+call emit_result
+imm 0 60
+imm 7 0
+syscall
+# No extra bytes allowed after the canonical packet (including raw payload).
+label require_eof
+imm 0 0
+imm 7 0
+addr 6 one_extra
+imm 2 1
+syscall
+test 0 0
+jz eof_good
+imm 3 -4
+cmp 0 3
+jz require_eof
+jmp refuse
+label eof_good
+ret
+# mmap for full 2^n complex Q30 state and its half-size twiddle bank.
+# Native syscall9; MAP_PRIVATE|MAP_ANONYMOUS, RW, file=-1, offset=0.
+label alloc_native
+imm 0 9
+imm 7 0
+addr 6 dimension
+load 6 6
+shl 6 4
+imm 2 3
+imm 10 34
+imm 8 -1
+imm 9 0
+syscall
+test 0 0
+jl refuse
+addr 6 amp_ptr
+store 6 0
+imm 0 9
+imm 7 0
+addr 6 dimension
+load 6 6
+shl 6 3
+imm 2 3
+imm 10 34
+imm 8 -1
+imm 9 0
+syscall
+test 0 0
+jl refuse
+addr 6 tw_ptr
+store 6 0
+ret
+# FNV-1a over [R6, R6+R2). Uses native registers, preserves R12-15.
+label fnv_bytes
+imm 0 14695981039346656037
+imm 8 1099511628211
+label hash_next
+test 2 2
+jz hash_done
+load8 1 6
+xor 0 1
+mul 0 8
+inc 6
+dec 2
+jmp hash_next
+label hash_done
+ret
+# Normalization predicate for raw, checked for bounded signed Q30 inputs.
+label validate_raw_normalized
+imm 14 0
+imm 12 0
+label validate_amp
+addr 6 dimension
+load 3 6
+cmp 14 3
+jae validate_total
+addr 6 amp_ptr
+load 6 6
+mov 3 14
+shl 3 4
+add 6 3
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+imm 3 1073741824
+cmp 8 3
+jg refuse
+cmp 9 3
+jg refuse
+neg 3
+cmp 8 3
+jl refuse
+cmp 9 3
+jl refuse
+mov 0 8
+mul 0 8
+mov 1 9
+mul 1 9
+add 0 1
+# Must not exceed 1.125 times Q60 at any prefix
+imm 3 1297036692682702848
+cmp 0 3
+ja refuse
+add 12 0
+cmp 12 3
+ja refuse
+inc 14
+jmp validate_amp
+label validate_total
+# normalized vector accepted within ~0.1% (native Q30 roundoff)
+imm 3 1154074426111456000
+cmp 12 3
+ja refuse
+imm 3 1150610515818795008
+cmp 12 3
+jb refuse
+ret
+# In-place bit-reverse permutation; n<=20, independent of input family.
+label bit_reverse_state
+imm 14 0
+label reverse_loop
+addr 6 dimension
+load 3 6
+cmp 14 3
+jae reverse_done
+mov 8 14
+imm 9 0
+addr 6 nq
+load 10 6
+label reverse_bits
+shl 9 1
+mov 1 8
+imm 3 1
+and 1 3
+or 9 1
+shr 8 1
+dec 10
+jnz reverse_bits
+cmp 14 9
+jae reverse_skip
+addr 6 amp_ptr
+load 6 6
+mov 2 14
+shl 2 4
+add 6 2
+addr 7 amp_ptr
+load 7 7
+mov 2 9
+shl 2 4
+add 7 2
+load 0 6
+load 1 7
+store 6 1
+store 7 0
+imm 3 8
+add 6 3
+add 7 3
+load 0 6
+load 1 7
+store 6 1
+store 7 0
+label reverse_skip
+inc 14
+jmp reverse_loop
+label reverse_done
+ret
+# Genuine normalized inverse DFT; arbitrary input supported.
+# Both butterflies and non-Clifford phase factors operate on native Q30 data.
+label inverse_transform
+imm 0 2
+addr 6 stage_size
+store 6 0
+label fft_stage
+addr 6 dimension
+load 3 6
+addr 7 stage_size
+load 0 7
+cmp 0 3
+ja fft_done
+mov 1 0
+shr 1 1
+addr 6 stage_half
+store 6 1
+mov 1 3
+# stride = N / stage_size (power of two), native unsigned division
+# avoid div by shifting from n and stage_log
+addr 6 nq
+load 1 6
+addr 7 stage_log
+load 2 7
+inc 2
+addr 7 stage_log
+store 7 2
+sub 1 2
+imm 3 1
+label fft_stride_pow
+ test 1 1
+ jz fft_stride_done
+ shl 3 1
+ dec 1
+ jmp fft_stride_pow
+label fft_stride_done
+addr 6 stage_stride
+store 6 3
+imm 14 0
+label fft_group
+addr 6 dimension
+load 3 6
+cmp 14 3
+jae stage_next
+imm 15 0
+label fft_pair
+addr 6 stage_half
+load 3 6
+cmp 15 3
+jae group_next
+mov 0 14
+add 0 15
+addr 6 i0
+store 6 0
+add 0 3
+addr 6 i1
+store 6 0
+mov 1 15
+addr 6 stage_stride
+load 3 6
+mul 1 3
+addr 6 tw_ptr
+load 6 6
+shl 1 4
+add 6 1
+load 0 6
+addr 7 wr
+store 7 0
+imm 3 8
+add 6 3
+load 0 6
+addr 7 wi
+store 7 0
+call run_butterfly
+inc 15
+jmp fft_pair
+label group_next
+addr 6 stage_size
+load 3 6
+add 14 3
+jmp fft_group
+label stage_next
+addr 6 stage_size
+load 0 6
+shl 0 1
+store 6 0
+jmp fft_stage
+label fft_done
+ret
+label run_butterfly
+addr 6 amp_ptr
+load 6 6
+addr 7 i0
+load 0 7
+shl 0 4
+add 6 0
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+addr 6 amp_ptr
+load 6 6
+addr 7 i1
+load 0 7
+shl 0 4
+add 6 0
+load 10 6
+imm 3 8
+add 6 3
+load 11 6
+# v = twiddle * b
+addr 6 wr
+load 0 6
+addr 7 wi
+load 1 7
+mov 2 10
+mul 2 0
+mov 3 11
+mul 3 1
+sub 2 3
+imm 3 30
+sar 2 30
+addr 6 vre
+store 6 2
+mov 2 10
+mul 2 1
+mov 3 11
+mul 3 0
+add 2 3
+imm 3 30
+sar 2 30
+addr 6 vim
+store 6 2
+# Hadamard-like butterfly /sqrt(2). signed Q30 multiply with round-trunc.
+imm 0 759250125
+addr 6 vre
+load 2 6
+mov 3 8
+add 3 2
+mul 3 0
+imm 1 30
+sar 3 30
+addr 6 out0re
+store 6 3
+mov 3 8
+sub 3 2
+mul 3 0
+sar 3 30
+addr 6 out1re
+store 6 3
+addr 6 vim
+load 2 6
+mov 3 9
+add 3 2
+mul 3 0
+sar 3 30
+addr 6 out0im
+store 6 3
+mov 3 9
+sub 3 2
+mul 3 0
+sar 3 30
+addr 6 out1im
+store 6 3
+addr 6 amp_ptr
+load 6 6
+addr 7 i0
+load 3 7
+shl 3 4
+add 6 3
+addr 7 out0re
+load 3 7
+store 6 3
+imm 1 8
+add 6 1
+addr 7 out0im
+load 3 7
+store 6 3
+addr 6 amp_ptr
+load 6 6
+addr 7 i1
+load 3 7
+shl 3 4
+add 6 3
+addr 7 out1re
+load 3 7
+store 6 3
+add 6 1
+addr 7 out1im
+load 3 7
+store 6 3
+ret
+# Determine norm, strongest bin, set of near-equal peaks, and first
+# nonzero near-peak bin; no canned hidden period and no forged measurement.
+label scan_result
+imm 14 0
+imm 12 0
+imm 13 0
+label scan_one
+addr 6 dimension
+load 3 6
+cmp 14 3
+jae scan_peaks
+call amp_probability
+add 12 0
+cmp 0 13
+jbe scan_next
+mov 13 0
+addr 6 best_bin
+store 6 14
+label scan_next
+inc 14
+jmp scan_one
+label scan_peaks
+addr 6 measured_norm
+store 6 12
+addr 6 peak_prob
+store 6 13
+# threshold is 31/32 of maximum; test avoids fake "certain" label
+mov 8 13
+mov 9 13
+shr 9 5
+sub 8 9
+addr 6 peak_threshold
+store 6 8
+imm 14 0
+imm 12 0
+imm 15 0
+label scan_peak_next
+addr 6 dimension
+load 3 6
+cmp 14 3
+jae scan_peak_done
+call amp_probability
+addr 6 peak_threshold
+load 3 6
+cmp 0 3
+jb scan_peak_skip
+inc 12
+test 14 14
+jz scan_peak_skip
+test 15 15
+jnz scan_peak_skip
+mov 15 14
+label scan_peak_skip
+inc 14
+jmp scan_peak_next
+label scan_peak_done
+addr 6 peak_count
+store 6 12
+addr 6 first_nonzero
+store 6 15
+ret
+label amp_probability
+addr 6 amp_ptr
+load 6 6
+mov 1 14
+shl 1 4
+add 6 1
+load 0 6
+mov 2 0
+mul 0 2
+imm 3 8
+add 6 3
+load 1 6
+mul 1 1
+add 0 1
+ret
+label emit_result
+addr 6 report
+imm 0 15252765966686273
+store 6 0
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+addr 7 nq
+load 0 7
+store 6 0
+add 6 3
+addr 7 packet_mode
+load 0 7
+store 6 0
+add 6 3
+addr 7 parameter
+load 0 7
+store 6 0
+add 6 3
+addr 7 best_bin
+load 0 7
+store 6 0
+add 6 3
+addr 7 peak_prob
+load 0 7
+store 6 0
+add 6 3
+addr 7 measured_norm
+load 0 7
+store 6 0
+add 6 3
+addr 7 peak_count
+load 0 7
+store 6 0
+add 6 3
+addr 7 first_nonzero
+load 0 7
+store 6 0
+add 6 3
+addr 7 full_output
+load 0 7
+test 0 0
+jz no_state_count
+addr 7 dimension
+load 0 7
+shl 0 4
+label no_state_count
+store 6 0
+# FNV over 88 report bytes
+addr 6 report
+imm 2 88
+call fnv_bytes
+addr 6 report
+imm 3 88
+add 6 3
+store 6 0
+addr 6 report
+imm 12 96
+call write_full
+addr 6 full_output
+load 0 6
+test 0 0
+jz report_done
+addr 6 amp_ptr
+load 6 6
+addr 7 dimension
+load 12 7
+shl 12 4
+call write_full
+label report_done
+ret
+# pointer r6, byte count r12; native write(1,ptr,len) short-write safe.
+label write_full
+imm 13 0
+label write_more
+cmp 13 12
+jae write_done
+imm 0 1
+imm 7 1
+mov 2 12
+sub 2 13
+add 6 13
+syscall
+test 0 0
+jle refuse
+sub 6 13
+add 13 0
+jmp write_more
+label write_done
+ret
+label refuse
+imm 0 1
+imm 7 2
+addr 6 refused_text
+imm 2 20
+syscall
+imm 0 60
+imm 7 3
+syscall
+bss
+label packet_header
+space 64
+label one_extra
+space 1
+label amp_ptr
+space 8
+label tw_ptr
+space 8
+label nq
+space 8
+label dimension
+space 8
+label packet_mode
+space 8
+label mode_base
+space 8
+label full_output
+space 8
+label parameter
+space 8
+label payload_len
+space 8
+label init_amp
+space 8
+label stage_size
+space 8
+label stage_half
+space 8
+label stage_stride
+space 8
+label stage_log
+space 8
+label base
+space 8
+label i0
+space 8
+label i1
+space 8
+label wr
+space 8
+label wi
+space 8
+label vre
+space 8
+label vim
+space 8
+label out0re
+space 8
+label out0im
+space 8
+label out1re
+space 8
+label out1im
+space 8
+label best_bin
+space 8
+label measured_norm
+space 8
+label peak_prob
+space 8
+label peak_threshold
+space 8
+label peak_count
+space 8
+label first_nonzero
+space 8
+label report
+space 96
+code
+label refused_text
+db 65
+db 88
+db 73
+db 81
+db 70
+db 84
+db 48
+db 54
+db 32
+db 82
+db 69
+db 70
+db 85
+db 83
+db 69
+db 68
+db 10
+db 0
+db 0
+db 0
+label rotation_cos
+dq 0
+dq -1073741824
+dq 0
+dq 759250125
+dq 992008094
+dq 1053110176
+dq 1068571464
+dq 1072448455
+dq 1073418433
+dq 1073660973
+dq 1073721611
+dq 1073736771
+dq 1073740561
+dq 1073741508
+dq 1073741745
+dq 1073741804
+dq 1073741819
+dq 1073741823
+dq 1073741824
+dq 1073741824
+dq 1073741824
+label rotation_sin
+dq 0
+dq 0
+dq -1073741824
+dq -759250125
+dq -410903207
+dq -209476638
+dq -105245103
+dq -52686014
+dq -26350943
+dq -13176464
+dq -6588356
+dq -3294193
+dq -1647099
+dq -823550
+dq -411775
+dq -205887
+dq -102944
+dq -51472
+dq -25736
+dq -12868
+dq -6434

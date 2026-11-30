@@ -1,0 +1,3 @@
+#include "device_access.h"
+int vine_device_present_frame(vine_device_ring*ring,uint32_t cap,const vine_frame*f,const char*path){int rc;if(!ring||!f||!path)return VINE_ERR_BAD;rc=vine_device_authorize(ring,VINE_PORT_DISPLAY,cap,sizeof(f->rgb));if(rc!=VINE_OK)return rc;rc=vine_frame_write_ppm(f,path);if(rc==VINE_OK)vine_device_record(ring,VINE_PORT_DISPLAY,1);return rc;}
+int vine_device_input_event(vine_device_ring*ring,uint32_t cap,int32_t code,int32_t value,int32_t out_pair[2]){int rc;if(!ring||!out_pair)return VINE_ERR_BAD;rc=vine_device_authorize(ring,VINE_PORT_INPUT,cap,sizeof(int32_t)*2u);if(rc!=VINE_OK)return rc;out_pair[0]=code;out_pair[1]=value;vine_device_record(ring,VINE_PORT_INPUT,0);return VINE_OK;}

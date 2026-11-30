@@ -1,0 +1,11 @@
+{
+  "real_native_qvu1_trace_linked": 1,
+  "native_period_result": {
+    "phase_y": 1,
+    "period_candidate": 4,
+    "numerator": 1,
+    "denominator": 4
+  },
+  "byte_identical_to_standalone_solver": true,
+  "malformed_traces_refused": 11
+}

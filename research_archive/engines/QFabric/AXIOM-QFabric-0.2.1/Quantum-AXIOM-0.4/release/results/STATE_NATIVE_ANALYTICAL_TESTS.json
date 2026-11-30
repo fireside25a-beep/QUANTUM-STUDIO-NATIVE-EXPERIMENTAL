@@ -1,0 +1,38 @@
+{
+  "native_valid": 94,
+  "native_rejected": 12,
+  "opcodes_exercised": [
+    "CCX",
+    "CCZ",
+    "CX",
+    "CZ",
+    "H",
+    "IF0H",
+    "IF0T",
+    "IF0TDG",
+    "IF0X",
+    "IF0Z",
+    "IF1H",
+    "IF1T",
+    "IF1TDG",
+    "IF1X",
+    "IF1Z",
+    "MEASURE",
+    "RESET",
+    "S",
+    "SDG",
+    "SWAP",
+    "T",
+    "TDG",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "identity_cases": 64,
+  "states_checked": 3312,
+  "events_checked": 18,
+  "invalid_names_rejected": [
+    "NOOP"
+  ],
+  "missing_opcodes": []
+}

@@ -1,0 +1,28 @@
+{
+  "result": "PASS_BOUNDED_NATIVE_ENGINEERING_CHECKPOINT",
+  "compiler_substrate": "self-hosted AXIOM ANF64 (no C/Rust frontend)",
+  "opt_in_clifford_only": true,
+  "signed_g11_inventory_payload_members": 306,
+  "unchanged_original_g11_engine_file_count": 308,
+  "original_r3_compatibility_test_methods": 7,
+  "new_exact_one_amplitude_native_cases": 483,
+  "new_path_source_compile_execute_exact_cases": 173,
+  "new_native_source_compiler_malformed_fuzz_rejections": 219,
+  "new_semantically_invalid_correct_checksum_packets_refused": 318,
+  "other_workspace_independent_nonclifford_amplitudes_checked": 1114,
+  "other_workspace_independent_optional_tableau_cases": 441,
+  "other_workspace_optional_tableau_measurement_events": 2217,
+  "max_tested_exact_amplitude_register_width": 2048,
+  "max_tested_optional_tableau_ghz_width": 256,
+  "max_exact_path_hadamard_gates": 20,
+  "native_compiler_g0_to_g3_byte_identical": true,
+  "not_claimed": [
+    "full R2/R3 milestone completion",
+    "arbitrary full-state 2048-qubit quantum algorithm",
+    "physical qubit hardware",
+    "unlimited T or H resources",
+    "general mid-circuit measurement for path engine",
+    "full new AXIOM high-level self-hosting",
+    "new language SDK/Studio"
+  ]
+}

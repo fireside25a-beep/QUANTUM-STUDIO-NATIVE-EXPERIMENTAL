@@ -1,0 +1,38 @@
+{
+  "benchmark": "external native Z3 lib via ctypes (NOT CAELUM or Quantum AXIOM)",
+  "solver_version": "4.13.3.0",
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python": "3.13.5",
+    "cpu": ""
+  },
+  "timeout_ms": 200,
+  "generator": "random signed distinct-variable 3-CNF, m=round(4.26*n); planted cases flip one random literal in initially false clause",
+  "instances": [
+    {
+      "case": "n5_s100_random",
+      "n": 5,
+      "m": 21,
+      "seed": 100,
+      "generator": "uniform-random",
+      "dimacs_sha256": "babe646dfb7fee397e53d8f7db0d88f9dc6559348f29dee2c004160eb97c4f49",
+      "z3_result": "SAT",
+      "solver_wall_ms": 0.716,
+      "witness_checked": true,
+      "has_planted_witness": false
+    },
+    {
+      "case": "n5_s100_planted",
+      "n": 5,
+      "m": 21,
+      "seed": 100,
+      "generator": "planted",
+      "dimacs_sha256": "aa87bc1f606048d8437c9d5b6ac5a3834a27db0d69badc7a6b5d9a99ff5ee0ef",
+      "z3_result": "SAT",
+      "solver_wall_ms": 0.387,
+      "witness_checked": true,
+      "has_planted_witness": true
+    }
+  ]
+}

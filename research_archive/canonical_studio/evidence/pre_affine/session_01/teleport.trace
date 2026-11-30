@@ -1,0 +1,5 @@
+QSTUDIO QJ1
+qubits=3
+events=2
+step=6 Q0 -> C0 = 0
+step=7 Q1 -> C1 = 0

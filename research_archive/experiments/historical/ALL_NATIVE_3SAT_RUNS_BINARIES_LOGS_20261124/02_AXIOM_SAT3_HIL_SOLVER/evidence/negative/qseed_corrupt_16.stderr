@@ -1,0 +1,4 @@
+c QSEED header flags accepted only
+c AXIOM_WALKSAT flips= 59
+c AXIOM_WALKSAT uphill= 10
+c AXIOM_WALKSAT restarts= 0

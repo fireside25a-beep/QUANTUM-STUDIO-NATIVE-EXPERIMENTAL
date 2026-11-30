@@ -1,0 +1,233 @@
+# Tokenization and checked integers. R12/R13 cursor/end remain bounded.
+label required_token
+call next_token
+test 0 0
+jz refuse
+ret
+label next_token
+imm 1 0
+addr 7 token
+label skip_space
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 9
+cmp 0 3
+jz skip_one
+imm 3 10
+cmp 0 3
+jz skip_one
+imm 3 13
+cmp 0 3
+jz skip_one
+imm 3 32
+cmp 0 3
+jz skip_one
+imm 3 35
+cmp 0 3
+jz skip_comment
+jmp token_loop
+label skip_one
+inc 12
+jmp skip_space
+label skip_comment
+inc 12
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 10
+cmp 0 3
+jz skip_one
+jmp skip_comment
+label token_loop
+cmp 12 13
+jae token_end
+load8 0 12
+imm 3 9
+cmp 0 3
+jz token_end
+imm 3 10
+cmp 0 3
+jz token_end
+imm 3 13
+cmp 0 3
+jz token_end
+imm 3 32
+cmp 0 3
+jz token_end
+imm 3 33
+cmp 0 3
+jb refuse
+imm 3 126
+cmp 0 3
+ja refuse
+imm 3 63
+cmp 1 3
+jae refuse
+store8 7 0
+inc 7
+inc 1
+inc 12
+jmp token_loop
+label token_end
+imm 0 0
+store8 7 0
+mov 0 1
+ret
+label token_empty
+imm 0 0
+store8 7 0
+ret
+# Exact keyword comparison, never a collision-prone hash dispatch.
+label lookup
+addr 7 names
+label lookup_entry
+load8 0 7
+test 0 0
+jz refuse
+addr 6 token
+mov 2 7
+label compare_name
+load8 0 6
+load8 1 2
+cmp 0 1
+jnz lookup_next
+test 0 0
+jz lookup_match
+inc 6
+inc 2
+jmp compare_name
+label lookup_next
+imm 3 40
+add 7 3
+jmp lookup_entry
+label lookup_match
+imm 3 16
+add 7 3
+addr 6 target
+load 0 6
+imm 3 3
+cmp 0 3
+jz lookup_tableau
+imm 3 2
+cmp 0 3
+jnz lookup_value
+imm 3 8
+add 7 3
+jmp lookup_value
+label lookup_tableau
+imm 3 16
+add 7 3
+label lookup_value
+load 0 7
+ret
+label unsigned_number
+call required_token
+addr 6 token
+load8 0 6
+imm 3 45
+cmp 0 3
+jz refuse
+imm 7 0
+jmp digits_begin
+label signed_number
+call required_token
+addr 6 token
+imm 7 2
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz digits_begin
+imm 7 1
+inc 6
+label digits_begin
+imm 0 0
+load8 1 6
+test 1 1
+jz refuse
+label digit_loop
+load8 1 6
+test 1 1
+jz number_done
+imm 3 48
+cmp 1 3
+jb refuse
+sub 1 3
+imm 3 9
+cmp 1 3
+ja refuse
+imm 3 1844674407370955161
+cmp 0 3
+ja refuse
+jb digit_accumulate
+imm 3 5
+cmp 1 3
+ja refuse
+label digit_accumulate
+imm 3 10
+mul 0 3
+add 0 1
+inc 6
+jmp digit_loop
+label number_done
+test 7 7
+jz number_return
+imm 3 2
+cmp 7 3
+jz signed_positive
+imm 3 65535
+cmp 0 3
+ja refuse
+neg 0
+jmp number_return
+label signed_positive
+imm 3 9223372036854775807
+cmp 0 3
+ja refuse
+label number_return
+ret
+label refuse
+imm 0 1
+imm 7 2
+addr 6 error_text
+imm 2 29
+syscall
+imm 0 60
+imm 7 65
+syscall
+label write_output
+# R6 bytes, R2 length. Retry short writes and EINTR.
+mov 12 6
+mov 13 2
+label write_loop
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_loop
+test 0 0
+jle refuse
+add 12 0
+sub 13 0
+jnz write_loop
+imm 0 60
+imm 7 0
+syscall
+# FNV1a64 over R6/R2, result R0. Artifact identity, not authentication.
+label hash_bytes
+imm 0 14695981039346656037
+imm 3 1099511628211
+label hash_loop
+test 2 2
+jz hash_done
+load8 1 6
+xor 0 1
+mul 0 3
+inc 6
+dec 2
+jmp hash_loop
+label hash_done
+ret

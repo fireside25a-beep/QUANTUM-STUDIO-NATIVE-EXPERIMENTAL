@@ -1,0 +1,180 @@
+{
+  "passes": 42,
+  "fails": 0,
+  "not_run": [
+    "QEMU guest execution",
+    "actual framebuffer capture",
+    "physical hardware boot",
+    "freestanding QFabric 64-bit gate execution"
+  ],
+  "checks": [
+    {
+      "test": "capsule valid",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 0",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 1",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 2",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 3",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 4",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 5",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 6",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 7",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 8",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 9",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 10",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 11",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 12",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 13",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 14",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 15",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 16",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 17",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 18",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 19",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 20",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 21",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 22",
+      "ok": true
+    },
+    {
+      "test": "capsule one-bit mutation rejected at byte 23",
+      "ok": true
+    },
+    {
+      "test": "captured event values 1 0 1",
+      "ok": true
+    },
+    {
+      "test": "source pinned",
+      "ok": true
+    },
+    {
+      "test": "capsule pinned",
+      "ok": true
+    },
+    {
+      "test": "full boot raw floppy size",
+      "ok": true
+    },
+    {
+      "test": "boot signature 0x55AA",
+      "ok": true
+    },
+    {
+      "test": "stage fits 4KiB",
+      "ok": true
+    },
+    {
+      "test": "image contains boot",
+      "ok": true
+    },
+    {
+      "test": "image contains stage",
+      "ok": true
+    },
+    {
+      "test": "image contains capsule",
+      "ok": true
+    },
+    {
+      "test": "other floppy bytes empty",
+      "ok": true
+    },
+    {
+      "test": "firmware disk IO read only",
+      "ok": true
+    },
+    {
+      "test": "monitor uses firmware display and keyboard",
+      "ok": true
+    },
+    {
+      "test": "monitor has no port IO",
+      "ok": true
+    },
+    {
+      "test": "stage has no host calls",
+      "ok": true
+    },
+    {
+      "test": "native build has no libc linking",
+      "ok": true
+    },
+    {
+      "test": "halt + paging explicitly not claimed",
+      "ok": true
+    },
+    {
+      "test": "legacy source preserved",
+      "ok": true
+    }
+  ]
+}

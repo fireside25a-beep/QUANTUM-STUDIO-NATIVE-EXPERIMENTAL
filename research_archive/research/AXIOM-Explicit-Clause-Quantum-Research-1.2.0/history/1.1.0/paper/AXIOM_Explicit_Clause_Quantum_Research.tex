@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{20344B}
+\definecolor{accent}{HTML}{245D7C}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{accent} QUANTUM AXIOM \enspace|\enspace OPEN RESEARCH}
+\fancyhead[R]{\small\color{accent} Research note 1.1.0}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem{conjecture}{Open Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\sat}{\mathrm{SAT}}
+\newcommand{\BQP}{\mathrm{BQP}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\coNP}{\mathrm{coNP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\E}{E_F}
+\title{\vspace{-8mm}\color{ink}\bfseries Explicit-Clause Quantum Decision for 3-CNF:\\
+Reversible Predicates, Restricted Results, and an Open Circuit Conjecture}
+\author{Alexandru Moraru\\\small Quantum AXIOM / QFabric research}
+\date{29 November 2026 \quad\textbullet\quad Open research release 1.1.0}
+\begin{document}
+\maketitle
+\begin{center}
+\colorbox{accent!9}{\parbox{0.93\linewidth}{\textbf{Status: OPEN.} The general inclusion $\NP\subseteq\BQP$ (equivalently $\coNP\subseteq\BQP$) is not established. This note proves explicit local constructions and conditional implications; the uniform global success bound is the unresolved research obligation. No diagonalization argument is used.}}
+\end{center}
+\begin{abstract}
+We study explicit classical 3-CNF formulas through a reversible violation count, an exact affine subclass, and ideal quantum interference. A polynomial-size phase predicate alone does not yield a polynomial-time decision algorithm. We isolate this gap and introduce a precise finite-angle clause--mixer circuit family as an open research target. We prove that any uniformly generated polynomial-length schedule in this family has a polynomial gate realization, with exact one-sided rejection after classical witness checking; an inverse-polynomial satisfying mass on every satisfiable input would then imply both target complexity-class inclusions. No such scheduling theorem is asserted. The accompanying research tree preserves the original native AXIOM/QFabric/CAELUM sources, formal component lemmas, archived measurements and negative results for independent review.
+\end{abstract}
+\textbf{Keywords:} 3-SAT, quantum circuits, bounded error, reversible computation, affine certificates, clause--mixer ansatz, formal methods.
+\section{Problem and computational model}
+An input $F$ is an explicitly encoded Boolean 3-CNF formula with $m$ clauses and $n$ distinct variables that occur in the formula. Variables are relabelled densely in polynomial preprocessing time. Let $L$ be the bit length of the explicit input, including variable indices. Repeated literals and tautological clauses are allowed; a clause with fewer than three literals can be padded by repetitions. The empty conjunction is satisfiable and is handled directly. All complexity statements quantify over arbitrary valid lengths $L$, rather than an implementation's fixed width or gate limits.
+
+We ask whether a single effective, uniform procedure constructs ideal quantum circuits from $F$, with total polynomial gate, preprocessing, workspace and readout cost, that accept satisfiable inputs with probability at least $2/3$ and unsatisfiable inputs with probability at most $1/3$. The native x86-64 digital executors in the accompanying archive are separate computational artifacts, not evidence of physical quantum hardware or this asymptotic claim.
+\begin{theorem}[One objective]
+\label{thm:complement}
+Under the usual uniform bounded-error quantum decision model,
+\[
+\NP\subseteq\BQP \quad\Longleftrightarrow\quad \coNP\subseteq\BQP.
+\]
+It suffices to decide 3-SAT uniformly within bounded error in polynomial time.
+\end{theorem}
+\begin{proof}
+Flipping the final classical decision bit changes acceptance probability $p$ into $1-p$, interchanging the two bounded-error inequalities. Hence $\BQP$ is closed under complement. If $\NP\subseteq\BQP$, the complement of any language in $\coNP$ is in $\BQP$, so the language itself is as well; the reverse direction is symmetric. The last assertion follows from polynomial-time many-one completeness of 3-SAT for $\NP$.
+\end{proof}
+This is a standard closure/completeness implication, not a new complexity-class inclusion. The archived Lean module \texttt{Decision.lean} checks the complement arithmetic, not the full complexity-theoretic model.
+\section{Exact local mathematics}
+\begin{definition}[Clause energy]
+For an assignment $x\in\{0,1\}^n$, write the evaluated literals of each clause $C$ as $a_C(x),b_C(x),c_C(x)\in\{0,1\}$. Define
+\[
+e_C(x)=(1-a_C(x))(1-b_C(x))(1-c_C(x)),\qquad
+E_F(x)=\sum_{C\in F}e_C(x).
+\]
+\end{definition}
+\begin{lemma}[Exact semantics]\label{lem:energy}
+$E_F(x)\in\{0,\ldots,m\}$ and $E_F(x)=0$ if and only if $x$ satisfies $F$.
+\end{lemma}
+\begin{proof}
+Each factor is a Boolean bit. The product equals one exactly when all three literals are false; otherwise it vanishes. Every summand is nonnegative, so the sum is zero precisely when no clause is violated.
+\end{proof}
+Evaluating the predicate on a supplied assignment costs $O(m)$ literal accesses. This does not select the assignment. The Lean module \texttt{BooleanCNF.lean} formalizes the semantic equivalence and the nonwrapping count.
+
+\begin{theorem}[Reversible zero-energy phase predicate]\label{thm:oracle}
+For $m\geq1$ there is a uniform ideal circuit that maps
+\[
+\ket{x}\ket{0^w}\longmapsto
+ (-1)^{[E_F(x)=0]}\ket{x}\ket{0^w},
+\]
+where $w=O(\log(m+1))$. The circuit uses $O(m\log^2(m+1))$ elementary gates and $n+w$ qubits over a fixed universal gate set.
+\end{theorem}
+\begin{proof}
+Set $k=\lceil\log_2(m+1)\rceil$, so $2^k>m$. Allocate a $k$-bit counter, a violation flag and $O(k)$ reusable clean work bits. Simplify repeated literals and tautologies locally. Compute each clause violation into the flag with a constant number of NOT and Toffoli gates. Conditionally increment the counter from the most significant bit downward: bit $j$ flips when the flag and all $j$ lower counter bits are one. This conjunction has $O(j+1)$ Toffoli implementation cost with clean work and uncomputation. Erase the clause flag. Thus each increment costs $O(k^2)$ gates, and Lemma~\ref{lem:energy} excludes wraparound. Mark counter zero using an all-zero controlled phase, then reverse the entire computation. All work bits return to zero and the selected phase remains. The gate list is generated uniformly from the clause list.
+\end{proof}
+The construction proves polynomial predicate cost, not polynomial witness discovery. The archived Lean terms check arithmetic and bit-level components, not the entire arbitrary-size quantum gate theorem.
+
+\begin{theorem}[Restricted affine decision]\label{thm:affine}
+An explicitly recognized formula consisting entirely of complete XOR blocks on triples of distinct variables has a deterministic polynomial-time SAT/UNSAT algorithm with polynomial-size independently checkable receipts.
+\end{theorem}
+\begin{proof}
+A block of four clauses over a common triple forbids precisely four assignments. Verify that these four assignments form one parity class; the block then encodes a single linear equation over $\Ftwo$. Convert the recognized blocks into $Ax=b$ and perform Gaussian elimination over $\Ftwo$, carrying the coefficients expressing each current row as a sum of original rows. If a contradictory row $0=1$ occurs, its coefficient vector is an independently checkable UNSAT certificate. Otherwise choose free coordinates, back-substitute, and check the witness in all clauses. Recognition, elimination, certificate sizes and checking are polynomial in $L$.
+\end{proof}
+
+\begin{theorem}[Affine projection obstruction]\label{thm:obstruction}
+No system of affine equations over $\Ftwo$, even with auxiliary Boolean variables, has an existential projection onto three designated bits equal to the relation $a\lor b\lor c$.
+\end{theorem}
+\begin{proof}
+Affine solution sets are closed under ternary XOR: if $Au=Av=Aw=b$, then $A(u\oplus v\oplus w)=b$. Projection preserves closure by adding witnesses. Yet the OR relation contains $100,010,110$ while their XOR is $000$, which it excludes. This is a contradiction.
+\end{proof}
+This is a relation-preservation obstruction, not a lower bound on all nonlinear reductions, all quantum circuits or general SAT. The archived \texttt{Parity.lean} contains the projection lemma, counterexample and explicit linear-system formulation.
+\section{Why the predicate is not yet a decider}
+Let $N=2^n$, let $s$ be the number of satisfying assignments, and let $D_F$ denote the phase predicate of Theorem~\ref{thm:oracle}. Preparing the uniform state, applying $D_F$, and applying Hadamards again yields at output $y$ the amplitude
+\[
+A(y)=\frac{1}{N}\sum_x(-1)^{[E_F(x)=0]+x\cdot y}.
+\]
+\begin{theorem}[Exact single-phase readout]\label{thm:phase}
+The probability of measuring any nonzero output is
+\[
+p_{\ne0}=1-\frac{(N-2s)^2}{N^2}=\frac{4s(N-s)}{N^2}.
+\]
+In particular, when $s=1$, $p_{\ne0}\leq4/N$; accepting if any of $T$ repetitions is nonzero has success probability at most $4T/N$ on this family.
+\end{theorem}
+\begin{proof}
+At $y=0$, the Hadamard sum is $(N-s-s)/N$. The circuit is unitary, so the remaining outcome probabilities sum to one minus its squared modulus. Substitute $s=1$, and apply the union bound to repetitions.
+\end{proof}
+Thus this particular decision signal requires at least $N/6$ repetitions for success $2/3$ on unique-witness formulas. If $s=N$, the oracle gives an unobservable global phase. A forced guard variable avoids that degeneracy but does not remove the unique-witness obstruction. None of these facts rules out explicit-structure quantum algorithms.
+
+\textbf{Archived standard theorem 7 (opaque oracle).} For comparison, even a general quantum algorithm restricted to querying an opaque unique-mark phase oracle requires $\Omega(\sqrt N)$ queries. The standard hybrid argument is included in the archived monograph (T5); it does not transfer to a solver that sees the complete formula. This release uses that distinction as a boundary, not as a diagonalization or separation proof.
+\section{A concrete explicit-clause research target}
+\label{sec:target}
+We now specify a restricted, falsifiable circuit family. Its local operations use the individual clause penalties rather than only an opaque zero-energy phase mark. This is an additional constructive research direction; the global success claim is intentionally left open.
+
+Let $Z_F$ be the diagonal operator $Z_F\ket{x}=E_F(x)\ket{x}$, and let $B=\sum_{i=1}^{n}X_i$, where $X_i$ is Pauli $X$ on qubit $i$. Define a fixed finite angle alphabet
+\[
+\Theta=\{j\pi/8: j=0,1,\ldots,15\}.
+\]
+For a schedule $\sigma=((\gamma_1,\beta_1),\ldots,(\gamma_p,\beta_p))\in(\Theta^2)^p$, define
+\begin{equation}\label{eq:ansatz}
+\ket{\psi_{F,\sigma}}
+=\left(\prod_{j=p}^{1} e^{-i\beta_j B}e^{-i\gamma_j Z_F}\right)
+H^{\otimes n}\ket{0^n}.
+\end{equation}
+The product notation means the layer with index $1$ acts first. On measurement of the data register in the computational basis, write
+\[
+W(F,\sigma)=\sum_{x:E_F(x)=0}|\langle x\mid\psi_{F,\sigma}\rangle|^2.
+\]
+The circuit outputs an assignment; a separate exact classical clause check accepts only a valid witness. $W$ is the mass of satisfying assignments, not a nonzero-Walsh-output statistic.
+\setcounter{lemma}{7}
+\begin{theorem}[Uniform realization and one-sided soundness]\label{thm:realization}
+Given $F$ and any schedule $\sigma$ of length $p$, the state in \eqref{eq:ansatz} is realizable, up to a global phase, by a uniformly generated circuit with $O(n+p(n+m))$ elementary gates and $n+O(1)$ clean-work qubits, over one fixed finite universal gate set. All ancillas used by the clause gates can be returned to zero after each clause. Exact witness checking gives zero acceptance probability on every UNSAT formula and acceptance probability $W(F,\sigma)$ on every SAT formula.
+\end{theorem}
+\begin{proof}
+The diagonal penalties commute. Since $Z_F=\sum_C Z_C$, with $Z_C\ket{x}=e_C(x)\ket{x}$,
+\[
+e^{-i\gamma Z_F}=\prod_{C\in F}e^{-i\gamma Z_C}.
+\]
+For a clause, reversibly compute the Boolean violation into one clean flag, apply $\operatorname{diag}(1,e^{-i\gamma})$ on that flag, then uncompute it. A three-literal clause needs only a constant number of elementary reversible gates and clean temporary bits. Tautologies contribute identity; repeated literals simplify locally. The flag and temporary bits are reusable across the clause list. Every $\gamma\in\Theta$ has its phase gate in a fixed finite set. Thus each diagonal layer uses $O(m)$ gates.
+
+Since the $X_i$ commute on separate qubits, $e^{-i\beta B}=\bigotimes_i e^{-i\beta X_i}$. For each qubit,
+\[
+e^{-i\beta X}=H\operatorname{diag}(e^{-i\beta},e^{i\beta})H
+=e^{-i\beta}H\operatorname{diag}(1,e^{2i\beta})H.
+\]
+The remaining diagonal gate is also from a fixed finite phase alphabet. A finite set containing these one-qubit gates, $H$, $X$, CNOT and Toffoli is universal (it contains $H$, $T$ and CNOT) and independent of the input. Each mixer costs $O(n)$ gates. The preparation, layers and generation therefore satisfy the stated bound. Measurement produces a classical assignment with probability equal to its squared amplitude; Lemma~\ref{lem:energy} makes witness acceptance exactly $W(F,\sigma)$. For UNSAT there is no accepting assignment.
+\end{proof}
+
+\begin{conjecture}[Explicit-clause finite-angle schedule]
+\label{conj:schedule}
+There exist a deterministic uniform classical polynomial-time schedule generator $G$ and fixed polynomials $P,Q$ with $Q(L)\geq1$ such that, for every valid nontrivial 3-CNF input $F$ of length $L$, the output $\sigma_F=G(F)$ belongs to $(\Theta^2)^{p_F}$, where $p_F\leq P(L)$; moreover,
+\[
+F\in\sat\quad\Longrightarrow\quad W(F,\sigma_F)\geq\frac1{Q(L)}.
+\]
+The generator, polynomial bounds and satisfying-mass guarantee must be specified and proved for every input, including adversarial unique-witness instances. This conjecture is \emph{open}.
+\end{conjecture}
+
+\begin{theorem}[Conditional complexity implication]\label{thm:conditional}
+If Conjecture~\ref{conj:schedule} is established, then $\NP\subseteq\BQP$ and $\coNP\subseteq\BQP$.
+\end{theorem}
+\begin{proof}
+Generate $\sigma_F$ in uniform polynomial time. Run the circuit with a fresh preparation and exact witness check independently $R=\lceil Q(L)\ln 3\rceil$ times, accepting whenever a checked witness is found. On UNSAT, acceptance is exactly zero. On SAT, failure is at most
+\[
+(1-W(F,\sigma_F))^R\leq e^{-R W(F,\sigma_F)}\leq1/3.
+\]
+Theorem~\ref{thm:realization} bounds each circuit uniformly by a polynomial; $R$ is a polynomial, and all classical processing and witness checks are polynomial. Consequently 3-SAT belongs to $\BQP$ and Theorem~\ref{thm:complement} gives both inclusions.
+\end{proof}
+\begin{remark}[Non-circularity and limitation]
+The circuit family is restricted to the specified two layer types and finite angles. It is not an arbitrary oracle for the answer, and the schedule generator may not be assumed to solve 3-SAT or receive a satisfying witness as advice. The conjecture is a sufficient research route; neither its truth nor equivalence to the general inclusion is established. The conditional implication is not advertised as the missing theorem.
+\end{remark}
+
+\section{Open obligations and falsifiable contributions}
+\begin{enumerate}
+\item \textbf{Schedule construction.} Propose an explicit generator $G$, exact angle encoding, and uniform polynomial bound, without solving the problem by assumption or uncounted preprocessing.
+\item \textbf{Global guarantee.} Prove a lower bound for the satisfying mass of the actual prepared state for every satisfiable 3-CNF. Include unique-witness, sparse, dense and non-affine instances.
+\item \textbf{Disproof of a candidate.} Give a specific valid formula, schedule and rigorous mass bound contradicting that candidate's claimed guarantee. To refute the whole conjecture one must rule out every allowable generator and polynomial pair; a single failed schedule is not enough.
+\item \textbf{Scope and resources.} Track gate counts, workspace, classical cost, precision where applicable, all input sizes and output costs. Do not infer a general result from finite hardware runs.
+\item \textbf{Formalization.} Distinguish statements checked by Lean from Hilbert-space proofs in ordinary mathematics. Supply proof terms when possible; no newly authored theorem in this note is claimed as freshly Lean-verified.
+\end{enumerate}
+An alternative explicit-structure circuit family may also address the wider decision question. It must meet the same uniformity, soundness, completeness and resource conditions; it need not implement the finite-angle ansatz.
+
+\section{Archived research and reproducibility boundaries}
+The accompanying \texttt{archived\_research/AXIOM-Quantum-SAT-Research-1.0.0/} tree includes actual sources, binaries, formal proof files and prior experiment receipts, not merely inventory metadata. The following are the documented scope boundaries of that checkpoint; no new rerun is represented here.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
+\toprule
+Artifact & Scope \\
+\midrule
+\texttt{formal/AXIOM/} & Four Lean modules and compiled artifacts; 26 audited declarations in the archived report. Component semantics, parity, bitvector and decision arithmetic. \\
+\texttt{engines/} & Original R3, ANF64 SAT3/HIL, CAELUM--AXIOM XOR and QFabric 0.2.1 source profile; native digital execution, not a physical QPU. \\
+\texttt{evidence/} & Archived 12/12 finite phase-circuit checks, 202/202 parity/certificate checks and HIL/rerun records. General bounded search may return UNKNOWN. \\
+\texttt{mathematics/} & Original monograph and open obligations, including the standard oracle-only query obstruction. \\
+\texttt{verification/} & Independent check sources and replay/build utilities; external toolchains are not duplicated in this publication. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+The related recovered QFabric tableau profile covers 2,048 logical sites in its documented instruction regime. It is not evidence for arbitrary non-Clifford quantum polynomial time. The original general bounded SAT3 engine is not a complete general decider. The ideal finite-angle clause--mixer target is a new mathematical specification in this release, not a claim that these archived executors implement or prove its open scheduling guarantee.
+
+\section{Conclusion}
+This package presents an open, constructive research problem with precise mathematical interfaces. Polynomial reversible predicates, affine certificates and phase-readout limits are established within their stated scopes. The new clause--mixer realization and amplification implication identify a concrete sufficient route without assuming its universal success. We invite mathematical proofs, independent formalization, and counterexamples to proposed schedules. No unconditional statement of $\NP\subseteq\BQP$, its negation, $\coNP\subseteq\BQP$, its negation, or $P=NP$ is claimed.
+
+\section*{Companion source and provenance}
+The mathematical foundations and original evidence are included in the preserved 1.0.0 checkpoint, particularly \texttt{RESEARCH\_MONOGRAPH.md}, \texttt{OPEN\_OBLIGATIONS.md}, \texttt{EVIDENCE\_AND\_PROVENANCE.md}, and \texttt{ORIGINAL\_ARCHIVE\_IDENTITIES.json}. Standard circuit, closure, Gaussian elimination, and hybrid-query arguments are used as established mathematical tools; no claim of priority is made for them. No external literature search was performed for this draft; external bibliography, licensing of third-party source and publication venue requirements should be completed before formal submission.
+\end{document}

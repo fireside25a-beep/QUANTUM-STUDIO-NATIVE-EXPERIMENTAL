@@ -1,0 +1,40 @@
+{
+  "input_count": 18765,
+  "original_payload_bytes": 656262552,
+  "volumes": [
+    {
+      "ordinal": 1,
+      "bytes": 267811430,
+      "sha256": "5a1c319f267af3678195b4bca178a74e3597152b4b30b0ef38d34f94bf1b7eca",
+      "original_entries": 15373,
+      "original_payload_bytes": 261598508
+    },
+    {
+      "ordinal": 2,
+      "bytes": 151042507,
+      "sha256": "6a4c833f2cc38f4733e9e1c3ea5c2d3bb75bb09b7c7ec663aea9e9e1bbcf1f02",
+      "original_entries": 23,
+      "original_payload_bytes": 151033711
+    },
+    {
+      "ordinal": 3,
+      "bytes": 151000096,
+      "sha256": "f035008f7c128c288614e6a3b2edf33c0b826a0e568b35bfa7acd21d2ff15c73",
+      "original_entries": 10,
+      "original_payload_bytes": 150996576
+    },
+    {
+      "ordinal": 4,
+      "bytes": 93998967,
+      "sha256": "636bcc12d78654b9324963534b1224f105cbf80b1d80d3892c197acee9a8d810",
+      "original_entries": 3359,
+      "original_payload_bytes": 92633757
+    }
+  ],
+  "historical_1_3_exact": false,
+  "new_release": "2.0.0",
+  "source_verification": "all original file content SHA-256 matched supplied volume before integration",
+  "relocations": {
+    "top_level_recovery_records": "provenance/original_records/"
+  }
+}

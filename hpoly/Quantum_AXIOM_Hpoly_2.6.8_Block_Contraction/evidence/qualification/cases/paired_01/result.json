@@ -1,0 +1,20 @@
+{
+  "name": "paired_01",
+  "n": 2,
+  "m": 2,
+  "models": 2,
+  "free": 0,
+  "native_ns": 636888,
+  "cadical_ns": 2088913,
+  "cakelpr_ns": 0,
+  "reversible": 4,
+  "status": "SAT",
+  "route": "native_anf64_binary_projection",
+  "complete": true,
+  "backdoor": [],
+  "free_backdoor": 0,
+  "leaves": 1,
+  "projection_stages": 2,
+  "resolution_pairs": 1,
+  "witness": "0x2"
+}

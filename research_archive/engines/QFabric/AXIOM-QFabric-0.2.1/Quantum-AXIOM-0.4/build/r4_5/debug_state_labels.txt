@@ -1,0 +1,15 @@
+0 parse_header
+1 check_record
+2 checked
+3 compute_states
+4 mask_next
+5 execute_next
+6 gate_h
+7 h_state
+8 h_coeff
+9 gate_done
+10 execution_complete
+11 copy_state
+12 complete_payload
+13 fnv_bytes
+14 write_all

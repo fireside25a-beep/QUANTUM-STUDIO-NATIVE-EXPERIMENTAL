@@ -1,0 +1,324 @@
+# AXIOM native AXQIR2 PATH source compiler, ANF64.
+# Input: AXQIR 2 PATH <nqubits> <target_count>, then TARGET <index>
+# for each selected bit, then H/S/SDG/CX/X/Y/Z/T/TDG/CZ/SWAP or
+# CCZ/CCX a b c, END. Unused operands on 1/2-qubit gates must be zero.
+# Output: canonical AXQP03 packet; no runtime dependence on external language.
+# PATH only: optional, explicitly chosen; never default or Clifford substitution.
+code
+label start
+addr 12 input
+imm 14 0
+label read_loop
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 14
+imm 2 131073
+sub 2 14
+syscall
+imm 3 -4
+cmp 0 3
+jz read_loop
+test 0 0
+jl refuse
+jz read_done
+add 14 0
+imm 3 131072
+cmp 14 3
+ja refuse
+jmp read_loop
+label read_done
+mov 13 12
+add 13 14
+call required_token
+call lookup
+imm 3 100
+cmp 0 3
+jnz refuse
+call unsigned_number
+imm 3 2
+cmp 0 3
+jnz refuse
+call required_token
+call lookup
+imm 3 101
+cmp 0 3
+jnz refuse
+# Mark pathway as opt-in; lookup selects first opcode field.
+addr 6 target
+imm 0 3
+store 6 0
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 2048
+cmp 0 3
+ja refuse
+addr 6 width
+store 6 0
+call unsigned_number
+addr 6 width
+load 3 6
+cmp 0 3
+ja refuse
+addr 6 target_count
+store 6 0
+# One-bit masks table; shift counts in ANF64 are literal immediates.
+addr 6 masks
+imm 0 1
+imm 1 64
+imm 3 8
+label init_masks
+store 6 0
+shl 0 1
+add 6 3
+dec 1
+jnz init_masks
+imm 8 0
+label read_targets
+addr 6 target_count
+load 3 6
+cmp 8 3
+jae target_list_done
+call required_token
+call lookup
+imm 3 102
+cmp 0 3
+jnz refuse
+call unsigned_number
+addr 6 width
+load 3 6
+cmp 0 3
+jae refuse
+mov 9 0
+shr 0 6
+shl 0 3
+addr 6 target_words
+add 6 0
+mov 1 9
+imm 3 63
+and 1 3
+shl 1 3
+addr 2 masks
+add 2 1
+load 1 2
+load 0 6
+mov 2 0
+and 2 1
+test 2 2
+jnz refuse
+or 0 1
+store 6 0
+inc 8
+jmp read_targets
+label target_list_done
+imm 14 0
+imm 15 0
+label parse_record
+call required_token
+call lookup
+imm 3 103
+cmp 0 3
+jz parse_done
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 13
+cmp 0 3
+ja refuse
+mov 8 0
+imm 3 4096
+cmp 14 3
+jae refuse
+call unsigned_number
+mov 9 0
+addr 6 width
+load 3 6
+cmp 9 3
+jae refuse
+call unsigned_number
+mov 10 0
+call unsigned_number
+mov 11 0
+imm 3 12
+cmp 8 3
+jz check_three
+imm 3 13
+cmp 8 3
+jz check_three
+test 11 11
+jnz refuse
+imm 3 4
+cmp 8 3
+jz check_two
+imm 3 10
+cmp 8 3
+jz check_two
+imm 3 11
+cmp 8 3
+jz check_two
+test 10 10
+jnz refuse
+imm 3 1
+cmp 8 3
+jnz store_record
+inc 15
+imm 3 20
+cmp 15 3
+ja refuse
+jmp store_record
+label check_two
+addr 6 width
+load 3 6
+cmp 10 3
+jae refuse
+cmp 9 10
+jz refuse
+jmp store_record
+label check_three
+addr 6 width
+load 3 6
+cmp 10 3
+jae refuse
+cmp 11 3
+jae refuse
+cmp 9 10
+jz refuse
+cmp 9 11
+jz refuse
+cmp 10 11
+jz refuse
+label store_record
+addr 6 records
+mov 1 14
+shl 1 5
+add 6 1
+store 6 8
+imm 3 8
+add 6 3
+store 6 9
+add 6 3
+store 6 10
+add 6 3
+store 6 11
+inc 14
+jmp parse_record
+label parse_done
+call next_token
+test 0 0
+jnz refuse
+addr 6 count
+store 6 14
+# Capacity gate enforced BEFORE writing output.
+imm 0 1
+mov 2 15
+label powers_loop
+test 2 2
+jz powers_done
+shl 0 1
+dec 2
+jmp powers_loop
+label powers_done
+mov 1 14
+inc 1
+mul 1 0
+imm 3 35000000
+cmp 1 3
+ja refuse
+# output header 8 x 64-bit words.
+addr 7 output
+imm 0 56282598955073
+store 7 0
+imm 3 8
+add 7 3
+imm 0 3
+store 7 0
+add 7 3
+addr 6 width
+load 0 6
+store 7 0
+add 7 3
+addr 6 count
+load 0 6
+store 7 0
+add 7 3
+mov 1 0
+shl 1 5
+addr 6 width
+load 0 6
+imm 3 63
+add 0 3
+shr 0 6
+addr 6 nwords
+store 6 0
+shl 0 3
+add 1 0
+imm 3 64
+add 1 3
+addr 6 out_size
+store 6 1
+store 7 1
+add 7 3
+imm 0 1
+store 7 0
+add 7 3
+imm 0 0
+store 7 0
+add 7 3
+store 7 0
+# copy admitted native instruction records
+addr 6 records
+addr 7 output
+imm 3 64
+add 7 3
+addr 3 count
+load 2 3
+shl 2 2
+label copy_instructions
+test 2 2
+jz copied_instructions
+load 0 6
+store 7 0
+imm 3 8
+add 6 3
+add 7 3
+dec 2
+jmp copy_instructions
+label copied_instructions
+addr 6 target_words
+addr 3 nwords
+load 2 3
+label copy_target
+test 2 2
+jz copied_target
+load 0 6
+store 7 0
+imm 3 8
+add 6 3
+add 7 3
+dec 2
+jmp copy_target
+label copied_target
+addr 6 output
+imm 3 64
+add 6 3
+addr 3 out_size
+load 2 3
+imm 3 64
+sub 2 3
+call hash_bytes
+addr 7 output
+imm 3 48
+add 7 3
+store 7 0
+# Explicit fixed policy field, independent of packet-copy registers.
+addr 7 output
+imm 3 40
+add 7 3
+imm 0 1
+store 7 0
+addr 6 output
+addr 3 out_size
+load 2 3
+jmp write_output

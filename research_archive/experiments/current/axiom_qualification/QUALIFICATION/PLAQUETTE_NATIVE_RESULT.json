@@ -1,0 +1,112 @@
+{
+  "cases": [
+    {
+      "fault_site": 0,
+      "fault_axis": 1,
+      "flipped_plaquettes": [
+        31,
+        63
+      ],
+      "packet_ops": 38913,
+      "measurement_events": 2048,
+      "elapsed_s": 2.9362474450001628,
+      "emit_s": 0.1557198040000003,
+      "readout_hash": 5920849364806353425
+    },
+    {
+      "fault_site": 0,
+      "fault_axis": 2,
+      "flipped_plaquettes": [
+        0,
+        31
+      ],
+      "packet_ops": 38913,
+      "measurement_events": 2048,
+      "elapsed_s": 2.7783427479998863,
+      "emit_s": 0.18772528299996338,
+      "readout_hash": 9595535043392057137
+    },
+    {
+      "fault_site": 0,
+      "fault_axis": 3,
+      "flipped_plaquettes": [
+        0,
+        63
+      ],
+      "packet_ops": 38913,
+      "measurement_events": 2048,
+      "elapsed_s": 2.454472110000097,
+      "emit_s": 0.11923044600007415,
+      "readout_hash": 3456246442280269505
+    },
+    {
+      "fault_site": 2047,
+      "fault_axis": 1,
+      "flipped_plaquettes": [
+        31,
+        1023
+      ],
+      "packet_ops": 38913,
+      "measurement_events": 2048,
+      "elapsed_s": 2.3600062890000117,
+      "emit_s": 0.12157363699998314,
+      "readout_hash": 12205747653666829184
+    },
+    {
+      "fault_site": 2047,
+      "fault_axis": 3,
+      "flipped_plaquettes": [
+        30,
+        1023
+      ],
+      "packet_ops": 38913,
+      "measurement_events": 2048,
+      "elapsed_s": 2.9253298910000467,
+      "emit_s": 0.12430813100013438,
+      "readout_hash": 47838248602008832
+    },
+    {
+      "fault_site": 63,
+      "fault_axis": 2,
+      "flipped_plaquettes": [
+        62,
+        63
+      ],
+      "packet_ops": 38913,
+      "measurement_events": 2048,
+      "elapsed_s": 2.778442692999988,
+      "emit_s": 0.11803117900012694,
+      "readout_hash": 5543646128165184465
+    },
+    {
+      "fault_site": 64,
+      "fault_axis": 3,
+      "flipped_plaquettes": [
+        32,
+        95
+      ],
+      "packet_ops": 38913,
+      "measurement_events": 2048,
+      "elapsed_s": 2.696284809999952,
+      "emit_s": 0.11045959600005517,
+      "readout_hash": 15156726892037300961
+    },
+    {
+      "fault_site": 1024,
+      "fault_axis": 1,
+      "flipped_plaquettes": [
+        543,
+        575
+      ],
+      "packet_ops": 38913,
+      "measurement_events": 2048,
+      "elapsed_s": 2.421100848999913,
+      "emit_s": 0.11170734100005575,
+      "readout_hash": 9757758783291001509
+    }
+  ],
+  "invalid_input_refusals": 8,
+  "total_events": 16384,
+  "independent_pauli_syndrome_agreement": true,
+  "qualified": "native 3072-qubit tableau two-round postselected plaquette measurements, not ground-state/braiding proof"
+}

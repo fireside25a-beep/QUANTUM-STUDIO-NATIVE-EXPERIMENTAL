@@ -1,0 +1,14 @@
+PASS teleport_cpu_feedforward branch 00 native QISA ELF, complete exact state and events
+PASS teleport_cpu_feedforward branch 01 native QISA ELF, complete exact state and events
+PASS teleport_cpu_feedforward branch 10 native QISA ELF, complete exact state and events
+PASS teleport_cpu_feedforward branch 11 native QISA ELF, complete exact state and events
+PASS teleport_phase_cpu_feedforward branch 00 native QISA ELF, complete exact state and events
+PASS teleport_phase_cpu_feedforward branch 01 native QISA ELF, complete exact state and events
+PASS teleport_phase_cpu_feedforward branch 10 native QISA ELF, complete exact state and events
+PASS teleport_phase_cpu_feedforward branch 11 native QISA ELF, complete exact state and events
+ANF64 compiler refused inputPASS rejected unmeasured C0 native QISA source (no output)
+PASS source changed qt -> qtdg, independently compiled native state changes
+PASS native QISA measured C37=1 and executed conditionally on high-bit syndrome register
+PASS C37 and C63 high-bit measurements and conditional Q2 state corrections
+PASS 6 fresh native RDSEED QISA executions with two recorded RDSEED readouts each
+PASS 8 native selected branches + 1 rejection + 1 mutation + 1 C37 + 6 RDSEED native runs

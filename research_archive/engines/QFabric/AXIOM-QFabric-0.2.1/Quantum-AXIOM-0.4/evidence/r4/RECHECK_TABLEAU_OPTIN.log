@@ -1,0 +1,26 @@
+{
+  "all_cases": 441,
+  "binary_sha256": "4b6145f783d3f7044e12b50e8032edfdbf3d92114e7077fba17acd7da7cdcfc0",
+  "elapsed_seconds": 0.281,
+  "exact_random_measurement_conditional_replay_only": true,
+  "measurement_events_checked": 2217,
+  "oracle": "test-only independent bounded dense complex state evolution",
+  "original_bell_defect_fixed": true,
+  "random_circuits": 425,
+  "source_sha256": {
+    "01_entry.anf": "83a0fb96b1498cf91ba1f5dc7f8ae7e6b2274dc8235230ec9f4c83d89fb8d6f7",
+    "02_tableau.anf": "1890b3cb3decaf5fc5933daae5170ec4aa144ee1ef513e2bff01c0a11d6be7ed",
+    "03_storage.anf": "007924c6f479a35239b5f3d0f26ae6776ec184685b78bcd9c98174a4cda5f123"
+  },
+  "status": "PASS",
+  "wide_ghz_widths": [
+    2,
+    3,
+    31,
+    32,
+    64,
+    65,
+    128,
+    256
+  ]
+}

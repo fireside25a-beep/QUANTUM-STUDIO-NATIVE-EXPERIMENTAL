@@ -1,0 +1,201 @@
+# Native producer extension. Input is the original ANF64 spin emitter's exact
+# AXQS02 packet, fixed width 2048, mode 1. No host numerical interpreter.
+label unified_spin
+# Reset all other GHZ sites using the observed classical GHZ value C2.
+# Q0 was already reset and verified by explicit measurement.
+addr 6 spin_index
+imm 0 1
+store 6 0
+label spin_reset_next
+addr 6 spin_index
+load 9 6
+imm 3 2048
+cmp 9 3
+jae spin_read_begin
+imm 8 16
+imm 10 2
+imm 11 0
+call qsubmit
+addr 6 spin_index
+load 0 6
+inc 0
+store 6 0
+jmp spin_reset_next
+label spin_read_begin
+addr 6 spin_read_count
+imm 0 0
+store 6 0
+label spin_read_next
+addr 6 spin_read_count
+load 0 6
+addr 6 spin_input
+add 6 0
+imm 2 796737
+sub 2 0
+imm 0 0
+imm 7 0
+syscall
+test 0 0
+jl reject
+jz spin_read_end
+addr 6 spin_read_count
+load 1 6
+add 1 0
+imm 3 796736
+cmp 1 3
+ja reject
+store 6 1
+jmp spin_read_next
+label spin_read_end
+addr 6 spin_read_count
+load 0 6
+imm 3 796736
+cmp 0 3
+jnz reject
+# Full exact header gate, including byte count and native emission digest.
+addr 6 spin_input
+load 0 6
+imm 3 55183137658945
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 2 2
+cmp 0 2
+jnz reject
+add 6 3
+load 0 6
+imm 2 2048
+cmp 0 2
+jnz reject
+add 6 3
+load 0 6
+imm 2 24896
+cmp 0 2
+jnz reject
+add 6 3
+load 0 6
+imm 2 796736
+cmp 0 2
+jnz reject
+add 6 3
+load 0 6
+imm 2 1
+cmp 0 2
+jnz reject
+add 6 3
+load 0 6
+imm 2 10213252400985183269
+cmp 0 2
+jnz reject
+add 6 3
+load 0 6
+test 0 0
+jnz reject
+# Native FNV64 over all instruction bytes.
+addr 6 spin_input
+imm 3 64
+add 6 3
+imm 0 14695981039346656037
+imm 2 796672
+imm 3 1099511628211
+label spin_hash_byte
+load8 1 6
+xor 0 1
+mul 0 3
+inc 6
+dec 2
+jnz spin_hash_byte
+imm 3 10213252400985183269
+cmp 0 3
+jnz reject
+# Decode each verified original native AXQS02 record, route through the
+# same QFabric producer/consumer queue. Measurements use RDSEED, not the
+# original packet's forced coin. No stage spawns another worker.
+addr 6 spin_index
+imm 0 0
+store 6 0
+label spin_instruction_next
+addr 6 spin_index
+load 0 6
+imm 3 24896
+cmp 0 3
+jae spin_finished
+shl 0 5
+addr 6 spin_input
+imm 3 64
+add 6 3
+add 6 0
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+add 6 3
+load 11 6
+imm 3 2048
+cmp 9 3
+jae reject
+imm 3 1
+cmp 8 3
+jz spin_single
+imm 3 2
+cmp 8 3
+jz spin_s
+imm 3 3
+cmp 8 3
+jz spin_sdg
+imm 3 4
+cmp 8 3
+jz spin_cx
+imm 3 8
+cmp 8 3
+jz spin_measure
+jmp reject
+label spin_s
+imm 8 11
+jmp spin_single
+label spin_sdg
+imm 8 12
+label spin_single
+test 10 10
+jnz reject
+test 11 11
+jnz reject
+jmp spin_submit
+label spin_cx
+imm 3 2048
+cmp 10 3
+jae reject
+cmp 9 10
+jz reject
+test 11 11
+jnz reject
+jmp spin_submit
+label spin_measure
+test 10 10
+jnz reject
+test 11 11
+jnz reject
+# Reuse C8..C63 cyclically; every actual outcome is retained in the journal.
+addr 6 spin_index
+load 0 6
+imm 3 24384
+sub 0 3
+imm 3 31
+and 0 3
+imm 3 8
+add 0 3
+mov 10 0
+imm 11 2
+label spin_submit
+call qsubmit
+addr 6 spin_index
+load 0 6
+inc 0
+store 6 0
+jmp spin_instruction_next
+label spin_finished
+jmp finish_cpu

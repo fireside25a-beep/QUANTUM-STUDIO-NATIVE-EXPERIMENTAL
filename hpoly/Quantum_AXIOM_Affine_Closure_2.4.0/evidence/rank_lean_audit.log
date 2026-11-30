@@ -1,0 +1,30 @@
+'AXIOMClosure.benchmark_2047_provenance' depends on axioms: [propext]
+'AXIOMClosure.benchmark_2047_pivot_identity' depends on axioms: [propext]
+'AXIOMClosure.benchmark_2047_span' depends on axioms: [propext]
+'AXIOMClosure.benchmark_2047_zero_tail' does not depend on any axioms
+'AXIOMClosure.benchmark_2047_augmented_tail' does not depend on any axioms
+'AXIOMClosure.benchmark_redundant_provenance' depends on axioms: [propext]
+'AXIOMClosure.benchmark_redundant_pivot_identity' depends on axioms: [propext]
+'AXIOMClosure.benchmark_redundant_span' depends on axioms: [propext]
+'AXIOMClosure.benchmark_redundant_zero_tail' does not depend on any axioms
+'AXIOMClosure.benchmark_redundant_augmented_tail' does not depend on any axioms
+'AXIOMClosure.benchmark_contradictory_provenance' depends on axioms: [propext]
+'AXIOMClosure.benchmark_contradictory_pivot_identity' depends on axioms: [propext]
+'AXIOMClosure.benchmark_contradictory_span' depends on axioms: [propext]
+'AXIOMClosure.benchmark_contradictory_zero_tail' does not depend on any axioms
+'AXIOMClosure.benchmark_contradictory_augmented_tail' does not depend on any axioms
+'AXIOMClosure.cyclic_0_provenance' depends on axioms: [propext]
+'AXIOMClosure.cyclic_0_pivot_identity' depends on axioms: [propext]
+'AXIOMClosure.cyclic_0_span' depends on axioms: [propext]
+'AXIOMClosure.cyclic_0_zero_tail' does not depend on any axioms
+'AXIOMClosure.cyclic_0_augmented_tail' does not depend on any axioms
+'AXIOMClosure.cyclic_1_provenance' depends on axioms: [propext]
+'AXIOMClosure.cyclic_1_pivot_identity' depends on axioms: [propext]
+'AXIOMClosure.cyclic_1_span' depends on axioms: [propext]
+'AXIOMClosure.cyclic_1_zero_tail' does not depend on any axioms
+'AXIOMClosure.cyclic_1_augmented_tail' does not depend on any axioms
+'AXIOMClosure.cyclic_contradictory_provenance' depends on axioms: [propext]
+'AXIOMClosure.cyclic_contradictory_pivot_identity' depends on axioms: [propext]
+'AXIOMClosure.cyclic_contradictory_span' depends on axioms: [propext]
+'AXIOMClosure.cyclic_contradictory_zero_tail' does not depend on any axioms
+'AXIOMClosure.cyclic_contradictory_augmented_tail' does not depend on any axioms

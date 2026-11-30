@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\color{graytext}QUANTUM AXIOM $\vert$ THEORETICAL DIRECTION}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\bra}[1]{\langle #1|}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{1.0in}
+{\color{teal}\large RESEARCH MONOGRAPH \quad / \quad NOVEMBER 2026}\par
+\vspace{0.45in}
+{\color{navy}\fontsize{33}{37}\selectfont\bfseries Quantum AXIOM\par
+Theoretical Direction Book\par}
+\vspace{0.35in}
+{\Large Nonlocal phase schedules, native compositional computation, and an experimental direction for quantum decision complexity}\par
+\vspace{0.5in}
+{\large Alexandru Moraru}\par
+\vspace{0.3in}
+\rule{\linewidth}{0.5pt}
+\smallskip
+\textbf{Research contribution.} An exact coherent construction for a nontrivial family of overlapping three-variable parity clauses is developed within a uniform, measurement-free circuit schedule. Native execution connects measured fabric records, a parity schedule, teleportation, a specialized transform, fixed-point inverse Fourier computation, cellular repair and hardware event transport. The result is a single experimentally inspectable computation, with the mathematical decision consequence stated conditionally and without a claimed resolution of the general complexity inclusion.
+\vfill
+\begin{tabular}{@{}ll}
+Scientific status & Partial constructive result, general conjecture open\\
+Execution model & Exact cyclotomic, stabilizer, and typed fixed-point profiles\\
+Evidence & Native runs, proof artifacts, guest execution, independent certificates\\
+\end{tabular}
+\newpage
+\tableofcontents
+\newpage
+\section{Research question and standard of evidence}
+The central question is not whether one can encode a Boolean formula into a quantum Hamiltonian. Such an encoding is straightforward. The question is whether a uniformly generated, polynomial-size schedule can deliver a satisfying assignment with inverse-polynomial probability whenever a formula is satisfiable, without using in its construction the information the algorithm is supposed to discover. A quantum state with support on witnesses constitutes a result only if its preparation cost, including the classical generator, has been accounted for.
+
+The appropriate success condition is operational. A formula $F$ gives rise to a circuit description $G(F)$, executable from a stated initial state, whose output is measured in the computational basis. A deterministic polynomial-time checker evaluates the resulting candidate against the original clauses. No successful outcome may be selected retrospectively without charging its probability. A failure of the runtime is not an UNSAT certificate. It is a refusal, which must be reported separately from a valid negative decision.
+
+This work separates three kinds of claims. An algebraic theorem establishes identities for all members of a precisely defined family. A formal model checks propositions about Boolean extensions, phases, reset and finite polling. An experimental statement concerns the measured native implementations and their recorded inputs. An observed large logical width is not a bound on the complexity of exact arbitrary entangled simulation. In particular, the stabilizer representation, the exact finite-width backend and the family-specific transform are not interchangeable.
+
+The new constructive result extends the earlier unit-clause direction. Overlapping parity constraints contain no unit clauses in their four-clause encoding. Their satisfaction is enforced by a coherent, nonlocal phase followed by a mixer on a fresh pivot. The theorem is constructive and yields the full satisfying subspace distribution within its domain. It is also deliberately restricted: these formulae admit efficient classical elimination. Its significance is a controlled demonstration of the mechanism that the broader conjecture would need to exploit, not evidence of quantum advantage over classical elimination.
+
+The engineering contribution addresses a complementary question: whether the same mathematical distinctions remain intact when a native machine changes representation, observes results, applies feedback and produces a hardware-readable record. The machine uses explicit capabilities and refuses unsupported operations. It does not silently replace a difficult instance with a compatible but different problem.
+\newpage
+\section{Formulae, projectors and permitted schedules}
+Let $F=\bigwedge_{j=1}^{m}C_j$ be a conjunction of clauses over $n$ Boolean variables. Write $x\in\{0,1\}^n$ for an assignment and $f_j(x)=1$ when clause $C_j$ is false. A clause projector is
+\[
+ P_j=\sum_{x:f_j(x)=1}\ket{x}\!\bra{x},\quad
+ H_F=\sum_jP_j.
+\]
+For a clause with distinct variables, its violation projector factors into at most three one-qubit computational-basis projectors. All $P_j$ commute. The operator $e^{-i\gamma H_F}$ is unitary for real $\gamma$, and its use does not by itself improve the probability of a satisfying assignment. A measurement of a purely diagonal phase acting on the uniform superposition leaves the initial distribution unchanged.
+
+A legal schedule uses bounded-arity gates compiled from explicit clauses and mixers. Its generator must run in uniform polynomial time. Parameters must have a finite efficient representation or an approximation precision charged to the circuit cost. Preparation uses $\ket{+}^{\otimes n}$. Ancillas initialized in a specified state may be admitted when their resource cost is included. The schedule is not permitted to call an answer oracle, to use an uncomputed satisfying assignment as a parameter, or to discard unfavorable outcomes as though their probability were one.
+
+For the parity result, define an elementary constraint by a triple of distinct indices and a sign:
+\[
+ E_{S,b}:\quad\bigoplus_{i\in S}x_i=b,\qquad |S|=3.
+\]
+For each of the four assignments $a$ to $S$ with parity not equal to $b$, use the clause whose unique local falsifying assignment is $a$. The conjunction of these four clauses is exactly $E_{S,b}$. The violation indicators are disjoint on the local cube. Their sum is the projector onto the incorrect parity space.
+
+\begin{definition}[Fresh-pivot ordering]
+A sequence $(S_j,b_j,p_j)_{j=1}^{r}$ has fresh pivots if $p_j\in S_j$ and $p_j\notin \bigcup_{k<j} S_k$. The indices in each triple are distinct. Variables may occur in multiple later constraints.
+\end{definition}
+This excludes cycles with no first admissible pivot in the corresponding reverse elimination. It does not require disjoint supports. The property can be supplied as a structural certificate and checked in polynomial time, or an ordering can be found by removing a constraint incident to a variable of residual degree one and then reversing the removal sequence. The construction uses only clause structure and signs.
+\newpage
+\section{The coherent parity step}
+Let $Z_S=\prod_{i\in S}Z_i$ and $s=(-1)^b$. Correct and incorrect parity projectors are
+\[
+ P_+=\tfrac12(\id+sZ_S),\qquad P_-=\tfrac12(\id-sZ_S).
+\]
+The phase obtained from the four ordinary clause violation projectors at angle $\gamma=\pi/2$ is
+\[
+ D=e^{-i\pi P_-/2}=P_+-iP_-
+  =\tfrac{1-i}{2}(\id+is Z_S).
+\]
+Take a fresh pivot $p\in S$. Suppose the input is $\ket{\psi}=\ket{+}_p\ket{\phi}_{\overline p}$, where $\ket{\phi}$ is arbitrary and may be entangled over all other variables. Put $Z_T=\prod_{i\in S\setminus\{p\}}Z_i$.
+\[
+ D\ket{\psi}=\tfrac{1-i}{2}\left(
+ \ket{+}_p\ket{\phi}+is\ket{-}_p Z_T\ket{\phi}\right).
+\]
+Use the pivot mixer $M_p=e^{i\pi X_p/4}$. Since $\ket{+}$ and $\ket{-}$ are eigenstates of $X$, their relative multiplier is $e^{-i\pi/2}=-i$. It follows that
+\[
+ M_pD\ket{\psi}=e^{i\theta}\tfrac{\ket{+}_p\ket{\phi}
+ +s\ket{-}_p Z_T\ket{\phi}}{\sqrt2}
+ =e^{i\theta}\sqrt2P_+\ket{\psi}
+\]
+for a global phase $\theta$. The expression on the right is normalized, because $\langle\psi|Z_S|\psi\rangle=0$.
+\begin{lemma}[Coherent extension]
+On a fresh pivot, a parity-clause block followed by the pivot mixer maps the input to its normalized correct-parity projection without measurement, refusal, or postselection.
+\end{lemma}
+\begin{proof}
+The two eigencomponents have equal norms and are orthogonal on $p$. The relative phase calculation above gives the claimed expression. The factor $\sqrt2$ exactly compensates the projection norm and is a consequence of the unitary mixer, not an externally applied renormalization.
+\end{proof}
+An explicit implementation uses two controlled-X operations to compute parity into the pivot, a phase $S$ or $S^\dagger$ according to the sign convention, the two controlled-X operations in reverse, followed by $HS^\dagger H$ on the pivot. The resulting operator differs from the phase-and-mixer expression only by a common global phase. Each block has constant primitive gate count in the Clifford basis. The native experiment expresses $S$ as two $T$ gates and $S^\dagger$ as two inverse $T$ gates.
+\newpage
+\section{Fresh-pivot theorem and uniform generator}
+\begin{theorem}[Nonlocal coherent satisfiability on the peelable parity family]
+For a conjunction of valid three-variable parity blocks with fresh-pivot order, there exists a uniform circuit with $O(n+r)$ Clifford gates which produces, up to a common phase, the equal-amplitude superposition of all satisfying assignments. Its measured candidate satisfies every constraint with probability one.
+\end{theorem}
+\begin{proof}
+Start with $\ket{+}^{\otimes n}$. The base case has equal amplitude on all $2^n$ assignments. Assume that after block $j-1$ the support is exactly the assignments satisfying the first $j-1$ constraints. Since pivot $p_j$ does not occur in those constraints, that support contains both values of the pivot for every assignment to the other indices in the support. The state factors as $\ket{+}_{p_j}\ket{\phi}$, up to the common phase. The coherent-extension lemma removes precisely the invalid parity component and preserves all prior constraints: a change of the fresh pivot cannot affect them. Each supported assignment loses exactly one of its two pivot extensions. The equal amplitude on the surviving support is therefore multiplied by $\sqrt2$.
+
+Induction gives a support of cardinality $2^{n-r}$ and squared amplitude $2^{-(n-r)}$ on each surviving assignment. The required circuit generator emits $n$ Hadamards and a constant-size gate block for every constraint. It obtains the order from the checked pivot certificate or the residual-degree algorithm described above. Neither generation nor execution uses a witness or a selected measurement outcome.
+\end{proof}
+\begin{proposition}[Independence of prior constraints]
+If a predicate $P$ does not depend on pivot $p$ and $P(x)$ holds, replacing $x_p$ by $b\oplus x_u\oplus x_v$ preserves $P$ and makes the new parity constraint true.
+\end{proposition}
+The Boolean proposition is checked by the formal kernel. Its quantum lift requires the separate phase argument and normalization proof; Boolean verification alone is not sufficient.
+
+The construction is not equivalent to applying ordinary unit propagation directly to the original CNF: initially all clauses have three distinct variables. It is equivalent to a structured affine elimination in the parity domain. Consequently the family is in classical polynomial time. The distinction is indispensable when interpreting the experiment: the theorem proves a nonlocal interference mechanism, not a general quantum solution to 3-SAT.
+\newpage
+\section{Native exact experiment and independent certificates}
+The experiment uses five logical positions and the three overlapping constraints
+\[
+ x_0\oplus x_1\oplus x_2=b,\quad
+ x_0\oplus x_2\oplus x_3=1,\quad
+ x_1\oplus x_3\oplus x_4=0.
+\]
+Pivots are positions $2,3,4$. Both values of $b$ are generated from measured native fabric records in integrated runs. The exact worker reports 36 operations, a denominator exponent of 11, and 32 four-component integer amplitudes. The nonzero coefficients have real and imaginary integer magnitudes 16 and zero irrational components. The squared norm of each occupied entry is $512/2048=1/4$.
+
+\fig{0.98}{parity_support}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Target & Support indices (little endian) & Total mass\\
+\midrule
+0 & 19, 22, 24, 29 & 1\\
+1 & 1, 4, 10, 15 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Four instances were independently generated as ordinary CNF: the two twelve-clause families and their sixteen-clause contradictory extensions, obtained by adjoining the opposite value of the first parity block. Exhaustive truth evaluation and native CaDiCaL agreed on all four. The two satisfying models returned by the solver satisfy the original clauses; exhaustive evaluation identifies four assignments per branch. The two contradictory inputs have independently checked LRAT certificates accepted by CakeLPR. These certificates cover those particular formulae, not the conjecture about arbitrary clause schedules.
+\newpage
+\section{Experimental conjecture and decision consequence}
+\begin{conjecture}[Uniform clause-derived coherent witness generation]
+There exist a polynomial-time classical generator $G$, a polynomial resource bound $p$, and a polynomial $q$ positive on input lengths, such that for every satisfiable 3-CNF $F$ of length $L$, $G(F)$ describes a uniform circuit of at most $p(L)$ elementary gates, initialized independently of any witness, whose standard measurement yields an assignment satisfying $F$ with probability at least $1/q(L)$. The generator may use explicit clause phases, mixers, ancillas and efficiently synthesized gates; it may not invoke a satisfaction oracle, uncharged postselection, or uncomputed witness-dependent parameters.
+\end{conjecture}
+The question is intentionally a witness-generation conjecture. It does not include its desired consequence as an assumption. The experiments in this monograph provide an exact positive construction for a restricted family and demonstrate an execution protocol for concrete schedules. The theorem is not a proof of the quantified conjecture.
+
+\begin{theorem}[Conditional decision consequence]
+If the conjecture holds, $\NP\subseteq\BQP$ and $\coNP\subseteq\BQP$.
+\end{theorem}
+\begin{proof}
+For a given $F$, execute the generated circuit independently $k$ times. Check each measured assignment by evaluating all clauses; accept if any satisfies $F$. If $F$ is unsatisfiable, acceptance probability is zero. If satisfiable, the failure probability is bounded by
+\[
+ (1-1/q(L))^k\le e^{-k/q(L)}.
+\]
+For $k=\lceil q(L)\ln3\rceil$, this is at most $1/3$. Generation, checking and the repeated execution have polynomial resource cost. Thus 3-SAT is in bounded-error quantum polynomial time. Polynomial many-one reductions yield $\NP\subseteq\BQP$. Reversing a bounded-error circuit's decision bit proves closure under complement, and hence $\coNP\subseteq\BQP$.
+\end{proof}
+There are not two independent complexity conjectures here. Closure under complement makes these two inclusions equivalent. Neither is asserted unconditionally.
+
+The experimental direction is to characterize families having efficiently recognizable fresh subspaces, then determine whether non-peelable components admit similarly efficient interference schedules. Contradictory parity systems, overlapping non-affine clauses and adversarial instances in which every variable appears in many blocks are appropriate negative controls. Candidate success must be measured before selection, and the entire generation process must be charged. A universally valid polynomial witness generator, or a rigorous obstruction applying to the precisely admitted schedule class, would constitute a major independent advance.
+\newpage
+\section{Compositional semantics of the execution profiles}
+The mathematical state of an exact profile is a density operator $\rho$ on $(\C^2)^{\otimes n}$ paired with a classical record $r$ and generation counter $g$. A supported unitary gate maps $(\rho,r,g)$ to $(U\rho U^\dagger,r,g)$. A computational basis observation is an instrument with outcomes $b$ and unnormalized state
+\[
+ \mathcal{I}_b(\rho)=P_b\rho P_b,\qquad
+ p_b=\tr\mathcal{I}_b(\rho).
+\]
+For $p_b>0$ the conditional state is normalized by $p_b$. A syntactically invalid or unsupported gate produces a refusal, not a valid quantum state and not a Boolean decision.
+
+The stabilizer profile represents a stabilizer state by signed generators of an Abelian subgroup of the Pauli group, with independent generators and no negative identity. A supported Clifford operation acts by conjugation on the generators. Measurement updates the stabilizer description and emits its observed record. A reset to $\ket0$ can be implemented by measurement and conditional $X$; as a channel on a subsystem $A$ it is
+\[
+ \mathcal{R}_A(\rho)=\ket0\!\bra0_A\otimes\tr_A\rho.
+\]
+This erases the old correlations with $A$. It is not a coherent conversion.
+
+Define a measured handoff from profile $E$ to profile $T$ by
+\[
+ (E,\rho,r,g)\longmapsto
+ \sum_b\tr(\mathcal I_b(\rho))\,
+ \big(T,\rho_{T,0},r\mathbin{\|}b,g+1\big).
+\]
+Here $\rho_{T,0}$ is a declared newly initialized stabilizer state. This is a classical mixture over records with a separately initialized quantum state; a higher-width state is never inferred from a low-width state merely because some bits were observed.
+
+\begin{proposition}[Instrument composition]
+For supported instruments $\mathcal I_b$ and $\mathcal J_{c|b}$, the composed record probability is $\tr(\mathcal J_{c|b}\circ\mathcal I_b(\rho))$. A reset between them changes the composition to $\mathcal J_{c|b}\circ\mathcal R\circ\mathcal I_b$. Refusal is absorbing within a session.
+\end{proposition}
+\begin{proof}
+Use the instrument definition and the linearity of trace; normalization of a nonzero intermediate conditional state cancels when multiplied by its branch probability. The reset channel is trace preserving. A refusal has no successful outgoing state by definition.
+\end{proof}
+Formal model lemmas establish measured reset, refusal before a measurement, and refusal of an unsupported second transition. The model is specified separately from machine-code refinement; native executions supply evidence that the implemented measured handoff follows it.
+\newpage
+\section{One native machine, typed execution domains}
+\fig{0.98}{native_flow}
+The system is integrated by dependency, not by pretending that separate representations share a single coherent address space. Each computational stage consumes a typed native record from an earlier stage. The native controller determines the next spin operation before entering the Vine hardware transport boundary. Vine signs and transports the event graph and saves a replayable device state. It is not a solver, scheduler of quantum algorithms, or source of the selected quantum operation.
+
+A measured tap selects one of two exact coherent parity circuits. The output supplies the phase choice for a genuine Bell measurement and feed-forward. The Bell record selects a bounded family-specific transform packet. The QVU phase path supplies the native Fourier input. A peak record selects the repair experiment, whose observed syndromes determine an actual correction. The controller then chooses and runs the next spin computation. Native renderers expose results, and HyperTP consumes a fixed-width read-only capsule. Each boundary is checked before its consumer receives the data. Refusal prevents publication of a successful final receipt.
+
+There is no C or Python replacement for the original quantum engines in this computational path. Native ANF64-Q and machine-code components perform the computation. Build-time generators and independent analysis programs prepare sources or check the results. The original Vine support library is reused through its native ABI rather than reimplemented as a quantum solver.
+\newpage
+\section{Measurement, teleportation and specialized transforms}
+For a payload $\ket\varphi=\alpha\ket0+\beta\ket1$ and an EPR pair,
+\[
+ \ket\varphi\ket{\Phi^+}=
+ \frac12\sum_{a,b\in\{0,1\}}\ket{ab}_{\mathrm{Bell}}
+     X^b Z^a\ket\varphi .
+\]
+Upon measuring the two Bell bits, a corresponding Pauli correction restores the payload up to a global phase. The native path prepares the phase selected by the parity experiment, performs Bell measurements and applies classical conditional instructions. Its exact output is compared with a separately assembled replay using the recorded pair, excluding only entropy-call and timing telemetry. Forced replay is a deterministic reproduction of a recorded branch, not a method to increase the probability of an arbitrary target outcome.
+
+The specialized hidden-shift computation is a different representation, with a declared family and structure in its input. The integrated experiments use a native width-56 packet. The branch-dependent fixture and returned value agree. This is not a general search over $2^{56}$ arbitrary amplitudes or an inference of an unknown secret from an unstructured oracle. Its resource cost and accepted family are part of the profile.
+
+The QVU phase operation is executed with two logical positions. Measurement and conditional modification are represented explicitly in its trace. The native period candidate is then converted to a corresponding 20-position fixed-point inverse Fourier input. This forms a meaningful computational handoff: the observation determines which transform payload is used, and the native numerical result determines which cellular disturbance is applied.
+
+The Fourier experiment uses a $2^{20}$-entry numerical state. Both the gate-by-gate and FFT implementations identify the same peak index on the two tested Fourier-product inputs. Their internal rounding paths need not be identical. Fixed-point arithmetic is qualified by measured output and error contracts, not by a claim of exact cyclotomic equivalence. A selector must distinguish the supported Fourier-product profile from arbitrary state input and refuse family-incompatible requests.
+\fig{0.94}{iqft_timing}
+The points show all three measured repetitions per method and branch, with bars at the median. These are single-host wall times including process startup and input/output. They support the local choice of FFT on this profile and width, not a universal performance ordering.
+\newpage
+\section{Cellular computation as active syndrome repair}
+Let $P_i$ be commuting plaquette checks supported on a periodic 32 by 32 geometry. An error $X_q$ changes the sign of every check which anticommutes with it. If $B_{iq}=1$ denotes anticommutation, the syndrome for a single injected $X_q$ is $s=B e_q$ over $\F$. The geometry used here has 2,048 data positions and 1,024 check positions, for 3,072 logical tableau positions in total. Each modeled single-site disturbance yields a pair of nonzero checks.
+
+A native decoder reads the actual 2,048 measurement records covering the initial and disturbed rounds, validates packet structure and measurement coordinates, and selects the least index $q'$ satisfying $B e_{q'}=s$. It emits $X_{q'}$ and the required reset operations, followed by the next physical-model check round. The resulting syndrome is
+\[
+ s'=B(e_q+e_{q'})=s+s=0.
+\]
+This is a computation, not merely comparison of a trace with an expected answer. The third check round is executed by the original native tableau engine after the correction has been appended. The zero residual is then observed.
+
+\begin{proposition}[Syndrome-level repair]
+If a valid pair syndrome is the column of $B$ of at least one site, the least-column decoder followed by the corresponding $X$ correction removes the recorded pair syndrome.
+\end{proposition}
+\begin{proof}
+The selected column equals the recorded syndrome by construction, and addition over $\F$ is involutive. Thus their sum is zero.
+\end{proof}
+The proof does not imply restoration of an arbitrary logical state. Distinct sites can have the same column; the correction may differ from the injected site by a zero-syndrome operator. The experiment deliberately preserves this degeneracy rather than claiming arbitrary quantum error correction.
+\fig{0.82}{cellular_repair}
+Two injected sites, 0 and 2047, were exercised. The selected correction sites are 0 and 1984 respectively. Each three-round run records 1,024, 1,024 and 1,024 checks; the counts of nonzero outcomes are 0, 2 and 0. The native correction stream executes 58,372 commands. This is syndrome-level computation on a software stabilizer state.
+\newpage
+\section{Multi-ISA selection and native ABI}
+The MISA descriptor is a four-word interface: operation kind, logical width, permitted semantic policy, and feature flags. A freestanding selector returns a backend code or zero. It never silently substitutes a representation with weaker semantics. The policy explicitly distinguishes exact gates, Clifford tableau operations, fixed-point dense computation, family-qualified transforms and cellular repair.
+
+\begin{center}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.24\linewidth}p{0.42\linewidth}@{}}
+\toprule
+Domain & Admitted width & Semantic precondition\\
+\midrule
+Exact cyclotomic & 1--8 & Supported exact gate repertoire\\
+Clifford tableau & up to 3,072 & Clifford-only profile and appropriate state\\
+QVU dense & 1--20 & Explicit fixed-point policy\\
+IQFT & 1--20 & Qualified numerical transform input\\
+Hidden shift & even 4--56 & Declared family, not arbitrary state\\
+Cellular repair & 3,072 & Measured single-disturbance syndrome model\\
+\bottomrule
+\end{tabular}
+\end{center}
+The selector, bitwise cellular involution, incidence-table decoder and CRC16 kernel are compiled to native freestanding x86-64, AArch64 and RV64 machine objects and linked executable images. They expose direct register-call ABI entry points. For the x86-64 System V interface arguments of the route function are in RDI, RSI, RDX and RCX and the result in RAX. The corresponding AArch64 arguments are X0--X3 and RV64 arguments are A0--A3, with the result in X0 or A0. Target objects require no operating-system imports.
+
+A native x86-64 independent harness exercised 7,800 selector combinations, including unsupported kinds, policies, feature flags and values beyond the admitted widths. The two other targets have actual compiled instruction sequences and linked ELF images but have not been executed on target hardware. Boot firmware and OS-free integration are separate engineering contracts: an object with no imports is not by itself a bootable complete quantum runtime. The x86-64 controller is the tested executable integration, and the existing real-mode HyperTP consumer has its own firmware ABI.
+
+The native selector is conservative by design. For the measured 20-position Fourier-product profile it selects the FFT implementation. The relevant performance data compares three repetitions per branch, not a global optimizer over all architectures. Supporting multiple ISAs while preserving an operation's mathematical semantics requires verification of target-specific primitive operations, numerical representations, record alignment and memory ordering. A decision based on CPU architecture alone would be insufficient.
+\newpage
+\section{Concurrent fabric, refusal and bounded liveness}
+The native producer and worker share a ring. Let $w$ and $r$ denote published and consumed sequence positions and $K$ be the capacity. The safety invariant is $0\le w-r\le K$. Each slot contains a command and sequence tag; the producer stores both before publishing its incremented sequence. The worker acknowledges only after completing the consumed operation. The present integration is single-producer, single-consumer, with one outstanding synchronous operation. That restriction reduces the invariant to the two values $w-r\in\{0,1\}$ during a successful operation.
+
+Define a finite abstract wait model over signals pending, acknowledged, explicitly rejected and dead. The function $W(k,S)$ consumes at most $k$ observations, returning accepted upon acknowledgment, refused upon rejection or death, and exhausted otherwise. For $k=0$, exhaustion is immediate; if the leading signal is pending, fuel decreases by one.
+\begin{theorem}[Bounded polling]
+For all finite signal streams and nonnegative fuel $k$, the number of abstract polling steps performed by $W(k,S)$ is at most $k$. An execution with no observed acknowledgment cannot return accepted.
+\end{theorem}
+\begin{proof}
+Induction on $k$. The zero case is immediate. In the pending case the remaining execution has fuel $k-1$ and the induction bound applies. Every other signal returns after one step. The second statement follows by the same induction, since acceptance occurs only in the acknowledgment case.
+\end{proof}
+Both properties are formally checked. The actual native loop performs a nonblocking wait on the exact worker PID periodically, detects death, and checks the status at halt. The child uses a parent-death signal and checks the recorded parent's identity, covering the race between fork and setup. Failure is absorbing and no success bytes are published. The native injected faults are worker early exit, unavailable entropy, exhausted entropy retries, and producer early exit. All terminated without success output. The producer failure experiment additionally observed EOF on inherited pipes.
+
+The theorem concerns abstract polling steps, not scheduling fairness or hard real-time termination under a stalled kernel. A dead producer or permanently unscheduled process cannot be guaranteed service by a user-space proof alone. An explicit OS process model and a target memory-ordering argument are needed to refine this model to multiple producers or weakly ordered targets. Retaining a refusal path is necessary to avoid equating runtime failure with formula unsatisfiability.
+\newpage
+\section{Vine hardware transport and firmware consumer}
+The native controller computes the next spin action from the recorded tap, Bell parity and transform value. It emits the new spin packet and executes the tableau computation before transferring telemetry to Vine. The hardware transport receives four event words: the observed tap, a derived event bit, the selected correction site and the residual check count. It loads a signed graph through the original trust interface, executes it through the original wave scheduler, obtains the hardware event record, persists a snapshot and checks replay through the real Vine APIs. A mismatch is a transport failure; the hypervisor-style component does not determine the quantum algorithm.
+
+The firmware handoff consists of a bounded 24-byte capsule with magic, version, declared length, measurement count, observed bit fields and a CRC. The controller copies the original HyperTP boot image and injects the measured capsule at the assigned sector offset. The original image is not modified.
+
+A separate instruction interpreter performs the read-only boot experiment. It begins with the boot sector at real-mode physical address 0x7C00. The guest executes its native x86 instructions, issues the BIOS disk read for 17 sectors to physical address 0x10000, transfers to the loaded stage, computes the original cell result, validates the capsule and writes VGA memory. The guest uses read-only disk service; the interpreter refuses unsupported instructions rather than accepting an arbitrary x86 program. The two observed branch capsules produce the appropriate status text and cell result 57.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Guest experiment & Observed value\\
+\midrule
+Disk sectors loaded & 17\\
+Executed guest steps including delay & approximately 3.15 million\\
+VGA string operations & 37,427\\
+One-bit malformed capsules tested & 384 (192 per branch)\\
+Malformed capsule acceptances & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bounded real-mode interpreter is independent of the machine controller. It is not Bochs, QEMU or a physical motherboard. These results establish execution of the tested boot path under the implemented instruction and BIOS-service semantics. An independent full-system emulator with actual BIOS ROMs and physical host tests would strengthen the qualification. A 16-bit firmware consumer reading a measurement capsule is not the same as booting a complete quantum execution stack in firmware.
+\newpage
+\section{Formal, certificate and hardware-description evidence}
+The formal artifact proves the Boolean fresh-pivot property, preservation of independent predicates, the local relative phase arithmetic, specified reset behavior, and finite polling properties. It is compiled with Lean 4.19 using the ordinary trusted kernel and audited for axioms. The relative-phase calculation and full Hilbert-space induction are given in this monograph; they are not falsely presented as an end-to-end verified native machine refinement.
+
+An independent self-contained Lean 4.36 prelude encodes Boolean parity and involution using raw elimination principles without importing the missing full private standard library. Its exported declarations are rechecked using LeanChecker Paranoid, Con-Ron and Con-Leche. Nanoda completed type checking of the exported declarations; a printer reported an inability to display axioms. This is not a full independent export of the larger Lean 4.19 module under an incompatible private library. The two verification scopes are recorded separately.
+
+The existing scalar combinational hardware contract was parsed into an expression tree. Its four-state semantics was evaluated over all $4^9=262,144$ assignments in $\{0,1,X,Z\}^9$, including unknown and high-impedance inputs, against an independent expression evaluator. A separate synthesis pass constructed an AIG of eleven AND gates with complemented edges. The re-read netlist matched all 512 binary assignments and all 262,144 four-state assignments under the specified logic interpretation.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Independent evidence & Checked scope\\
+\midrule
+Native selector & 7,800 descriptor combinations\\
+SAT and UNSAT cross-check & four small formulae\\
+CakeLPR & two contradiction certificates\\
+Four-state source evaluation & 262,144 cases\\
+Binary AIG evaluation & 512 cases\\
+Four-state AIG evaluation & 262,144 cases\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is genuine combinational simulation and structural logic synthesis for a defined expression subset. It is not an industrial timing closure, place-and-route result, general SystemVerilog simulator, or proof of electrical behavior. Independent simulation and synthesis remain distinct processes even for this small contract.
+\newpage
+\section{Native Studio visualization}
+\begin{center}\includegraphics[width=0.83\linewidth]{../figures/native_ring.png}\end{center}
+The ring image is produced by the original native renderer from an actual measurement record. The source raster is 1920 by 1080 pixels. The interactive assembly console reads the original RGB image and exposes ring, plaquette and next-spin frames using terminal true-color samples; it also displays the persistent hardware graph state. No browser scripting or generated illustration is substituted for the native output.
+
+\begin{center}\includegraphics[width=0.83\linewidth]{../figures/plaquette.png}\end{center}
+Plaquette imaging depicts the recorded disturbance. It must be interpreted as software-state evidence, not a photograph of a quantum device. The repair computation is independently driven by actual syndrome measurements; visualization is downstream of the mathematical record.
+\newpage
+\begin{center}\includegraphics[width=0.94\linewidth]{../figures/next_spin.png}\end{center}
+The final spin state is a distinct new native computation selected by the controller. Its mode changes the number of recorded measurements, producing 512 or 2,048 observations in the tested modes. The event transport receives the resulting hardware records after that selection. The console supports reading the frames from a completed run and launching a fresh run when a live-session directory does not already exist. It refuses to overwrite a previous session.
+
+\section{Physical interpretation and resource accounting}
+The native engine uses CPU instructions, shared memory, finite integer arithmetic, and CPU-derived entropy. It therefore provides a host-in-the-loop software experiment; neither RDSEED nor a host clock supplies physical quantum states. Random-source health, CPU capability checks, bounded retry, and refusal are necessary parts of a reproducible classical simulator. The injected source-unavailable and retry-exhaustion branches executed with no success output.
+
+The memory required by a dense complex state vector grows as $\Theta(2^n)$, independently of ISA labels. At 20 positions, 16 bytes per complex entry requires 16 MiB for one amplitude array. An exact representation using four integer components has its own coefficient and denominator bounds. A stabilizer tableau grows polynomially in logical width but its efficient correctness depends on Clifford operations. A specialized transform has a different state representation again. The 3,072, 56 and 20 widths in this study therefore refer to different mathematical domains; reporting them as one universal dense-simulation capacity would be wrong.
+
+The timings and entropy experiments were performed on one accessible host. Reproduction on multiple physical hosts, independent hardware clocks and actual target processors is necessary for portability and real-time claims. The source, packets, native executables, proof logs and raw measurement records permit such replication without trusting a visual summary.
+\newpage
+\section{Experimental demonstration protocol}
+A general signed-triple compiler was exercised independently: reverse incidence elimination produced a native circuit with support exactly on indices 19, 22, 24 and 29, and it refused the opposite-sign non-peelable component. The coherent-parity construction supplies a positive experimental control for the general conjecture. For any fresh-pivot parity input, the generator is allowed only the signed triples and structural ordering. Its emitted circuit is evaluated with exact arithmetic for the admitted small width, with no selected measurement result. A separate truth evaluator enumerates the finite test instance, and a certificate solver can provide external SAT or UNSAT checks. A failed assertion, refusal, or absent record must remain visible.
+
+A research extension should preserve the following observable quantities for each input: formula size, structural family, generation time, gate count, ancilla count, numerical policy, sample count, valid witnesses, invalid witnesses, refusals and resource use. The generator must be fixed before receiving the unknown target assignment. For an input distribution, success probabilities and uncertainty estimates must be computed over all attempted runs, not over accepted outputs alone.
+
+Consider a sequence of non-peelable components obtained by adjoining parity constraints so that every residual variable has degree at least two. The fresh-pivot theorem does not apply directly. One can attempt reversible elimination with additional ancillas, but any controlled transformation must preserve the original satisfaction relation. For non-affine clauses, the local violation projectors remain commuting diagonal operators, while intervening mixers can create noncommuting evolution. The hard question is whether a uniformly chosen polynomial schedule can directly amplify satisfying support without knowing it.
+
+Negative controls include opposite-sign parity blocks, non-affine formulae with sparse satisfiable sets and false claims produced by deliberately malformed packets. Independent clause evaluation is a necessary test of output correctness; it is not a substitute for proof of a lower success bound. Failure to find a schedule on a small instance does not refute the conjecture, because the conjecture quantifies over an entire polynomial-time generator.
+
+\section{Conclusion}
+The constructive parity theorem, measured semantics and bounded polling result provide a common mathematical direction for the native system. The machine's active cellular repair demonstrates that a native measurement record can drive a subsequent calculation, and the typed execution profiles retain the distinction between exact, stabilizer and numerical computation. The central research question is whether this restricted coherent-extension mechanism can be generalized to arbitrary 3-CNF under a uniform polynomial resource bound. The stated decision inclusion is the mathematical consequence of such a generalization, not the result already established here.
+
+\end{document}

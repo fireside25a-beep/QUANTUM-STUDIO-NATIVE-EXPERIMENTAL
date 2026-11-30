@@ -1,0 +1,1057 @@
+AXIOM: build
+as --fatal-warnings -o native/seed/native_seed_emitter.o native/seed/native_seed_emitter.S
+ld --build-id=none -T native/seed/emitter.ld -o native/seed/native_seed_emitter.x86_64 native/seed/native_seed_emitter.o
+python3 native/seed/encode_bitseed.py native/seed/native_seed_emitter.x86_64 native/seed/compiler_self_seed.bits
+python3 native/clifford/native_clifford_compiler.py native/seed/nucleus.qcl native/seed/genesis.x86_64 evidence/nucleus.lowering.json
+machine instruction region 3984
+{"source_file": "nucleus.qcl", "source_sha256": "e5989e6279b4eafaee5e9e396ee8b4f047bf6f8ae2844bae73ca148ef7a4e632", "native_image_sha256": "4e5cf6764c2d79aa8877ba91fe638b8bc04d804b6166315f7e976a73fb364127", "code_region_length": 2218, "executable_size": 10624, "lowered_gate_count": 38, "gate_trace": [["H", 0], ["CX", 0, 1], ["CX", 1, 2], ["CX", 2, 3], ["CX", 3, 4], ["CX", 4, 5], ["CX", 5, 6], ["CX", 6, 7], ["CX", 7, 8], ["CX", 8, 9], ["CX", 9, 10], ["CX", 10, 11], ["CX", 11, 12], ["CX", 12, 13], ["CX", 13, 14], ["CX", 14, 15], ["CX", 15, 16], ["CX", 16, 17], ["CX", 17, 18], ["CX", 18, 19], ["CX", 19, 20], ["CX", 20, 21], ["CX", 21, 22], ["CX", 22, 23], ["CX", 23, 24], ["CX", 24, 25], ["CX", 25, 26], ["CX", 26, 27], ["CX", 27, 28], ["CX", 28, 29], ["CX", 29, 30], ["CX", 30, 31], ["S", 7], ["H", 23], ["CX", 23, 11], ["S", 31], ["H", 0], ["CX", 31, 0]], "format": "ELF64 x86-64, native instruction plane, RX text / RW state; self-emitting via write syscall", "initial_tableau_import": null}
+python3 native/clifford/native_clifford_compiler.py native/seed/nucleus.qcl native/seed/closed_routine_seed.x86_64 evidence/closed_routine.lowering.json examples/States/closed_routine.qstate.json
+machine instruction region 3984
+{"source_file": "nucleus.qcl", "source_sha256": "e5989e6279b4eafaee5e9e396ee8b4f047bf6f8ae2844bae73ca148ef7a4e632", "native_image_sha256": "ba78fe60b32e38974b8d6cbcac47915b0846d7b5002e17ded787744932eef5a7", "code_region_length": 2218, "executable_size": 10624, "lowered_gate_count": 38, "gate_trace": [["H", 0], ["CX", 0, 1], ["CX", 1, 2], ["CX", 2, 3], ["CX", 3, 4], ["CX", 4, 5], ["CX", 5, 6], ["CX", 6, 7], ["CX", 7, 8], ["CX", 8, 9], ["CX", 9, 10], ["CX", 10, 11], ["CX", 11, 12], ["CX", 12, 13], ["CX", 13, 14], ["CX", 14, 15], ["CX", 15, 16], ["CX", 16, 17], ["CX", 17, 18], ["CX", 18, 19], ["CX", 19, 20], ["CX", 20, 21], ["CX", 21, 22], ["CX", 22, 23], ["CX", 23, 24], ["CX", 24, 25], ["CX", 25, 26], ["CX", 26, 27], ["CX", 27, 28], ["CX", 28, 29], ["CX", 29, 30], ["CX", 30, 31], ["S", 7], ["H", 23], ["CX", 23, 11], ["S", 31], ["H", 0], ["CX", 31, 0]], "format": "ELF64 x86-64, native instruction plane, RX text / RW state; self-emitting via write syscall", "initial_tableau_import": {"format": "AXIOM_TABLEAU_STATE_1", "source_file": "closed_routine.qstate.json", "sha256": "259efb1ee884b119caf7cf600c792d22e007996674c6d1778a3acd11a5c368c0", "source_sites": 5, "extension_sites": 27, "validation": "bounded canonical JSON, integer bounds, Hermiticity, all symplectic pairs"}}
+machine instruction region 3984
+{"source_file": "bell_pair.qcl", "source_sha256": "78c58c08b538f902bca17887e35c0bf90c9f060e8dc246083f5edbed80b131cb", "native_image_sha256": "2ec4574edcadc590d2fe5d293ecd6cf3fbb7c078f10ec859259176092aa86f03", "code_region_length": 946, "executable_size": 10624, "lowered_gate_count": 2, "gate_trace": [["H", 0], ["CX", 0, 1]], "format": "ELF64 x86-64, native instruction plane, RX text / RW state; self-emitting via write syscall", "initial_tableau_import": null}
+machine instruction region 3984
+{"source_file": "coherent_ring.qcl", "source_sha256": "001c920987f458c6491a266ea7f290b6af1b5fb164eb41fb8fef0840dd163fbc", "native_image_sha256": "05781e4372262448edba45d262502e0eaeef81e4520939aa42db3e06d3ffb8f4", "code_region_length": 1174, "executable_size": 10624, "lowered_gate_count": 8, "gate_trace": [["H", 0], ["H", 7], ["CX", 0, 7], ["CX", 7, 16], ["CX", 16, 31], ["S", 31], ["CX", 7, 16], ["CX", 0, 7]], "format": "ELF64 x86-64, native instruction plane, RX text / RW state; self-emitting via write syscall", "initial_tableau_import": null}
+machine instruction region 3984
+{"source_file": "cross_register.qcl", "source_sha256": "566d413de347b3ade276e030b9827ef227575cb2abc872be921af927d98da4a4", "native_image_sha256": "1496e967ebdd0bc51b100972f72d4c6333fb64fb69244813d9a8a6d128026daa", "code_region_length": 1140, "executable_size": 10624, "lowered_gate_count": 7, "gate_trace": [["H", 31], ["CX", 31, 0], ["CX", 31, 15], ["CX", 0, 30], ["S", 15], ["H", 30], ["CX", 31, 0]], "format": "ELF64 x86-64, native instruction plane, RX text / RW state; self-emitting via write syscall", "initial_tableau_import": null}
+machine instruction region 3984
+{"source_file": "error_syndrome_unitary.qcl", "source_sha256": "5b6f933fc4dff51605264ccc9dc009d8b3b27432aa9cd239c9e9d35441c8a02e", "native_image_sha256": "43e48147a979a92b072c4b2fa88cfab7aceed23fdea1f84c7e54af623c4033dd", "code_region_length": 1066, "executable_size": 10624, "lowered_gate_count": 5, "gate_trace": [["H", 28], ["CX", 3, 28], ["CX", 11, 28], ["CX", 19, 28], ["H", 28]], "format": "ELF64 x86-64, native instruction plane, RX text / RW state; self-emitting via write syscall", "initial_tableau_import": null}
+machine instruction region 3984
+{"source_file": "ghz_32.qcl", "source_sha256": "297baefaf5552bd102d6b113e470db0df94d7e140ea51740bab0d76987d2cb0d", "native_image_sha256": "66d86ed762f8220454fb23ab427fa300a9c5c10b0b1d85b77b5d2a112136b1ed", "code_region_length": 1966, "executable_size": 10624, "lowered_gate_count": 32, "gate_trace": [["H", 0], ["CX", 0, 1], ["CX", 1, 2], ["CX", 2, 3], ["CX", 3, 4], ["CX", 4, 5], ["CX", 5, 6], ["CX", 6, 7], ["CX", 7, 8], ["CX", 8, 9], ["CX", 9, 10], ["CX", 10, 11], ["CX", 11, 12], ["CX", 12, 13], ["CX", 13, 14], ["CX", 14, 15], ["CX", 15, 16], ["CX", 16, 17], ["CX", 17, 18], ["CX", 18, 19], ["CX", 19, 20], ["CX", 20, 21], ["CX", 21, 22], ["CX", 22, 23], ["CX", 23, 24], ["CX", 24, 25], ["CX", 25, 26], ["CX", 26, 27], ["CX", 27, 28], ["CX", 28, 29], ["CX", 29, 30], ["CX", 30, 31]], "format": "ELF64 x86-64, native instruction plane, RX text / RW state; self-emitting via write syscall", "initial_tableau_import": null}
+machine instruction region 3984
+{"source_file": "phase_echo.qcl", "source_sha256": "ef163f84bf97eb36101ef6733e7ae020ee904072fe571fcf2672ed75898daf54", "native_image_sha256": "bc4cff9edac583ccf252375ff41212a812b5ad13db43df26e6ec0fd64a2c87af", "code_region_length": 1124, "executable_size": 10624, "lowered_gate_count": 6, "gate_trace": [["H", 4], ["S", 4], ["S", 4], ["S", 4], ["S", 4], ["H", 4]], "format": "ELF64 x86-64, native instruction plane, RX text / RW state; self-emitting via write syscall", "initial_tableau_import": null}
+machine instruction region 3984
+{"source_file": "phase_inverse.qcl", "source_sha256": "a39076d81e2a494367c0ce47f55404a40bfa69666def427723e99ac2dd0e1bcb", "native_image_sha256": "e1ec5b69e01be4756fe1c601eb775538fa268abd0c15697e19d5ec785dd4f4d0", "code_region_length": 1124, "executable_size": 10624, "lowered_gate_count": 6, "gate_trace": [["H", 12], ["S", 12], ["S", 12], ["S", 12], ["S", 12], ["H", 12]], "format": "ELF64 x86-64, native instruction plane, RX text / RW state; self-emitting via write syscall", "initial_tableau_import": null}
+make -C native/dense all
+make[1]: Entering directory '/mnt/data/AXIOM_0_4_G11_EXTENDED_TEST_COPY/native/dense'
+mkdir -p sdk
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fPIC -c -o sdk/native_entropy_seed.o source/native_entropy_seed.S
+mkdir -p bin
+cc -nostdlib -no-pie -Wl,-z,noexecstack -o bin/native_q_seed sdk/native_entropy_seed.o
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fPIC -c -o sdk/native_q_compile.o source/native_q_compile.S
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fPIC -c -o sdk/native_packet_abi.o source/native_packet_abi.S
+ar rcs sdk/libnative_quantum_abi.a sdk/native_packet_abi.o
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fno-pie -no-pie -Wl,-z,noexecstack -o bin/native_q_compile sdk/native_q_compile.o sdk/libnative_quantum_abi.a
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fPIC -c -o sdk/native_q_execute.o source/native_q_execute.S
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fno-pie -no-pie -Wl,-z,noexecstack -o bin/native_q_execute sdk/native_q_execute.o
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fPIC -c -o sdk/native_packet_inspect.o source/native_packet_inspect.S
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fno-pie -no-pie -Wl,-z,noexecstack -o bin/native_q_inspect sdk/native_packet_inspect.o sdk/libnative_quantum_abi.a
+cc -shared -Wl,-z,noexecstack -o sdk/libnative_quantum_abi.so sdk/native_packet_abi.o
+make[1]: Leaving directory '/mnt/data/AXIOM_0_4_G11_EXTENDED_TEST_COPY/native/dense'
+as --fatal-warnings --defsym SECURITY_PROBE=1 -o native/seed/native_emitter_probe.o native/seed/native_seed_emitter.S
+ld --build-id=none -T native/seed/emitter.ld -o security/native_emitter_probe.x86_64 native/seed/native_emitter_probe.o
+cc -c -Wall -Wextra -Werror -Wa,--fatal-warnings,--defsym,SECURITY_PROBE=1 -o security/native_q_execute_bpf_probe.o native/dense/source/native_q_execute.S
+cc -no-pie -Wl,-z,noexecstack -o security/native_q_execute_bpf_probe.x86_64 security/native_q_execute_bpf_probe.o
+cc -c -Wall -Wextra -Werror -Wa,--fatal-warnings,--defsym,SECURITY_PROBE=1 -o security/native_q_compile_bpf_probe.o native/dense/source/native_q_compile.S
+cc -no-pie -Wl,-z,noexecstack -o security/native_q_compile_bpf_probe.x86_64 security/native_q_compile_bpf_probe.o native/dense/sdk/libnative_quantum_abi.a
+python3 scripts/build_packets.py
+NATIVE EXAMPLE PACKETS REBUILT
+python3 native/selfhost/build_selfhost.py
+{
+  "status": "PASS",
+  "native_source_self_hosting": true,
+  "native_generations": [
+    {
+      "generation": 1,
+      "image_sha256": "a7abb2690dc7d1216443a89cbbe46696566ed68629959e4facb9db0d41fb7c9f",
+      "source_sha256": "e455318210aea078e980e685fb9860455e5372be300b65733dd4adcce7046729",
+      "byte_identical_to_independent_constructor": true
+    },
+    {
+      "generation": 2,
+      "image_sha256": "a7abb2690dc7d1216443a89cbbe46696566ed68629959e4facb9db0d41fb7c9f",
+      "source_sha256": "e455318210aea078e980e685fb9860455e5372be300b65733dd4adcce7046729",
+      "byte_identical_to_independent_constructor": true
+    },
+    {
+      "generation": 3,
+      "image_sha256": "a7abb2690dc7d1216443a89cbbe46696566ed68629959e4facb9db0d41fb7c9f",
+      "source_sha256": "e455318210aea078e980e685fb9860455e5372be300b65733dd4adcce7046729",
+      "byte_identical_to_independent_constructor": true
+    }
+  ],
+  "bootstrap_constructor": "native/selfhost/bootstrap_anf.py (initial construction only)",
+  "native_seed_emitter_sha256": "28bc84107206bbab4f94142c8409dd0a97a009bece49e8622af8f46f985e8d92",
+  "encoded_compiler_seed_sha256": "cb2fd943fc8a3cb906329ae8b6481dd22323e031d58837f7f14a7f99b88e0b13",
+  "compiler_image_bytes": 13998,
+  "machine_targets_built_by_native_compiler": [
+    {
+      "target": "native/machine/quantum_machine.x86_64",
+      "source_parts": [
+        "native/machine/quantum_machine.anf",
+        "native/machine/quantum_core.anf"
+      ],
+      "combined_source_sha256": "56a27bcb5cec78ad7e6338d4bb4be7b2cef48c8b391f976cff0dc04258bbb69d",
+      "image_sha256": "e58c328e6a8fed488df66492342a3047a9a3e0572d10431f9f5a1b3d80182b9d"
+    },
+    {
+      "target": "native/machine/reverse_history.x86_64",
+      "source_parts": [
+        "native/machine/reverse_history.anf",
+        "native/machine/quantum_core.anf"
+      ],
+      "combined_source_sha256": "09a079e5b30ff76dadb7548cd6bd7a0c9efd0f3625faa93232508edc9e200825",
+      "image_sha256": "fbf625dfd6768deb858c59e179f7da426826d3c954a16900ce3daf96793508a2"
+    }
+  ],
+  "uses_kvm_or_os_guest_virtualization": false,
+  "quantum_examples_compiled_natively": [
+    {
+      "source": "examples/Machine/entropy_seed_loop.anf",
+      "seed": "examples/Machine/entropy_seed_loop.seed",
+      "source_sha256": "b1259fc169088eadb395b96dbc5d814b9daf18515e320b5a1f32379c117655e2",
+      "seed_sha256": "dea8b8c9fee55090b26d17ed68cc0c4793b2defcc9fc41e0e4822d0d5e9939b5"
+    },
+    {
+      "source": "examples/Machine/inverse_ghz32.anf",
+      "seed": "examples/Machine/inverse_ghz32.seed",
+      "source_sha256": "0124ec99af34abba9d223144ad8d4283e34c8fa338a0be8e6cec71a866286f5d",
+      "seed_sha256": "d38973fff7df4fbfbd892b82df14eccb5b29a3feec222570491f4914e730b699"
+    },
+    {
+      "source": "examples/Machine/nested_quantum.anf",
+      "seed": "examples/Machine/nested_quantum.seed",
+      "source_sha256": "0d4acdb80fa7c50f3f95c6c66cc8b733fd669189d427c58ff0ac0f7f69305348",
+      "seed_sha256": "80844a7dbe3e8f852518a7dd8c24d25b6d0d704ecc06354b4de6eb23609f693b"
+    },
+    {
+      "source": "examples/States/closed_routine_machine.anf",
+      "seed": "examples/States/closed_routine_machine.seed",
+      "source_sha256": "2d8e13b558148cadd39f15c8d32cc042defd72258054d38109500a0e3b06f0d4",
+      "seed_sha256": "609b6031b9af57ac93a8e86b0792b545db276f3be7f9c00079cca1c9edcb6a03"
+    }
+  ]
+}
+AXIOM: dense_oracle
+test_01_seed_provenance_exclusive_create (__main__.NativeNativeQuantum.test_01_seed_provenance_exclusive_create) ... ok
+test_02_comptime_repeat_and_resource_guards (__main__.NativeNativeQuantum.test_02_comptime_repeat_and_resource_guards) ... ok
+test_03_native_assembly_packet_ir_mutations (__main__.NativeNativeQuantum.test_03_native_assembly_packet_ir_mutations) ... ok
+test_04_capacity_target_separation (__main__.NativeNativeQuantum.test_04_capacity_target_separation) ... ok
+test_05_entropic_replay_and_exhaustion (__main__.NativeNativeQuantum.test_05_entropic_replay_and_exhaustion) ... ok
+test_06_randomized_independent_q30_oracle (__main__.NativeNativeQuantum.test_06_randomized_independent_q30_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.737s
+
+OK
+QVU_INDEPENDENT_ORACLE_PASS programs=110 operations=2123 measurement_events=235
+AXIOM: release_programs
+{
+  "status": "PASS",
+  "independent_dense_program_verification": {
+    "bell_measure": {
+      "qubits": 2,
+      "operations": 4,
+      "measurement_events": 2,
+      "native_runtime_exit": 0,
+      "native_source_recompiled_byte_exact": true,
+      "packet_sha256": "c1626c859c20ac44b819fa75bd65cb5b298987da7cc79d64e91a520b03f41781",
+      "replay_match": true,
+      "independent_full_amplitude_oracle": true
+    },
+    "bernstein_vazirani_4": {
+      "qubits": 5,
+      "operations": 16,
+      "measurement_events": 4,
+      "native_runtime_exit": 0,
+      "native_source_recompiled_byte_exact": true,
+      "packet_sha256": "009b1cc7d25bb41ebd64d33c8d6985d2bbcad9496c066bfb0e9ba651e8202e9f",
+      "replay_match": true,
+      "independent_full_amplitude_oracle": true
+    },
+    "comptime_unroll": {
+      "qubits": 7,
+      "operations": 10,
+      "measurement_events": 1,
+      "native_runtime_exit": 0,
+      "native_source_recompiled_byte_exact": true,
+      "packet_sha256": "fa1b4451bfcf23fd0d9f09b6aa13b36e1c211f0f756f3dad3ae9dd858b547b3d",
+      "replay_match": true,
+      "independent_full_amplitude_oracle": true
+    },
+    "ghz_12": {
+      "qubits": 12,
+      "operations": 13,
+      "measurement_events": 1,
+      "native_runtime_exit": 0,
+      "native_source_recompiled_byte_exact": true,
+      "packet_sha256": "654b76ca7e7dffe99edf10c63a96efb12cdaeb70cee704d1acfb20f7353fd1ca",
+      "replay_match": true,
+      "independent_full_amplitude_oracle": true
+    },
+    "ghz_16": {
+      "qubits": 16,
+      "operations": 18,
+      "measurement_events": 2,
+      "native_runtime_exit": 0,
+      "native_source_recompiled_byte_exact": true,
+      "packet_sha256": "a4262bb8254c7a519b993213cc816c1cb3b923b3840b1330a025cb68b3edca97",
+      "replay_match": true,
+      "independent_full_amplitude_oracle": true
+    },
+    "grover_2": {
+      "qubits": 2,
+      "operations": 14,
+      "measurement_events": 2,
+      "native_runtime_exit": 0,
+      "native_source_recompiled_byte_exact": true,
+      "packet_sha256": "2f0015cb9ff8849c562e3c3fa29dfdd7dcb6e8266b8698792f18e4d36081d357",
+      "replay_match": true,
+      "independent_full_amplitude_oracle": true
+    },
+    "inverse_12": {
+      "qubits": 12,
+      "operations": 16,
+      "measurement_events": 2,
+      "native_runtime_exit": 0,
+      "native_source_recompiled_byte_exact": true,
+      "packet_sha256": "ac2922af1c17fc518e7da2cfe078f03f9b7b26da1d215de15f71ea975d0ecd72",
+      "replay_match": true,
+      "independent_full_amplitude_oracle": true
+    },
+    "phase_kickback": {
+      "qubits": 6,
+      "operations": 8,
+      "measurement_events": 2,
+      "native_runtime_exit": 0,
+      "native_source_recompiled_byte_exact": true,
+      "packet_sha256": "6c3d0123b4698a0d49d1ddabd1186c3807ba166fa3848d6c827c43317665dda7",
+      "replay_match": true,
+      "independent_full_amplitude_oracle": true
+    },
+    "reversible_echo": {
+      "qubits": 8,
+      "operations": 9,
+      "measurement_events": 1,
+      "native_runtime_exit": 0,
+      "native_source_recompiled_byte_exact": true,
+      "packet_sha256": "38a3230d3967905042543a41ded14f404d42a28bd8b5c61e407b230434c65b9a",
+      "replay_match": true,
+      "independent_full_amplitude_oracle": true
+    },
+    "t_interference": {
+      "qubits": 5,
+      "operations": 10,
+      "measurement_events": 2,
+      "native_runtime_exit": 0,
+      "native_source_recompiled_byte_exact": true,
+      "packet_sha256": "90c3a7431df41bd408ee763865db951e689d8a15f73af204d9e712f798df974c",
+      "replay_match": true,
+      "independent_full_amplitude_oracle": true
+    },
+    "teleport_plus": {
+      "qubits": 3,
+      "operations": 9,
+      "measurement_events": 2,
+      "native_runtime_exit": 0,
+      "native_source_recompiled_byte_exact": true,
+      "packet_sha256": "38343f6134e6ea961dbf274338962bdaa3384e992c19cad3f758d350d27630d4",
+      "replay_match": true,
+      "independent_full_amplitude_oracle": true,
+      "teleport_plus_infidelity_upper_bound": 1e-10,
+      "teleport_plus_actual_numerator": 0,
+      "teleport_plus_actual_denominator": 2305843009250062500,
+      "teleport_plus_feedforward_verified": true
+    },
+    "teleport_verified": {
+      "qubits": 3,
+      "operations": 11,
+      "measurement_events": 3,
+      "native_runtime_exit": 0,
+      "native_source_recompiled_byte_exact": true,
+      "packet_sha256": "9ec477d99f907124a476a1d056dcf9ff3aadfbb6d5fa74ebc592d12c79e95439",
+      "replay_match": true,
+      "independent_full_amplitude_oracle": true
+    },
+    "wide20": {
+      "qubits": 20,
+      "operations": 5,
+      "measurement_events": 1,
+      "native_runtime_exit": 0,
+      "native_source_recompiled_byte_exact": true,
+      "packet_sha256": "c0c2cd423220c34cb5ddbdec637b9d72300b9d2c460cea51cf9c15b4d56a6eab",
+      "replay_match": true,
+      "independent_full_amplitude_oracle": false,
+      "analytic_sparse_20_site_check": true
+    }
+  },
+  "physical_qubits_demonstrated": 0,
+  "measured_programs": 13,
+  "native_programs": 13,
+  "exact_replays": 13,
+  "native_compiler_machine_isa": "x86-64",
+  "note": "Q30 fixed-point mathematical statevector; not physical coherence",
+  "elapsed_seconds": 2.504
+}
+AXIOM: clifford_oracle
+self emitter PASS
+example bell_pair
+example coherent_ring
+example cross_register
+example error_syndrome_unitary
+example ghz_32
+example phase_echo
+example phase_inverse
+randomized 0
+randomized 5
+randomized 10
+randomized 15
+randomized 20
+randomized 25
+randomized 30
+randomized done
+start fault injections
+{
+  "status": "PASS",
+  "suite": "native code generation + independent symplectic oracle + physical CPU execution",
+  "platform": "Linux x86_64",
+  "examples": {
+    "bell_pair": {
+      "native_compilation": true,
+      "gates": 2,
+      "input_sha256": "2ec4574edcadc590d2fe5d293ecd6cf3fbb7c078f10ec859259176092aa86f03",
+      "generation1_sha256": "f343df7dc9d54650690f009e66b55ceae645a4d7e4324ab770dd07c1cdd35ef7",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    },
+    "coherent_ring": {
+      "native_compilation": true,
+      "gates": 8,
+      "input_sha256": "05781e4372262448edba45d262502e0eaeef81e4520939aa42db3e06d3ffb8f4",
+      "generation1_sha256": "287a5078d75d6f4f0a32d26fea7c8c423ade79426cd2685a5e91c110120a1dae",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    },
+    "cross_register": {
+      "native_compilation": true,
+      "gates": 7,
+      "input_sha256": "1496e967ebdd0bc51b100972f72d4c6333fb64fb69244813d9a8a6d128026daa",
+      "generation1_sha256": "a2cae4d4b149018cd4f52616d1153825a2b909dd5c741d805d1f3274c5c3615b",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    },
+    "error_syndrome_unitary": {
+      "native_compilation": true,
+      "gates": 5,
+      "input_sha256": "43e48147a979a92b072c4b2fa88cfab7aceed23fdea1f84c7e54af623c4033dd",
+      "generation1_sha256": "9402be0405f22feb852e8c68f0265f3f163c16e0bac0e8a4bdcbec98f55636f8",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    },
+    "ghz_32": {
+      "native_compilation": true,
+      "gates": 32,
+      "input_sha256": "66d86ed762f8220454fb23ab427fa300a9c5c10b0b1d85b77b5d2a112136b1ed",
+      "generation1_sha256": "2e5a3fe1498f0b48d84490e85f40963d4383fcd9fd382909d5be48bf05ad151a",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    },
+    "phase_echo": {
+      "native_compilation": true,
+      "gates": 6,
+      "input_sha256": "bc4cff9edac583ccf252375ff41212a812b5ad13db43df26e6ec0fd64a2c87af",
+      "generation1_sha256": "194453823b4b803abc8a0e731de83236c059d69d80b21efe9c358b3b86a4aa93",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    },
+    "phase_inverse": {
+      "native_compilation": true,
+      "gates": 6,
+      "input_sha256": "e1ec5b69e01be4756fe1c601eb775538fa268abd0c15697e19d5ec785dd4f4d0",
+      "generation1_sha256": "44bcd0e0512b07aeba1e967113b7945453ca60a1bfad7b48d497513ee21080bd",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    }
+  },
+  "failures": [],
+  "native_emitter_self_compilation": true,
+  "randomized_programs": 35,
+  "reversal_proofs": 6,
+  "single_replica_injections": 30,
+  "double_replica_refusals": 5,
+  "parser_refusals": 8,
+  "hostile_syscall_killed": true,
+  "elapsed_seconds": 34.941
+}
+AXIOM: exhaustive_memory
+{
+  "status": "PASS",
+  "platform": "Linux x86_64",
+  "reference_image_sha256": "4e5cf6764c2d79aa8877ba91fe638b8bc04d804b6166315f7e976a73fb364127",
+  "reference_after_execution_tableau_sha256": "31e66852ade4a3ae2c6afc717723ca4e50a40dd19e72242d496da07e6b971579",
+  "single_bit_native_execution_repairs": 18432,
+  "all_3_x_768_x_8_positions_covered": true,
+  "two_lane_same_bit_native_refusals": 768,
+  "whole_lane_repairs": 3,
+  "multi_bit_one_lane_repairs": 120,
+  "model": "triplicated lane-majority ECC plus 32-bit unkeyed tableau digest; not malicious-code authenticity",
+  "elapsed_seconds": 7.956
+}
+AXIOM: fault_campaign
+{
+  "status": "PASS",
+  "single_bit_replica_runs": 768,
+  "double_bit_same_location_refusals": 96,
+  "digest_flip_refusals": 32,
+  "state_lane_single_bit_repairs": 192,
+  "whole_lane_repair": 3,
+  "fatal_failures": [],
+  "elapsed_seconds": 0.388
+}
+AXIOM: algorithms
+{
+  "status": "PASS",
+  "environment": {
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "programs": {
+    "grover_2": {
+      "sites": 2,
+      "operations": 14,
+      "classical_result": 3,
+      "measurement_events": 2,
+      "norm_q60": 1152921504606846976,
+      "absolute_norm_error_q60": 0,
+      "native_vs_independent_oracle": "PASS",
+      "bit_exact_entropy_replay": "PASS",
+      "source_sha256": "8737c73d0adcff7fc3416696a5418ffd5f3faf5086e4d99058d3d3bc867131ae",
+      "packet_sha256": "2f0015cb9ff8849c562e3c3fa29dfdd7dcb6e8266b8698792f18e4d36081d357"
+    },
+    "bernstein_vazirani_4": {
+      "sites": 5,
+      "operations": 16,
+      "classical_result": 10,
+      "measurement_events": 4,
+      "norm_q60": 1152921504625031252,
+      "absolute_norm_error_q60": 18184276,
+      "native_vs_independent_oracle": "PASS",
+      "bit_exact_entropy_replay": "PASS",
+      "source_sha256": "96829fd854b6391fc7b3f6bc6467f12000996d4b9ccce348235f1aa66677e905",
+      "packet_sha256": "009b1cc7d25bb41ebd64d33c8d6985d2bbcad9496c066bfb0e9ba651e8202e9f"
+    },
+    "ghz_16": {
+      "sites": 16,
+      "operations": 18,
+      "classical_result": 0,
+      "measurement_events": 2,
+      "norm_q60": 1152921502459363329,
+      "absolute_norm_error_q60": 2147483647,
+      "native_vs_independent_oracle": "PASS",
+      "bit_exact_entropy_replay": "PASS",
+      "source_sha256": "f48a53cbb18557e449f4b97923f2c923b9a0da3dc1f86ad0dc88a17f9c33cd04",
+      "packet_sha256": "a4262bb8254c7a519b993213cc816c1cb3b923b3840b1330a025cb68b3edca97"
+    },
+    "inverse_12": {
+      "sites": 12,
+      "operations": 16,
+      "classical_result": 0,
+      "measurement_events": 2,
+      "norm_q60": 1152921504606846976,
+      "absolute_norm_error_q60": 0,
+      "native_vs_independent_oracle": "PASS",
+      "bit_exact_entropy_replay": "PASS",
+      "source_sha256": "3d0a33d67c1b8e856a608d233717ce058f835f5eeaac449d41f11f4df6ea8fb4",
+      "packet_sha256": "ac2922af1c17fc518e7da2cfe078f03f9b7b26da1d215de15f71ea975d0ecd72"
+    },
+    "teleport_verified": {
+      "sites": 3,
+      "operations": 11,
+      "classical_result": 0,
+      "measurement_events": 3,
+      "norm_q60": 1152921504606846976,
+      "absolute_norm_error_q60": 0,
+      "native_vs_independent_oracle": "PASS",
+      "bit_exact_entropy_replay": "PASS",
+      "source_sha256": "5c3d237101f643f5bdae5ebb7dff78af24dbf0b5c4ab64c0e9ec5f175d329e2a",
+      "packet_sha256": "9ec477d99f907124a476a1d056dcf9ff3aadfbb6d5fa74ebc592d12c79e95439"
+    }
+  },
+  "measurement_replays": 5,
+  "operation_count": 75,
+  "native_compilations": 5,
+  "corruption_detection": {
+    "all_payload_bits_flipped_and_refused_by_native_inspector": 1408,
+    "mutated_packets_refused_by_native_executor": 176,
+    "note": "FNV detects tested accidental changes but is not a cryptographic MAC"
+  },
+  "numerical_claim": "fixed-Q30 classical amplitude calculation; not hardware coherence"
+}
+AXIOM: basis_repetition
+{
+  "status": "PASS",
+  "basis_weight_0_or_1_corrected": 8,
+  "weight_2_or_3_rejected_by_majority": 8,
+  "fidelity_model": {
+    "0.001": {
+      "uncoded_basis_fidelity": 0.999,
+      "repetition_majority_basis_fidelity": 0.999997002,
+      "independent_bitflip_assumption": true
+    },
+    "0.01": {
+      "uncoded_basis_fidelity": 0.99,
+      "repetition_majority_basis_fidelity": 0.999702,
+      "independent_bitflip_assumption": true
+    },
+    "0.05": {
+      "uncoded_basis_fidelity": 0.95,
+      "repetition_majority_basis_fidelity": 0.99275,
+      "independent_bitflip_assumption": true
+    },
+    "0.1": {
+      "uncoded_basis_fidelity": 0.9,
+      "repetition_majority_basis_fidelity": 0.972,
+      "independent_bitflip_assumption": true
+    },
+    "0.2": {
+      "uncoded_basis_fidelity": 0.8,
+      "repetition_majority_basis_fidelity": 0.896,
+      "independent_bitflip_assumption": true
+    }
+  },
+  "no_physical_coherence_claim": true
+}
+AXIOM: security_platform
+{
+  "status": "PASS",
+  "platform": "Linux x86_64",
+  "bins": {
+    "native_self_emitter": {
+      "sha256": "28bc84107206bbab4f94142c8409dd0a97a009bece49e8622af8f46f985e8d92",
+      "elf_program_headers": 2,
+      "wx_separation": "PASS",
+      "needs_libc_so": false,
+      "path": "native/seed/native_seed_emitter.x86_64"
+    },
+    "native_closed_seed": {
+      "sha256": "4e5cf6764c2d79aa8877ba91fe638b8bc04d804b6166315f7e976a73fb364127",
+      "elf_program_headers": 2,
+      "wx_separation": "PASS",
+      "needs_libc_so": false,
+      "path": "native/seed/genesis.x86_64"
+    },
+    "clifford32_direct": {
+      "sha256": "66d86ed762f8220454fb23ab427fa300a9c5c10b0b1d85b77b5d2a112136b1ed",
+      "elf_program_headers": 2,
+      "wx_separation": "PASS",
+      "needs_libc_so": false,
+      "path": "native/clifford/ghz_32.x86_64"
+    },
+    "native_dense_assembly": {
+      "sha256": "39866c5e780e8501dedd5469521b51c58fb06f2c7e34500f16a2ffabed97aee3",
+      "elf_program_headers": 4,
+      "wx_separation": "PASS",
+      "needs_libc_so": true,
+      "path": "native/dense/bin/native_q_execute"
+    },
+    "native_text_compiler_assembly": {
+      "sha256": "a466c84be83902bfb1b8012ed2bb657fcc470839cfd5ee077861f1de9345a283",
+      "elf_program_headers": 4,
+      "wx_separation": "PASS",
+      "needs_libc_so": true,
+      "path": "native/dense/bin/native_q_compile"
+    },
+    "self_hosted_native_compiler": {
+      "sha256": "a7abb2690dc7d1216443a89cbbe46696566ed68629959e4facb9db0d41fb7c9f",
+      "elf_program_headers": 2,
+      "wx_separation": "PASS",
+      "needs_libc_so": false,
+      "path": "native/selfhost/anf_stage3.x86_64"
+    },
+    "native_quantum_guest_machine": {
+      "sha256": "e58c328e6a8fed488df66492342a3047a9a3e0572d10431f9f5a1b3d80182b9d",
+      "elf_program_headers": 2,
+      "wx_separation": "PASS",
+      "needs_libc_so": false,
+      "path": "native/machine/quantum_machine.x86_64"
+    },
+    "native_quantum_history_reverser": {
+      "sha256": "fbf625dfd6768deb858c59e179f7da426826d3c954a16900ce3daf96793508a2",
+      "elf_program_headers": 2,
+      "wx_separation": "PASS",
+      "needs_libc_so": false,
+      "path": "native/machine/reverse_history.x86_64"
+    }
+  },
+  "security_probe": {
+    "test": "deliberate getpid syscall after native seccomp BPF; success path only when kernel returned -EPERM",
+    "result": "PASS",
+    "probe_sha256": "7b0e5eaa66b96ab6cd914e8519ea8b7dea42b13a180f1e91e640e094431044c5",
+    "exit_code": 0,
+    "seccomp_source": "native/dense/source/native_q_execute.S"
+  },
+  "virtualization": {},
+  "bytecode_vm_required": false,
+  "compiler_probe": {
+    "result": "PASS",
+    "forbidden_getpid_errno": "EPERM",
+    "binary_sha256": "d2a458cea532e53af2659e60c8e69e222bf28c4ffe48a52f45915b5b51ddd76b"
+  },
+  "machine_virtualization": {
+    "implementation": "native AXIOM quantum guest contexts",
+    "evidence": "evidence/native_machine_acceptance.json",
+    "uses_os_guest_virtualization": false,
+    "pe64_execution": "NOT_RUN",
+    "arm64_execution": "NOT_RUN"
+  },
+  "constraints": [
+    "unprivileged sandbox not proof against compromised kernel or hypervisor",
+    "native_dense_executor uses libc for I/O, glibc dynamic linkage is disclosed",
+    "cryptographic manifest signature is distribution layer, not runtime CPU attestation"
+  ]
+}
+AXIOM: native_machine
+{
+  "status": "PASS",
+  "selfhost_generations": 3,
+  "assembly_differential_cases": 100,
+  "changed_source_compilation": true,
+  "quantum_programs": 51,
+  "native_inverse_roundtrips": 51,
+  "maximum_nested_depth": 16,
+  "machine_refusals": 11,
+  "journal_bit_refusals": 256,
+  "semantic_journal_refusals": 2,
+  "full_frame_comparisons": 728,
+  "uses_kvm": false,
+  "uses_os_guest_virtualization": false,
+  "hx89_code_reused": false,
+  "recorded_example": {
+    "seed_sha256": "54c7ed0480bff69edc7b2e7de61236b34b6f814c57070b712a8d2f1c4a27f324",
+    "history_sha256": "5782e5f1eef31760a826207e13c727899e4082ad6a8b66451bae62836ff5b9dc",
+    "reverse_sha256": "94152c8200d39b5fe058d8d0fe22c2cb4dedb5926236e0efbb3e109e7e5d9e95"
+  },
+  "hardware_entropy_transitions_recorded": 2,
+  "preserved_source_state_admission": true,
+  "native_seed_generations": 12,
+  "complete_seed_history_restorations": 12,
+  "seed_generation_chain": [
+    {
+      "generation": 0,
+      "seed_sha256": "6ac3ceeedcfe567da21bd36f7713aa4aa9c89f5effcc42a53dec0c71d0614f4e",
+      "history_sha256": "f9786c9c6b6069a3ded89bef5a01bf94ba1f0cce5a3c230ca6ce0c5f0686877e",
+      "next_seed_sha256": "5a98b7c65c308a4942142483110fce3d1d29b29aa4ffe29bce6b9c60ca182ba4"
+    },
+    {
+      "generation": 1,
+      "seed_sha256": "5a98b7c65c308a4942142483110fce3d1d29b29aa4ffe29bce6b9c60ca182ba4",
+      "history_sha256": "893efa3b41a3ff8e07d21cfe6a6c93ecf2c14304cb3d221ec3d0571099f15b70",
+      "next_seed_sha256": "f323e474638cfd0ba0fe498fe8d9745bf03209053c6f51e3191c1306548b4267"
+    },
+    {
+      "generation": 2,
+      "seed_sha256": "f323e474638cfd0ba0fe498fe8d9745bf03209053c6f51e3191c1306548b4267",
+      "history_sha256": "bfc84166c9753e6c49ea3a983aff6f1163681c71443f3dbebcaf3fd7dc4f0bdb",
+      "next_seed_sha256": "480440d6baa2bf698e02d242388fea58f7a44e3cff4bd856ccabb2b1051588ed"
+    },
+    {
+      "generation": 3,
+      "seed_sha256": "480440d6baa2bf698e02d242388fea58f7a44e3cff4bd856ccabb2b1051588ed",
+      "history_sha256": "fbda13fc40e25b9b2b192c1096fdd80388c3c678aaaaa27bbe83d70fcacf56f1",
+      "next_seed_sha256": "4e9bc44ec732046e392eb89ea20d682e36d3f960d1b353c19764ca497dc0c77f"
+    },
+    {
+      "generation": 4,
+      "seed_sha256": "4e9bc44ec732046e392eb89ea20d682e36d3f960d1b353c19764ca497dc0c77f",
+      "history_sha256": "9dbf74c30832ad21b037cfdeaac3c749dfe2c7e054e99c53aeeb41b09406dacd",
+      "next_seed_sha256": "d8a9d946d7c544ac4262acc9a1b5f06a2d5e620512c48c3a0b2d1b7d7cf4d5c7"
+    },
+    {
+      "generation": 5,
+      "seed_sha256": "d8a9d946d7c544ac4262acc9a1b5f06a2d5e620512c48c3a0b2d1b7d7cf4d5c7",
+      "history_sha256": "63c7c814254667fbf5dc3ad1a435644899d17425bdc92457f106e7c417239a4f",
+      "next_seed_sha256": "21f7c292cfdcee8812a5359fd6c8204aacfb4e500dcbb6d717c97cb979527c1d"
+    },
+    {
+      "generation": 6,
+      "seed_sha256": "21f7c292cfdcee8812a5359fd6c8204aacfb4e500dcbb6d717c97cb979527c1d",
+      "history_sha256": "a46163a8089013e925facec968af5c3daa3c3a33c04c7ac089a38a97f0f08827",
+      "next_seed_sha256": "b7a838737a1db3d6aae292738283b4caf82077648c96952242cd7c289c1a6816"
+    },
+    {
+      "generation": 7,
+      "seed_sha256": "b7a838737a1db3d6aae292738283b4caf82077648c96952242cd7c289c1a6816",
+      "history_sha256": "f91c4b9a1db5f819c8c3341a8631ef614dc41c373e836e8024aeebea4d78d15d",
+      "next_seed_sha256": "25bdbe90370c9204241c35715266ccde0d94cb4db168c80249ee744260ced3f8"
+    },
+    {
+      "generation": 8,
+      "seed_sha256": "25bdbe90370c9204241c35715266ccde0d94cb4db168c80249ee744260ced3f8",
+      "history_sha256": "502060f6a2147a6bc3ca457788d64b0f211e60b481adf77774025a9500921bcd",
+      "next_seed_sha256": "f0264660bab6685a21987730b93e68fe1b8bb9b171802b1e4e3a70a25b93eb52"
+    },
+    {
+      "generation": 9,
+      "seed_sha256": "f0264660bab6685a21987730b93e68fe1b8bb9b171802b1e4e3a70a25b93eb52",
+      "history_sha256": "acfe49df1931222a12ae8023bad1c68433ddd485f9de7f271a49bd2825e56f64",
+      "next_seed_sha256": "64e87c6994e0fb8bf13ba42e3744021e65bcf3bc0a9143f17fad1f9676672a2a"
+    },
+    {
+      "generation": 10,
+      "seed_sha256": "64e87c6994e0fb8bf13ba42e3744021e65bcf3bc0a9143f17fad1f9676672a2a",
+      "history_sha256": "976d44aee243e5fe9771fdae95802f26207a0b90c20813eae7ec9f743d96d0c7",
+      "next_seed_sha256": "cf42bc40e1fa9e49bf4629f0c1a84e2419542f185be7465ebaa863cc5eec045f"
+    },
+    {
+      "generation": 11,
+      "seed_sha256": "cf42bc40e1fa9e49bf4629f0c1a84e2419542f185be7465ebaa863cc5eec045f",
+      "history_sha256": "fa831b11b2f896cb13d9cb1caa5cff9feeb33b529fcfad56081958e4db7bff0e",
+      "next_seed_sha256": "b398f6ae91189a70ec9ba86772f781605e636b5878f195517ecd14928c491314"
+    }
+  ]
+}
+AXIOM: regressions
+test_large_input_reads_are_bounded (__main__.ReleaseRegressions.test_large_input_reads_are_bounded) ... ok
+test_native_emitter_full_capacity_and_streamed_pipe (__main__.ReleaseRegressions.test_native_emitter_full_capacity_and_streamed_pipe) ... ok
+test_native_emitter_repairs_and_refuses_invalid_input (__main__.ReleaseRegressions.test_native_emitter_repairs_and_refuses_invalid_input) ... ok
+test_nul_non_ascii_and_long_lines_refused (__main__.ReleaseRegressions.test_nul_non_ascii_and_long_lines_refused) ... ok
+test_optimized_clifford_compiler_rejects_invalid_sites (__main__.ReleaseRegressions.test_optimized_clifford_compiler_rejects_invalid_sites) ... ok
+test_parser_missing_if_operands_refused_without_crash (__main__.ReleaseRegressions.test_parser_missing_if_operands_refused_without_crash) ... ok
+test_rebuild_all_from_sources_only_byte_exact (__main__.ReleaseRegressions.test_rebuild_all_from_sources_only_byte_exact) ... ok
+test_resident_header_corruption_refused (__main__.ReleaseRegressions.test_resident_header_corruption_refused) ... ok
+test_runtime_failure_unwinds_nested_frame (__main__.ReleaseRegressions.test_runtime_failure_unwinds_nested_frame) ... ok
+test_rz_parameter_consistency_across_three_native_interfaces (__main__.ReleaseRegressions.test_rz_parameter_consistency_across_three_native_interfaces) ... ok
+test_sdk_header_compiles_and_links_native_library (__main__.ReleaseRegressions.test_sdk_header_compiles_and_links_native_library) ... ok
+test_seed_flags_consistent_with_sdk (__main__.ReleaseRegressions.test_seed_flags_consistent_with_sdk) ... ok
+test_seed_generations_independent_full_state (__main__.ReleaseRegressions.test_seed_generations_independent_full_state) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 16.040s
+
+OK
+AXIOM: closed_routine_lineage
+{
+  "status": "PASS",
+  "source_manifest_verified": true,
+  "native_reference_builds": {
+    "O0": {
+      "status": "PASS",
+      "exit_code": 0,
+      "cases": 195,
+      "real_snn_feedback_spikes": 195,
+      "transactional_refusals": 195,
+      "exported_state_sha256": "259efb1ee884b119caf7cf600c792d22e007996674c6d1778a3acd11a5c368c0"
+    },
+    "O2": {
+      "status": "PASS",
+      "exit_code": 0,
+      "cases": 195,
+      "real_snn_feedback_spikes": 195,
+      "transactional_refusals": 195,
+      "exported_state_sha256": "259efb1ee884b119caf7cf600c792d22e007996674c6d1778a3acd11a5c368c0"
+    },
+    "san": {
+      "status": "PASS",
+      "exit_code": 0,
+      "cases": 195,
+      "real_snn_feedback_spikes": 195,
+      "transactional_refusals": 195,
+      "exported_state_sha256": "259efb1ee884b119caf7cf600c792d22e007996674c6d1778a3acd11a5c368c0"
+    }
+  },
+  "native_import_sequences": 16,
+  "native_inverse_sequences": 16,
+  "malformed_snapshot_refusals": 14,
+  "scope": "executed source-linked state transfer; test-only preserved reference",
+  "general_compiler_self_hosting": false,
+  "physical_coherent_qubits": false,
+  "imported_seed_sha256": "ba78fe60b32e38974b8d6cbcac47915b0846d7b5002e17ded787744932eef5a7",
+  "source_volume_sha256": "cf1a836bf848f408594ec09f6d590e296276f2035dfe3aa55c74a93393fa0c5d",
+  "fixture_sha256": "259efb1ee884b119caf7cf600c792d22e007996674c6d1778a3acd11a5c368c0"
+}
+AXIOM: mathematical_laws
+{
+  "status": "PASS",
+  "unitary_programs": 48,
+  "inverse_programs": 48,
+  "born_boundary_cases": 4,
+  "max_complex_amplitude_error": 4.394518255419699e-09,
+  "max_absolute_probability_norm_error": 1.2261161641546892e-08,
+  "measurement_reversible_claim": false,
+  "physical_quantum_claim": false
+}
+AXIOM: native_benchmark
+{
+  "status": "PASS",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "scope": "process creation, packet I/O, allocation, five native gates, final output, termination",
+  "controls": "same executable, seed fixture and five-gate schedule; sites varied",
+  "rss_method": "per-child wait4 resource usage, KiB on Linux; process high-water metric",
+  "exclusions": [
+    "not an isolated kernel benchmark",
+    "CPU frequency/thermal state not controlled",
+    "no quantum-speedup comparison"
+  ],
+  "cases": [
+    {
+      "sites": 4,
+      "complex_state_slots": 16,
+      "state_buffer_bytes": 256,
+      "operations": 5,
+      "repetitions": 5,
+      "elapsed_ns": [
+        1184414,
+        1229171,
+        1047518,
+        909319,
+        1205266
+      ],
+      "median_elapsed_ns": 1184414,
+      "peak_rss_kib": [
+        96020,
+        96020,
+        96020,
+        96020,
+        96020
+      ],
+      "maximum_peak_rss_kib": 96020
+    },
+    {
+      "sites": 8,
+      "complex_state_slots": 256,
+      "state_buffer_bytes": 4096,
+      "operations": 5,
+      "repetitions": 5,
+      "elapsed_ns": [
+        904392,
+        1036711,
+        906385,
+        952454,
+        916760
+      ],
+      "median_elapsed_ns": 916760,
+      "peak_rss_kib": [
+        96020,
+        96020,
+        96020,
+        96020,
+        96020
+      ],
+      "maximum_peak_rss_kib": 96020
+    },
+    {
+      "sites": 12,
+      "complex_state_slots": 4096,
+      "state_buffer_bytes": 65536,
+      "operations": 5,
+      "repetitions": 5,
+      "elapsed_ns": [
+        1064643,
+        1134629,
+        966155,
+        1334400,
+        1157273
+      ],
+      "median_elapsed_ns": 1134629,
+      "peak_rss_kib": [
+        96020,
+        96020,
+        96020,
+        96020,
+        96020
+      ],
+      "maximum_peak_rss_kib": 96020
+    },
+    {
+      "sites": 16,
+      "complex_state_slots": 65536,
+      "state_buffer_bytes": 1048576,
+      "operations": 5,
+      "repetitions": 5,
+      "elapsed_ns": [
+        2810463,
+        2587607,
+        2442369,
+        2513465,
+        2322388
+      ],
+      "median_elapsed_ns": 2513465,
+      "peak_rss_kib": [
+        96020,
+        96020,
+        96020,
+        96020,
+        96020
+      ],
+      "maximum_peak_rss_kib": 96020
+    },
+    {
+      "sites": 20,
+      "complex_state_slots": 1048576,
+      "state_buffer_bytes": 16777216,
+      "operations": 5,
+      "repetitions": 5,
+      "elapsed_ns": [
+        25690103,
+        26593004,
+        36803141,
+        29553763,
+        27752920
+      ],
+      "median_elapsed_ns": 27752920,
+      "peak_rss_kib": [
+        96020,
+        96020,
+        96020,
+        96020,
+        96020
+      ],
+      "maximum_peak_rss_kib": 96020
+    }
+  ]
+}
+AXIOM: abi_documents
+ABI SOURCE-DERIVED PASS, witness operations: 14 graph and ELF disassemblies generated
+AXIOM: diagrams
+SVG generated from facts and ELF; four diagrams
+AXIOM: machine_documents
+NATIVE MACHINE SOURCE / ELF / HISTORY FACTS VERIFIED
+AXIOM: aggregate
+{
+  "status": "PASS",
+  "release": "AXIOM Native Fabric G11 native quantum machine",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "execution_suites": {
+    "clifford32_native": {
+      "status": "PASS",
+      "path": "evidence/native_clifford_validation.json",
+      "sha256": "91b806c07df8d37659d286b4730276e3cb77de53be3a0675ff7b70902f01a857"
+    },
+    "dense_algorithmic_programs": {
+      "status": "PASS",
+      "path": "evidence/quantum_algorithms_acceptance.json",
+      "sha256": "05bf19f2fc34a8f8a7fefbf03105896337beaeb5e128dd60b66a05a2419bda19"
+    },
+    "dense_program_replays": {
+      "status": "PASS",
+      "path": "evidence/dense_program_validation.json",
+      "sha256": "e98f107c7c672518759d63855ec9d73a882971056a6a0984b28c06179d637e74"
+    },
+    "exhaustive_tableau_faults": {
+      "status": "PASS",
+      "path": "evidence/full_memory_fault_matrix.json",
+      "sha256": "23eea47b665e5ddeef7b329d6bf49c62f472e99d02bb7760f52a71a2f5128e47"
+    },
+    "state_fault_campaign": {
+      "status": "PASS",
+      "path": "evidence/fault_campaign.json",
+      "sha256": "ada7c829b97ccdfe5395e384ca4e92a87fe6bea0d57571ba7b38b0e7436113e4"
+    },
+    "basis_repetition": {
+      "status": "PASS",
+      "path": "evidence/basis_repetition_validation.json",
+      "sha256": "114108f282abb179e3dfd20e41d6b15ae1611141f9a27c3667ee2cb085643119"
+    },
+    "native_source_self_hosting": {
+      "status": "PASS",
+      "path": "evidence/native_self_hosting.json",
+      "sha256": "d9cc7a5748da9afbac9be787f98ac532b7684aa95482c7bda7a60aac0043b6f8"
+    },
+    "native_quantum_machine": {
+      "status": "PASS",
+      "path": "evidence/native_machine_acceptance.json",
+      "sha256": "0052ac1d5467ca51b545b6f2151c06a932cf46e70e0d7eafdbd16932824bf42a"
+    },
+    "kernel_sandbox": {
+      "status": "PASS",
+      "path": "evidence/security_platform_assurance.json",
+      "sha256": "b5f0a5632a8c0ae7dd2485a1eebcbc246422d4e49616b41da0210aad30de8655"
+    },
+    "source_only_rebuild": {
+      "status": "PASS",
+      "path": "evidence/source_only_rebuild.json",
+      "sha256": "a892581c3724cf51c33068ad70b1052f339451d510ec30c6beb2447fa391fbe3"
+    },
+    "seed_generations": {
+      "status": "PASS",
+      "path": "evidence/native_seed_generations.json",
+      "sha256": "ba776bbb80417da1aeb77a9a371c197a95ca51e800803aecb01133c88fb0b2f2"
+    },
+    "mathematical_laws": {
+      "status": "PASS",
+      "path": "evidence/mathematical_laws.json",
+      "sha256": "9500ccee1f05f0eb562e97da06de6cb5bac2d6167b5159caa67b1602000611e2"
+    },
+    "closed_routine_state_lineage": {
+      "status": "PASS",
+      "path": "evidence/closed_routine_lineage.json",
+      "sha256": "e9aa3cdb3ef87826d32cf8052bd64f7ba57a7b706d6c17de3c43bcfe464ceb01"
+    },
+    "native_benchmark": {
+      "status": "PASS",
+      "path": "evidence/native_benchmark.json",
+      "sha256": "6510f27146b77538875c3182f4159bc440b44b83ff77da13541e5ae6cff85338"
+    }
+  },
+  "tools": {
+    "python": "Python 3.13.5",
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "binutils": "GNU ld (GNU Binutils for Debian) 2.44",
+    "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+    "libc": "glibc 2.41"
+  },
+  "counts": {
+    "dense_random_programs": 110,
+    "dense_random_operations": 2123,
+    "dense_measurement_events": 235,
+    "release_regression_tests": 13,
+    "direct_random_programs": 35,
+    "direct_inverse_checks": 6,
+    "single_bit_repairs": 18432,
+    "two_lane_refusals": 768,
+    "payload_bit_refusals": 1408,
+    "example_source_compiles": 13,
+    "basis_cases": 16,
+    "clean_rebuilt_outputs": 61,
+    "seed_generations": 24,
+    "complex_oracle_programs": 48,
+    "dense_inverse_programs": 48,
+    "native_compiler_generations": 3,
+    "native_machine_quantum_programs": 51,
+    "native_machine_frames_compared": 728,
+    "maximum_native_guest_depth": 16,
+    "native_journal_roundtrips": 51,
+    "native_seed_generation_restorations": 12
+  },
+  "limits": {
+    "physical_coherent_qubits_demonstrated": 0,
+    "native_source_self_hosting": true,
+    "compiler_source_language": "ANF64 native/quantum assembly",
+    "dense_site_limit": 20,
+    "clifford_sites": 32,
+    "windows_arm64_tested": false,
+    "machine_level_nesting_tested": true,
+    "uses_os_guest_virtualization": false,
+    "history_requirement": "complete retained journal including original seed and every canonical preimage",
+    "machine_gas_limit": 1024,
+    "machine_nested_guest_limit": 16
+  },
+  "release_readiness": {
+    "requested_compiler_history_nesting_additions_implemented": true,
+    "classification": "VERIFIED_NATIVE_QUANTUM_MACHINE",
+    "remaining_research_boundaries": [
+      "physical coherent-qubit behavior not demonstrated",
+      "bootstrap from exact latest previously saved trained/live SNN checkpoint not established",
+      "cross-platform backends not executed",
+      "dense Q30 engine remains a separate mathematical execution profile"
+    ],
+    "reference_sanitizer_result": {
+      "status": "PASS",
+      "exit_code": 0,
+      "cases": 195,
+      "real_snn_feedback_spikes": 195,
+      "transactional_refusals": 195,
+      "exported_state_sha256": "259efb1ee884b119caf7cf600c792d22e007996674c6d1778a3acd11a5c368c0"
+    }
+  }
+}
+AXIOM: release_records
+CURRENT RELEASE SOURCE / ACCEPTANCE / COMPONENT RECORDS VERIFIED
+AXIOM: NATIVE COMPILER, MACHINE, REVERSAL AND LEGACY REGRESSIONS COMPLETE; see exact scientific scope in VERIFICATION_SUMMARY.json

@@ -1,0 +1,20 @@
+{
+  "name": "empty",
+  "n": 0,
+  "m": 0,
+  "models": 1,
+  "free": 0,
+  "native_ns": 434130,
+  "cadical_ns": 2260532,
+  "cakelpr_ns": 0,
+  "reversible": 0,
+  "status": "SAT",
+  "route": "native_anf64_binary_projection",
+  "complete": true,
+  "backdoor": [],
+  "free_backdoor": 0,
+  "leaves": 1,
+  "projection_stages": 0,
+  "resolution_pairs": 0,
+  "witness": "0x0"
+}

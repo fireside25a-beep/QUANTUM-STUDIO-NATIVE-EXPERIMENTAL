@@ -1,0 +1,46 @@
+[
+  {
+    "service": "native_services",
+    "source_sha256": "e5aa7ea27262dbebc377a413d944c3915c8697c6b5fef98d34c7bed9aa5ee25b",
+    "ghz_tap": 0,
+    "phase_y": 0,
+    "period_candidate": 1,
+    "numerator": 0,
+    "denominator": 1,
+    "plaquette_width": 3072,
+    "plaquette_gate_records": 38913,
+    "plaquette_events": 2048,
+    "flipped_plaquettes": [
+      31,
+      63
+    ],
+    "independent_pauli_symplectic_check": "PASS",
+    "native_exact_spin_events": 512,
+    "verified_glyph_pixels": 1384448,
+    "Vine_inspection": "outputs=1 8",
+    "HyperTP": "read-only capsule verified; BIOS boot NOT_RUN",
+    "negative_controls": "PASS"
+  },
+  {
+    "service": "branch1",
+    "source_sha256": "5840859d76b804aa070f1dab7d3039e69b1dfebfef2346df8ad9349c140096fc",
+    "ghz_tap": 1,
+    "phase_y": 1,
+    "period_candidate": 4,
+    "numerator": 1,
+    "denominator": 4,
+    "plaquette_width": 3072,
+    "plaquette_gate_records": 38913,
+    "plaquette_events": 2048,
+    "flipped_plaquettes": [
+      31,
+      1023
+    ],
+    "independent_pauli_symplectic_check": "PASS",
+    "native_exact_spin_events": 512,
+    "verified_glyph_pixels": 1384448,
+    "Vine_inspection": "outputs=1 10",
+    "HyperTP": "read-only capsule verified; BIOS boot NOT_RUN",
+    "negative_controls": "PASS"
+  }
+]

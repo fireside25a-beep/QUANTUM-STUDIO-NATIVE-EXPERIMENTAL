@@ -1,0 +1,106 @@
+matrix DATS-FINITE-MATRIX-1
+  dimension signal-pairs = 9
+  dimension relation-pairs = 9
+  dimension witness-pairs = 16
+  dimension boundary-cases = 4
+  dimension transaction-cases = 8
+
+enumeration signal-pairs
+  negative negative
+  negative neutral
+  negative positive
+  neutral neutral
+  neutral positive
+  positive positive
+  neutral negative
+  positive negative
+  positive neutral
+
+enumeration relation-pairs
+  compatible compatible
+  compatible opposed
+  compatible absent
+  opposed compatible
+  opposed opposed
+  opposed absent
+  absent compatible
+  absent opposed
+  absent absent
+
+enumeration witness-pairs
+  confirmed confirmed
+  confirmed incomplete
+  confirmed conflicting
+  confirmed unresolved
+  incomplete confirmed
+  incomplete incomplete
+  incomplete conflicting
+  incomplete unresolved
+  conflicting confirmed
+  conflicting incomplete
+  conflicting conflicting
+  conflicting unresolved
+  unresolved confirmed
+  unresolved incomplete
+  unresolved conflicting
+  unresolved unresolved
+
+enumeration boundary-cases
+  outward-transition
+  wraparound-attempt
+  silent-zero-attempt
+  undeclared-mirror
+
+enumeration transaction-cases
+  disjoint-wave
+  commutation-proven-wave
+  read-after-write
+  write-after-read
+  write-after-write
+  conflicting-successor
+  unresolved-successor
+  exhausted-retry
+
+case signal-totality
+  enumerate signal-pairs
+  expected one named result per pair
+
+case relation-totality
+  enumerate relation-pairs
+  expected compatible opposed or omission
+
+case witness-totality
+  enumerate witness-pairs
+  expected confirmed incomplete conflicting or unresolved
+
+case invalid-signal
+  input none
+  expected unresolved
+  expected no neutral coercion
+
+case invalid-witness
+  input multiple-witnesses
+  expected unresolved
+
+case overlap
+  writes same-region without commutation-proof
+  expected conflicting
+
+case rollback
+  commit predecessor
+  attempt conflicting successor
+  expected predecessor-restored
+
+case retry
+  unresolved attempt
+  bounded frontier available
+  expected retried-with-new-trace-node
+
+case trace-conservation
+  every action
+  expected trace-node-and-integrity
+
+matrix-rule
+  every enumerated row must have an observed result
+  no row may be marked passed without a witness
+  no external language is a matrix operand

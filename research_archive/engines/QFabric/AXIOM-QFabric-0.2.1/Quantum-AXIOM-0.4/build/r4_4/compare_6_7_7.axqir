@@ -1,0 +1,43 @@
+AXQIR 2 PATH 6 3
+TARGET 0
+TARGET 1
+TARGET 2
+H 0 0 0
+H 1 0 0
+H 2 0 0
+H 3 0 0
+H 4 0 0
+H 5 0 0
+X 0 0 0
+X 1 0 0
+X 2 0 0
+CZ 0 3 0
+CZ 1 4 0
+CZ 2 5 0
+T 3 0 0
+T 4 0 0
+T 5 0 0
+CCZ 3 4 5
+X 0 0 0
+X 1 0 0
+X 2 0 0
+H 0 0 0
+H 1 0 0
+H 2 0 0
+H 3 0 0
+H 4 0 0
+H 5 0 0
+CZ 0 3 0
+CZ 1 4 0
+CZ 2 5 0
+TDG 0 0 0
+TDG 1 0 0
+TDG 2 0 0
+CCZ 0 1 2
+H 0 0 0
+H 1 0 0
+H 2 0 0
+H 3 0 0
+H 4 0 0
+H 5 0 0
+END

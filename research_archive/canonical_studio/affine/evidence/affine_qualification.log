@@ -1,0 +1,1 @@
+{'native_independent_checker': 295, 'cases': 295, 'sat': 130, 'unsat': 165, 'malformed_refused': ['truncated', 'trailing', 'magic', 'reserved', 'padding', 'rhs']}

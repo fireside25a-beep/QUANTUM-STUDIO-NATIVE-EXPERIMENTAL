@@ -1,0 +1,33 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=0.86in,bottom=0.86in,left=0.87in,right=0.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,array,xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\definecolor{navy}{HTML}{193047}
+\definecolor{teal}{HTML}{168878}
+\definecolor{graytext}{HTML}{526777}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=teal}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{graytext}QUANTUM AXIOM $\vert$ COUNTED COHERENT PREPARATION}
+\fancyhead[R]{\small\color{graytext}NOVEMBER 2026}
+\fancyfoot[L]{\small\color{graytext}Alexandru Moraru}
+\fancyfoot[R]{\small\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Open question}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\BQP}{\mathsf{BQP}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\fig}[2]{\begin{center}\includegraphics[width=#1\linewidth]{../figures/#2.pdf}\end{center}}

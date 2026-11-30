@@ -1,0 +1,110 @@
+[
+  {
+    "module": "AdditionalBounds",
+    "prior_sha256": "2402cce2b6518f55f82e600cc4097d981ba3d1d5aa64e3f7561081d3e1a4076d",
+    "fresh_sha256": "2402cce2b6518f55f82e600cc4097d981ba3d1d5aa64e3f7561081d3e1a4076d",
+    "byte_identical": true
+  },
+  {
+    "module": "AffineSemantics",
+    "prior_sha256": "62943af0da7c5a2dab7aa5016b6a489c3a1727ef544c8babde54e40ae6caac97",
+    "fresh_sha256": "c00fa4cf051167923a41e6287c87af6591d624df95cf210b5f3b4e4a624a6a10",
+    "byte_identical": false
+  },
+  {
+    "module": "Amplification",
+    "prior_sha256": "4ee12284fb2cefa5d1789663c25da11fd2238364b6578ee55bf1e15d84052364",
+    "fresh_sha256": "4ee12284fb2cefa5d1789663c25da11fd2238364b6578ee55bf1e15d84052364",
+    "byte_identical": true
+  },
+  {
+    "module": "BasisPreparation",
+    "prior_sha256": "1b11075c00b9865936febbded058fa38b0ac6260cb16e6f84a8e89d687b05cf9",
+    "fresh_sha256": "1b11075c00b9865936febbded058fa38b0ac6260cb16e6f84a8e89d687b05cf9",
+    "byte_identical": true
+  },
+  {
+    "module": "Complexity",
+    "prior_sha256": "409e71e738bd684560666db503e5c3d6a5b75e87509695a27fbd3b0975eb2bf9",
+    "fresh_sha256": "409e71e738bd684560666db503e5c3d6a5b75e87509695a27fbd3b0975eb2bf9",
+    "byte_identical": true
+  },
+  {
+    "module": "FiniteCertificates",
+    "prior_sha256": "de120fee307eb5e488dbec8edacb6dc01d0460221e335e20083e5f3e83bf15bb",
+    "fresh_sha256": "de120fee307eb5e488dbec8edacb6dc01d0460221e335e20083e5f3e83bf15bb",
+    "byte_identical": true
+  },
+  {
+    "module": "HornCNF",
+    "prior_sha256": "64206d9079d26426cfce4b107010feac937e20be0b53cd7ecb7c2e60d2ca0565",
+    "fresh_sha256": "64206d9079d26426cfce4b107010feac937e20be0b53cd7ecb7c2e60d2ca0565",
+    "byte_identical": true
+  },
+  {
+    "module": "HornClosure",
+    "prior_sha256": "59d7b6b36e9381f9fb35ef2d0a6316fa37f79e9497094fe834c6776bf611eb98",
+    "fresh_sha256": "59d7b6b36e9381f9fb35ef2d0a6316fa37f79e9497094fe834c6776bf611eb98",
+    "byte_identical": true
+  },
+  {
+    "module": "HornGenerator",
+    "prior_sha256": "b1933ca8967ebace1266bd41f5f488cdee7cb2c1e32b58c4d668d1c82c2395c9",
+    "fresh_sha256": "b1933ca8967ebace1266bd41f5f488cdee7cb2c1e32b58c4d668d1c82c2395c9",
+    "byte_identical": true
+  },
+  {
+    "module": "HpolySemantics",
+    "prior_sha256": "968f67b2639d42cebd145a1750102715c100f7cefcff59f2cf3f745a1af7b6ae",
+    "fresh_sha256": "968f67b2639d42cebd145a1750102715c100f7cefcff59f2cf3f745a1af7b6ae",
+    "byte_identical": true
+  },
+  {
+    "module": "LocalRelations",
+    "prior_sha256": "36aa115715a1a2426de5e365928dafebd98f6d91ce9027e6b11c876a23555499",
+    "fresh_sha256": "36aa115715a1a2426de5e365928dafebd98f6d91ce9027e6b11c876a23555499",
+    "byte_identical": true
+  },
+  {
+    "module": "NativeAudit",
+    "prior_sha256": "479e2792f26dde38a2a68af9cb9cd594ff05d6e424149f9d5af0773d603fc69c",
+    "fresh_sha256": "479e2792f26dde38a2a68af9cb9cd594ff05d6e424149f9d5af0773d603fc69c",
+    "byte_identical": true
+  },
+  {
+    "module": "NonAffineSemantics",
+    "prior_sha256": "1ea05de1dccd25f96aff6625f0a9f6b19098e373caa1010fec250dcc799c86de",
+    "fresh_sha256": "1ea05de1dccd25f96aff6625f0a9f6b19098e373caa1010fec250dcc799c86de",
+    "byte_identical": true
+  },
+  {
+    "module": "Normalization",
+    "prior_sha256": "a6d67a26abee28d4e3374ebd503f57e4fb5dc3292a4a2e24beb1abc8908e5e27",
+    "fresh_sha256": "a6d67a26abee28d4e3374ebd503f57e4fb5dc3292a4a2e24beb1abc8908e5e27",
+    "byte_identical": true
+  },
+  {
+    "module": "ProtocolResource",
+    "prior_sha256": "905813c0c36b3347a8be69f145150d2012fd657a8226bd15ed65fb6136dbb50b",
+    "fresh_sha256": "905813c0c36b3347a8be69f145150d2012fd657a8226bd15ed65fb6136dbb50b",
+    "byte_identical": true
+  },
+  {
+    "module": "Reversible",
+    "prior_sha256": "c530be99c69c3a8cce3d7cf8eaf05b7106f11fb9af6dd7e2cf1b7d9853f9791a",
+    "fresh_sha256": "c530be99c69c3a8cce3d7cf8eaf05b7106f11fb9af6dd7e2cf1b7d9853f9791a",
+    "byte_identical": true
+  },
+  {
+    "module": "ThreeCNF",
+    "prior_sha256": "8d2ce0b44078552f7644167394ab4b7fd56787f6d68321302bf4b167733bef3b",
+    "fresh_sha256": "8d2ce0b44078552f7644167394ab4b7fd56787f6d68321302bf4b167733bef3b",
+    "byte_identical": true
+  },
+  {
+    "module": "VerifiedRankCertificates",
+    "prior_sha256": "8717098ffecf38a601ca98869ec2688b734f3731177261efae6becdb583c34f4",
+    "fresh_sha256": "9a5f1a0c8a36d9e8e4801fd4d04e9830929c32b2e1b542f0b2e0fd0896f358e7",
+    "byte_identical": false
+  }
+]

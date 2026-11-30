@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\newcommand{\C}{\mathcal C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{0.65in}
+{\large\color{teal} QUANTUM AXIOM RESEARCH \hfill TECHNICAL STUDY 2.5.0}\par
+\vspace{0.35in}
+{\Huge\bfseries\color{navy} Counted Coherent Preparation Beyond Affine Systems\par}
+\vspace{0.21in}
+{\Large Exact reversible compilation, frontier certificates, native validation and a uniform resource criterion\par}
+\vspace{0.5in}
+{\Large Alexandru Moraru\par}
+\smallskip
+30 November 2026
+
+\vspace{0.55in}
+\hrule
+\vspace{0.18in}
+{\large\bfseries Abstract}\par
+We give a deterministic constructive theorem for coherent preparation of satisfying assignments of arbitrary finite explicit 3-CNF formulas, using exact completion counts, reversible state transitions and conditional rotations. The preparation has equal positive amplitude on every satisfying assignment and no amplitude on invalid strings. An ordered-frontier construction proves polynomial generation for logarithmic frontier width, more generally for polynomially many reachable states under an efficiently supplied order. We implement multiword counting, frontier updates, reversible bit-sliced X/CNOT/Toffoli execution and real branch rotation natively. An independently compiled ANF64 gate executor, sum-product variable elimination, CaDiCaL 2.1.2, CakeLPR and Lean corroborate the results. The corpus contains 299 formulas, including connected strict 3-CNF with up to 2,047 variables, pigeonhole contradictions and every subset of three-variable clauses. A separate mixed affine/non-affine experiment composes the preceding affine implementation with three independent disjunctions. The exact construction is universal for finite formulas; a uniform polynomial resource bound for arbitrary 3-SAT is not established.
+
+\vfill
+\hrule
+\smallskip
+{\small\color{graytext} Constructive mathematical theorem $\bullet$ Executed research protocol $\bullet$ Explicit uniformity criterion\par Classical native simulation; no assertion of a physical quantum device or general complexity-class collapse.}
+\newpage
+\tableofcontents
+\section*{Status of mathematical statements}
+\begin{tabular}{p{0.29\linewidth}p{0.61\linewidth}}
+\toprule
+\textbf{Theorem} & \textbf{Status}\\\midrule
+Exact reversible predicate & Closed for every finite 3-CNF.\\
+Exact coherent preparation & Closed using exact completion counts and ideal controlled rotations.\\
+Polynomial-resource theorem & Closed for the stated polynomial reachable-frontier criterion.\\
+Hybrid tensor composition & Closed for independent coordinate blocks; executed on the stated benchmark.\\
+Experimental validation & Completed with repeated and independent checks.\\
+Universal polynomial bound & Open; neither the theorem nor these data establish it.\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+The affine theorem of the preceding study is preserved. The new construction concerns arbitrary Boolean disjunctions, including relations not representable by a single affine system: a clause on three distinct variables has seven solutions, not a power of two.
+\newpage
+\section{Input and exact reversible predicate}
+Let $F=\bigwedge_{j=1}^m C_j$ on $n$ Boolean variables, with at most three literals in each clause. Resource bounds use an explicit encoding with the variable output length included, so $n$ and $m$ are bounded by the input/output size $L$. For standard complexity-theoretic SAT, unused coordinates can be discarded. Let $F(x)$ be its Boolean truth and $M=|\{x:F(x)=1\}|$. A clause with repeated literals may be reduced by idempotence, and a tautological clause may be removed. A duplicated clause may be removed without changing $F$. Empty clauses and empty formulas have their usual false and true meanings.
+
+\begin{theorem}[Universal reversible predicate]
+For every finite explicit 3-CNF there is a deterministic polynomial-time compiler of a reversible circuit over X, CNOT and Toffoli gates with clean ancillary bits implementing
+\[
+ \U_F\ket{x}\ket{b}\ket{0^a}=
+ \ket{x}\ket{b\oplus F(x)}\ket{0^a}.
+\]
+The circuit is a permutation of all basis strings; its reversed sequence is its exact inverse.
+\end{theorem}
+\begin{proof}
+For each clause, use a fresh flag $e_j$ initially zero. Complement data bits temporarily for positive literals, then toggle $e_j$ controlled on all its literals being false, and restore the data. A controlled flip on three bits decomposes into three Toffoli operations using one clean scratch bit. For a one- or two-literal clause the corresponding controlled flip is CNOT or Toffoli. The empty clause uses X. After all flags have been computed, complement the flags, apply a multiple-controlled X to the target, and restore the flags. A multiple-controlled X on $k\ge3$ controls is implemented by a chain of $k-2$ partial ANDs, the final Toffoli, then the inverse chain. Thus the target is toggled exactly when no clause is violated. Finally reverse the complete flag computation. All scratch bits and data return to their original values. Every constituent gate is an involution with controls distinct from its target. Reversing their order therefore gives the inverse on every basis input. The construction uses $O(n+m)$ wires and $O(m)$ gates for bounded clause size.
+\end{proof}
+
+In this theorem preparation of the ancillary zero state is explicit. Reversibility holds even for dirty initial ancillary wires, but the stated oracle meaning requires clean ancillas. The independent native interpreters test the full inverse on dirty states as well as the clean oracle contract.
+\newpage
+\section{Ordered frontier and exact counts}
+Fix an order $\pi=(v_1,\ldots,v_n)$ of the used and unused data coordinates. At cut $i$, let $A_i$ be the clauses containing both a processed variable and an unprocessed variable. A reachable state $s\subseteq A_i$ records exactly those active clauses already satisfied by the prefix. Prefixes violating a completely processed clause are discarded.
+
+For each value $b$ of the next variable, let $H_{i,b}$ be the clauses whose current literal is satisfied, and let $D_i$ be the clauses whose last variable is being processed. A transition is rejected if $D_i\not\subseteq s\cup H_{i,b}$. Otherwise its next state is
+\[
+   s'=(s\cup H_{i,b})\cap A_{i+1}.
+\]
+This rule has an implementation using a multiword OR, a closing obligation test, and a projection. Untouched clauses contribute no previously satisfied literal, and clauses that have finished are never relevant again.
+
+\begin{lemma}[Prefix equivalence]
+Two nonrejected prefixes at the same cut having the same frontier state have the same satisfying suffixes.
+\end{lemma}
+\begin{proof}
+Completely processed clauses are true by nonrejection. For each active clause, the complete truth is the disjunction of its recorded prefix truth with the truth of its unprocessed literals. For an untouched clause, only its suffix literals remain. Each suffix therefore satisfies one prefix if and only if it satisfies the other.
+\end{proof}
+
+Form a layered directed graph of all distinct reachable states, with two edges per state, one for each assigned bit. Rejected edges point to the false terminal. Every live state after the last variable points to the true terminal (equivalently it is identified with that terminal). Count the graph from the terminal backwards, assigning $C(0)=0$, $C(1)=1$ and
+\[
+ C(s)=C(T(s,0))+C(T(s,1)).
+\]
+Bits label edges even when both point to the same child. No multiplicity is lost by merging.
+\begin{theorem}[Exact decision and count]
+The root count is $M$. If $M>0$, traversing a positive-count child at each step produces a satisfying assignment. If $M=0$, all possible assignments are excluded.
+\end{theorem}
+\begin{proof}
+At any live state, accepted suffixes partition disjointly by the next bit. Induct backwards from the terminals and use prefix equivalence. Positive counts give at least one positive child, ending at the true terminal. A zero root count is equivalent to no accepting path.
+\end{proof}
+\newpage
+\section{Coherent preparation for arbitrary finite formulas}
+\begin{theorem}[Universal counted coherent preparation]
+For any finite explicit formula with $M>0$ the graph construction and exact counts give a deterministic finite circuit preparing
+\[
+ \ket{\Psi_F}=\frac{1}{\sqrt M}\sum_{x:F(x)=1}\ket{x}.
+\]
+All history and scratch registers can be returned to zero. No postselection, supplied satisfying assignment, or SAT oracle is necessary. On $M=0$ the generator returns the exact empty-set certificate rather than an undefined state.
+\end{theorem}
+\begin{proof}
+At a positive-count state $s$, define the nonnegative rotation
+\[
+ R_s\ket0=\sqrt{\frac{C(T(s,0))}{C(s)}}\ket0+
+ \sqrt{\frac{C(T(s,1))}{C(s)}}\ket1.
+\]
+The two squared coefficients sum to one by the count recurrence, so the first column extends to a real orthogonal two-dimensional operator. A different controlled rotation is selected by the current history state. Zero-count states are unreachable under the prepared distribution and may be assigned the identity. Reversibly compute the next history register using the parent and the selected data bit:
+\[
+ (s,b,z)\longmapsto(s,b,z\oplus \operatorname{code}(T(s,b))).
+\]
+A table lookup can be synthesized by controlled flips on each destination bit conditioned on the source code and data bit; no source bit is overwritten. Starting with a specified root code, apply a rotation and lookup at each step. Along an accepting path $s_0,\ldots,s_n$ the amplitude is
+\[
+ \prod_{i=0}^{n-1}\sqrt{\frac{C(s_{i+1})}{C(s_i)}}
+   =\sqrt{\frac{C(s_n)}{C(s_0)}}=\frac{1}{\sqrt M}.
+\]
+Every path into a zero-count state has zero amplitude, and each accepted data string has exactly one path. After the last rotation, reverse only the lookups in reverse order. Each previous history register and its data bit are still available when its child is erased. Reset the fixed root code by its inverse initialization. This preserves the data amplitudes and restores all work registers.
+\end{proof}
+
+Angles are specified by exact integer pairs, not rounded floating-point constants. The theorem is about ideal controlled rotations. Finite universal gate approximations require a separate gate-synthesis step and an error budget. The numerical replays use binary64 and check exact rational probabilities separately.
+\newpage
+\section{Uniform resource criterion}
+\begin{theorem}[Polynomial frontier criterion]
+Let $S=\sum_i |\mathcal S_i|$ be the number of reachable nonterminal states in an efficiently supplied variable order and let $L$ denote explicit input length. If $S$ is bounded by a polynomial in $L$ for a formula family, then the preceding classical generator has polynomial time and space, and the coherent preparation has polynomial-size ideal circuits. In particular this holds when the active-clause width $w=\max_i |A_i|$ is $O(\log L)$.
+\end{theorem}
+\begin{proof}
+At each cut the state is a subset of its active clauses, so the number of possible states is at most $2^w$. The deterministic construction visits at most $S$ states and examines two transitions per state, with polynomial cost in $m$ and $n$ for bit masks and indexing. Counts are nonnegative and at most $2^n$, requiring at most $n+1$ bits. The native count recurrence performs a bounded number of multiword additions per node. Local state identifiers need at most $\lceil\log_2(S+1)\rceil$ bits. A truth-table controlled equality test and a reversible destination flip have size polynomial in this bit length. Each layer needs at most two lookup entries per reachable state and one rotation per positive state. All histories, lookups and their inverses consequently have size polynomial in $L$ and $S$. If $w=O(\log L)$, $S\le n2^w$ is polynomial.
+\end{proof}
+Under standard finite-universal-gate compilation, each controlled rotation can be approximated to operator-norm error $\varepsilon/K$ for $K$ elementary synthesized operations, with polynomial overhead in the precision and control size. A telescoping hybrid argument bounds the total operator error by $\varepsilon$. In particular an ideal successful witness distribution with probability one stays within a controlled measurement error. This is an existence argument for approximate circuits; no physical pulse compilation is claimed here.
+
+For this restricted family, the count traversal also gives a classical deterministic witness in polynomial time; quantum speedup is not inferred. An efficient order may be provided as part of the promise or obtained by an independently justified efficient algorithm. A universal polynomial bound for this particular exact counting route would also give a deterministic polynomial-time SAT decision algorithm, a stronger guarantee than the conditional quantum decision conclusion alone.
+
+\section{A genuine order obstruction}
+For $k$ disjoint ternary clauses
+\[
+ F_k=\bigwedge_{i=1}^{k}(a_i\vee b_i\vee c_i),
+\]
+processing all $a_i$ before any $b_i$ or $c_i$ yields $2^k$ distinct reachable states at the cut: each clause is active and the subset satisfied by the $a_i$ may be arbitrary. These states are semantically distinct, since an unsatisfied clause still constrains its suffix whereas a satisfied one does not. An interleaved order $(a_i,b_i,c_i)$ clause by clause gives width one. Both orders have exactly $7^k$ solutions. This proves an exponential state-growth example for a particular ordering, not an all-orders lower bound or an impossibility theorem for quantum computing.
+\newpage
+\section{Native modules and independent verification}
+The research pipeline is executed as complementary modules rather than a collection of unrelated solver reports.
+\begin{enumerate}
+\item \textbf{Native frontier transition.} The x86-64 multiword kernel computes the satisfied-clause union, checks closing obligations and projects each live state. An independent set-of-clauses model reconstructs every transition and checks graph linkage.
+\item \textbf{Native count kernel.} Exact little-endian multiword addition evaluates the acyclic graph. The independent recurrence uses arbitrary precision integers; a separate factor-elimination algorithm sums original clause truth tables and does not use the graph. Overflow and malformed forward edges fail explicitly.
+\item \textbf{Reversible Boolean predicate and lookup.} A native bit-sliced X/CNOT/Toffoli interpreter processes 64 assignment lanes in a word. A distinct ANF64 implementation compiled by the original self-hosted compiler consumes the same gate records. Both forward and inverse execution are compared, including dirty-state inverse controls.
+\item \textbf{Coherent register program.} Each layer supplies exact count weights, a controlled rotation on a fresh data position and a reversible lookup into a fresh history register. The full register layout then schedules the inverse lookup sequence and root reset. A native SSE2 kernel evaluates real branch amplitudes; exact rational propagation verifies distribution independently.
+\item \textbf{Certificates.} CaDiCaL 2.1.2 verifies the corresponding unmodified explicit CNF. SAT assignments are evaluated against every original clause. UNSAT LRAT refutations are checked by CakeLPR. The initial empty-clause case is accepted by CakeLPR with an empty proof because contradiction is present in the input.
+\end{enumerate}
+
+The compiled core is native machine code and ANF64; Python controls deterministic problem encoding, scheduling, serialization and independent mathematical checks. The preparation executes a classical numerical simulation of an ideal circuit. It is not a claim to have manipulated thousands of physical qubits or to have represented a full dense state vector. The native predicate includes flag registers and reusable reduction scratch, and the counted generator accounts for history wires. The ANF64 packet ABI is preserved by streaming large gate programs through compact wire mappings: a 70,000-register, 130,003-gate test passed both native engines and the exact inverse. A portable LLVM IR implementation of all five kernel operations was compiled for x86-64, AArch64 and RISC-V, including native assembly, objects and freestanding linked ELFs. Its x86-64 implementation independently reproduced all 2,406 canonical corpus artifacts. The other architectures are compile-qualified only.
+\newpage
+\section{Experimental qualification}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Metric & Count & Status\\\midrule
+Explicit formulas & 299 & Pass\\
+SAT / UNSAT & 287 / 12 & Pass\\
+Native predicate assignments & 30,700 & Exact\\
+Native reversible transition pairs & 34,700 & Exact\\
+Independent ANF lookup executions & 2,448 & Exact\\
+Native full-register SAT replays & 275 & Pass\\
+Larger symbolic SAT certificates & 12 & Pass\\
+UNSAT preparation refusals & 12 & Correct\\
+Negative controls & 9 & Pass\\
+Canonical artifacts, repeated & 2,406 & Byte-identical\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The complete three-variable suite contains all $2^8=256$ subsets of the eight distinct length-three clauses over three coordinates. Each clause excludes one assignment, so a subset of size $j$ has exactly $8-j$ assignments. The suite exercises all sign configurations and all exact counts from zero to eight. Other fixtures include deterministic mixed-sign formulas, repeated and tautological literals, empty input constraints and pigeonhole encodings. Three pigeons into three holes have six assignments; four into three have none. These values agree with the independent factor, native graph and solver checks.
+
+For all 275 small satisfiable register executions, every history and scratch bit is zero at completion. Every solution has the exact rational probability $1/M$; the largest observed absolute native amplitude error was $1.111\times10^{-16}$ and largest norm-squared error was $4.441\times10^{-16}$. The 12 larger satisfiable cases use exact graph certificates and native validation of all lookup transition pairs, not enumeration of their entire quantum state. Their original predicate is also qualified on deterministic 64-lane test inputs. A separately supplied five-variable formula outside the corpus was compiled and executed through the public input interface; it had exactly seventeen solutions, also confirmed by full coherent register replay.
+\newpage
+\section{Connected 2,047-variable families}
+\begin{center}\small\input{scaling_table.tex}\end{center}
+\fig{0.94}{connected_scaling}
+
+Positive windows are formulas with every sliding triple containing at least one true bit. Their satisfying strings are exactly strings avoiding three consecutive zeros. The second family imposes a unique true assignment on the first triple and propagates the condition along overlapping triples. The third adds every sign pattern on the initial triple, forcing inconsistency. These are connected formulas; they are not all disjoint components. The positive window at $n=2047$ has a 542-digit exact count, with $\log_2 M\approx1799.799$, 6,139 total graph nodes and three peak states. The unique run has count one and a valid witness with probability one under counted preparation, despite uniform guessing having probability $2^{-2047}$. The inconsistent run produces a checked LRAT refutation.
+
+The positive-window ideal program uses 2,047 data wires and 6,142 total logical wires including all stored histories and reusable scratch. It specifies 6,137 controlled rotations and 77,714 forward lookup gate records, plus the inverse schedule. The total wire count is a resource accounting of the ideal circuit, not a physical device qualification.
+\newpage
+\section{Order sensitivity and measured timings}
+\begin{center}\small\input{order_table.tex}\end{center}
+\fig{0.92}{order_effect}
+
+Both orders of the eight-clause non-affine system produced $7^8=5,764,801$ exact solutions. The separated order required 256 peak frontier states, compared with two for the interleaved order; the emitted forward lookup records were 555,802 and 360 respectively. This measurement illustrates the width theorem and order obstruction without changing the mathematical solution set.
+
+\newpage
+\subsection{Native stage timings}
+\fig{0.96}{native_stage_times}
+\begin{center}
+\small\input{stage_table.tex}
+\end{center}
+\smallskip
+Timings are individual wall durations from the archived 2,047-variable positive-window experiment; all stages are also preserved for the second run. Time spent in count arithmetic is not total compilation cost. Deterministic identities compare canonical output bytes, excluding timing records.
+\newpage
+\section{Composition with the affine machine}
+Take the previously verified affine system on 2,047 data coordinates with rank 84 and nullity 1,963. Nine coordinates absent from every affine row are chosen. In the original preparation they occur only in their individual initialization Hadamards; this is checked against the actual gate packet. Remove those nine gates, while preserving all remaining operation records and recomputing the native packet header and checksum. The resulting native tableau execution returns the same 84 deterministic row parities.
+
+On the nine independent coordinates introduce three disjoint ternary disjunctions and apply the new exact counted preparation.
+\begin{proposition}[Independent tensor composition]
+If the affine equations do not use coordinates $J$ and a Boolean constraint $G$ uses only $J$, then the satisfying set of their conjunction is the Cartesian product of the affine restricted solution set and the satisfying set of $G$. The uniform coherent state is the tensor product of the two uniform preparations.
+\end{proposition}
+\begin{proof}
+The constraints depend on disjoint coordinate sets, hence compatibility is precisely the product of the two predicates. Counting and equal-amplitude normalization multiply. Tensor composition on disjoint registers gives the required positive amplitudes.
+\end{proof}
+In the concrete mixed benchmark the original data coordinates absent from all equations were verified, the reduced affine packet executed in the original native simulator, the local OR predicate and its complete reverse verified natively, and the combined CNF checked by CaDiCaL. The exact count is
+\[
+     M_{\mathrm{mixed}}=7^3\,2^{1963-9}=343\cdot2^{1954}.
+\]
+The modified affine part has 2,494 native records. The local non-affine part has 343 uniform solutions and a separately executed small coherent register program. The two execution profiles are composed according to the explicit disjoint-register theorem; they are not falsely described as a general coherent conversion between incompatible native ISA gate sets.
+\newpage
+\section{Formal verification and refusal evidence}
+Lean 4.19.0 checked 16 general lemmas covering involutive Boolean gates, sequence reversal, exact model enumeration of the abstract binary decision tree, count-zero equivalence, integer path-product telescoping, clause complement, residual truth, compute-copy-uncompute and reversible lookup.
+
+A further 745 finite propositions were checked by kernel reduction: 293 linked graph recurrences, 174 chunks of exact local multiword recurrence arithmetic on the larger graphs, and 278 independently enumerated original-formula truth-table counts. The local arithmetic chunk extraction is linked to the complete graph certificates by the independent generation and validation code. The formal propositions concern concrete integer and Boolean identities; the paper gives the full analytic ideal-circuit and polynomial-resource proofs. No universal quantum complexity claim is attributed to the finite Lean run.
+
+Axiom reports contain only standard propositional extensionality and quotient soundness where applicable. No admitted result or compiler-only native-decision axiom is used. The finite compilation ran for 153 seconds on the execution host; a complete independent replay of the core pipeline recompiled it in 172.762 seconds and compared 2,415 canonical corpus and hybrid artifacts byte for byte.
+
+\subsection{Refusal matrix}
+\begin{center}
+\begin{tabular}{p{0.68\linewidth}l}\toprule
+Injected fault or control & Observed result\\\midrule
+Cyclic or forward graph edge & Refused\\
+Insufficient count word width & Refused\\
+Non-Boolean transition operand & Refused\\
+Aliased control, native kernel & Refused\\
+Aliased control, ANF64 executor & Refused\\
+Truncated native gate packet & Refused\\
+Reversible but semantically wrong predicate & Detected\\
+Dirty-state inverse & Exact restoration\\
+Empty LRAT on nontrivial pigeonhole UNSAT & Refused\\
+\bottomrule\end{tabular}
+\end{center}
+These controls distinguish a correct permutation from a correct Boolean predicate: an erroneous circuit may still be invertible. Both properties must be proved and tested.
+\newpage
+\section{Remaining universal hypothesis}
+The construction proves that every finite satisfiable 3-CNF admits a uniform positive-amplitude preparation with a deterministic finite compiler, with measured native implementations of the relevant computational operations. It also proves a useful resource theorem: polynomially many reachable states under an efficiently supplied order are sufficient for polynomial preparation.
+
+The stronger unrestricted statement would require a uniform polynomial-time compiler, on every explicitly encoded formula of length $L$, that gives a satisfying measured assignment with probability at least $1/q(L)$ for one fixed polynomial $q$. Its generation, circuit synthesis, rotations, history management, verification and repetitions must all be counted. The universal finite construction does not itself supply a polynomial bound on its state graph. The separated-order family establishes why the number of simulated data coordinates alone does not imply that bound.
+
+\begin{theorem}[Conditioned consequence]
+If the unrestricted generator just stated exists with a standard polynomial-size quantum circuit implementation, then 3-SAT belongs to BQP, and $\NP\subseteq\BQP$ and $\coNP\subseteq\BQP$.
+\end{theorem}
+\begin{proof}
+Run the circuit independently $\lceil q(L)\ln3\rceil$ times and accept exactly when a returned assignment satisfies the input. Unsatisfiable formulas never yield valid witnesses. For satisfiable formulas the failure probability is at most $\exp(-\ln3)=1/3$. The algorithm is polynomial under the premise. Polynomial reductions and complement closure of BQP give the inclusions.
+\end{proof}
+
+\textbf{Conclusion.} The oracle, finite exact preparation, resource-conditional theorem, reversibility, mixed composition and prescribed experiments are closed. The general polynomial resource hypothesis remains open. This study neither assumes it nor presents finite data as a proof of it. The next research obligation is to prove a uniform bound independent of frontier growth or to develop a different uniform construction with a proven inverse-polynomial witness guarantee.
+
+\section*{Reproduction contract}
+Preserve the exact input formulas and order descriptions, original native compiler and solver versions, and the new native source and binary hashes. Repeat the deterministic graph construction, independent counting, SAT/LRAT checks, reversible qualification, register-program replay and Lean checks. Compare complete canonical output bytes, with timings reported separately. The complete executable protocol is supplied with the study.
+\end{document}

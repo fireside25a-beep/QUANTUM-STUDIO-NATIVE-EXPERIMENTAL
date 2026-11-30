@@ -1,0 +1,29 @@
+{
+  "name": "random_105",
+  "n": 1,
+  "clauses": [
+    [
+      -1,
+      -1
+    ],
+    [
+      -1
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      -1
+    ],
+    [
+      1
+    ]
+  ],
+  "models": 0,
+  "tickets": 2,
+  "native_ns": 724491,
+  "cadical_ns": 2036138,
+  "cakelpr_ns": 2550471,
+  "encoded_bytes": 10
+}

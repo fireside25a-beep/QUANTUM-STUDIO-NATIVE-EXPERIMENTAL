@@ -1,0 +1,12 @@
+PASS width 9 input basis 173 max error 2.9992145744476198e-09
+PASS width 10 input basis 344 max error 2.8619382170229138e-09
+PASS width 11 input basis 685 max error 2.642764279783498e-09
+PASS width 12 input basis 1368 max error 3.066131667159799e-09
+PASS width 13 input basis 2733 max error 2.461727608649364e-09
+PASS width 14 input basis 5464 max error 3.0641505309639013e-09
+PASS width 15 input basis 10925 max error 2.837683746224901e-09
+PASS width 16 input basis 21848 max error 2.8707023219531037e-09
+PASS width 17 input basis 43693 max error 2.6919910015418463e-09
+PASS width 18 input basis 87384 max error 2.7799142625842526e-09
+PASS width 19 input basis 174765 max error 2.8348749880928183e-09
+PASS all 11 intermediate widths n=9..19, with Q30 input and exact native output packets

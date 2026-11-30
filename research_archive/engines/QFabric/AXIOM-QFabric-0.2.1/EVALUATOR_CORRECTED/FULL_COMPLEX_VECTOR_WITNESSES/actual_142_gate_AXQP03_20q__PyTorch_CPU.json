@@ -1,0 +1,19 @@
+{
+  "process_ms": 3704.967666,
+  "raw_vector_bytes": 16777216,
+  "raw_vector_sha256": "8e3dda41419bd0856272fcfc59a2241fbddbc2df0c4b62c18da0671a0da5e78c",
+  "nonzero_amplitudes_above_1e-10": 1,
+  "norm_squared": 1.0000000000000013,
+  "program_output": {
+    "backend": "torch",
+    "qubits": 20,
+    "gates": 142,
+    "target": 703710,
+    "compute_ms": 1211.372095,
+    "state_bytes": 16777216,
+    "amp_re": 1.0000000000000007,
+    "amp_im": -7.043895096431529e-18,
+    "prob": 1.0000000000000013,
+    "norm": 1.0000000000000013
+  }
+}

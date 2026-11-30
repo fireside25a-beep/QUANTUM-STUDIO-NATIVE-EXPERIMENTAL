@@ -1,0 +1,20 @@
+{
+  "name": "paired_01",
+  "n": 2,
+  "clauses": [
+    [
+      1,
+      2
+    ],
+    [
+      -1,
+      2
+    ]
+  ],
+  "models": 2,
+  "tickets": 4,
+  "native_ns": 562452,
+  "cadical_ns": 2070810,
+  "cakelpr_ns": 0,
+  "encoded_bytes": 19
+}

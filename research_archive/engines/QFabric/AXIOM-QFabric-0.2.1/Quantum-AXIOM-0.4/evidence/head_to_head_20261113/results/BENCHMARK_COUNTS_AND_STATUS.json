@@ -1,0 +1,15 @@
+{
+  "original_release_files_identical": 1331,
+  "native_anf_source_files": 193,
+  "original_exported_native_binaries": 24,
+  "new_benchmark_only_files": 53,
+  "benchmark_status": "PASS_WITH_EXPLICIT_UNAVAILABLE_BASELINES",
+  "measured_suite_count": 3,
+  "negative_test_count": 3,
+  "unavailable_external_frameworks": [
+    "qiskit_aer",
+    "stim"
+  ],
+  "no_original_release_file_modified": true,
+  "original_g11_ed25519_verified": true
+}

@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\begin{document}
+{\color{teal}\small QUANTUM AXIOM RESEARCH SERIES \hfill SUPPLEMENT 2.6.0}
+\vspace{12pt}
+
+{\Huge\bfseries\color{navy} Separator Contraction for\\ Coherent Non-Affine Preparation}\par
+\vspace{8pt}
+{\large Exact conditional amplitudes, connected 3-CNF families and count recovery}\par
+\vspace{9pt}
+Alexandru Moraru \hfill 30 November 2026
+
+\vspace{12pt}
+\hrule
+\vspace{8pt}
+\textbf{Abstract.}
+We give an exact coherent preparation construction for explicit 3-CNF using reverse bucket elimination. Conditional branch amplitudes are computed from local factors rather than a global history of residual formulas. For a declared variable order of induced separator width $w$, the construction needs $O(m+n2^w)$ table entries and $n+O(w)$ logical wires, with polynomial overhead for exact integer arithmetic and finite gate approximation. The resulting circuit uses no postselection and returns every temporary wire to zero. A connected family with a $2^k$ ordered residual-state lower bound has separator width two in the very same forward order. The construction also covers overlapping parity and disjunction constraints and a connected tree family. We establish a separate exact-count recovery theorem for the rational conditional protocol. These results strengthen the previous finite preparation theorem without asserting a polynomial generator for unrestricted 3-CNF.
+
+\vspace{9pt}
+\begin{center}
+\begin{tabular}{>{\bfseries\color{teal}}p{1.4in}p{4.6in}}
+2,047 & Largest declared variable count in the new connected families.\\
+2,048 & Logical wires for the width-two satisfiable instances.\\
+58 + 299 & New deterministic cases and predecessor count rechecks.\\
+204 & Lean checked statements: 14 general and 190 finite arithmetic blocks.\\
+477 & Canonical generated files reproduced byte for byte.\\
+\end{tabular}
+\end{center}
+\vspace{8pt}
+\textbf{Scope.} Mathematical preparation is in an ideal circuit model. Native kernels execute classical exact arithmetic and reversible-gate tests. No physical quantum evaluation, universal complexity-class inclusion, or unrestricted polynomial bound is claimed.
+
+\newpage
+\section{Objects and exact semantics}
+Let $F$ be an explicit conjunction of clauses of length at most three on $n$ declared variables (unused variables are retained). Let $\pi=(x_1,\ldots,x_n)$ denote the chosen preparation order; the notation refers to order positions rather than input identifiers. Define
+\[
+  S_F=\{x\in\{0,1\}^n:F(x)=1\},\qquad
+  M=|S_F|.
+\]
+If $M=0$, preparation returns a classical refusal before any circuit is emitted. If $M>0$, the target state is the positive real, uniform solution state
+\[
+  \ket{\psi_F}=\frac{1}{\sqrt M}\sum_{x\in S_F}\ket{x}.
+\]
+Each clause gives a factor $f_C:\{0,1\}^{\mathrm{scope}(C)}\to\{0,1\}$, equal to the truth indicator of the clause. Removing duplicate clauses and tautologies leaves $F$ unchanged. An empty clause is the zero scalar factor. For a prefix $p\in\{0,1\}^{i}$, define $Z_i(p)=\sum_{x_{i+1},\ldots,x_n}\prod_C f_C(p,x_{i+1},\ldots,x_n)$. In particular $Z_0=M$ and $Z_n(x)=F(x)$.
+
+The earlier finite construction stores reachable residual states and their child counts. Its central identity is
+\[
+  Z_{i-1}(p)=Z_i(p0)+Z_i(p1).
+\]
+We now compute these conditional ratios without enumerating residual states across every cut. The method is variable elimination over the nonnegative integer semiring $(\mathbb N,+,\cdot)$.
+
+\begin{definition}[Bucket contraction]
+Starting with all clause factors, eliminate $x_i$ for $i=n,n-1,\ldots,1$. At step $i$, let $\mathcal B_i$ be all active factors whose scope contains $x_i$. Let $T_i$ be the union of their remaining scopes, excluding $x_i$. The empty bucket has product one. Save
+\[
+\begin{aligned}
+  P_i(b,s)&=\prod_{f\in\mathcal B_i} f(b,s),\\
+  H_i(s)&=P_i(0,s)+P_i(1,s),\qquad s\in\{0,1\}^{T_i}.
+\end{aligned}
+\]
+Replace the bucket by the factor $H_i$, including a scalar if $T_i=\varnothing$.
+\end{definition}
+Every variable in $T_i$ precedes $x_i$ in the forward order. Let $w=\max_i|T_i|$. The product table includes both values of the eliminated bit. The stored sizes and the elimination order are directly inspectable, rather than inferred from a training example or an assumed hardware capacity.
+
+\newpage
+\section{The separator preparation theorem}
+\begin{lemma}[Exact marginalization]
+After eliminating $x_n,\ldots,x_{i+1}$, the product of all active factors evaluated on the remaining variables is $Z_i$.
+\end{lemma}
+\begin{proof}
+At $i=n$ this is the product of the clause truth indicators. Factor the active product at step $i$ into $A_i(p)P_i(b,s)$, where $A_i$ contains no occurrence of $x_i$ and $s=p|_{T_i}$. Summation over $b$ gives
+\[
+  \sum_{b=0}^1 A_i(p)P_i(b,s)
+   = A_i(p)H_i(s).
+\]
+This is exactly the replacement operation defining the next active factor set. Induction establishes the claim, including the product of the final scalar factors.
+\end{proof}
+
+\begin{theorem}[Coherent local preparation]
+If $M>0$, a circuit using the stored bucket products prepares $\ket{\psi_F}$ without measurement or postselection. All work wires can be returned to zero. It suffices to use $n+O(w)$ logical wires.
+\end{theorem}
+\begin{proof}
+Process $x_i$ in increasing order. For each separator assignment $s$ with $H_i(s)>0$, condition on the earlier data wires having values $s$. Apply the real rotation defined by
+\[
+  \ket{0}\longmapsto
+  \sqrt{\frac{P_i(0,s)}{H_i(s)}}\ket{0}
+  +\sqrt{\frac{P_i(1,s)}{H_i(s)}}\ket{1}.
+\]
+An angle of $2\arcsin\sqrt{P_i(1,s)/H_i(s)}$ gives this action with the usual convention for $R_y$. When $H_i(s)=0$, use the identity. For a prefix of positive probability, $Z_{i-1}(p)>0$; the marginalization lemma implies $A_i(p)>0$ and $H_i(s)>0$. Thus the conditional probability is
+\[
+  \frac{P_i(b,s)}{H_i(s)}
+   =\frac{Z_i(pb)}{Z_{i-1}(p)}.
+\]
+Induction on prefix length gives probability $Z_i(p)/M$ and its nonnegative square-root amplitude. At length $n$ this is $1/M$ on precisely the satisfying strings. Quantum coherence follows from the identical positive phases and the absence of measurement or retained history.
+\end{proof}
+The rotation is defined on the full target space as a unitary, not as an operation available only on the reachable subspace. For unreachable prefixes its selected identity action is harmless. The case of an unconditioned bit is a single unconditional rotation.
+
+\newpage
+\section{Reversible implementation and control reduction}
+For a row $s$ of $k$ separator bits, temporary X gates conjugate the equality predicate into an all-ones predicate. A multi-controlled X toggles a clean flag using a chain of Toffoli gates, with at most $\max(0,k-2)$ clean work bits. The flag controls the rotation on $x_i$. Reverse the entire equality computation afterward. The earlier controls do not change during the rotation; the flag and chain work therefore return to zero on every basis component, hence by linearity on the whole superposition.
+
+\[
+\underbrace{\mathrm{X\;conjugate}\;\mathrm{MCX}\;\mathrm{X\;conjugate}}_{U_s}
+\quad R_y(\theta_s)_{\text{flag},i}\quad
+\underbrace{U_s^{-1}}_{\text{reverse gate order}} .
+\]
+Different rows for the same target act on disjoint control subspaces. The gate record specifies both the actual X/CNOT/Toffoli gates and the exact rational rotation parameters. The inverse stores no second history: reverse order is sufficient.
+
+\begin{proposition}[Exact context-specific control deletion]
+A control may be removed if, for every retained assignment, all original rows with positive denominator have equal conditional probability of $x_i=1$. Rows with zero denominator impose no requirement.
+\end{proposition}
+\begin{proof}
+At a reachable prefix the original denominator is positive. By the hypothesis, the reduced row has exactly the same $P_i(1,s)/H_i(s)$; its complement is also equal. Both rotations act identically on that prefix. The earlier induction therefore continues to hold. For unreachable prefixes both actions preserve unitarity but their numerical values are not constrained. Repetition preserves the invariant because each new fiber is formed by merging fibers with equal defined probabilities.
+\end{proof}
+Equality is checked with exact integers: for two pairs $(a,b),(c,d)$ of branch counts, positive sums permit comparing $b(c+d)=d(a+b)$. The program uses exact reduced fractions and verifies every positive original row against the compressed lookup. On this corpus, ten cases removed at least one control; the optimization can reduce the active separator as well as the number of rotation records. It is optional, and never assumes that an arbitrary function has a compact algebraic representation.
+
+\textbf{Auxiliary-wire accounting.} If the maximum retained control count is $q>0$, the circuit uses one equality flag and $\max(0,q-2)$ conjunction wires; the same wires are reused at each step. If $q=0$ no extra wires are allocated. The logical wire claim excludes the classical compiler tables and any temporary wires needed by a particular finite-precision rotation synthesis backend.
+
+\newpage
+\section{Connected separation from the residual frontier}
+Consider $F_k=\bigwedge_{j=1}^k(h\vee a_j\vee b_j)$ with $n=2k+1$, and preparation order $(h,a_1,\ldots,a_k,b_1,\ldots,b_k)$. Its primal graph is connected through $h$.
+\begin{theorem}[Same-order separation]
+At the cut after all $a_j$ have been assigned with $h=0$, the explicit ordered residual frontier contains $2^k$ distinguishable residual functions. The reverse bucket contraction has separator width two.
+\end{theorem}
+\begin{proof}
+For each subset $I\subseteq\{1,\ldots,k\}$ choose $a_j=0$ exactly when $j\in I$. The residual formula on the $b$ variables is $\bigwedge_{j\in I} b_j$. All these functions differ: if $j$ belongs to one set but not another, make $b_j=0$ and all other $b$ bits one. Each residual function is reachable through a satisfiable prefix. Hence the explicit residual-function frontier needs $2^k$ distinct states at that cut.
+
+In reverse order each $b_j$ occurs in only its original three-variable factor. Its elimination produces a factor of $(h,a_j)$, and eliminating $a_j$ yields a unary factor of $h$. The final bucket multiplies these unary factors. No separator exceeds two bits.
+\end{proof}
+Conditioned on $h=1$ each pair has four choices; conditioned on $h=0$ each pair has three. The exact count follows:
+\[
+       M(F_k)=4^k+3^k.
+\]
+The theorem separates two explicit representations in the same order. It does not assert a lower bound for arbitrary quantum circuits, symbolic diagram representations, or every exact model-counting algorithm.
+
+\fig{0.92}{frontier_separation}
+{\small\textit{Figure 1.} Analytic frontier lower bound and actual contraction rows. The crosses are measured residual-frontier peaks; the full upper curve is a theorem, not a materialized exponential experiment. For $k=1023$ the separator compilation materialized 12,278 product rows.}
+
+\newpage
+\section{Overlapping affine and non-affine factors}
+The connected star is not an isolated family in the construction. Impose simultaneously, on the same variables,
+\[
+  G_k=\bigwedge_{j=1}^{k}
+     \left[(h\oplus a_j\oplus b_j=0)
+     \land (h\vee a_j\vee b_j)\right].
+\]
+The parity constraint is expressed by the four 3-clauses forbidding assignments of odd parity. It shares all three variables with the OR factor; there is no disjoint affine block treatment.
+
+For $h=0$ the parity constraint requires $a_j=b_j$, and the disjunction excludes $(0,0)$. Exactly one pair remains. For $h=1$, parity requires unequal bits and the disjunction is automatically true. Exactly two pairs remain. Conditional independence across $j$ gives the exact closed count
+\[
+    M(G_k)=1+2^k .
+\]
+The same reverse order keeps width two. This illustrates integration of affine and non-affine semantics inside the factor algebra, not a claim that a stabilizer simulator alone resolves arbitrary non-Clifford rotations.
+
+\subsection{Connected binary tree of ternary clauses}
+Take a complete binary tree of height $d$ and a clause $(v\vee 2v\vee(2v+1))$ at each internal node. Let $A_d$ and $B_d$ count satisfying subtree assignments with root fixed to zero and one. The leaf boundary gives $A_0=B_0=1$. The root-one clause is always true; the root-zero clause excludes the case in which both child roots are zero. Hence
+\[
+  A_{d+1}=(A_d+B_d)^2-A_d^2,
+  \qquad B_{d+1}=(A_d+B_d)^2.
+\]
+The total count is $A_d+B_d$. Parent-before-descendant preparation and reverse elimination use separator width two. At $d=10$ the formula contains 2,047 declared variables; the exact native count agrees with this recurrence and with an independent factor implementation.
+
+\subsection{Unsatisfiable and forced variants}
+Adding both $h$ and $\neg h$ to a star produces count zero; the circuit generator refuses, and the solver supplies a checked UNSAT proof. Adding just $h$ forces that bit and gives count $4^k$. These cases exercise the same factor kernel, without introducing a special SAT/UNSAT decision branch for the family.
+
+\newpage
+\section{Resource theorem and a closed protocol consequence}
+\begin{theorem}[Polynomial conditional resource theorem]
+For input length $L$ (including the declared variable universe) and a supplied order of width $w$, reverse elimination, exact conditional lookup generation and reversible row compilation use $O((m+n)2^{w+1}\operatorname{poly}(n,L))$ bit operations. The number of rotations is at most $n2^w$. Each exact count has at most $n+1$ bits.
+\end{theorem}
+\begin{proof}
+Every initial factor has at most eight entries. Each intermediate message has at most $2^w$ entries and the product at most $2^{w+1}$. Each factor is inserted once and consumed once. A message counts assignments of already eliminated variables in its lineage, conditioned on its separator values. Lineages of simultaneously active factors are disjoint in eliminated variables. Thus every entry and intermediate product is bounded by $2^n$. Polynomial-time integer arithmetic and equality comparison suffice. A row's reversible equality computation takes $O(w+1)$ gates. All rows and products can therefore be produced within the stated bound.
+\end{proof}
+The theorem also applies when the total number of entries is polynomial even without a uniform width bound. In particular $w=O(\log L)$ is sufficient. A fixed finite gate set can approximate each controlled rotation with error small enough that the sum of operator-norm errors is at most a requested $\epsilon$; the required precision is logarithmic in the number of rotations and $1/\epsilon$. This is the ideal preparation and standard approximation analysis; the delivered register replays use native real arithmetic.
+
+\begin{theorem}[Count recovery from the exact rational protocol]
+Suppose a deterministic algorithm for all explicit 3-CNF returns UNSAT on count zero and, otherwise, allows polynomial-time access to the exact rational conditional probability for each reachable prefix in a declared variable order. If the rational outputs have polynomial bit length, then exact model counting for 3-CNF is polynomial-time computable.
+\end{theorem}
+\begin{proof}
+Starting with the empty prefix, query the probability of bit one. Choose bit zero if its probability is positive and otherwise choose one. Multiply the $n$ selected positive rational probabilities, reducing fractions after each step. Every chosen prefix is reachable. The marginal identity gives the product $Z_n(x)/Z_0=1/M$, where $Z_n(x)=1$. Its reduced denominator is $M$. The number of queries and the bit complexity of rational products are polynomial.
+\end{proof}
+This is a limitation and a characterization of the \emph{exact rational conditional interface}, not a lower bound for general coherent preparation circuits. Conversely, access to exact model counting gives each such conditional query by counting the original formula restricted by a prefix and one additional bit. The count-recovery consequence is independent of any unproved complexity separation.
+
+\newpage
+\section{Experimental method and results}
+The deterministic corpus contains 58 newly generated formulas. Each native factor certificate is checked against the original clause truth tables, a separately constructed routing index and arbitrary-precision arithmetic. For every row the independent checker recomputes the factor product and each marginal. A second factor elimination implementation recovers the same total count. Small instances are additionally enumerated. CaDiCaL 2.1.2 supplies a model or an LRAT proof of unsatisfiability, checked independently by CakeLPR.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Family ($n=2047$)& Count digits & Width & Rows & Wires\\
+\midrule
+Connected star &616&2&12,278&2,048\\
+Overlapping XOR / OR &308&2&12,278&2,048\\
+Connected tree &565&2&12,278&2,048\\
+Forced hub &616&2&12,278&2,048\\
+Contradictory hub &1&2&12,278&Refusal\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{5pt}
+The full native register replay checks 33 satisfiable small cases. It applies the emitted equality compute/rotate/uncompute sequence to each occupied subspace, independently compares all output strings with exhaustive Boolean truth evaluation, and checks exact rational probabilities and zero temporary wires. Larger satisfiable cases (17) use the complete symbolic factor and conditional certificates, and native qualification of every gate template. We do not densely enumerate $2^{2047}$ complex amplitudes. Maximum absolute native replay amplitude error is $1.11\times10^{-16}$, and maximum deviation in squared norm is $1.78\times10^{-15}$.
+
+There are 8 UNSAT cases, all with independently checked proofs. The exact rational product recovery independently recovers all 58 counts (including zero via verified refusal) from the emitted schedules. Further, all 299 archived predecessor counts are independently recalculated by the new contraction engine.
+
+\fig{0.95}{order_comparison}
+{\small\textit{Figure 2.} Same formula, different order. At 13 variables, hub-first elimination needs 16,382 materialized product rows and 24 logical wires; deterministic min-degree ordering needs 74 rows and 14 wires. Both return the exact same count, 4,825.}
+
+\newpage
+\section{Measured performance and native execution}
+\fig{0.98}{native_scaling}
+{\small\textit{Figure 3.} Actual native exact contraction kernel time across four connected families. Compilation, memory allocation, independent checks and circuit generation are measured separately. Each plotted point is the measured run of its named formula, not a statistical estimate of a physical quantum runtime.}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Stage, 58 cases (ms)&Median&Mean&95th rank&Maximum\\
+\midrule
+Native contraction&0.066&1.515&8.957&32.127\\
+Compiler total&0.606&23.187&169.728&398.193\\
+Independent certificate&0.626&6.917&33.063&91.592\\
+Independent elimination&0.462&5.076&27.986&66.803\\
+SAT solver&3.105&4.432&10.402&27.051\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 95th rank denotes the sample at zero-based index $\operatorname{round}(0.95(N-1))$ in sorted observations. The heterogeneous corpus includes deliberate large and unfavorable-order cases. These statistics describe the corpus, not repeated measurements of an identically sized problem. Timings are not part of the canonical byte-replay requirement.
+
+The new native implementation comprises multiword addition, multiplication, projection, row contraction and pairwise marginalization. It uses exact unsigned 64-bit limbs, overflow refusal, and caller-owned disjoint buffers. The bit-sliced reversible execution and amplitude branching use the prior native machine kernels. Rebuilds of all ten new compiled and assembly artifacts are byte identical on the recorded toolchain. Three native architecture targets are emitted: x86-64, AArch64 and RISC-V. Only x86-64 execution is qualified by these results; the other two targets have native assembly, relocatable object and freestanding ELF evidence rather than physical-host or boot qualification.
+
+\newpage
+\section{Formal assurance and reproducibility}
+The Lean 4.19.0 kernel checked 14 general statements covering factor distributivity, product composition, denominator conditions, complement equality, count telescoping, reversible Boolean equality and star count recurrences. The arithmetic export includes 61,668 additions and 272,685 multiplication relations in the full certificate lineage. Deduplication retains 3,275 addition and 5,767 multiplication triples. The kernel checks these in 190 finite blocks with ordinary \texttt{decide}. All arithmetic blocks report no axioms; the generic audit reports the standard Lean axioms where used. The full quantum state proof in this manuscript is mathematical, rather than an assertion that Lean formalizes an external quantum circuit library.
+
+Native qualification additionally verifies 22,645 multiword arithmetic/projection cases, including refusal of invalid size and overflow. There are 8,190 qualified equality templates, with 114,504 sampled template control configurations and exhaustive canonical multi-controlled X checks at each encountered width. The exact X-conjugation identity transfers canonical correctness to all patterns. Clause oracle checks cover 10,126 assignments. Nine adversarial tests require rejection of corrupted products, wrong marginal values, duplicate factor routing, wrong terminal counts, malformed clauses and invalid orders.
+
+The deterministic replay compares 477 canonical generated files byte for byte, excluding elapsed-time samples. It preserves original CNFs, exact integer products and marginals, complete conditional programs, actual gate sequences, solver outputs, proof bytes and the independent rational-product recovery. Every experiment is generated by a fixed seed or a closed family rule. The prior research supplements supply the unchanged original exact gate machinery and independent solver/checker. The complete new source rebuild is separately compared with its shipped outputs.
+
+\section{What is closed and what remains open}
+\textbf{Closed.} Finite coherent preparation via local exact marginals; reset-free clean work through reversible uncomputation; context-specific control deletion; polynomial resources under the explicit separator criterion; a connected exponential separation of explicit residual representation from contraction; the overlapping parity/OR and tree recurrences; and exact count recovery from rational conditional access.
+
+\textbf{Conditioned decision consequence.} If a uniform polynomial-time generator for unrestricted explicit 3-CNF produces polynomial-size quantum circuits with inverse-polynomial probability of measuring a satisfying assignment on every satisfiable input, without an oracle or postselection, then polynomially many independent executions followed by direct clause checking decide 3-SAT with bounded error. Unsatisfiable inputs cannot yield a valid assignment. Polynomial reductions and closure under complement then imply $\NP\subseteq\BQP$ and $\coNP\subseteq\BQP$. This implication is inherited from the preceding study; the generator premise is not assumed or established here.
+
+\textbf{Open.} Whether a uniform polynomial-size, polynomial-construction-time quantum circuit family solves unrestricted explicit 3-CNF with bounded error remains a distinct mathematical question. Our proof does not supply the unrestricted separator bound or general compact conditional representation. A circuit using nonlocal phase interference need not expose exact rational conditionals at all. Consequently neither the count-recovery theorem nor these native results claim to settle that question. The experimental supplement supplies precise objects, independent certificates and an exact protocol that other researchers can test.
+
+\vfill
+{\color{graytext}\small Research continuity: Quantum AXIOM Affine Closure 2.4.0; Counted Coherent Preparation Beyond Affine Systems 2.5.0; Separator Closure 2.6.0.}
+\end{document}

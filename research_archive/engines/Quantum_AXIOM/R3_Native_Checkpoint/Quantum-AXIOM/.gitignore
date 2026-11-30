@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.o
+core
+core.*
+*.private.pem
+*.key
+downloads/
+build/
+.packaging-*/
+
+# macOS finder metadata
+.DS_Store
+._*
+
+.control/

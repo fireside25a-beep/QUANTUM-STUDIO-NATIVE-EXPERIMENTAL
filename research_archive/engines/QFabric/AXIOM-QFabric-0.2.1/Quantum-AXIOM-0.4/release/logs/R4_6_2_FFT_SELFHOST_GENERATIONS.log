@@ -1,0 +1,8 @@
+PASS iqft_fft ANF64 stage 0 source-executable byte identity
+PASS iqft_fft ANF64 stage 1 source-executable byte identity
+PASS iqft_fft ANF64 stage 2 source-executable byte identity
+PASS iqft_fft ANF64 stage 3 source-executable byte identity
+PASS iqft_fft_emitter ANF64 stage 0 source-executable byte identity
+PASS iqft_fft_emitter ANF64 stage 1 source-executable byte identity
+PASS iqft_fft_emitter ANF64 stage 2 source-executable byte identity
+PASS iqft_fft_emitter ANF64 stage 3 source-executable byte identity

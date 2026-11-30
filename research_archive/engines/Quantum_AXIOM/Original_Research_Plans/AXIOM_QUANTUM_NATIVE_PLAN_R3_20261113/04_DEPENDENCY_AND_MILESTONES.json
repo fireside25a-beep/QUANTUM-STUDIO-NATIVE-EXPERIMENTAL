@@ -1,0 +1,504 @@
+{
+  "revision": "R3",
+  "date": "2026-11-13",
+  "status": "PLAN_ONLY_IMPLEMENTATION_PAUSED",
+  "architecture_decision": "AXIOM/ANF64+selfhosted/native ISA; C11 not canonical",
+  "frozen_source_archive": "Quantum-AXIOM-G11.1-FULL-SOURCE-TECHNICAL-DOSSIER-20261113.zip",
+  "frozen_source_archive_sha256": "fdbac816eb306ce8e3b5b16822d963120ee3afc664911a1fcc558246227c560d",
+  "original_plan_archive": "QUANTUM_AXIOM_EXPANDED_LANGUAGE_COMPILER_PLAN_20261113(1).zip",
+  "original_plan_archive_sha256": "2425ef1c0533640a2a007e818297605ef3e1b1bc5e2d407362bf00c33097e52c",
+  "retained_original_milestones_verbatim": [
+    {
+      "id": "P00",
+      "title": "Frozen baseline and recovered source map",
+      "status": "PLANNED",
+      "depends_on": [],
+      "scope_and_acceptance": "Dependencies: none. Maps to original M0.\n\nCopy G11.1 into a separate development tree. Reproduce the signed inventory, existing suites, three native compiler generations and full seed-chain checks. Record exact commands and environment. Inventory DEXr inspiration by source hash without vendoring it. Gate: clean extracted baseline passes and every claimed executable maps to source; failures fixed before new features. Deliver versioned baseline receipt and compatibility contract.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P01",
+      "title": "AXIR and existing engines connected",
+      "status": "PLANNED",
+      "depends_on": [
+        "P00"
+      ],
+      "scope_and_acceptance": "Dependencies: P00. Maps to M1.\n\nImplement typed serialization, verifier, source spans, effects and adapters for actual G11 source formats. Lower common Clifford programs into both existing profiles, then cover their distinct operations. Gate: compare executed results with direct G11 compilation, exact tableau comparisons, declared dense numerical checks, malformed-input tests and byte-stable serialization. Deliver a native compiler CLI and format specification.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P02",
+      "title": "AXIOM language foundation",
+      "status": "PLANNED",
+      "depends_on": [
+        "P01"
+      ],
+      "scope_and_acceptance": "Dependencies: P01.\n\nImplement grammar, names, modules, typed expressions, functions, arrays, records, structured control, error values, compile-time constants and deterministic imports. Lower the first multi-module quantum/classical application through AXIR into an actual executable. Gate: parser/formatter round trips, type rejection corpus, shadowing/scoping tests, stable diagnostics, native output and independent result checks. The deliverable is a working language slice, followed by incrementally implemented language constructs.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P03",
+      "title": "Quantum expressions, ownership and effects",
+      "status": "PLANNED",
+      "depends_on": [
+        "P02"
+      ],
+      "scope_and_acceptance": "Dependencies: P02.\n\nImplement the semantics in section 4.2, including composition, controlled unitary, adjoint, safe borrowing, explicit measurement/reset, dynamic classical feedback and parameterized gates. Gate: entangled and product inputs, alias rejection, return-path ownership, invalid adjoints and read-after-measurement policy; compare dynamic branches using exact replay and independent branch-distribution checks. Do not require optimized and unoptimized sampling to consume identical random draws unless the operation mapping preserves that contract.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P04",
+      "title": "Verified pass engine",
+      "status": "PLANNED",
+      "depends_on": [
+        "P01",
+        "P03"
+      ],
+      "scope_and_acceptance": "Dependencies: P01, P03. Maps to M2.\n\nImplement cancellation, basis translation, local Clifford synthesis, common subexpressions for pure classical values, constant propagation, and dependency-aware scheduling of passes. Add independent semantic validators, transformation minimization for failing cases and named invariants. Gate: exhaustive small cases plus independent differential corpora; verify pre/post conditions and observable outputs. Preserve effects. Proof claims apply only to the formally specified subset actually proved.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P05",
+      "title": "Target legality, placement and schedule",
+      "status": "PLANNED",
+      "depends_on": [
+        "P04"
+      ],
+      "scope_and_acceptance": "Dependencies: P04. Maps to M3.\n\nImplement explicit gate sets, connectivity, directionality, dynamic capabilities, feedback dependencies and timing constraints from real target metadata. Digital target constraints execute on the real native engine and are labeled digital. Gate: every emitted instruction is legal; routing preserves semantics; schedules satisfy dependencies and timing inputs; deterministic tie breaking. Absent physical timing is not replaced by fictional calibration.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P06",
+      "title": "Native ABI and portable host code generation",
+      "status": "PLANNED",
+      "depends_on": [
+        "P01",
+        "P02"
+      ],
+      "scope_and_acceptance": "Dependencies: P01, P02.\n\nSpecify ownership, allocation, lifetimes, errors, calling conventions, array descriptors, threads and callback effects. Produce object files, libraries and executables with explicit relocations and symbols. Qualify Linux x86-64 first, then macOS ARM64 and Windows x86-64 with actual execution receipts. CPU feature dispatch needs checked baseline paths. Gate: cross-language calls in both directions, malformed handles, layout tests, linker tests, clean installation and real execution on each platform. Cross-compilation alone earns build status, not native-run status.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P07",
+      "title": "Fortran native integration and lowering",
+      "status": "PLANNED",
+      "depends_on": [
+        "P02",
+        "P06"
+      ],
+      "scope_and_acceptance": "Dependencies: P02, P06.\n\nBuild a genuine Fortran module that calls native AXIOM, and an AXIOM caller of compiled Fortran procedures. Handle noncontiguous arrays, rank, bounds, column-major layout, complex values and descriptor lifetimes. Then implement a direct source subset or pinned semantic-IR lowering route with preserved Fortran semantics. Gate: numerical kernels and feedback execute without a Python launcher; comparison against an independent Fortran compiler; negative alias/lifetime cases; each accepted language feature has a RUN test. Preserve host Fortran I/O/runtime explicitly when used.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P08",
+      "title": "Broader language compatibility",
+      "status": "PLANNED",
+      "depends_on": [
+        "P06",
+        "P07"
+      ],
+      "scope_and_acceptance": "Dependencies: P06, P07.\n\nImplement Ada and Pascal-family native integrations, then compact Forth stack-effect lowering. Extend Rust, C/C++, Zig/Nim and managed/dynamic language bindings according to the matrix. Each adapter must compile and execute actual source examples. Gate: callbacks, exceptions, array layout, lifetimes and quantum-result propagation are tested separately per language. No language counts as source-lowered from an FFI-only demonstration. Deliver an executable compatibility dashboard generated from receipts.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P09",
+      "title": "Deterministic reusable compilation",
+      "status": "PLANNED",
+      "depends_on": [
+        "P04",
+        "P06"
+      ],
+      "scope_and_acceptance": "Dependencies: P04, P06.\n\nDesign canonical work identities and an incremental dependency graph inspired by the DEXr contracts. Include all semantic inputs and validate cached outputs. Parallelize only independent compiler work with stable ordering of results. Gate: cold/warm builds agree byte-for-byte; target, input capture, compiler, calibration and pass changes invalidate affected nodes; corrupted cache entries are refused; thread counts do not change outputs. Measure cache cost and hit benefits against full rebuilds. Do not cache fresh measurement outcomes as new execution.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P10",
+      "title": "Native hybrid runtime",
+      "status": "PLANNED",
+      "depends_on": [
+        "P03",
+        "P06"
+      ],
+      "scope_and_acceptance": "Dependencies: P03, P06.\n\nImplement classical feedback loops, batched executions, cancellation, resource accounting, device/CPU job state transitions and deterministic replay. Preserve trace IDs and failure recovery. Quantum job completion is supported by backend evidence, not an optimistic queue status. Gate: real mid-program measurement and feedback, worker interruption, error propagation, bounded allocation and recovery from partial output; recorded replay matches its stated semantics. No KVM or OS guest substitution.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P11",
+      "title": "Interchange and scientific numerical workloads",
+      "status": "PLANNED",
+      "depends_on": [
+        "P04",
+        "P07",
+        "P10"
+      ],
+      "scope_and_acceptance": "Dependencies: P04, P07, P10. Maps to M4/M5.\n\nImplement OpenQASM and QIR profiles plus real Rust/Python APIs. Add parameter binding, Hamiltonian/observable representation, expectation estimation and gradient methods with validity conditions. Classical reverse-mode AD and quantum parameter-shift rules remain distinct; fixed-point derivatives need an explicit mathematical policy rather than differentiation through arbitrary rounding. Gate: analytical small problems, independent finite-difference checks where valid, convergence/error studies and actual compiled scientific workloads. Preserve result uncertainty and units.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P12",
+      "title": "Safe uncomputation and resource synthesis",
+      "status": "PLANNED",
+      "depends_on": [
+        "P03",
+        "P04"
+      ],
+      "scope_and_acceptance": "Dependencies: P03, P04.\n\nImplement reversible classical arithmetic/oracle synthesis, ancilla lifetime analysis, cleanup conditions and resource-aware decomposition. Separate safe cleanup from reset and retained-history restoration. Gate: exhaustive truth tables for small arithmetic, full complex-state checks for coherent inputs, ancilla return-state checks, and resource comparisons against unoptimized code. A classical function is not automatically converted to an advantageous quantum algorithm.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P13",
+      "title": "Logical quantum and fault-tolerant compilation",
+      "status": "PLANNED",
+      "depends_on": [
+        "P05",
+        "P12"
+      ],
+      "scope_and_acceptance": "Dependencies: P05, P12.\n\nAdd logical operation types, code parameters, syndrome/decoder interfaces, Clifford+T synthesis and resource estimation with declared physical-error assumptions. Begin with an executable small error-correction workflow and independent injected-error oracle. Expand to a logical schedule and resource model. Gate: decoder correctness on the bounded campaign, logical operation semantics, accounting identities and sensitivity analysis. Predicted resources and simulated correction are labeled as such; hardware correction requires hardware evidence.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P14",
+      "title": "Wider executors and heterogeneous targets",
+      "status": "PLANNED",
+      "depends_on": [
+        "P05",
+        "P10",
+        "P11"
+      ],
+      "scope_and_acceptance": "Dependencies: P05, P10, P11.\n\nImplement parameterized stabilizer storage beyond the fixed G11 width as a new ABI version. Evaluate and implement a selected exact sparse method or tensor-network executor with explicit precision/truncation policy. Add CPU vectorization and GPU execution only for kernels supported by measured gains. Gate: overlap checks against independent dense/stabilizer oracles; memory-growth curves; numerical error bounds; actual GPU results on available hardware. A larger declared register size alone is not a wider executor.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P15",
+      "title": "Formal semantics and adversarial qualification",
+      "status": "PLANNED",
+      "depends_on": [
+        "P02",
+        "P04",
+        "P10"
+      ],
+      "scope_and_acceptance": "Dependencies: P02, P04, P10.\n\nWrite executable reference semantics for the core language, formalize a small critical subset and prove selected transformations. Add parser/packet fuzzing, compiler differential testing, sanitizer runs in a compatible host, race checks and crash minimization. Gate: proof artifacts build, fuzz crashes fixed and retained as regressions, independent oracles do not share the tested lowering code, sanitizer blockers are resolved for the supported host. Report exact tested/proved scope.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P16",
+      "title": "Language self-hosting progression",
+      "status": "PLANNED",
+      "depends_on": [
+        "P02",
+        "P04",
+        "P06",
+        "P15"
+      ],
+      "scope_and_acceptance": "Dependencies: P02, P04, P06, P15.\n\nPreserve the existing ANF64 self-hosting result. Implement the new language's lexer, parser, type checker and selected lowerer in AXIOM, then compile successive native generations. Gate: changed compiler source produces the expected changed behavior, independent unseen programs execute, three complete generations converge where specified, and a bootstrap dependency graph identifies every trusted constructor. A Rust host driver does not establish that the new high-level compiler self-hosts.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P17",
+      "title": "Developer application",
+      "status": "PLANNED",
+      "depends_on": [
+        "P02",
+        "P06",
+        "P10"
+      ],
+      "scope_and_acceptance": "Dependencies: P02, P06, P10.\n\nBuild formatter, language server, debugger, source-level stepping, IR/pass viewer, circuit/ownership view and native project management. Extend into a native desktop Studio backed by real compiler APIs and trace data. Gate: editing a real multi-module project, diagnosing and fixing an error, compiling, running, inspecting a measurement branch and reopening the project all succeed in recorded interaction. No invented state visualizations or disconnected demo UI. Accessibility, undo, cancellation and crash recovery are product acceptance cases.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P18",
+      "title": "Device execution and physical research",
+      "status": "PLANNED",
+      "depends_on": [
+        "P05",
+        "P10",
+        "P15"
+      ],
+      "scope_and_acceptance": "Dependencies: P05, P10, P15. Maps to M6.\n\nImplement a provider or local device transport using actual credentials/capabilities when available, with a real submit/retrieve path. For any new local physical quantum architecture, specify the physical encoding, preparation, gates, readout, coherence protocol and control path before claiming qubit execution. Gate: retrievable job/result evidence or measured local apparatus results with instrument provenance. CPU-native quantum-state code is a legitimate software backend; a physical coherence claim needs measured physical evidence. Work on offline compilation continues independently.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P19",
+      "title": "Performance, publication and release",
+      "status": "PLANNED",
+      "depends_on": [
+        "P00",
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P15",
+        "P17"
+      ],
+      "scope_and_acceptance": "Dependencies: qualified features from P00–P18. Maps to M7.\n\nDefine a release tier and its mandatory feature set before freezing it. The first compiler release requires P00–P07, a qualified P08 subset, P09–P10, and applicable P15/P17 gates. Research features only enter that release after their own gates pass. Publish complete supported/unsupported matrices, hashes, signatures, dependency lockfiles, license notices, SBOM, migration notes, CLI/API manuals and build recipes. Packaging is app-only plus complete source/evidence, with one canonical root and split volumes below 300 MB only when needed.\n\nGate: fresh extraction builds and executes the advertised matrix; installed documentation commands run; updates and rollback work; actual CI and release assets correspond to the same commit. No remote push is implied by this planning task. A top-grade claim needs both technical quality and independent reproduction.",
+      "implementation_receipts": []
+    }
+  ],
+  "r3_quantum_native_milestones": [
+    {
+      "id": "Q00",
+      "title": "Baseline freeze and source/evidence provenance",
+      "status": "PLANNED",
+      "depends_on": [],
+      "scope_and_acceptance": "Depends on nothing. Read-only extract, inventory release hashes, machine ABI, ANF64 bootstrap, CLI commands, known precision, old tests and source-to-binary linkage. Record old C11 experiment separately. Gate: signed original matching and independently reproducible *baseline* in an authorized implementation session; no existing source modified.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q01",
+      "title": "Mathematical semantics and workload taxonomy",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q00"
+      ],
+      "scope_and_acceptance": "Depends Q00. Write exact operator/measurement semantics, effect ordering, supported numeric rings, low-magic/low-entanglement and observable-only classes. Construct negative gate sets. Gate: each accepted subclass has a stated theorem with explicit preconditions, independently verified small example and reject cases.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q02",
+      "title": "Self-hosted AXQIR-S serialization and compiler seam",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q00",
+        "Q01",
+        "P01"
+      ],
+      "scope_and_acceptance": "Depends Q00/Q01 and P01. Implement in ANF64/AXIOM; add parse/type/effect, canonical IR, ABI-v1 legacy adapters and independent verifier. Gate: actual native compilation and both existing G11 execution modes; corrupt packets refused; byte-stable IR and terminal output receipts; no C11 dependency.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q03",
+      "title": "Scalable exact tableau kernel",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q01",
+        "Q02",
+        "P03"
+      ],
+      "scope_and_acceptance": "Depends Q01/Q02 and P03. Replace fixed-width internal assumptions in a *new* ABI version while leaving G11's ABI-v1 untouched. Bit-packed X/Z planes, symplectic checks, phase rows, H/S/CX/Pauli, Pauli measurement and dynamic feedback where valid. Gate: 32/64/128/512/1024+ qubit **eligible circuits** run locally within declared budgets; exact outcome/tableau matches an independent oracle on bounded widths; scalable timing and memory plots. No hardcoded threshold defines completion if implementation can process arbitrary N.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q04",
+      "title": "Inverse-tableau/graph/Pauli-frame paths",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q03"
+      ],
+      "scope_and_acceptance": "Depends Q03. Assess inverse tableau and graph-state execution, and separate error-correction syndromes; choose by *measured* win. Gate: equivalent results and measurement distributions, bounded memory, no regressions on adversarial graphs; benchmark each against baseline.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q05",
+      "title": "Native bit-slicing and CPU ISA kernels",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q03",
+        "Q04",
+        "P06"
+      ],
+      "scope_and_acceptance": "Depends Q03/Q04 and P06. Implement unrolled word operations, SOA layout, cache-conscious rows, AVX2 and other guarded accelerators when applicable, native assembly for demonstrated hot kernels only. Gate: identical exact output across CPU features and baseline, cold/warm timings, memory-bandwidth profiles and a demonstrable speed gain (or explicit reject of ineffective changes).",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q06",
+      "title": "Near-Clifford symbolic engine",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q02",
+        "Q03"
+      ],
+      "scope_and_acceptance": "Depends Q02/Q03. Implement exact bounded Clifford+T decomposition with controlled stabilizer-rank growth, rank estimator, T/CCZ/diagonal support after proven lowerings, measurement semantics, selected numerical precision. Gate: non-Clifford interference results vs independent dense reference, held-out randomized circuits, exact-vs-approx mode differentiation, growth/timeout budgets and recorded failures.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q07",
+      "title": "Contraction and MPS/TTN engine",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q01",
+        "Q02"
+      ],
+      "scope_and_acceptance": "Depends Q02 and Q01. Implement state/tensor format, site reorder, adjacency, bond accounting, contraction planner, exact mode where feasible and bounded truncation mode. Gate: GHZ, shallow 1D, random low- and high-bond circuits, measurement with classical feedback; overlap against reference, tracked discarded weight and residual error where guarantees are valid.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q08",
+      "title": "Observable-first/Heisenberg propagation",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q02",
+        "Q03"
+      ],
+      "scope_and_acceptance": "Depends Q02/Q03. Compile expectation/Pauli query directly, avoid full-state execution when mathematically justified. Exact Pauli terms then declared approximations for eligible noisy/shallow workloads. Gate: operator propagation tests, error/variance estimates, independently measured rejection cases and no false equivalence between an observable estimate and a full sample distribution.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q09",
+      "title": "Restricted special engines",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q01",
+        "Q02"
+      ],
+      "scope_and_acceptance": "Depends Q02/Q01. Matchgate/free-fermion recognition (only certified gates/topology), sparse amplitude and decision-diagram engines. Gate: bounded exact oracle, negative misclassification tests, measured wins on selected families; modules may remain experimental if evidence is insufficient.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q10",
+      "title": "Theorem-and-cost-directed region dispatcher",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q03",
+        "Q06",
+        "Q07"
+      ],
+      "scope_and_acceptance": "Depends Q03/Q06/Q07; Q08/Q09 may be optional candidates. Assign each proven semantic region to one or more eligible backends using predicted work, memory and conversion cost; deterministic policy and fallback only when semantics match. Gate: across mixed circuits, conversion correctness, branch history, precisely logged selected path, no false approximate fallback, benchmark stronger than single-backend/no-switch baselines on a preregistered accepted corpus. Failed hypothesis is recorded, not disguised.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q11",
+      "title": "Certified transformations, synthesis and safe cleanup",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q02",
+        "Q06",
+        "Q10",
+        "P04",
+        "P12"
+      ],
+      "scope_and_acceptance": "Depends Q02/Q06/Q10 and P04/P12. Phase polynomial, Clifford factoring, ZX-region rewriting, exact controlled-adjoint, ancilla cleanup and resource synthesis. Gate: exhaustive tiny cases, independent differential oracle, phase-correct unitary equivalence including global/relative phase policy, no measurement/effect misordering, measured T/width/depth wins.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q12",
+      "title": "Complete native self-hosting and native artifact toolchain",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q02",
+        "Q10",
+        "P16",
+        "P06"
+      ],
+      "scope_and_acceptance": "Depends Q02/Q10 and P16/P06. AXIOM source compiler itself parses/types/lowers/links AXQIR-S/P/R; emit actual native executables and foreign-call ABI. Gate: three compiler generations, real changed-source behavior, mixed theorem-selected workloads, fresh machine no C11 requirement, native executable inspection and completed seed chain.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q13",
+      "title": "Scientific workloads and languages",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q10",
+        "Q12",
+        "P07",
+        "P08",
+        "P11"
+      ],
+      "scope_and_acceptance": "Depends Q10/Q12 and P07/P08/P11. Validate Fortran first, Ada/Pascal/Forth and lowerings, then other language matrices; connect Hamiltonians, QAOA, phase estimation fragments, arithmetic/oracles, error correction and measurements. Gate: compile/link/run each declared degree of support with independent scientific results, array descriptors and lifetime checks.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q14",
+      "title": "Journals, entropy and reversible regions",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q10",
+        "Q12",
+        "P10"
+      ],
+      "scope_and_acceptance": "Depends Q10/Q12 and P10. Upgrade canonical history across heterogeneous state representations with explicit reversible unitary paths, measurement/entropy preimages and compact snapshot/delta schemes. Gate: byte-exact state restoration where promised, fresh-vs-replay distinction, corruption refusal, bounded retained-history overhead and original G11 regressions passing.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q15",
+      "title": "Formal verification and adversarial qualification",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "P15"
+      ],
+      "scope_and_acceptance": "Depends Q10–Q14 and P15. Formalize a critical AXQIR subset and prove/piecewise check pass preservation, dispatch eligibility and selected conversion/refinement; fuzz parsers, binary packets, massive qubit widths, guest security, numerical overflow, entropy paths and concurrency. Gate: buildable artifacts, no unfixed release blockers, independent oracles, published proof limits and worst-case cost envelopes.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q16",
+      "title": "Professional developer Studio, docs and export",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "P17"
+      ],
+      "scope_and_acceptance": "Depends Q12–Q15 and P17. Native editor/debugger, source maps, region cost plan, real trace timelines, circuit and symbolic-state views, evidence viewer, QASM/QIR optional importer/exporter. Gate: real multi-module application end to end, user-visible inspect/replay, error correction, crash/undo/restart and accessibility tests.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    },
+    {
+      "id": "Q17",
+      "title": "Publication-grade benchmark/release",
+      "status": "PLANNED",
+      "depends_on": [
+        "Q00",
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "P19"
+      ],
+      "scope_and_acceptance": "Depends all required Q00–Q16 plus P19. Independent fresh-extraction builds and verified test matrices on Linux x86-64; additional architectures only on confirmed execution; reproducible hashes/signatures, releases ≤300 MB split volumes as needed. Gate: signed acceptance manifest linked to commit+environment, held-out comparisons, failures reported, no mandatory supercomputer, GPU, C11 or external QPU. Rank capability by workload/class, not unspecified universal superiority.",
+      "implementation_receipts": [],
+      "source_tree_mutated_by_r3_planning": false
+    }
+  ],
+  "planned_execution_order": "P00/Q00, Q01, P01/Q02, P02/P03/Q03, Q04/Q05, Q06/Q07/Q08/Q09, Q10/Q11, P04-P16/Q12-Q15, P17/Q16, P19/Q17; respect individual prerequisites",
+  "authoritative_acceptance": "01_QUANTUM_NATIVE_MASTER_PLAN.md + 03_SEMANTICS_ABI_TEST_CONTRACT.md",
+  "all_implementation_receipts_empty": true,
+  "preserved_r2_file_sha256": {
+    "EXPANDED_ROADMAP.md": "695de6e9737b89cc91345bb068eb1c9cca7aa3ad267464950618bfacd2165504",
+    "MILESTONES.json": "80af66bf1e3a47f6a092e193c4b7b5bece23766c08c1b59c8382b61678d2a822",
+    "PROVENANCE.json": "192197bdea0f7f8dcfcaf5a9adf7a3383dc311905df835b5ba2e8fe66b8570e6",
+    "README.md": "68999ad3d472ed65289694c21069a98850c36574eaf67cb2d7dd66b89fee373f",
+    "RESEARCH_REFERENCES.md": "77bde35450323c97eadfac58a24ec0cb01358e841722114bf696867c503ce56d",
+    "SHA256SUMS": "b91347c005b4f8b7a36646c55c108050a6547be5d9ce7c0cc110f684780c9f4d"
+  },
+  "release_requirement": "Retain all P00–P19 obligations and qualify all mandatory R3 release gates; report failures and scoped limitations."
+}

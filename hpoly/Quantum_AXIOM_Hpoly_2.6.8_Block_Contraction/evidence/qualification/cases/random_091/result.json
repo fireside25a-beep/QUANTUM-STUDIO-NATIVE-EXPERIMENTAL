@@ -1,0 +1,25 @@
+{
+  "name": "random_091",
+  "n": 5,
+  "m": 14,
+  "models": 2,
+  "free": 2,
+  "native_ns": 436072,
+  "cadical_ns": 1807963,
+  "cakelpr_ns": 0,
+  "reversible": 32,
+  "status": "SAT",
+  "route": "native_anf64_binary_projection",
+  "complete": true,
+  "backdoor": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "free_backdoor": 2,
+  "leaves": 1,
+  "projection_stages": 5,
+  "resolution_pairs": 0,
+  "witness": "0x9"
+}

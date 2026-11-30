@@ -1,0 +1,3 @@
+PASS full complex state check analytic_H20_T_CCZ max diff 0.0 nonzero 1048576
+PASS full complex state check actual_142_gate_AXQP03_20q max diff 1.1116295334892142e-15 nonzero 1
+PASS full complex state check general_nonclifford_20q_interference max diff 4.383066906218405e-19 nonzero 196608

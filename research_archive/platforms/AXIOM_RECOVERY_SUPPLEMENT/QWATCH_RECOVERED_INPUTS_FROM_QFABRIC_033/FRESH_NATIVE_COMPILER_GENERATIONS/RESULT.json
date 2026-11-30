@@ -1,0 +1,31 @@
+{
+  "scope": "Linux host native ANF64-Q source generations; not a recovered R1.1 Bochs freestanding guest or original R1.1 archive",
+  "source_sha256": "0a9d117c890b200b417c7b1fba39a08474a028413e101f3b472030fce63a2a4f",
+  "source_bytes": 40390,
+  "source_lines": 3014,
+  "archived_compiler_sha256": "f1d79beba3e3512edd697d76038d87c3dc56e97bd09ba78203c9737f13802733",
+  "generations": [
+    {
+      "generation": 1,
+      "exit_code": 0,
+      "bytes": 20030,
+      "sha256": "f1d79beba3e3512edd697d76038d87c3dc56e97bd09ba78203c9737f13802733",
+      "matches_archived_compiler": true
+    },
+    {
+      "generation": 2,
+      "exit_code": 0,
+      "bytes": 20030,
+      "sha256": "f1d79beba3e3512edd697d76038d87c3dc56e97bd09ba78203c9737f13802733",
+      "matches_archived_compiler": true
+    },
+    {
+      "generation": 3,
+      "exit_code": 0,
+      "bytes": 20030,
+      "sha256": "f1d79beba3e3512edd697d76038d87c3dc56e97bd09ba78203c9737f13802733",
+      "matches_archived_compiler": true
+    }
+  ],
+  "all_three_same_bytes": true
+}

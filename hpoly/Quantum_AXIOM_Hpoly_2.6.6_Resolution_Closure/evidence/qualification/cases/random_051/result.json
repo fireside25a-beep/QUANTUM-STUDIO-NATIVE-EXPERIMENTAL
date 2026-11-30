@@ -1,0 +1,1 @@
+{"models":2,"reference":{"backdoor":[0,1,2],"free_backdoor":2,"leaves":1,"projection_stages":3,"resolution_pairs":0,"status":"SAT","witness":"0x1"},"result":{"backdoor":[0,1,2],"complete":true,"free_backdoor":2,"leaves":1,"projection_stages":3,"resolution_pairs":0,"route":"native_anf64_binary_projection","status":"SAT","witness":"0x1"}}

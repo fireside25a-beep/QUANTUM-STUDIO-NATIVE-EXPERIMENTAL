@@ -1,0 +1,1 @@
+a=x0*x1*x2, b=x0*x1; a AND b=a. Naive phase (-1)^(a+b) fails OR at x=111. Corrected phase (-1)^(a+b+ab)=(-1)^b, so zero false-negative marks. In general OR(a,b)=a XOR b XOR (a AND b), over GF(2). Correction may require expensive reversible intersection oracle; no general complexity reduction follows.

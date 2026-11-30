@@ -1,0 +1,3 @@
+e455318210aea078e980e685fb9860455e5372be300b65733dd4adcce7046729  Quantum-AXIOM-0.4/engine/native/selfhost/compiler.anf
+483f0fa792707a7ce738b7aa7d76fbd357338ce6772ea2c939db84174244d516  Quantum-AXIOM-0.4/native/apps/state/gates.anf
+bb51ed8bc463eab03f9d4f33bef5d30cb60e46707ac4005f8268ca6e130f0070  Quantum-AXIOM-0.4/native/apps/state/measurement.anf

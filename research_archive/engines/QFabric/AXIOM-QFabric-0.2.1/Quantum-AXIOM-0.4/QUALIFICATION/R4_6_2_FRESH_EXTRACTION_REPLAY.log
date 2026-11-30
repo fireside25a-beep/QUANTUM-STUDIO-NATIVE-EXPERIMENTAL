@@ -1,0 +1,9 @@
+=== rebuilt binary SHA256 identity
+PASS build/r4_6_1/fine_iqft_binary.x86_64
+PASS build/r4_6_2/iqft_fft.x86_64
+PASS build/r4_6_2/iqft_fft_emitter.x86_64
+=== 20 qubit full vector native replay
+PASS 20q native exact byte-for-byte full-state replay
+=== 13 dual native comparisons from fresh extraction
+PASS native emitter and FFT mode 20 3
+PASS 13 native dual-algorithm full-vector comparisons + 7 native emitter runs + 4 negative cases

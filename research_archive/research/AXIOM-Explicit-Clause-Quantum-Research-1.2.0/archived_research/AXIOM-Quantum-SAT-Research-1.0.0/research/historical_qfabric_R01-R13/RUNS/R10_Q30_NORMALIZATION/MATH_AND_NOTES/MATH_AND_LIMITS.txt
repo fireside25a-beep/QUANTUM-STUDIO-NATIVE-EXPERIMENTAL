@@ -1,0 +1,8 @@
+Quantum AXIOM R10: Independent native replay, R3 dense executor, NOT 2048 PolyCell hardware.
+Native command: native_q_execute n18_g6.qvb > native_n18.log
+Independent verifier command: qfabric_r10_independent_check native_n18.log > RESULT.json
+For g disjoint CCZ blocks each H^3 CCZ H^3, ideal P(000)=9/16 and P(other)=1/16. A block is SAT unless its 3 bits are 111; P(SAT)=(15/16)^g. For g=6, 7^6=117649 satisfying strings, 2^18=262144 states, exact ideal P=(15/16)^6.
+Native Q30 amplitudes are not exactly normalized: sum_i(re_i^2+im_i^2)/2^60 = 0.999991421201023, deficit 8.578798977e-6. This is a numerical effect in the original dense software executor, NOT a hardware observation. The half L1 distance between unnormalized finite measures is NOT total variation between normalized distributions.
+No direct measurement/shot sampler, hardware entropy or physical energy data. All 262144 amplitudes were read; readout is exponential in n. Native executor R3 is x86-64 dense software and does not establish 2048 PolyCell capacity. No uniform worst-case polynomial SAT solver or P=NP proof. The formula family is separable and does not establish general 3-SAT performance.
+Source provenance: Library Quantum-AXIOM-R3-NATIVE-CHECKPOINT-20261113.zip. Original compiled QVB reused from earlier R9, new original native execution and new independent compiled C verifier. Handoff excludes C source.
+Peer peek latest: VOID R8 constant E8=1 for all 8 clauses; HX89 R8 orbit 36 sector M5; CAELUM R8 ancilla M>=1. None independently checks QFabric numerical normalization or SAT generality.

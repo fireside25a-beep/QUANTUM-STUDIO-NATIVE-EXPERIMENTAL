@@ -1,0 +1,1 @@
+{"expected":{"backdoor":[],"leaves":1,"status":"SAT","sweeps":1,"witness":"0x0"},"models":1,"result":{"backdoor":[],"complete":true,"free_backdoor":0,"leaves":1,"pruned":false,"route":"native_anf64_recursive_horn","status":"SAT","sweeps":1,"witness":"0x0"}}

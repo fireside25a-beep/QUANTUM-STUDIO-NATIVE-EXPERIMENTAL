@@ -1,0 +1,9 @@
+# Independent full-system test template: supply actual installed ROM paths.
+# Copy a completed session image to the local experiment directory.
+megs: 32
+romimage: file=$BXSHARE/BIOS-bochs-latest
+vgaromimage: file=$BXSHARE/VGABIOS-lgpl-latest
+floppya: 1_44=HyperTP_readonly.img, status=inserted, write_protected=1
+boot: floppy
+log: bochs-guest.log
+mouse: enabled=0

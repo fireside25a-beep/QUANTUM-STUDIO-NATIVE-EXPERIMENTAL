@@ -1,0 +1,19 @@
+{
+  "process_ms": 1397.835441,
+  "raw_vector_bytes": 16777216,
+  "raw_vector_sha256": "ebf6257d4ccdfbca8de2ed62e2c34d53e409bf564c718fd124617334d544288f",
+  "nonzero_amplitudes_above_1e-10": 1,
+  "norm_squared": 1.0000000000000027,
+  "program_output": {
+    "backend": "numpy",
+    "qubits": 20,
+    "gates": 142,
+    "target": 703710,
+    "compute_ms": 564.307004,
+    "state_bytes": 16777216,
+    "amp_re": 1.0000000000000013,
+    "amp_im": 5.590219421111331e-17,
+    "prob": 1.0000000000000027,
+    "norm": 1.0000000000000027
+  }
+}

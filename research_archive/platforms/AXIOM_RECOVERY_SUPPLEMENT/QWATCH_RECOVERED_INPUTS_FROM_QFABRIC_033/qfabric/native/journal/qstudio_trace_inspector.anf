@@ -1,0 +1,349 @@
+# AXIOM-native QStudio trace ingress (CLI text probe, NOT a full Studio UI).
+# Reads genuine QJournal-1, validates recorded QFR digest, and prints the
+# actual quantum measurement steps, qubit/classical indices, outcomes.
+# No invented telemetry, generic language libraries or mock events.
+code
+label start
+addr 12 qsi_input
+imm 13 0
+label qsi_read_loop
+imm 3 32768
+cmp 13 3
+jae qsi_fail
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 32768
+sub 2 13
+syscall
+test 0 0
+jl qsi_fail
+jz qsi_read_done
+add 13 0
+jmp qsi_read_loop
+label qsi_read_done
+imm 3 128
+cmp 13 3
+jb qsi_fail
+addr 6 qsi_input
+load 0 6
+imm 3 3544385890737343057
+cmp 0 3
+jnz qsi_fail
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz qsi_fail
+addr 6 qsi_input
+imm 3 16
+add 6 3
+load 10 6
+imm 3 80
+cmp 10 3
+jb qsi_fail
+mov 0 10
+imm 3 48
+add 0 3
+cmp 0 13
+jnz qsi_fail
+addr 6 qsi_input
+imm 3 24
+add 6 3
+load 14 6
+imm 3 64
+cmp 14 3
+ja qsi_fail
+imm 3 8
+add 6 3
+load 15 6
+imm 3 256
+cmp 15 3
+ja qsi_fail
+imm 3 8
+add 6 3
+load 12 6
+# Verify FNV64 over original exact QFR byte payload.
+imm 8 14695981039346656037
+imm 9 1099511628211
+addr 6 qsi_input
+imm 3 48
+add 6 3
+label qsi_digest_loop
+load8 0 6
+xor 8 0
+mul 8 9
+inc 6
+dec 10
+jnz qsi_digest_loop
+cmp 8 12
+jnz qsi_fail
+# Original QFR2 typed event and state-count consistency, no forged rows.
+addr 6 qsi_input
+imm 3 48
+add 6 3
+load 0 6
+imm 3 355110488238
+cmp 0 3
+jnz qsi_fail
+imm 3 8
+add 6 3
+load 0 6
+imm 3 2
+cmp 0 3
+jnz qsi_fail
+imm 3 8
+add 6 3
+load 8 6
+imm 3 1
+cmp 8 3
+jb qsi_fail
+imm 3 8
+cmp 8 3
+ja qsi_fail
+# Width is 1..8. Real complete state buffer comes after 80-byte QFR header.
+mov 12 8
+addr 6 qsi_input
+imm 3 80
+add 6 3
+load 0 6
+cmp 0 14
+jnz qsi_fail
+addr 6 qsi_input
+imm 3 104
+add 6 3
+load 0 6
+cmp 0 15
+jnz qsi_fail
+# Cross-check complete QFR2 frame length, before producing any text.
+addr 6 qsi_input
+imm 3 16
+add 6 3
+load 10 6
+mov 0 15
+shl 0 5
+mov 2 14
+shl 2 6
+add 0 2
+imm 3 80
+add 0 3
+cmp 0 10
+jnz qsi_fail
+# Validate every true native measurement event before emitting a summary.
+addr 9 qsi_input
+imm 3 128
+add 9 3
+mov 0 15
+shl 0 5
+add 9 0
+mov 10 14
+imm 8 0
+test 10 10
+jz qsi_event_validated
+label qsi_event_check
+load 0 9
+cmp 0 8
+jbe qsi_fail
+mov 8 0
+mov 6 9
+imm 3 8
+add 6 3
+load 0 6
+cmp 0 12
+jae qsi_fail
+mov 6 9
+imm 3 16
+add 6 3
+load 0 6
+imm 3 64
+cmp 0 3
+jae qsi_fail
+mov 6 9
+imm 3 24
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+ja qsi_fail
+mov 6 9
+imm 3 32
+add 6 3
+load 0 6
+test 0 0
+jz qsi_fail
+imm 3 64
+add 9 3
+dec 10
+jnz qsi_event_check
+label qsi_event_validated
+# Only validated actual events are printed below.
+addr 6 qsi_title
+imm 13 11
+call qsi_write
+addr 6 qsi_newline
+imm 13 1
+call qsi_write
+addr 6 qsi_qubits
+imm 13 7
+call qsi_write
+mov 8 12
+call qsi_print_uint
+addr 6 qsi_newline
+imm 13 1
+call qsi_write
+addr 6 qsi_events
+imm 13 7
+call qsi_write
+mov 8 14
+call qsi_print_uint
+addr 6 qsi_newline
+imm 13 1
+call qsi_write
+# Actual QFR events offset = capsule48 + header80 + 32*state_count.
+addr 9 qsi_input
+imm 3 128
+add 9 3
+mov 0 15
+shl 0 5
+add 9 0
+test 14 14
+jz qsi_success
+label qsi_event_loop
+addr 6 qsi_step
+imm 13 5
+call qsi_write
+load 8 9
+call qsi_print_uint
+addr 6 qsi_q
+imm 13 2
+call qsi_write
+mov 6 9
+imm 3 8
+add 6 3
+load 8 6
+call qsi_print_uint
+addr 6 qsi_c
+imm 13 5
+call qsi_write
+mov 6 9
+imm 3 16
+add 6 3
+load 8 6
+call qsi_print_uint
+addr 6 qsi_value
+imm 13 3
+call qsi_write
+mov 6 9
+imm 3 24
+add 6 3
+load 8 6
+call qsi_print_uint
+addr 6 qsi_newline
+imm 13 1
+call qsi_write
+imm 3 64
+add 9 3
+dec 14
+jnz qsi_event_loop
+label qsi_success
+imm 0 60
+imm 7 0
+syscall
+# Receives unsigned integer R8; produces human-readable digits from a
+# first-party ANF64 native routine without libc or external formatter.
+label qsi_print_uint
+addr 12 qsi_digits_end
+imm 13 0
+label qsi_dec_loop
+mov 0 8
+imm 2 0
+imm 3 10
+div 3
+mov 8 0
+mov 0 2
+imm 3 48
+add 0 3
+dec 12
+store8 12 0
+inc 13
+test 8 8
+jnz qsi_dec_loop
+mov 6 12
+call qsi_write
+ret
+# R6 source pointer, R13 byte count. Handles short native writes.
+label qsi_write
+label qsi_write_loop
+imm 0 1
+imm 7 1
+mov 2 13
+syscall
+test 0 0
+jle qsi_fail
+add 6 0
+sub 13 0
+jnz qsi_write_loop
+ret
+label qsi_fail
+imm 0 60
+imm 7 65
+syscall
+# Immutable first-party label text, not generated sensor values.
+label qsi_title
+db 81
+db 83
+db 84
+db 85
+db 68
+db 73
+db 79
+db 32
+db 81
+db 74
+db 49
+label qsi_newline
+db 10
+label qsi_qubits
+db 113
+db 117
+db 98
+db 105
+db 116
+db 115
+db 61
+label qsi_events
+db 101
+db 118
+db 101
+db 110
+db 116
+db 115
+db 61
+label qsi_step
+db 115
+db 116
+db 101
+db 112
+db 61
+label qsi_q
+db 32
+db 81
+label qsi_c
+db 32
+db 45
+db 62
+db 32
+db 67
+label qsi_value
+db 32
+db 61
+db 32
+bss
+label qsi_digits
+space 32
+label qsi_digits_end
+space 8
+label qsi_input
+space 32768

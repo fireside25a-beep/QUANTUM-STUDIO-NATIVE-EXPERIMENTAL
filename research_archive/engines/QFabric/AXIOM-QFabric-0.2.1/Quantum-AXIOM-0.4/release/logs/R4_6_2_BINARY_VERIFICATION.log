@@ -1,0 +1,10 @@
+PASS small arbitrary complex states width 1 cases 6
+PASS small arbitrary complex states width 2 cases 8
+PASS small arbitrary complex states width 3 cases 8
+PASS small arbitrary complex states width 4 cases 8
+PASS small arbitrary complex states width 5 cases 8
+PASS small arbitrary complex states width 6 cases 8
+PASS small arbitrary complex states width 7 cases 8
+PASS small arbitrary complex states width 8 cases 8
+PASS genuine 20-qubit arbitrary-state source 1 nonzero basis components
+PASS genuine 20-qubit arbitrary-state source 1 nonzero basis components

@@ -1,0 +1,195 @@
+# AXIOM-Resonance exact arithmetic: native ANF64 executable.
+# INPUT: RESONANCE 1 n measured_y max_den
+#        RESONANCE 2 n cyclic_shift_k 0
+# OUTPUT: 64-byte FNV-sealed AXRS05 record; no fictitious measurement.
+code
+label start
+addr 12 input
+imm 13 0
+label read_loop
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 255
+sub 2 13
+syscall
+test 0 0
+jl refuse
+jz read_complete
+add 13 0
+imm 3 254
+cmp 13 3
+ja refuse
+jmp read_loop
+label read_complete
+addr 12 input
+add 13 12
+call required_token
+addr 6 token
+load8 0 6
+imm 3 82
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 69
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 83
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 79
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 78
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 65
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 78
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 67
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 69
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+test 0 0
+jnz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jz mode_accepted
+imm 3 2
+cmp 0 3
+jnz refuse
+label mode_accepted
+addr 6 mode
+store 6 0
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 52
+cmp 0 3
+ja refuse
+addr 6 width
+store 6 0
+mov 1 0
+imm 0 1
+label build_power
+shl 0 1
+dec 1
+jnz build_power
+addr 6 Q
+store 6 0
+call unsigned_number
+addr 6 given_value
+store 6 0
+call unsigned_number
+addr 6 aux
+store 6 0
+call next_token
+test 0 0
+jnz refuse
+addr 6 mode
+load 0 6
+imm 3 1
+cmp 0 3
+jnz shift_mode
+addr 6 given_value
+load 0 6
+addr 7 Q
+load 1 7
+cmp 0 1
+jae refuse
+addr 6 phase_y
+store 6 0
+addr 6 aux
+load 0 6
+test 0 0
+jz refuse
+imm 3 4294967296
+cmp 0 3
+ja refuse
+addr 6 max_den
+store 6 0
+call run_cf
+jmp output_record
+label shift_mode
+addr 6 aux
+load 0 6
+test 0 0
+jnz refuse
+addr 6 given_value
+load 0 6
+addr 6 shift_k
+store 6 0
+call run_shift
+label output_record
+addr 6 record
+imm 0 58481672607809
+store 6 0
+imm 3 8
+add 6 3
+addr 7 width
+load 0 7
+shl 0 16
+addr 7 mode
+load 1 7
+shl 1 8
+or 0 1
+imm 3 1
+or 0 3
+store 6 0
+imm 3 8
+add 6 3
+addr 7 shift_k
+load 0 7
+store 6 0
+add 6 3
+addr 7 phase_y
+load 0 7
+store 6 0
+add 6 3
+addr 7 answer
+load 0 7
+store 6 0
+add 6 3
+addr 7 numerator
+load 0 7
+store 6 0
+add 6 3
+addr 7 denominator
+load 0 7
+store 6 0
+# Hash exactly first seven u64 output fields
+addr 6 record
+imm 2 56
+call hash_bytes
+addr 6 record
+imm 3 56
+add 6 3
+store 6 0
+addr 6 record
+imm 2 64
+jmp write_output

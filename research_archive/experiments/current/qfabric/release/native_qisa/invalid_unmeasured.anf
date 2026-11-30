@@ -1,0 +1,8 @@
+label cpu_program
+qfabric
+qif1 C0 qx Q2
+jmp finish_cpu
+label configured_width
+dq 3
+label configured_profile
+dq 0

@@ -1,0 +1,9 @@
+CAELUM-POLYNOMIAL-BASIS-v2
+raw_inputs=3
+transformed_features=1
+model_sha256=65395930cd7e6a3040371b892783f4e23b4817f1352600da068db520747b48ef
+receipt_sha256=48484c488b3fbe89994740212bcc958fd0d347febd45e153329daa713ab85f96
+data_sha256=7ae301fe2c6124cc53a73335e39ea3ecdbfab3ec705cc7e831f2e02cdde47130
+units=unspecified
+feature_0=x0^0*x1^1*x2^1
+basis_sha256=742df38527747cd5c9fd0e4c05f752b9c5a8f91c283d74a77ddae91209074777

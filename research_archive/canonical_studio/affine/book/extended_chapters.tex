@@ -1,0 +1,225 @@
+\newpage
+\section{Affine completion beyond peelable systems}
+Let $A\in\F^{m\times n}$ and $b\in\F^m$. The solution set of $Ax=b$ is either empty or an affine subspace. Row addition over $\F$ is an involution. If a row of $A$ is added to a different row and the same operation is applied to $b$, the satisfaction relation is unchanged. Row exchange is another involution. Consequently elementary row operations can be applied coherently at the level of construction without making a witness-dependent choice.
+
+\begin{theorem}[Arbitrary affine coherent preparation]
+For every consistent affine system $Ax=b$ of rank $r$, a deterministic classical polynomial-time generator emits a Clifford circuit mapping $\ket{0}^{\otimes n}$ to
+\[
+ \ket{A,b}=2^{-(n-r)/2}\sum_{x:Ax=b}\ket{x}.
+\]
+The generator requires neither an answer oracle nor postselection. For an inconsistent system it can produce an explicit linear combination of original rows with zero coefficient vector and right-hand side one.
+\end{theorem}
+\begin{proof}
+Reduce the augmented matrix by invertible row operations to reduced row-echelon form. Let $P$ be the ordered pivot indices and $F$ the complementary free indices. In the consistent case each pivot has equation $x_{p_i}=d_i+\sum_{j\in F}R_{ij}x_j$. Apply a Hadamard to every free bit, producing the equal superposition over all $f\in\F^{n-r}$, with all pivots zero. For each $i$, apply $X$ to $p_i$ if $d_i=1$ and CNOT from every free position with $R_{ij}=1$ into $p_i$. The resulting map $f\mapsto(f,Rf+d)$ is injective because the free coordinates are retained. It parametrizes all solutions, proving the state expression and normalization.
+
+For inconsistency, keep a row-operation matrix $E$, initially the identity. The resulting augmented matrix is $E[A\mid b]$. A contradictory row has $uA=0$ and $ub=1$, where $u$ is the corresponding row of $E$. Such a certificate excludes any solution because $uAx=0$ but $ub=1$.
+\end{proof}
+The gate count is at most $(n-r)+r+r(n-r)$, before readout. Gaussian elimination has polynomial time and space cost. The theorem subsumes the affine fresh-pivot family, yet is not a replacement for its particular clause-phase mechanism: here the generator performs explicit affine elimination and synthesizes a different Clifford circuit. Non-affine 3-CNF is not admitted to this construction.
+\newpage
+\section{A cyclic experiment with nonlocal coherence}
+Consider six data variables and four three-variable constraints
+\[
+\begin{array}{rcl}
+x_0+x_1+x_2&=&t,\\
+x_2+x_3+x_4&=&1,\\
+x_0+x_4+x_5&=&0,\\
+x_1+x_3+x_5&=&t+1,
+\end{array}
+\qquad \text{over }\F.
+\]
+Every variable occurs exactly twice. No residual degree-one variable starts the peeling algorithm. Adding all four rows gives $0=0$, so one row is dependent. The first three rows are independent: the second has $x_3$, the third has $x_5$, and the first has $x_1$ not present in either. Thus $r=3$. The system has $2^3=8$ solutions with equal amplitudes of magnitude $1/\sqrt8$.
+
+An explicit enumeration using $x_0,x_2,x_4$ as free coordinates gives
+\[
+ x_1=t+x_0+x_2,\quad x_3=1+x_2+x_4,\quad
+ x_5=x_0+x_4.
+\]
+The final condition follows automatically. This example is not independent parity blocks. The free bits occur in several pivot equations, and the resulting pure state has correlations that arise from coherent XOR operations. The compiler does not need this hand-derived parametrization: it obtains its own ordered pivot set from the augmented matrix.
+
+One check ancilla is initialized in $\ket0$. CNOT every participating data coordinate into it. On $\ket{A,b}\ket0$ this maps
+\[
+ \sum_x\alpha_x\ket{x}\ket0
+ \longmapsto \sum_x\alpha_x\ket{x}\ket{a_i x}
+ = \ket{A,b}\ket{b_i}.
+\]
+The readout of the ancilla is therefore deterministic and does not collapse the free-variable superposition. Reset the ancilla using $X$ iff the readout is one. Reusing the same ancilla is legitimate because it is again separable and zero.
+
+Both signs of the cyclic system occur in the actual integrated machine. The native packet has seven logical positions, and all four check records have deterministic flag one. The resulting first parity bit selects the next exact phase computation. This is an executed data dependency, not a post-hoc comparison against a witness.
+\newpage
+\section{Contradiction certificates and independent equality tests}
+Let $u\in\F^m$ be a row-combination certificate. An independent checker needs only the original augmented matrix and $u$. It accumulates
+\[
+ a^*=\bigoplus_{i:u_i=1} A_{i,:},
+ \qquad b^*=\bigoplus_{i:u_i=1}b_i.
+\]
+It accepts the contradiction if and only if $a^*=0$ and $b^*=1$. This check is linear in the size of the supplied matrix. It is not licensed to infer that a refused packet or an exhausted resource budget makes the original problem inconsistent. The two outcomes are distinct at both the mathematical and ABI layers.
+
+The tested native input format contains bounded packed rows and an explicit right-hand side. Row-combination masks are initialized to the identity and follow precisely the same swaps and exclusive-OR operations as the augmented rows. A native inconsistency result contains the 128-bit combination mask and a distinct process status. A malformed descriptor is refused without producing a contradiction certificate.
+
+The independent test campaign runs 288 seeded small systems across widths one through nine, six larger systems and a direct contradictory pair. For every small system, exhaustive evaluation computes the satisfying set. For every consistent generated packet, the validator checks Hadamard positions, the native circuit's basis support for small widths, and deterministic ancilla measurement records from the original tableau executable. For every inconsistent system it reconstructs the zero row independently from the returned mask. The campaign includes 130 satisfiable state preparations and 165 independently verified contradiction certificates. Six malformed-input families are rejected: wrong magic, invalid reserved word, inconsistent row length, trailing bytes, nonzero coefficient padding and a non-Boolean right-hand side.
+
+The large systems use a separate integer elimination implementation for rank and consistency. It does not stand in for the quantum executor. Native packet generation and original tableau execution are performed as separate processes, and output flags and measured bits are checked against the original equations.
+
+A separate native checker, linked without the affine solver, validates all 295 accepted result records. It also rejects all 128 single-bit changes to the contradiction mask and all 160 changed measurement or determinism fields in the wide record. These are targeted negative tests, not an assertion of cryptographic completeness.
+
+A proof module formalizes row-dot addition by induction over a list of coefficient and assignment triples. It establishes invariance under row replacement, uniqueness of a pivot given the free contribution, CNOT involution and injectivity, deterministic readout reset, and contradiction preservation. The audited declarations require no axioms. The Hilbert-space statement is the mathematical theorem above; its complete machine-code refinement has not been formalized.
+\newpage
+\section{Packed affine ABI and resource model}
+The portable kernel uses a row stride of 33 little-endian 64-bit words. Words 0--31 contain coefficients; word 32 contains the Boolean right-hand side. The implemented domain admits at most 2,047 data variables and 128 equations, allowing an additional ancilla within the existing 2,048-position tableau ABI. Unused coefficient bits must be zero. Four 64-bit header words provide the input magic, data width, row count and reserved field.
+
+The reduction interface takes six arguments: the writable packed matrix, data width, row count, writable pivot array, writable row-combination array, and writable two-word contradiction certificate. The caller must allocate $264m$ bytes for rows, $8m$ bytes for pivots and $16m$ bytes for combinations, and provide suitably aligned disjoint regions. The result is a rank on success, a negative inconsistency code if a contradiction is established, or a distinct malformed-input refusal.
+
+The circuit interface receives the original matrix and reduced matrix separately, width, row count, rank, the ordered pivot array and an output packet of sufficient capacity. An internal record emitter admits at most 16,384 records. Its return value is the exact encoded byte length or zero when capacity is exceeded. Capacity failure is a checked computation refusal. No partial circuit is passed as a successful result.
+
+An AXQS execution record has four 64-bit words: opcode, operand A, operand B, and auxiliary value. The affine compiler emits Hadamard (1), controlled X (4), Pauli X (5) and measurement (8). All non-measurement auxiliary values are zero. The final hash uses FNV-1a over the instruction payload in its canonical byte order. FNV is a corruption-detection checksum, not a cryptographic authenticity proof. Signed Vine event packages use a separate cryptographic trust mechanism.
+
+In the portable kernel, row addition uses wordwise XOR over the 33-word stride. The row-combination representation uses two 64-bit words. Pivot selection searches rows at or below the next rank, and elimination removes the pivot from every other row. The output compiler scans columns in order to omit pivot Hadamards. The row loop emits affine offsets and CNOT controls; the check loop emits ancilla accumulation, readout and reset. No dynamic memory allocation or system call occurs inside the portable kernel. Its x86-64 endpoint uses bounded read/write system calls and exact-length validation.
+\newpage
+\section{Multi-ISA calling conventions and freestanding composition}
+The kernel interface is designed to preserve the same bit-level arithmetic across CPU instruction sets. On x86-64 the six integer or pointer arguments occupy RDI, RSI, RDX, RCX, R8 and R9. On AArch64 they occupy X0 through X5, and on RV64 A0 through A5. The seven-argument packet function receives its seventh argument on the x86-64 stack under System V, in X6 on AArch64 and A6 on RV64. Each returns an integer in the architecture's ordinary return register.
+
+The generated objects retain the arithmetic stride, loops and boundary checks. The separately linked bare-metal ELF kernels have no imported operating-system functions. They do not implement a bootloader, trap vectors, interrupt controller, memory-map initialization or a full native quantum runtime on the other architectures. A bare-metal integrator must establish stack, memory regions, alignment, endian policy and a return convention before calling the exported symbols. On systems with differing endianness, canonical wire words must be decoded before the native word-oriented kernel is entered.
+
+The x86-64 Linux adapter is the demonstrated host endpoint. Its static executable uses bounded read and write loops and does not dynamically import libc. The ARM and RISC-V freestanding kernels are real native compiler outputs, preserved for target measurement, not interpreted as already-run target binaries. The MISA policy selects only a representation with the declared semantic contract. On a new architecture, benchmark selection should compare qualified kernels under the same input representation and verify bit-identical outputs or an explicitly justified numerical tolerance.
+
+The native selector's policy widths are not a claim about a physical quantum device: exact cyclotomic amplitudes, packed stabilizers, fixed-point dense vectors, specialized hidden shift and flux syndrome arithmetic have different representational complexity. MISA is useful because it can preserve those distinctions and refuse a request for which no qualified backend exists.
+\newpage
+\section{Exact cyclotomic arithmetic}
+A useful exact representation for Clifford and $T$-gate evolution is the ring generated by $i$ and $\sqrt2$ with powers of $\sqrt2$ allowed in the denominator:
+\[
+ z=\frac{a+b\sqrt2+i(c+d\sqrt2)}{2^{h/2}},
+ \qquad a,b,c,d\in\mathbb Z.
+\]
+Addition at a common denominator is coefficientwise. Multiplication follows from $i^2=-1$ and $(\sqrt2)^2=2$. For real ring elements, $(a+b\sqrt2)(u+v\sqrt2)=(au+2bv)+(av+bu)\sqrt2$. Complex multiplication combines this rule with the usual real and imaginary cross products. The squared magnitude is
+\[
+ |z|^2=2^{-h}\left(a^2+2b^2+c^2+2d^2+2(ab+cd)\sqrt2\right).
+\]
+The intermediate denominator exponent is part of the numerical contract. Hadamard maps a pair $(u,v)$ to $(u+v,u-v)/\sqrt2$. A phase $T$ multiplies the one branch by $(1+i)/\sqrt2$, and its inverse uses $(1-i)/\sqrt2$. These transforms remain in the ring.
+
+Fixed machine integers imply an arithmetic bound even when the algebra is exact. An operation must refuse if its representation cannot accommodate the coefficient magnitude or denominator exponent. Exact arithmetic does not remove exponential storage of a general state vector. A width-$n$ dense state has $2^n$ entries; storing four 64-bit words per entry requires $32\cdot 2^n$ bytes before metadata. The direct exact profile's supported width is intentionally smaller than the stabilizer profile.
+
+A phase cannot be inferred solely from measurement probabilities. Two states with identical basis probabilities may have different relative phases and subsequently interfere differently. This is why the exact parity experiment preserves all components of the native output coefficients, and why independent replay compares the actual coefficients and record contents rather than only the measured success bit.
+\newpage
+\section{Stabilizer states, binary symplectic algebra and tableaux}
+A Pauli on $n$ positions can be represented by two vectors $x,z\in\F^n$ and a phase. Ignoring global phase its support is $X^xZ^z$. Two Paulis commute precisely when their symplectic product
+\[
+ \langle(x,z),(u,v)\rangle_s=x\cdot v+z\cdot u
+\]
+vanishes. Otherwise they anticommute. A pure stabilizer state is the common positive eigenspace of $n$ independent commuting generators. The tableau stores stabilizers and destabilizers, with per-row sign information. Conjugation by a Clifford gate maps a Pauli to a Pauli, making packed binary updates possible.
+
+Hadamard interchanges $x_i$ and $z_i$, with a phase correction for Y. The phase gate changes $z_i$ by $x_i$. CNOT from $c$ to $t$ maps $x_t\leftarrow x_t+x_c$ and $z_c\leftarrow z_c+z_t$, with its associated sign correction. These operations preserve the symplectic product and generator independence; they act invertibly. An exact measurement of $Z_i$ is deterministic if the measured observable belongs, up to sign, to the stabilizer group. Otherwise it anticommutes with a generator, and measurement updates the tableau with the selected outcome.
+
+The original opt-in tableau implementation contains explicit validation of each instruction before allocation and execution. It initializes $2n$ generator rows representing the zero basis state and uses a scratch row. With $w=\lceil n/64\rceil$, each packed row has two $w$-word vectors and a sign word. Therefore $2n(16w+8)$ bytes describe the retained tableau, not a $2^n$-entry dense array. At $n=2048$, the recorded size is 2,129,920 bytes. This equals $4096\times520$. The actual allocation includes an extra scratch row. A replay-measurement flag distinguishes deterministic outcomes from branch-selected random ones; the affine check procedure requires deterministic outcomes.
+
+The new affine preparation avoids all non-Clifford gates. Its coherent output can therefore be represented at wide widths without changing mathematical semantics. The later exact nonlocal-phase stage uses a small separate exact state and is connected by an explicit measured classical record, not an arbitrary state migration.
+\newpage
+\section{Physical model of the toroidal honeycomb}
+A spin-$1/2$ degree of freedom has operators proportional to the Pauli matrices. In the ideal Kitaev honeycomb model a Hamiltonian can be expressed as a sum of bond interactions
+\[
+ H=-J_x\sum_{\langle i,j\rangle_x}X_iX_j
+   -J_y\sum_{\langle i,j\rangle_y}Y_iY_j
+   -J_z\sum_{\langle i,j\rangle_z}Z_iZ_j.
+\]
+The plaquette flux operator is a product of six local Pauli operators. With the convention used by the native toroidal geometry, a hexagon has axes $X,Y,Z,X,Y,Z$. It squares to identity and has eigenvalues $\pm1$. For adjacent plaquettes the commutation condition is governed by the parity of overlapping antisymmetric Pauli factors. Two local anticommutations contribute a positive sign. An implementation must check the chosen periodic lattice indexing rather than assume the graph satisfies this property.
+
+A Pauli fault $E$ transforms the sign of a check $P$ if and only if $EP=-PE$. The $X$ fault model in the measured repair uses the binary incidence column identifying precisely those checks. The native algebraic flux engine can compute these signs without evolving an arbitrary state vector. The native tableau engine, in contrast, executes actual stabilizer operations and ancilla measurements on a software tableau. Their mathematical compatibility concerns the syndrome relation, not equivalence to continuous-time material dynamics.
+
+A plaquette syndrome does not uniquely determine a microscopic error. The correction $X_{q'}$ is valid at the syndrome level if its column equals the observed one. The product $X_qX_{q'}$ then commutes with every measured plaquette, but can change an unmeasured logical sector. The use of a lowest-site representative deliberately exposes this degeneracy. Additional homological observables and an energy-spectrum model would be needed to make claims about topological logical recovery, braiding statistics, or preparation of the energy ground state.
+
+The initial reference flux sector used by the historical emitter is projected through explicitly selected measurement branches. The later repair experiment verifies the measured syndrome removal in that state. The new affine circuit has a different preparation mechanism; its deterministic checks are not postselected. Conflating these two preparations would invalidate a claim that all prior spin experiments are postselection-free.
+\newpage
+\section{Numerical Fourier computation and error propagation}
+For $N=2^n$, the inverse discrete Fourier transform acts linearly on amplitudes:
+\[
+ y_k=\frac1{\sqrt N}\sum_{j=0}^{N-1}x_j e^{-2\pi i jk/N}.
+\]
+For a Fourier-product input $x_j=N^{-1/2}e^{2\pi i sj/N}$, the exact output is $y_k=\delta_{ks}$. This follows from the finite geometric sum. A fixed-point implementation approximates the phases and products; the measured peak need not imply every individual amplitude is exact.
+
+A radix-2 butterfly factors the transform into stages. In a normalized pairwise convention, $(u,v)$ is replaced by $(u+\omega v,u-\omega v)/\sqrt2$ for a unit phase $\omega$. With exact arithmetic the stage is unitary. Let $\widehat B_j$ be the numerical approximation to true stage $B_j$. If $\|\widehat B_j-B_j\|\le\epsilon_j$ and each true $B_j$ is unitary, the accumulated operator error is bounded by
+\[
+ \left\|\prod_j\widehat B_j-\prod_j B_j\right\|
+ \le \prod_j(1+\epsilon_j)-1.
+\]
+This follows by telescoping products and using the submultiplicative norm. A concrete fixed-point proof must establish each $\epsilon_j$ for rounding, phase tabulation and overflow management; measuring the peak alone does not supply that uniform bound.
+
+Q30 stores a signed integer $a$ for approximate real value $a2^{-30}$. Multiplication uses a widened intermediate and a scaling shift. Under round-to-nearest, the absolute rounding error is at most $2^{-31}$ for each scalar conversion in range; truncation obeys a different bound. Real implementations may truncate at several distinct points. The source listings in the reference part expose the exact multiplication and shifting routines. For validation, state norms, peak location and observed rounding deviation are separate metrics.
+
+Both gate and FFT paths gave the correct peak on the two 20-position inputs. The local FFT selection is a performance decision within a specified transform profile; it cannot be extrapolated into an unconditional speedup on arbitrary quantum computations.
+\newpage
+\section{Hidden shift and the qualified bent-function family}
+For even $n=2k$, write an input as $(x,y)\in\F^k\times\F^k$. The Maiorana-McFarland bent-function family includes
+\[
+ f(x,y)=x\cdot\pi(y)+g(y)
+\]
+where $\pi$ is a permutation and $g$ is Boolean. The Walsh transform at $(u,v)$ is
+\[
+ W_f(u,v)=\sum_{x,y}(-1)^{x\cdot\pi(y)+g(y)+u\cdot x+v\cdot y}.
+\]
+Summing over $x$ vanishes except for $\pi(y)=u$, giving
+\[
+ W_f(u,v)=2^k(-1)^{g(\pi^{-1}(u))+v\cdot\pi^{-1}(u)}.
+\]
+Every Walsh magnitude is $2^k$, hence the flat spectrum. Shifting the Boolean function by $s$ multiplies the corresponding Walsh components by $(-1)^{u\cdot s_x+v\cdot s_y}$. After removing the known dual-function phase and applying the final Hadamards, the ideal interference concentrates on the shift. This derivation uses the family structure, including the ability to represent and apply the dual function.
+
+The original native 56-position implementation admits a checked structured packet and performs a family-specific reduction. Its output is consequently not evidence of storing or evolving a general state vector with $2^{56}$ arbitrary complex coefficients. The machine supplies the branch-dependent fixture from the Bell outcome; the transform output contributes to the subsequent mode computation. The declared input structure is critical to both correctness and resource accounting.
+
+Nonlinear Boolean phases can generate non-Clifford operations. A symbolic or family-specialized evaluation may exploit the structure without enumerating the full Hilbert space. The research conjecture cannot infer a uniform efficient solution for all formulae from this single class. An independent qualification should distinguish: acceptance of the exact structured language, correct execution of the class-specific transform, and a proof of any proposed generalized algorithm.
+\newpage
+\section{Quantum information boundary and entropy}
+A measurement record is a classical random variable correlated with a quantum state. It can influence future operations by an explicitly specified classical control function. If an outcome $r$ is discarded, the remaining system is described by a mixture over its conditional states. No unitary reconstruction of an unknown discarded quantum register is implied. Teleportation is an exception only in the precise protocol where an entangled resource and two classical outcome bits suffice to transmit an unknown qubit and apply the correct Pauli frame; it consumes the entangled resource and does not copy the state.
+
+In a classical software implementation, hardware entropy is used to select measurement outcomes according to the simulated probabilities, not to provide physical quantum evolution. CPU-derived randomness must be distinguished from sampling performed on a physical quantum device. The original QFabric worker tests CPU capability and uses bounded entropy retries; failure terminates the session. The formal instrument probability and the concrete entropy-source mechanism are different levels of specification. Deterministic replay reproduces observed branches; it is not fresh randomness.
+
+The native flow transports an initial measured tap, cyclic affine check, exact phase choice, Bell observation, qualified transform result, Fourier peak, measured flux syndrome and wide affine readout. At every handoff the next computational action is selected from bounded validated classical fields. This is compositional computation, not a collection of independent benchmarks. The hardware VM receives events only after the quantum controller has committed the next mode; cryptographic transport cannot decide a satisfiability proposition.
+
+The conceptual boundary also governs publishing experimental results. A success conditional on uncharged postselection does not demonstrate an efficient algorithm. Conversely, a deterministic ancilla check within a known eigenspace is a valid nondemolition readout. The affine state construction proves the eigenstate property before the measurement; the native execution's deterministic flag is an independent consistency check rather than the definition of correctness.
+\newpage
+\section{Experimental consequence: a reproducible scientific challenge}
+The affine preparation result closes the affine state-preparation problem under the stated gate model. A researcher can reproduce both positive and negative controls without relying on a proposed complexity inclusion. The positive control compiles the original equations, emits an explicit native circuit, checks its support by exhaustive enumeration when feasible and verifies deterministic readouts in the original tableau engine. The negative control is a contradictory augmented matrix accompanied by a reconstructible row-combination witness.
+
+The single remaining general research direction is the uniform coherent witness-generation conjecture stated earlier. Its desired decision result is a corollary, not a premise. The experimental challenge may be phrased as follows: give a uniform polynomial-time generator for arbitrary 3-CNF which either extends the coherent construction beyond affine constraints or provides a rigorous obstruction for a specified admissible circuit family. The generator must be independent of any unknown witness, and resource bounds must include classical work.
+
+A proposed result is falsifiable through the following protocol. Fix the generator and the input encoding before running evaluation. Construct families with no unit clauses, no degree-one pivot, controlled clause density, and known SAT/UNSAT status generated independently of the tested algorithm. Report complete circuit preparation and execution cost. For SAT, count all measured candidate assignments and test each against the original formula. For UNSAT, a candidate verifier never accepts; a separately proved certificate supplies actual negative evidence, rather than an execution failure. For any claimed probability guarantee, specify the theorem and the probability space. Empirical success on finite tests cannot prove an asymptotic lower bound.
+
+The completed experiment has a deterministic, independently checked result for every admitted affine instance. It does not close arbitrary 3-SAT. The purpose of the professional research release is to give mathematicians, computer scientists and physicists an executable reference point from which to test, extend or refute specific proposed generalizations.
+
+\newpage
+\section{Sparse native optimization and bit-identical equivalence}
+The initial affine compiler scans all coefficient positions when emitting controlled operations. This is correct but unnecessary for sparse rows. A packed word $w$ can enumerate its nonzero coefficients in increasing index order using a trailing-zero count and the update
+\[
+ w\leftarrow w\,\&\,(w-1).
+\]
+For nonzero $w$, the update clears exactly its least significant set bit. The emitted order is therefore identical to a left-to-right coefficient scan. The word loop traverses the 32 packed coefficient words in increasing order; the compiler excludes the pivot column and emits the same controlled operation for every remaining set bit. Input validation was similarly replaced by a word-level mask of the unused high bits. No mathematical state transformation changes.
+
+For ten recorded inputs, each variant was executed in interleaved order, 30 times per variant. Every corresponding native output packet was compared byte for byte. The four completed Studio sessions' cyclic and wide packets were additionally regenerated with the optimized compiler and matched their saved packets exactly. This makes the optimization compatible with the executed machine, without relying on a visual similarity of results.
+
+\begin{center}\includegraphics[width=.96\linewidth]{../figures/affine_optimization.pdf}\end{center}
+At 2,047 data positions the median wall time changed from 1.328 ms to 0.724 ms, approximately 1.83 times faster for this recorded sparse input. The measurements include native process startup, input and output, and are single-host observations. Small cyclic inputs are dominated by startup and do not share the same improvement. The comparison does not assert that the entire machine is 1.83 times faster.
+
+\newpage
+\section{Integrated execution evidence}
+\begin{center}\includegraphics[width=.95\linewidth]{../figures/affine_qualification.pdf}\end{center}
+Five complete native Studio sessions executed both signs of the cyclic and wide preparation and both final SpinLiquid modes. Each run comprises the 57,695-command measured fabric, a seven-position cyclic state, exact phase and Bell stages, a qualified hidden-shift task, the QVU/FFT path, a 3,072-position repair computation and a new 2,048-position affine preparation carrying eighty deterministic check records. The final bit is read from the wide state and used by the native controller. Each session retains the full packets and records.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Session & Cycle bit & Wide bit & Correction & Wide gates & Mode\\
+\midrule
+0 & 0 & 0 & 0 & 2487 & 2\\
+1 & 1 & 1 & 1984 & 2489 & 2\\
+2 & 0 & 0 & 0 & 2487 & 2\\
+3 & 1 & 1 & 1984 & 2489 & 1\\
+4 & 1 & 1 & 1984 & 2489 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The original 7,800 selector combinations and injected worker, producer and entropy refusals were re-executed. None of the failure records was counted as a successful result. Five native sessions exercise real control dependencies while independent validation tests each mathematical boundary. No test substitutes a known desired answer for an observed record.
+
+\newpage
+\section{Reading the native implementation reference}
+The following reference volume is organized by computational subsystem rather than archive or directory. It includes the actual source of the selected canonical ANF64 and QISA engines, dense QVU runtime, affine kernels, native controller, firmware consumer, Vine hardware components, journal operations and related dataflow contracts. The original source bytes remain unchanged. Code is line-numbered for review, and the source-derived control-flow annotations identify actual labels, calls, memory symbols, branch conditions and ABI values.
+
+In ANF64, a numeric register operand denotes the corresponding machine register; \texttt{imm} loads an immediate value, \texttt{addr} resolves a symbol, \texttt{load}/\texttt{store} access memory, and \texttt{cmp}/\texttt{test} establish branch conditions. \texttt{call} transfers to a subroutine, and \texttt{ret} returns. Branch mnemonics distinguish unsigned and signed comparisons. QISA operations address quantum and classical logical registers, and their admissible meaning depends on the selected engine. The source comments establish module-specific assumptions. A code label is not necessarily an independent public function; some labels are basic blocks in one routine.
+
+The source reference identifies concrete code-level behavior and supplies traceability; static annotations are not formal proof of full machine-code correctness. The mathematical derivations and native experimental evidence remain separate levels of argument. Technical reviewers should use the native objects and raw test data to reproduce the specific claims, and inspect the original source when extending contracts. The publication does not imply all historical branches, hardware targets or every possible input are qualified.

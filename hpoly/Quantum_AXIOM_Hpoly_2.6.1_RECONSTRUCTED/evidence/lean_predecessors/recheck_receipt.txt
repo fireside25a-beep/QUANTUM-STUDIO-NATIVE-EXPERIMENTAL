@@ -1,0 +1,4 @@
+AffineSemantics recompiled; proof object differs in serialized bytes
+VerifiedRankCertificates recompiled; proof object differs in serialized bytes
+NonAffineSemantics recompiled; byte-identical proof object
+FiniteCertificates recompiled; byte-identical proof object

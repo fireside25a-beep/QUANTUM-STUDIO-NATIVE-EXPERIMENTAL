@@ -1,0 +1,1 @@
+{"models":0,"reference":{"backdoor":[0,1,5,7],"free_backdoor":2,"leaves":4,"projection_stages":0,"resolution_pairs":0,"status":"UNSAT","witness":null},"result":{"backdoor":[0,1,5,7],"complete":true,"free_backdoor":2,"leaves":4,"projection_stages":0,"resolution_pairs":0,"route":"native_anf64_binary_projection","status":"UNSAT","witness":null}}

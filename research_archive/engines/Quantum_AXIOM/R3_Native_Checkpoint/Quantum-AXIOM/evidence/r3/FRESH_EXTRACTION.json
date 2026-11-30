@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "archive_payload_files": 393,
+  "manifest_files_checked": 392,
+  "native_build": true,
+  "native_tests": 7,
+  "signature_and_original_inventory": true,
+  "network_required": false,
+  "note": "Extracted tree tested before adding this receipt. Final archive is independently hash-verified below."
+}

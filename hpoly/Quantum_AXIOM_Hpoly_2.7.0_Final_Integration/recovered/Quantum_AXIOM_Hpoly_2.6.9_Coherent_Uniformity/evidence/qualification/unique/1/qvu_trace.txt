@@ -1,0 +1,4 @@
+QVU_STEP step=0 op=1 q0=0 q1=0 c0=0 hash=feb446de78da8aa5 classical=0
+QVU_FINAL qubits=1 cbits=1 operations=1 classical=0 norm=1152921504625031250 seedtag=0000000000000000
+QVU_AMP index=0 re=759250125 im=0
+QVU_AMP index=1 re=759250125 im=0

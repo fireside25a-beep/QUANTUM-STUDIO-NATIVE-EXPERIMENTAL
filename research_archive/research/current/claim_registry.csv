@@ -1,0 +1,18 @@
+id,claim,status,scope,evidence
+M01,Canonicalization preserves the witness predicate,PROVED,Explicit 3-CNF,Analytic proof and component Lean declarations
+M02,Global finite-angle schedule fails,REFUTED,Original OQ-1,Duplicate-clause obstruction
+M03,Uniform circuit realization of a supplied addressed schedule,PROVED,Fixed ideal gate alphabet,Reversible compute-phase-uncompute construction
+M04,Exact forced-literal preparation,PROVED,Conjunction of consistent unit constraints,Analytic construction and exact native evidence
+M05,One-layer satisfying mass at most 3/4,PROVED,Implication component and arbitrary real rotations,Analytic complex-amplitude inequality
+M06,Sharp discrete optimum (3+2sqrt(2))/8,PROVED,Implication component and prescribed sixteen-angle alphabet,Analytic discrete maximum and exact integer-ring grid
+M07,Disjoint implication components give exponentially small one-layer mass,PROVED,Local circuit with disjoint component supports,Tensor product theorem
+OQ2,Uniform polynomial-time generator with polynomial-depth schedule and inverse-polynomial success,OPEN,All explicit satisfiable formulas,No construction or refutation supplied
+C01,NP and coNP in BQP,CONDITIONAL,Conditional upon OQ-2 with verified witnesses,Not an established inclusion
+E01,Exact native ANF64-Q schedule comparison,PASS,4249 executions within supported profile,Fresh integer state evidence
+E02,Native Q30 schedule comparison,PASS,4343 executions,Fresh native packet and amplitude evidence
+V01,Lean kernel component audit,PASS,55 declarations under trust zero,Not full formalization of analytic theorem
+V02,Independent SAT and UNSAT qualification,PASS,36 distinct fresh formulas,CaDiCaL and independent RUP and CakeLPR certificate checks
+V03,Exhaustive RTL two-state evaluation,PASS,1048576 and 128 binary patterns,Parsed RTL AST vs independent specification
+V04,LeanChecker Paranoid and export kernels,BLOCKED,Incomplete incompatible Lean 4.36 distribution,Actual failed diagnostic receipts
+V05,Four-state simulation and synthesis,NOT_RUN,Conventional HDL tools unavailable,No claim
+P01,HyperTP boot image rebuild,PASS,Byte-identical rebuild and static checks,No claim of boot

@@ -1,0 +1,222 @@
+{
+  "experimental_programs": [
+    {
+      "target": 0,
+      "n": 20,
+      "gates": 22,
+      "expected_amp_re": 0.0009765625,
+      "expected_amp_im": 0.0,
+      "expected_prob": 9.5367431640625e-07,
+      "results": {
+        "C_O3": {
+          "exit": 0,
+          "wall_ms": 60.344684,
+          "claimed_vector_bytes": 16777216,
+          "independently_calculated_amplitude_error": 0.0,
+          "amp_re": 0.0009765625,
+          "amp_im": 0.0,
+          "prob": 9.5367431640625e-07,
+          "norm": 1.0,
+          "compute_ms_from_backend": 57.136486001,
+          "stdout_sha256": "4721e5e884214c99376cf4a08625cfca19ac21a0b8858e46a500e8614eba8532"
+        },
+        "NumPy": {
+          "exit": 0,
+          "wall_ms": 1169.345309,
+          "claimed_vector_bytes": 16777216,
+          "independently_calculated_amplitude_error": 2.168404344971009e-19,
+          "amp_re": 0.0009765625000000002,
+          "amp_im": 0.0,
+          "prob": 9.536743164062504e-07,
+          "norm": 1.0000000000000002,
+          "compute_ms_from_backend": 161.856841,
+          "stdout_sha256": "377e97a3991f2ed697e706a15f988af82db7bd216b32a608b058cbbc9430d715"
+        },
+        "PyTorch_CPU": {
+          "exit": 0,
+          "wall_ms": 2806.358012,
+          "claimed_vector_bytes": 16777216,
+          "independently_calculated_amplitude_error": 2.168404344971009e-19,
+          "amp_re": 0.0009765625000000002,
+          "amp_im": 0.0,
+          "prob": 9.536743164062504e-07,
+          "norm": 1.0000000000000002,
+          "compute_ms_from_backend": 338.881682,
+          "stdout_sha256": "adb70d8fdd6ec9bd8c95a8a4d5fe101cfd5c82e64b8da20b20361d4499e4b153"
+        }
+      }
+    },
+    {
+      "target": 1,
+      "n": 20,
+      "gates": 22,
+      "expected_amp_re": 0.0006905339660024878,
+      "expected_amp_im": 0.0006905339660024878,
+      "expected_prob": 9.5367431640625e-07,
+      "results": {
+        "C_O3": {
+          "exit": 0,
+          "wall_ms": 20.832612,
+          "claimed_vector_bytes": 16777216,
+          "independently_calculated_amplitude_error": 3.0665868333667484e-19,
+          "amp_re": 0.000690533966002488,
+          "amp_im": 0.000690533966002488,
+          "prob": 9.5367431640625e-07,
+          "norm": 1.0,
+          "compute_ms_from_backend": 16.796641001,
+          "stdout_sha256": "42b18085f8d3d8910442bfadf9c714cd8479013f1fb253566e53ed47e161bc34"
+        },
+        "NumPy": {
+          "exit": 0,
+          "wall_ms": 1041.57543,
+          "claimed_vector_bytes": 16777216,
+          "independently_calculated_amplitude_error": 3.0665868333667484e-19,
+          "amp_re": 0.000690533966002488,
+          "amp_im": 0.000690533966002488,
+          "prob": 9.536743164062504e-07,
+          "norm": 1.0000000000000002,
+          "compute_ms_from_backend": 139.776976,
+          "stdout_sha256": "6c463fc903186e8761f01a2b5c2df84261ca19acde8daee2a02a5c5a08c82440"
+        },
+        "PyTorch_CPU": {
+          "exit": 0,
+          "wall_ms": 2799.966529,
+          "claimed_vector_bytes": 16777216,
+          "independently_calculated_amplitude_error": 3.0665868333667484e-19,
+          "amp_re": 0.000690533966002488,
+          "amp_im": 0.000690533966002488,
+          "prob": 9.536743164062504e-07,
+          "norm": 1.0000000000000002,
+          "compute_ms_from_backend": 336.487212,
+          "stdout_sha256": "5bd8bf2a200bfe5f09abbf99fb0ee3dabf29a39cdfde9150794bd8e65e589ecd"
+        }
+      }
+    },
+    {
+      "target": 7,
+      "n": 20,
+      "gates": 22,
+      "expected_amp_re": -0.0006905339660024878,
+      "expected_amp_im": -0.0006905339660024878,
+      "expected_prob": 9.5367431640625e-07,
+      "results": {
+        "C_O3": {
+          "exit": 0,
+          "wall_ms": 30.814521,
+          "claimed_vector_bytes": 16777216,
+          "independently_calculated_amplitude_error": 3.0665868333667484e-19,
+          "amp_re": -0.000690533966002488,
+          "amp_im": -0.000690533966002488,
+          "prob": 9.5367431640625e-07,
+          "norm": 1.0,
+          "compute_ms_from_backend": 28.021964001,
+          "stdout_sha256": "fa925718706d79b7572185ace45c5f984019ee5ba130074873b83e8738a07085"
+        },
+        "NumPy": {
+          "exit": 0,
+          "wall_ms": 977.456055,
+          "claimed_vector_bytes": 16777216,
+          "independently_calculated_amplitude_error": 3.0665868333667484e-19,
+          "amp_re": -0.000690533966002488,
+          "amp_im": -0.000690533966002488,
+          "prob": 9.536743164062504e-07,
+          "norm": 1.0000000000000002,
+          "compute_ms_from_backend": 145.943752,
+          "stdout_sha256": "352ac6799d1aece96608e625b3473c6087a0c81e8176aafde736249424858e26"
+        },
+        "PyTorch_CPU": {
+          "exit": 0,
+          "wall_ms": 2993.211894,
+          "claimed_vector_bytes": 16777216,
+          "independently_calculated_amplitude_error": 3.0665868333667484e-19,
+          "amp_re": -0.000690533966002488,
+          "amp_im": -0.000690533966002488,
+          "prob": 9.536743164062504e-07,
+          "norm": 1.0000000000000002,
+          "compute_ms_from_backend": 434.71846,
+          "stdout_sha256": "89338515f901574aa51b623ff59773be75b63bdfa62cf2385518b85022d80a31"
+        }
+      }
+    },
+    {
+      "target": 1048575,
+      "n": 20,
+      "gates": 22,
+      "expected_amp_re": -0.0006905339660024878,
+      "expected_amp_im": -0.0006905339660024878,
+      "expected_prob": 9.5367431640625e-07,
+      "results": {
+        "C_O3": {
+          "exit": 0,
+          "wall_ms": 23.392448,
+          "claimed_vector_bytes": 16777216,
+          "independently_calculated_amplitude_error": 3.0665868333667484e-19,
+          "amp_re": -0.000690533966002488,
+          "amp_im": -0.000690533966002488,
+          "prob": 9.5367431640625e-07,
+          "norm": 1.0,
+          "compute_ms_from_backend": 19.670321,
+          "stdout_sha256": "02b925eafa0264553a9209bb40817162561d69622fbbebb3938f14cd4ecd2571"
+        },
+        "NumPy": {
+          "exit": 0,
+          "wall_ms": 1005.988429,
+          "claimed_vector_bytes": 16777216,
+          "independently_calculated_amplitude_error": 3.0665868333667484e-19,
+          "amp_re": -0.000690533966002488,
+          "amp_im": -0.000690533966002488,
+          "prob": 9.536743164062504e-07,
+          "norm": 1.0000000000000002,
+          "compute_ms_from_backend": 129.665572,
+          "stdout_sha256": "4206e28fae73b0df7956835dd09cee9ce28e4658363fe4ea31e639f5b7dc058e"
+        },
+        "PyTorch_CPU": {
+          "exit": 0,
+          "wall_ms": 3020.522593,
+          "claimed_vector_bytes": 16777216,
+          "independently_calculated_amplitude_error": 3.0665868333667484e-19,
+          "amp_re": -0.000690533966002488,
+          "amp_im": -0.000690533966002488,
+          "prob": 9.536743164062504e-07,
+          "norm": 1.0000000000000002,
+          "compute_ms_from_backend": 530.975685,
+          "stdout_sha256": "a773385736f98a578288dad7d9ed58776593630c1838a30e6d5fe21c1c431070"
+        }
+      }
+    }
+  ],
+  "actual_20q_packet": {
+    "case": "original_native_emitted_20q_142_gate_program",
+    "outputs": {
+      "C_O3": {
+        "wall_ms": 119.140459,
+        "amp_re": 1.0,
+        "amp_im": 0.0,
+        "prob": 1.0,
+        "norm": 1.0,
+        "memory_bytes": 16777216,
+        "gate_count": 142
+      },
+      "NumPy": {
+        "wall_ms": 1460.822074,
+        "amp_re": 1.0000000000000013,
+        "amp_im": 5.590219421111331e-17,
+        "prob": 1.0000000000000027,
+        "norm": 1.0000000000000027,
+        "memory_bytes": 16777216,
+        "gate_count": 142
+      },
+      "PyTorch_CPU": {
+        "wall_ms": 3836.773222,
+        "amp_re": 1.0000000000000007,
+        "amp_im": -7.043895096431529e-18,
+        "prob": 1.0000000000000013,
+        "norm": 1.0000000000000013,
+        "memory_bytes": 16777216,
+        "gate_count": 142
+      }
+    },
+    "os_memory_observation": "PEAK_RSS_KIB=16896 WALL_S=0.10"
+  },
+  "method": "independent analytical amplitude checks; separate process outputs captured; no AXIOM calls within references"
+}

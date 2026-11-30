@@ -1,0 +1,234 @@
+{
+  "cases": [
+    {
+      "case": "generic_mixed",
+      "satisfying": 7,
+      "coefficients": 16,
+      "max_complex_error": 5.846933317726818e-07,
+      "ancilla_leak": 9.844781543547879e-12,
+      "c11": {
+        "n": 4,
+        "clauses": 4,
+        "satisfying": 7,
+        "exact_coefficients_checked": 16,
+        "reported_rows": 511,
+        "max_complex_error": 5.84693331773e-07,
+        "ancilla_leak": 9.84478154355e-12,
+        "verdict": "PASS"
+      },
+      "cadical_exit": 10,
+      "model_variables_verified": 4
+    },
+    {
+      "case": "generic_overlap",
+      "satisfying": 5,
+      "coefficients": 8,
+      "max_complex_error": 1.5752847147055107e-07,
+      "ancilla_leak": 6.154973603278558e-13,
+      "c11": {
+        "n": 3,
+        "clauses": 3,
+        "satisfying": 5,
+        "exact_coefficients_checked": 8,
+        "reported_rows": 128,
+        "max_complex_error": 1.57528471471e-07,
+        "ancilla_leak": 6.15497360328e-13,
+        "verdict": "PASS"
+      },
+      "cadical_exit": 10,
+      "model_variables_verified": 3
+    },
+    {
+      "case": "generic_tautology",
+      "satisfying": 8,
+      "coefficients": 8,
+      "max_complex_error": 9.313225746154785e-10,
+      "ancilla_leak": 2.168404340932041e-17,
+      "c11": {
+        "n": 3,
+        "clauses": 1,
+        "satisfying": 8,
+        "exact_coefficients_checked": 8,
+        "reported_rows": 2,
+        "max_complex_error": 9.31322574615e-10,
+        "ancilla_leak": 2.16840434093e-17,
+        "verdict": "PASS"
+      },
+      "cadical_exit": 10,
+      "model_variables_verified": 3
+    },
+    {
+      "case": "generic_unsat",
+      "satisfying": 0,
+      "coefficients": 16,
+      "max_complex_error": 2.661041380538327e-07,
+      "ancilla_leak": 1.6635917781722996e-13,
+      "c11": {
+        "n": 4,
+        "clauses": 3,
+        "satisfying": 0,
+        "exact_coefficients_checked": 16,
+        "reported_rows": 249,
+        "max_complex_error": 2.66104138054e-07,
+        "ancilla_leak": 1.66359177817e-13,
+        "verdict": "PASS"
+      },
+      "cadical_exit": 20,
+      "LRAT_RUP_inference_count": 2
+    },
+    {
+      "case": "n3_unique_sat",
+      "satisfying": 1,
+      "coefficients": 8,
+      "max_complex_error": 7.288264133903094e-07,
+      "ancilla_leak": 6.277640920779414e-13,
+      "c11": {
+        "n": 3,
+        "clauses": 7,
+        "satisfying": 1,
+        "exact_coefficients_checked": 8,
+        "reported_rows": 64,
+        "max_complex_error": 7.2882641339e-07,
+        "ancilla_leak": 6.27764092078e-13,
+        "verdict": "PASS"
+      },
+      "cadical_exit": 10,
+      "model_variables_verified": 3
+    },
+    {
+      "case": "n3_unsat",
+      "satisfying": 0,
+      "coefficients": 8,
+      "max_complex_error": 9.652640696186143e-07,
+      "ancilla_leak": 7.26151001838463e-13,
+      "c11": {
+        "n": 3,
+        "clauses": 8,
+        "satisfying": 0,
+        "exact_coefficients_checked": 8,
+        "reported_rows": 64,
+        "max_complex_error": 9.65264069619e-07,
+        "ancilla_leak": 7.26151001838e-13,
+        "verdict": "PASS"
+      },
+      "cadical_exit": 20,
+      "LRAT_RUP_inference_count": 6
+    },
+    {
+      "case": "n5_unique_sat",
+      "satisfying": 1,
+      "coefficients": 32,
+      "max_complex_error": 1.9711584750793523e-06,
+      "ancilla_leak": 1.6125491658875215e-11,
+      "c11": {
+        "n": 5,
+        "clauses": 9,
+        "satisfying": 1,
+        "exact_coefficients_checked": 32,
+        "reported_rows": 512,
+        "max_complex_error": 1.97115847508e-06,
+        "ancilla_leak": 1.61254916589e-11,
+        "verdict": "PASS"
+      },
+      "cadical_exit": 10,
+      "model_variables_verified": 5
+    },
+    {
+      "case": "n5_unsat",
+      "satisfying": 0,
+      "coefficients": 32,
+      "max_complex_error": 2.320142118401767e-06,
+      "ancilla_leak": 2.090218308526954e-11,
+      "c11": {
+        "n": 5,
+        "clauses": 10,
+        "satisfying": 0,
+        "exact_coefficients_checked": 32,
+        "reported_rows": 512,
+        "max_complex_error": 2.3201421184e-06,
+        "ancilla_leak": 2.09021830853e-11,
+        "verdict": "PASS"
+      },
+      "cadical_exit": 20,
+      "LRAT_RUP_inference_count": 8
+    },
+    {
+      "case": "n7_unique_sat",
+      "satisfying": 1,
+      "coefficients": 128,
+      "max_complex_error": 6.679696445893468e-06,
+      "ancilla_leak": 4.955157565033442e-10,
+      "c11": {
+        "n": 7,
+        "clauses": 11,
+        "satisfying": 1,
+        "exact_coefficients_checked": 128,
+        "reported_rows": 4091,
+        "max_complex_error": 6.67969644589e-06,
+        "ancilla_leak": 4.95515756503e-10,
+        "verdict": "PASS"
+      },
+      "cadical_exit": 10,
+      "model_variables_verified": 7
+    },
+    {
+      "case": "n7_unsat",
+      "satisfying": 0,
+      "coefficients": 128,
+      "max_complex_error": 7.526540935159702e-06,
+      "ancilla_leak": 6.221551993585037e-10,
+      "c11": {
+        "n": 7,
+        "clauses": 12,
+        "satisfying": 0,
+        "exact_coefficients_checked": 128,
+        "reported_rows": 4084,
+        "max_complex_error": 7.52654093516e-06,
+        "ancilla_leak": 6.22155199359e-10,
+        "verdict": "PASS"
+      },
+      "cadical_exit": 20,
+      "LRAT_RUP_inference_count": 10
+    },
+    {
+      "case": "n9_unique_sat",
+      "satisfying": 1,
+      "coefficients": 512,
+      "max_complex_error": 1.4597461619811525e-05,
+      "ancilla_leak": 2.2939365633506858e-09,
+      "c11": {
+        "n": 9,
+        "clauses": 13,
+        "satisfying": 1,
+        "exact_coefficients_checked": 512,
+        "reported_rows": 16380,
+        "max_complex_error": 1.45974616198e-05,
+        "ancilla_leak": 2.29393656335e-09,
+        "verdict": "PASS"
+      },
+      "cadical_exit": 10,
+      "model_variables_verified": 9
+    },
+    {
+      "case": "n9_unsat",
+      "satisfying": 0,
+      "coefficients": 512,
+      "max_complex_error": 1.623873147094338e-05,
+      "ancilla_leak": 2.8389959281106976e-09,
+      "c11": {
+        "n": 9,
+        "clauses": 14,
+        "satisfying": 0,
+        "exact_coefficients_checked": 512,
+        "reported_rows": 16347,
+        "max_complex_error": 1.62387314709e-05,
+        "ancilla_leak": 2.83899592811e-09,
+        "verdict": "PASS"
+      },
+      "cadical_exit": 20,
+      "LRAT_RUP_inference_count": 12
+    }
+  ],
+  "count": 12,
+  "negative_controls": "2/2 PASS"
+}

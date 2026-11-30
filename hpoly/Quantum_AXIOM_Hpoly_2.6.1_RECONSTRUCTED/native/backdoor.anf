@@ -1,0 +1,445 @@
+# AXIOM native dynamic GF(2) RREF, emitted by emit_anf.py
+code
+label start
+addr 12 header
+imm 13 32
+call read_exact
+addr 12 header
+load 0 12
+imm 3 1380009553
+cmp 0 3
+jnz fail
+imm 3 8
+add 12 3
+load 0 12
+addr 15 n
+store 15 0
+imm 1 4294967295
+cmp 0 1
+ja fail
+add 12 3
+load 0 12
+addr 15 m
+store 15 0
+cmp 0 1
+ja fail
+add 12 3
+load 1 12
+addr 15 n
+load 0 15
+imm 3 63
+add 0 3
+shr 0 6
+inc 0
+cmp 0 1
+jnz fail
+shl 0 3
+addr 15 rowbytes
+store 15 0
+addr 15 m
+load 1 15
+mul 0 1
+addr 15 total
+store 15 0
+mov 6 0
+addr 15 n
+load 0 15
+shl 0 3
+add 6 0
+inc 6
+imm 0 9
+imm 7 0
+imm 2 3
+imm 10 34
+imm 8 -1
+imm 9 0
+syscall
+imm 3 -4095
+cmp 0 3
+jae fail
+addr 15 rows
+store 15 0
+mov 12 0
+addr 15 total
+load 13 15
+add 0 13
+addr 15 pivots
+store 15 0
+call read_exact
+addr 12 eofbyte
+label eof_read
+imm 0 0
+imm 7 0
+mov 6 12
+imm 2 1
+syscall
+imm 3 -4
+cmp 0 3
+jz eof_read
+test 0 0
+jnz fail
+addr 12 masks
+imm 0 1
+imm 1 64
+label mask_fill
+store 12 0
+imm 3 8
+add 12 3
+shl 0 1
+dec 1
+jnz mask_fill
+addr 15 n
+load 0 15
+imm 3 63
+and 0 3
+addr 12 masks
+shl 0 3
+add 12 0
+load 1 12
+dec 1
+addr 15 validmask
+store 15 1
+addr 15 rows
+load 12 15
+addr 15 m
+load 13 15
+label validate
+test 13 13
+jz column
+addr 15 rowbytes
+load 3 15
+add 12 3
+imm 3 8
+sub 12 3
+load 0 12
+imm 1 1
+cmp 0 1
+ja fail
+addr 15 n
+load 0 15
+imm 3 63
+and 0 3
+jz valid_next
+imm 3 8
+sub 12 3
+load 0 12
+addr 15 validmask
+load 1 15
+mov 2 0
+and 0 1
+cmp 0 2
+jnz fail
+add 12 3
+label valid_next
+imm 3 8
+add 12 3
+dec 13
+jmp validate
+label column
+addr 15 j
+load 0 15
+addr 15 n
+load 1 15
+cmp 0 1
+jae finish
+addr 15 k
+load 0 15
+addr 15 m
+load 1 15
+cmp 0 1
+jae finish
+addr 15 j
+load 0 15
+mov 1 0
+shr 0 6
+shl 0 3
+addr 15 wordoff
+store 15 0
+imm 3 63
+and 1 3
+shl 1 3
+addr 12 masks
+add 12 1
+load 0 12
+addr 15 mask
+store 15 0
+addr 15 k
+load 0 15
+addr 15 i
+store 15 0
+addr 15 k
+load 12 15
+addr 15 rowbytes
+load 3 15
+mul 12 3
+addr 15 rows
+load 3 15
+add 12 3
+addr 15 pivotrow
+store 15 12
+label search
+addr 15 i
+load 0 15
+addr 15 m
+load 1 15
+cmp 0 1
+jae nextcolumn
+addr 15 i
+load 12 15
+addr 15 rowbytes
+load 3 15
+mul 12 3
+addr 15 rows
+load 3 15
+add 12 3
+addr 15 wordoff
+load 3 15
+mov 1 12
+add 1 3
+load 0 1
+addr 15 mask
+load 1 15
+test 0 1
+jnz found
+addr 15 i
+load 0 15
+inc 0
+addr 15 i
+store 15 0
+jmp search
+label found
+addr 15 pivotrow
+load 13 15
+addr 15 rowbytes
+load 14 15
+label swap_loop
+load 0 12
+load 1 13
+store 12 1
+store 13 0
+imm 3 8
+add 12 3
+add 13 3
+sub 14 3
+jnz swap_loop
+addr 15 pivots
+load 12 15
+addr 15 k
+load 0 15
+shl 0 3
+add 12 0
+addr 15 j
+load 0 15
+store 12 0
+imm 0 0
+addr 15 i
+store 15 0
+label elim
+addr 15 i
+load 0 15
+addr 15 m
+load 1 15
+cmp 0 1
+jae pivotdone
+addr 15 i
+load 0 15
+addr 15 k
+load 1 15
+cmp 0 1
+jz elimnext
+addr 15 i
+load 12 15
+addr 15 rowbytes
+load 3 15
+mul 12 3
+addr 15 rows
+load 3 15
+add 12 3
+addr 15 wordoff
+load 3 15
+mov 1 12
+add 1 3
+load 0 1
+addr 15 mask
+load 1 15
+test 0 1
+jz elimnext
+addr 15 pivotrow
+load 13 15
+addr 15 rowbytes
+load 14 15
+label xor_loop
+load 0 12
+load 1 13
+xor 0 1
+store 12 0
+imm 3 8
+add 12 3
+add 13 3
+sub 14 3
+jnz xor_loop
+label elimnext
+addr 15 i
+load 0 15
+inc 0
+addr 15 i
+store 15 0
+jmp elim
+label pivotdone
+addr 15 k
+load 0 15
+inc 0
+addr 15 k
+store 15 0
+label nextcolumn
+addr 15 j
+load 0 15
+inc 0
+addr 15 j
+store 15 0
+jmp column
+label finish
+imm 0 1
+addr 15 consistent
+store 15 0
+addr 15 k
+load 0 15
+addr 15 i
+store 15 0
+label consloop
+addr 15 i
+load 0 15
+addr 15 m
+load 1 15
+cmp 0 1
+jae output
+addr 15 i
+load 12 15
+addr 15 rowbytes
+load 3 15
+mul 12 3
+addr 15 rows
+load 3 15
+add 12 3
+addr 15 rowbytes
+load 3 15
+add 12 3
+imm 3 8
+sub 12 3
+load 0 12
+test 0 0
+jnz inconsistent
+addr 15 i
+load 0 15
+inc 0
+addr 15 i
+store 15 0
+jmp consloop
+label inconsistent
+imm 0 0
+addr 15 consistent
+store 15 0
+label output
+addr 15 k
+load 0 15
+addr 12 result
+store 12 0
+imm 3 8
+add 12 3
+addr 15 consistent
+load 0 15
+store 12 0
+addr 12 result
+imm 13 16
+call write_exact
+addr 15 pivots
+load 12 15
+addr 15 k
+load 13 15
+shl 13 3
+call write_exact
+addr 15 rows
+load 12 15
+addr 15 total
+load 13 15
+call write_exact
+imm 0 60
+imm 7 0
+syscall
+label read_exact
+test 13 13
+jz read_exact_done
+imm 0 0
+imm 7 0
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_exact
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jmp read_exact
+label read_exact_done
+ret
+label write_exact
+test 13 13
+jz write_exact_done
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_exact
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jmp write_exact
+label write_exact_done
+ret
+label fail
+imm 0 60
+imm 7 65
+syscall
+bss
+label header
+space 32
+label result
+space 16
+label masks
+space 512
+label eofbyte
+space 8
+label n
+space 8
+label m
+space 8
+label rowbytes
+space 8
+label total
+space 8
+label rows
+space 8
+label pivots
+space 8
+label validmask
+space 8
+label j
+space 8
+label k
+space 8
+label i
+space 8
+label wordoff
+space 8
+label mask
+space 8
+label pivotrow
+space 8
+label consistent
+space 8

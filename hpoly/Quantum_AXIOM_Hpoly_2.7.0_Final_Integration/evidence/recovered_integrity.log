@@ -1,0 +1,40 @@
+PASS Quantum_AXIOM_Hpoly_2.6.6_Resolution_Closure 4713 files
+PASS Quantum_AXIOM_Hpoly_2.6.7_Diagonal_Final 140 files
+PASS Quantum_AXIOM_Hpoly_2.6.8_Block_Contraction 4586 files
+PASS Quantum_AXIOM_Hpoly_2.6.9_Coherent_Uniformity 2046 files
+BYTE IDENTICAL AdditionalBounds.olean
+BYTE IDENTICAL Amplification.olean
+BYTE IDENTICAL BasisPreparation.olean
+BYTE IDENTICAL BinaryCanonical.olean
+BYTE IDENTICAL BinaryProjection.olean
+BYTE IDENTICAL BinaryResource.olean
+BYTE IDENTICAL Complexity.olean
+BYTE IDENTICAL ConditionalClosure.olean
+BYTE IDENTICAL DimacsAudit.olean
+BYTE IDENTICAL FinalGenerator.olean
+BYTE IDENTICAL ForcedBranch.olean
+BYTE IDENTICAL ForcedFamily.olean
+BYTE IDENTICAL HornCNF.olean
+BYTE IDENTICAL HornClosure.olean
+BYTE IDENTICAL HornCosted.olean
+BYTE IDENTICAL HornGenerator.olean
+BYTE IDENTICAL HornTotalBudget.olean
+BYTE IDENTICAL HpolySemantics.olean
+BYTE IDENTICAL ProtocolResource.olean
+BYTE IDENTICAL PrunedAudit.olean
+BYTE IDENTICAL RecursiveBudget.olean
+BYTE IDENTICAL RecursiveGenerator.olean
+BYTE IDENTICAL RecursiveSearch.olean
+BYTE IDENTICAL ResolutionAudit.olean
+BYTE IDENTICAL ResolutionFinal.olean
+BYTE IDENTICAL Reversible.olean
+BYTE IDENTICAL TernaryBackdoor.olean
+BYTE IDENTICAL ThreeCNF.olean
+BYTE IDENTICAL Tseitin.olean
+BYTE IDENTICAL TseitinEncoding.olean
+BYTE IDENTICAL UnitPruning.olean
+BYTE IDENTICAL UnitSubsumption.olean
+BYTE IDENTICAL UniversalResourceAudit.olean
+BYTE IDENTICAL DiagonalFinal.olean
+BYTE IDENTICAL BlockClosure.olean
+BYTE IDENTICAL CoherentUniformity.olean

@@ -1,0 +1,276 @@
+# Native ANF64 AXQO02 measurement-event visualization.
+# Real native tableau events only. PPM P6 output, 1920x1080 RGB, stdout.
+# Unmeasured sites are dark teal, not claimed |0> or ground state.
+# First 7x8 window is a stationary analysis selection; NOT an anyon proof.
+code
+label start
+addr 12 input
+imm 13 0
+label read_again
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 131072
+sub 2 13
+syscall
+test 0 0
+jl fail
+jz validate
+add 13 0
+imm 3 131071
+cmp 13 3
+ja fail
+jmp read_again
+label validate
+imm 0 60
+imm 7 22
+syscall
+imm 3 64
+cmp 13 3
+jb fail
+addr 6 input
+load 0 6
+imm 3 55183070550081
+cmp 0 3
+jnz fail
+imm 3 8
+add 6 3
+load 0 6
+imm 3 2
+cmp 0 3
+jnz fail
+add 6 3
+load 0 6
+imm 3 2048
+cmp 0 3
+jnz fail
+add 6 3
+load 0 6
+imm 3 24896
+cmp 0 3
+jnz fail
+add 6 3
+load 0 6
+imm 3 2048
+cmp 0 3
+ja fail
+addr 6 numevents
+store 6 0
+shl 0 5
+imm 3 64
+add 0 3
+cmp 0 13
+jnz fail
+# Verify and decode events into one status byte per measured site.
+imm 14 0
+label event_loop
+addr 6 numevents
+load 0 6
+cmp 14 0
+jae draw
+mov 0 14
+shl 0 5
+addr 6 input
+imm 3 64
+add 6 3
+add 6 0
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+imm 3 2048
+cmp 9 3
+jae fail
+imm 3 8
+add 6 3
+load 10 6
+imm 3 1
+cmp 10 3
+ja fail
+imm 3 8
+add 6 3
+load 11 6
+imm 3 1
+cmp 11 3
+jb fail
+imm 3 2
+cmp 11 3
+ja fail
+addr 6 states
+add 6 9
+load8 0 6
+test 0 0
+jnz fail
+# state 1 = deterministic 0; 2 = random 0; 3 = observed 1
+imm 0 1
+imm 3 2
+cmp 11 3
+jnz state_deterministic
+inc 0
+label state_deterministic
+test 10 10
+jz state_ready
+imm 0 3
+label state_ready
+store8 6 0
+inc 14
+jmp event_loop
+label draw
+imm 14 0
+label site_loop
+addr 6 states
+add 6 14
+load8 8 6
+# Quantum readout colors are based on actual native measurement evidence.
+imm 5 867148
+imm 3 2
+cmp 8 3
+jnz not_random
+imm 5 58879
+label not_random
+imm 3 3
+cmp 8 3
+jnz not_defect
+imm 5 16726832
+label not_defect
+mov 0 14
+shr 0 6
+imm 3 24
+mul 0 3
+imm 3 64
+add 0 3
+mov 9 0
+mov 0 14
+imm 3 63
+and 0 3
+imm 3 24
+mul 0 3
+imm 3 64
+add 0 3
+mov 10 0
+# Gold border around initial 7-row x 8-col query window (visual selector).
+mov 0 14
+shr 0 6
+imm 3 7
+cmp 0 3
+jae skip_selection
+mov 1 14
+imm 3 63
+and 1 3
+imm 3 8
+cmp 1 3
+jae skip_selection
+test 0 0
+jz select_gold
+imm 3 6
+cmp 0 3
+jz select_gold
+test 1 1
+jz select_gold
+imm 3 7
+cmp 1 3
+jnz skip_selection
+label select_gold
+imm 5 16766474
+label skip_selection
+call paint_cell
+inc 14
+imm 3 2048
+cmp 14 3
+jb site_loop
+addr 6 ppm_header
+imm 2 17
+call write_all
+addr 6 frame
+imm 2 6220800
+call write_all
+imm 0 60
+imm 7 0
+syscall
+# Paint real measured spin as 16x16 pixels at 24-pixel lattice pitch.
+label paint_cell
+imm 11 0
+label paint_row
+imm 15 0
+label paint_col
+mov 0 9
+add 0 11
+imm 3 1920
+mul 0 3
+add 0 10
+add 0 15
+imm 3 3
+mul 0 3
+addr 7 frame
+add 7 0
+mov 0 5
+shr 0 16
+store8 7 0
+inc 7
+mov 0 5
+shr 0 8
+imm 3 255
+and 0 3
+store8 7 0
+inc 7
+mov 0 5
+and 0 3
+store8 7 0
+inc 15
+imm 3 16
+cmp 15 3
+jb paint_col
+inc 11
+cmp 11 3
+jb paint_row
+ret
+label write_all
+mov 12 6
+mov 13 2
+label write_again
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_again
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jnz write_again
+ret
+label fail
+imm 0 60
+imm 7 65
+syscall
+label ppm_header
+db 80
+db 54
+db 10
+db 49
+db 57
+db 50
+db 48
+db 32
+db 49
+db 48
+db 56
+db 48
+db 10
+db 50
+db 53
+db 53
+db 10
+bss
+label input
+space 131072
+label numevents
+space 8
+label states
+space 2048
+label frame
+space 6220800

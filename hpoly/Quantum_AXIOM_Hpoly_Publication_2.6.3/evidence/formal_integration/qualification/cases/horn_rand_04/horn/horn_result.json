@@ -1,0 +1,1 @@
+{"branches":[],"clauses":2,"complete":true,"exact_count":null,"n":6,"native_runtime_ns":4479226,"normalized_clauses":2,"packet_sha256":"ebe81a37c874b677de2f09eb1f197daad360c3342a099cafb74f461e499b1ee5","result_sha256":"6e384b20006c687fe6183a443d7f15691a4d81be5fe39d8acb8d9ef7a8238117","route":"native_anf64_horn","status":"UNSAT","sweeps":1,"witness":null}

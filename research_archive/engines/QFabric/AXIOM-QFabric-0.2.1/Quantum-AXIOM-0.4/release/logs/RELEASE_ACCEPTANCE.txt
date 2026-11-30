@@ -1,0 +1,8 @@
+PASS native release verification on the consolidated 0.4.0 staging tree
+PASS independent extended historical G11 complete suite on disposable engine copy
+PASS signed unchanged G11 engine inventory
+PASS inherited Exact Paths, CCX/CCZ and 56q hidden-shift native packet regressions
+PASS native state/measurement, 2048/3072 site tableau SpinLiquid, Resonance, dual 20q IQFT
+PASS exported ELF binary identities
+See release/results/RELEASE_ACCEPTANCE.json and raw suite logs for measured scopes
+PASS final independent fresh-archive native suite recheck, fixed release notes and current ledger status; native/engine/tests/bin unchanged

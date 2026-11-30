@@ -1,0 +1,111 @@
+# Scan actually evolved state. Output record IQ20 v1 with measured argmax
+# plus full-state FNV identity; no hardcoded success value or input echo.
+label emit_record
+addr 6 nstates
+load 13 6
+imm 12 0
+imm 14 0
+imm 15 0
+addr 6 total_sq
+store 6 15
+label scan_index
+cmp 12 13
+jae scan_done
+addr 6 state_ptr
+load 6 6
+mov 7 12
+shl 7 4
+add 6 7
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+mov 0 8
+mul 0 8
+mov 1 9
+mul 1 9
+add 0 1
+addr 6 total_sq
+load 1 6
+add 1 0
+store 6 1
+cmp 0 15
+jbe scan_skip
+mov 15 0
+mov 14 12
+addr 6 winner_real
+store 6 8
+addr 6 winner_imag
+store 6 9
+label scan_skip
+inc 12
+jmp scan_index
+label scan_done
+addr 6 record
+imm 0 55270669003849
+store 6 0
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+addr 7 width
+load 0 7
+store 6 0
+add 6 3
+addr 7 requested
+load 0 7
+store 6 0
+add 6 3
+store 6 14
+add 6 3
+addr 7 h_iqft
+load 0 7
+store 6 0
+add 6 3
+addr 7 prep_count
+load 0 7
+store 6 0
+add 6 3
+addr 7 cp_count
+load 0 7
+store 6 0
+add 6 3
+addr 7 swap_count
+load 0 7
+store 6 0
+add 6 3
+addr 7 winner_real
+load 0 7
+store 6 0
+add 6 3
+addr 7 winner_imag
+load 0 7
+store 6 0
+add 6 3
+store 6 15
+add 6 3
+addr 7 total_sq
+load 0 7
+store 6 0
+add 6 3
+# Hash actual entire final quantum state (N * 16 bytes).
+addr 6 state_ptr
+load 6 6
+addr 7 nstates
+load 2 7
+shl 2 4
+call hash_bytes
+addr 6 record
+imm 3 104
+add 6 3
+store 6 0
+# Separate output checksum.
+addr 6 record
+imm 2 112
+call hash_bytes
+addr 6 record
+imm 3 112
+add 6 3
+store 6 0
+ret

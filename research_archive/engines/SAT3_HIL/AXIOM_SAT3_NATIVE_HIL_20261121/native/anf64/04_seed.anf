@@ -1,0 +1,228 @@
+# Hardware HIL provenance bridge using original AXIOM native_q_seed x86-64
+# qseed header must show getrandom + CPUID + RDSEED carry-success.
+# This consumes ORIGINAL first-party native 64-byte seed; no fake entropy.
+label match_exact
+# R6 points to zero-terminated argument --exact
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 101
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 120
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 97
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 99
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 116
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+test 0 0
+jnz reject
+ret
+label match_seed_or_journal
+# Accept original qseed or original canonical history, distinct profiles.
+mov 8 6
+inc 8
+inc 8
+load8 0 8
+imm 3 106
+cmp 0 3
+jz match_journal_and_mark
+call match_seed
+addr 3 seed_mode
+imm 0 1
+store 3 0
+ret
+label match_journal_and_mark
+call match_journal
+addr 3 seed_mode
+imm 0 2
+store 3 0
+ret
+label match_journal
+# Exact --journal, 9 byte flag.
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 106
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 111
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 117
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 114
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 110
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 97
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 108
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+test 0 0
+jnz reject
+ret
+label match_seed
+# R6 points to --seed
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 115
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 101
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 101
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+imm 3 100
+cmp 0 3
+jnz reject
+inc 6
+load8 0 6
+test 0 0
+jnz reject
+ret
+label entropy_from_seed_file
+# openat(AT_FDCWD,path,O_RDONLY)
+imm 0 257
+imm 7 -100
+addr 3 seed_path
+load 6 3
+imm 2 0
+imm 10 0
+syscall
+test 0 0
+jl reject
+addr 3 seed_fd
+store 3 0
+addr 3 seed_read_count
+imm 0 0
+store 3 0
+label read_seed_loop
+addr 3 seed_read_count
+load 8 3
+imm 3 64
+cmp 8 3
+jae seed_read_complete
+imm 0 0
+addr 3 seed_fd
+load 7 3
+addr 6 seed_bytes
+add 6 8
+imm 2 64
+sub 2 8
+syscall
+test 0 0
+jle reject
+addr 3 seed_read_count
+load 8 3
+add 8 0
+store 3 8
+jmp read_seed_loop
+label seed_read_complete
+# Close original file descriptor before admission.
+imm 0 3
+addr 3 seed_fd
+load 7 3
+syscall
+# Require QSEED01\0 at 0, version1 at +8, flags7 at +12.
+addr 6 seed_bytes
+load 0 6
+imm 3 13845343636902737
+# exact little-endian magic 0x0031304445455351
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 4294967295
+mov 1 0
+and 1 3
+imm 3 1
+cmp 1 3
+jnz reject
+shr 0 32
+imm 3 7
+and 0 3
+cmp 0 3
+jnz reject
+# Mix actual bytes of the native machine seed into solver PRNG state.
+addr 6 seed_bytes
+imm 3 16
+add 6 3
+load 0 6
+imm 3 13907095936298285211
+xor 0 3
+addr 6 rng_state
+store 6 0
+addr 6 hw_status
+imm 0 2
+store 6 0
+addr 6 hw_qseed_msg
+imm 2 35
+call write_error
+ret

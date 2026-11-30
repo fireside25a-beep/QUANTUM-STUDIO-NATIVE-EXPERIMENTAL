@@ -1,0 +1,187 @@
+{
+  "suite": "QFabric conditional complete opcode matrix",
+  "native_executions": 20,
+  "status": "PASS",
+  "cases": [
+    {
+      "operation": "qx",
+      "conditional_value": 0,
+      "measured_bit": 0,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "7a89740f8a25dff42f644f8d04a04373237bcf3cb2d4608ccb06bc2b7f413fcc",
+      "native_wall_ms": 0.416877
+    },
+    {
+      "operation": "qz",
+      "conditional_value": 0,
+      "measured_bit": 0,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "3ed91cd5d09ff397142f6811376efe9c1ae337012be61ffcc0bbc6b2bdaae33c",
+      "native_wall_ms": 0.339643
+    },
+    {
+      "operation": "qt",
+      "conditional_value": 0,
+      "measured_bit": 0,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "a6a8dcdef0e96b54ca559fd9a4e1142b410335df135eff2dc05523bdda434956",
+      "native_wall_ms": 0.370348
+    },
+    {
+      "operation": "qtdg",
+      "conditional_value": 0,
+      "measured_bit": 0,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "1d11938180a6f41d29ba579f392c4e8fd289f397a29fb33d901bf1f068d6f9bc",
+      "native_wall_ms": 0.400683
+    },
+    {
+      "operation": "qh",
+      "conditional_value": 0,
+      "measured_bit": 0,
+      "cbit": 37,
+      "maximum_absolute_error": 3.3306690738754696e-16,
+      "output_sha256": "3d17459fd61cd83c8af2f87d7c01ac848dfae514f223a29ab5a932bf7d215136",
+      "native_wall_ms": 0.31766
+    },
+    {
+      "operation": "qx",
+      "conditional_value": 1,
+      "measured_bit": 0,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "aaf6417671fd26ac0c871d31fc302ad586c5d7d9559d2d9b5859b2063ce6e9a4",
+      "native_wall_ms": 0.268918
+    },
+    {
+      "operation": "qz",
+      "conditional_value": 1,
+      "measured_bit": 0,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "568f9846617f907f815f550ff5f69cf3f659b4b1708a36ebf9de78a5b9c5799d",
+      "native_wall_ms": 0.269779
+    },
+    {
+      "operation": "qt",
+      "conditional_value": 1,
+      "measured_bit": 0,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "36ad581eb55ea015ddcc29052821117393b9cf15a2df913222e79a130fe6d04f",
+      "native_wall_ms": 0.28393
+    },
+    {
+      "operation": "qtdg",
+      "conditional_value": 1,
+      "measured_bit": 0,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "906627ff9738baf5967a6632b011424b5f62a43186e3f83fe7b05c122bfc966c",
+      "native_wall_ms": 1.396376
+    },
+    {
+      "operation": "qh",
+      "conditional_value": 1,
+      "measured_bit": 0,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "bc47fbd568b14db5606da26c0c1fc32274e6df79b8226756a4d314ff21f79a41",
+      "native_wall_ms": 0.393582
+    },
+    {
+      "operation": "qx",
+      "conditional_value": 0,
+      "measured_bit": 1,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "1f4423a5e8e2530fc53b4b12923349510f89478aaa8b821950886dbee5ffd824",
+      "native_wall_ms": 0.395605
+    },
+    {
+      "operation": "qz",
+      "conditional_value": 0,
+      "measured_bit": 1,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "aef85fdebdb7a980744b176975b250692a72205f1772c90e59dfec99dc2e289a",
+      "native_wall_ms": 0.309968
+    },
+    {
+      "operation": "qt",
+      "conditional_value": 0,
+      "measured_bit": 1,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "9b133268c5e27423155664c28d68413b33adfd14f60ca2e79c75c71e614d183c",
+      "native_wall_ms": 0.2969
+    },
+    {
+      "operation": "qtdg",
+      "conditional_value": 0,
+      "measured_bit": 1,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "48764e9f38d5af6901595082fdddec2bc26c7500ea1a613ee4061aaadc965d40",
+      "native_wall_ms": 0.306194
+    },
+    {
+      "operation": "qh",
+      "conditional_value": 0,
+      "measured_bit": 1,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "93e65a4e2eabcaea239c0ec045e2ceef68d6eff7040b759dca1e44baadc7a1fd",
+      "native_wall_ms": 0.295938
+    },
+    {
+      "operation": "qx",
+      "conditional_value": 1,
+      "measured_bit": 1,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "7973a58c055e43e2f2892a47d6887bd861c3229a2fd43221aee7cacee29033bf",
+      "native_wall_ms": 0.295177
+    },
+    {
+      "operation": "qz",
+      "conditional_value": 1,
+      "measured_bit": 1,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "d69fc0b4a716340ec03f2ea52bc12b63f3c0b8b9d6156cf31e80b7304a5ee1bd",
+      "native_wall_ms": 0.463556
+    },
+    {
+      "operation": "qt",
+      "conditional_value": 1,
+      "measured_bit": 1,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "22cb706e130c840b91008490a229abe61a16d7afb483542d40e9a1c142ba651d",
+      "native_wall_ms": 0.281176
+    },
+    {
+      "operation": "qtdg",
+      "conditional_value": 1,
+      "measured_bit": 1,
+      "cbit": 37,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "output_sha256": "453d562eced66a8da30bc834ff4ef103b1b5ab5b612fdd776d697e0e3ee970de",
+      "native_wall_ms": 0.302758
+    },
+    {
+      "operation": "qh",
+      "conditional_value": 1,
+      "measured_bit": 1,
+      "cbit": 37,
+      "maximum_absolute_error": 3.3306690738754696e-16,
+      "output_sha256": "585b91550b0d64e5574e3d65119e543d983e3773c079f2c15638356eb6d4728b",
+      "native_wall_ms": 0.285152
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "case": "signed_01_02_1",
+  "data_qubits": 3,
+  "width": 5,
+  "clauses": 1,
+  "layers": 1,
+  "qfabric_hadamards": 13,
+  "ideal_mass": 0.8124999999999993,
+  "qfabric": "PROFILE_NOT_APPLICABLE",
+  "r3": "PASS",
+  "r3_gates": 87,
+  "r3_hadamards": 13,
+  "r3_amplitudes": 8,
+  "max_abs_error": 1.6242361737860886e-08,
+  "ancilla_leak": 1.07032438467769e-15,
+  "norm_defect": 6.893079385061895e-08,
+  "r3_ms": 5.296855
+}

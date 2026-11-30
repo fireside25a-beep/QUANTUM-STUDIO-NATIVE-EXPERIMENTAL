@@ -1,0 +1,184 @@
+# QFabric QJournal-1: first-party ANF64 bounded exact QFR capsule.
+# Input: exact QFR2 record on STDIN. Output: 48-byte QJNL0001 header and
+# ALL original QFR bytes, without normalization or lossy projection.
+# Not a signature; integrity/replay requires independently obtained QFR.
+code
+label start
+addr 12 qfr_input
+imm 13 0
+label qj_read_loop
+imm 3 32768
+cmp 13 3
+jae qj_refuse
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 32768
+sub 2 13
+syscall
+test 0 0
+jl qj_refuse
+jz qj_read_done
+add 13 0
+jmp qj_read_loop
+label qj_read_done
+imm 3 80
+cmp 13 3
+jb qj_refuse
+# Header: magic, QFR version, width, state exponent, event count,
+# normalization, backend, exact-state count, classical word, CPU TSC.
+addr 6 qfr_input
+load 0 6
+imm 3 355110488238
+cmp 0 3
+jnz qj_refuse
+imm 3 8
+add 6 3
+load 0 6
+imm 3 2
+cmp 0 3
+jnz qj_refuse
+imm 3 8
+add 6 3
+load 8 6
+imm 3 1
+cmp 8 3
+jb qj_refuse
+imm 3 8
+cmp 8 3
+ja qj_refuse
+mov 10 8
+imm 15 1
+label qj_state_count_loop
+add 15 15
+dec 8
+jnz qj_state_count_loop
+# event count <= 64, bounded exact QJournal format
+addr 6 qfr_input
+imm 3 32
+add 6 3
+load 11 6
+imm 3 64
+cmp 11 3
+ja qj_refuse
+# QFR offset 56 state count must agree with declared qubit width.
+addr 6 qfr_input
+imm 3 56
+add 6 3
+load 0 6
+cmp 0 15
+jnz qj_refuse
+mov 14 15
+shl 14 5
+imm 3 80
+add 14 3
+mov 0 11
+shl 0 6
+add 14 0
+cmp 13 14
+jnz qj_refuse
+# Validate every typed measurement event: increasing instruction step,
+# legal quantum index, Cbit, outcome, and nonzero denominator.
+addr 6 qfr_input
+imm 3 80
+add 6 3
+mov 0 15
+shl 0 5
+add 6 0
+imm 8 0
+mov 9 11
+test 9 9
+jz qj_events_done
+label qj_event_loop
+load 0 6
+cmp 0 8
+jbe qj_refuse
+mov 8 0
+imm 3 8
+add 6 3
+load 0 6
+cmp 0 10
+jae qj_refuse
+add 6 3
+load 0 6
+imm 3 64
+cmp 0 3
+jae qj_refuse
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+ja qj_refuse
+imm 3 8
+add 6 3
+load 0 6
+test 0 0
+jz qj_refuse
+imm 3 32
+add 6 3
+dec 9
+jnz qj_event_loop
+label qj_events_done
+# FNV-1a detects accidental payload corruption; never claim authentication.
+imm 8 14695981039346656037
+imm 9 1099511628211
+addr 6 qfr_input
+mov 10 13
+label qj_digest_loop
+load8 0 6
+xor 8 0
+mul 8 9
+inc 6
+dec 10
+jnz qj_digest_loop
+# QJNL0001, version 1, exact payload length, measurement events,
+# exact state count, FNV64 of every original QFR byte.
+addr 6 qj_header
+imm 0 3544385890737343057
+store 6 0
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+store 6 13
+add 6 3
+store 6 11
+add 6 3
+store 6 15
+add 6 3
+store 6 8
+# Emit QJ header then exact QFR payload; handle short kernel writes.
+addr 12 qj_header
+imm 13 48
+call qj_write_all
+addr 12 qfr_input
+mov 13 14
+call qj_write_all
+imm 0 60
+imm 7 0
+syscall
+label qj_write_all
+label qj_write_loop
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+test 0 0
+jle qj_refuse
+add 12 0
+sub 13 0
+jnz qj_write_loop
+ret
+label qj_refuse
+imm 0 60
+imm 7 65
+syscall
+bss
+label qj_header
+space 48
+label qfr_input
+space 32768

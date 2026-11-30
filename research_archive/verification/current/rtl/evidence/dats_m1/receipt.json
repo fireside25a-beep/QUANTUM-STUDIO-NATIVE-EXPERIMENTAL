@@ -1,0 +1,24 @@
+{
+  "source_sha256": "c146cb6d7e18b1844997075f767ca3f4bd098e58dbc6c4f556e8bdb1903e9cc2",
+  "binary_input_patterns": 1048576,
+  "output_bits": 13,
+  "compared_output_bits": 13631488,
+  "output_assertions": {
+    "out_state_negative": 144,
+    "out_state_neutral": 432,
+    "out_state_positive": 720,
+    "out_relation_negative": 144,
+    "out_relation_neutral": 432,
+    "out_relation_positive": 432,
+    "out_witness_confirmed": 63,
+    "out_witness_incomplete": 189,
+    "out_witness_conflicting": 603,
+    "out_witness_unresolved": 1047721,
+    "transition_valid": 1008,
+    "transition_conflict": 288,
+    "transition_unresolved": 1047280
+  },
+  "method": "parsed source AST, exhaustive binary 2-state evaluation vs independent specification",
+  "verdict": "PASS",
+  "scope": "not 4-state event simulation, synthesis, timing or physical verification"
+}

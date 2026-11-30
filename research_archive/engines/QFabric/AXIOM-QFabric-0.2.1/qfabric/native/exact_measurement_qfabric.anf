@@ -1,0 +1,208 @@
+# Measurement is an exact *selected* Born branch, not a random draw.
+# The retained state is UNNORMALIZED after projection. Both joint branch
+# norms are exact A+B sqrt(2) over 2^H; later conditional gates act on it.
+# Event: [step,qubit,cbit,outcome,before_A,before_B,after_A,after_B].
+label gate_measure
+call project_measure
+jmp gate_done
+label gate_reset
+call project_measure
+test 11 11
+jz gate_done
+call flip_qubit
+jmp gate_done
+label project_measure
+imm 15 2
+call norm_all
+addr 6 norm_a
+load 0 6
+addr 7 before_a
+store 7 0
+addr 6 norm_b
+load 0 6
+addr 7 before_b
+store 7 0
+mov 15 11
+call norm_all
+addr 6 norm_a
+load 0 6
+addr 7 branch_a
+store 7 0
+addr 6 norm_b
+load 0 6
+addr 7 branch_b
+store 7 0
+addr 6 branch_a
+load 0 6
+addr 6 branch_b
+load 1 6
+or 0 1
+test 0 0
+jz reject
+# Record actual selected measurement and its exact Born weight.
+addr 6 event_count
+load 0 6
+mov 1 0
+shl 1 6
+addr 7 events
+add 7 1
+store 7 12
+imm 3 8
+add 7 3
+store 7 9
+add 7 3
+store 7 10
+add 7 3
+store 7 11
+add 7 3
+addr 6 before_a
+load 1 6
+store 7 1
+add 7 3
+addr 6 before_b
+load 1 6
+store 7 1
+add 7 3
+addr 6 branch_a
+load 1 6
+store 7 1
+add 7 3
+addr 6 branch_b
+load 1 6
+store 7 1
+addr 6 event_count
+inc 0
+store 6 0
+# Collapse/project in-place, preserving the original 2^-H denominator.
+call mask_a
+addr 6 mask_a_saved
+store 6 5
+imm 14 0
+label project_basis
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae project_classical
+addr 6 mask_a_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz projected_zero
+imm 0 1
+label projected_zero
+cmp 0 11
+jz project_next
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+imm 1 0
+store 6 1
+imm 3 8
+add 6 3
+store 6 1
+add 6 3
+store 6 1
+add 6 3
+store 6 1
+label project_next
+inc 14
+jmp project_basis
+label project_classical
+# Classical bit b is overwritten, no stale-measurement reuse.
+addr 6 qfabric_classical_masks
+mov 0 10
+shl 0 3
+add 6 0
+load 1 6
+addr 6 classical
+load 0 6
+mov 2 1
+not 2
+and 0 2
+test 11 11
+jz project_save_classical
+or 0 1
+label project_save_classical
+store 6 0
+ret
+# Calculate exact sum |amplitude|^2 numerator as (A+B sqrt(2))/2^H.
+# R15=2 sums all; R15=0/1 sums just requested measured-qubit branch.
+label norm_all
+imm 0 0
+addr 6 norm_a
+store 6 0
+addr 6 norm_b
+store 6 0
+imm 14 0
+label norm_basis
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae norm_complete
+imm 3 2
+cmp 15 3
+jz norm_include
+call mask_a
+mov 0 14
+and 0 5
+test 0 0
+jz norm_bit_zero
+imm 0 1
+label norm_bit_zero
+cmp 0 15
+jnz norm_skip
+label norm_include
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+load 5 6
+imm 3 8
+add 6 3
+load 7 6
+add 6 3
+load 2 6
+add 6 3
+load 0 6
+mov 6 2
+mov 2 0
+# a=R5 b=R7 c=R6 d=R2, no unsafe stack-register use.
+mov 0 5
+mul 0 5
+mov 1 7
+mul 1 7
+add 0 1
+mov 1 6
+mul 1 6
+add 0 1
+mov 1 2
+mul 1 2
+add 0 1
+addr 3 norm_a
+load 1 3
+add 1 0
+store 3 1
+# Exact cross coefficient B=a*b+b*c+c*d-a*d.
+mov 0 5
+mul 0 7
+mov 1 7
+mul 1 6
+add 0 1
+mov 1 6
+mul 1 2
+add 0 1
+mov 1 5
+mul 1 2
+sub 0 1
+addr 3 norm_b
+load 1 3
+add 1 0
+store 3 1
+
+label norm_skip
+inc 14
+jmp norm_basis
+label norm_complete
+ret

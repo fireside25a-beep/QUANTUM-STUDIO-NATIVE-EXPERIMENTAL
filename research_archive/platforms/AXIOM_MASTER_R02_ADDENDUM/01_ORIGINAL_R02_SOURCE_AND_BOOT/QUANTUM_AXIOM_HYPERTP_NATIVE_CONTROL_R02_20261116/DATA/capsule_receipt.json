@@ -1,0 +1,29 @@
+{
+  "source_relative": "DATA/qfabric_basin101_original.studio.txt",
+  "source_sha256": "a5f0ab235b3e66466d826e5b3d968b60c5533cc9ffeac22a9b29c9eefe6a9791",
+  "capsule_sha256": "d53e40057e76c775ab8732238ede7c88f52e02edf83c70d71bb9a2b671be5ff7",
+  "capsule_crc16_ccitt": "fe2b",
+  "source_qubits": 3,
+  "source_events": [
+    {
+      "step": 12,
+      "qubit": 0,
+      "cbit": 0,
+      "value": 1
+    },
+    {
+      "step": 13,
+      "qubit": 1,
+      "cbit": 1,
+      "value": 0
+    },
+    {
+      "step": 15,
+      "qubit": 2,
+      "cbit": 2,
+      "value": 1
+    }
+  ],
+  "runtime": "read-only QFabric journal evidence; no quantum computation in this monitor",
+  "schema": "QFCP1 length24 little endian, CRC16/CCITT-FALSE first 20 bytes"
+}

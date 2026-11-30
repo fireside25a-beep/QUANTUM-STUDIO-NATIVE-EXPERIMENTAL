@@ -1,0 +1,785 @@
+code
+label start
+addr 12 input
+imm 14 0
+label read_loop
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 14
+imm 2 4095
+sub 2 14
+syscall
+imm 3 -4
+cmp 0 3
+jz read_loop
+test 0 0
+jl refuse
+jz read_done
+add 14 0
+imm 3 4094
+cmp 14 3
+ja refuse
+jmp read_loop
+label read_done
+mov 13 12
+add 13 14
+call required_token
+# Exact AXHS tag, not a hash of arbitrary source tokens.
+addr 6 token
+load8 0 6
+imm 3 65
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 88
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 72
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 83
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+test 0 0
+jnz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jz mode_valid
+imm 3 2
+cmp 0 3
+jz mode_valid
+imm 3 3
+cmp 0 3
+jnz refuse
+label mode_valid
+addr 6 mode
+store 6 0
+call unsigned_number
+imm 3 4
+cmp 0 3
+jb refuse
+imm 3 56
+cmp 0 3
+ja refuse
+mov 8 0
+imm 3 1
+and 8 3
+test 8 8
+jnz refuse
+addr 6 width
+store 6 0
+call unsigned_number
+addr 6 secret
+store 6 0
+call unsigned_number
+addr 6 tmask
+store 6 0
+call unsigned_number
+addr 6 cczmask
+store 6 0
+# Default query is the shifted basis; mode 3 selects a different query.
+addr 6 secret
+load 0 6
+addr 7 query_target
+store 7 0
+addr 6 mode
+load 0 6
+imm 3 3
+cmp 0 3
+jnz read_dual_option
+call unsigned_number
+addr 6 query_target
+store 6 0
+label read_dual_option
+addr 6 mode
+load 0 6
+imm 3 2
+cmp 0 3
+jnz finish_input
+call unsigned_number
+addr 6 dual_tmask
+store 6 0
+call unsigned_number
+addr 6 dual_cczmask
+store 6 0
+call unsigned_number
+addr 6 dual_czmask
+store 6 0
+label finish_input
+call next_token
+test 0 0
+jnz refuse
+# Finite mask construction. N<=56 and M<=28 so all shifts are defined.
+addr 6 width
+load 8 6
+mov 9 8
+shr 9 1
+mov 0 8
+call mask_for_bits
+mov 10 0
+addr 6 secret
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+addr 6 query_target
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+mov 0 9
+call mask_for_bits
+mov 10 0
+addr 6 tmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+mov 0 9
+imm 3 2
+sub 0 3
+call mask_for_bits
+mov 10 0
+addr 6 cczmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+# Require that independently specified dual phase oracle obeys this
+# width contract. v1 constructs the algebraic dual from the primal.
+addr 6 mode
+load 0 6
+imm 3 2
+cmp 0 3
+jz check_dual_masks
+addr 6 tmask
+load 0 6
+addr 7 dual_tmask
+store 7 0
+addr 6 cczmask
+load 0 6
+addr 7 dual_cczmask
+store 7 0
+mov 0 9
+call mask_for_bits
+addr 7 dual_czmask
+store 7 0
+label check_dual_masks
+mov 0 9
+call mask_for_bits
+mov 10 0
+addr 6 dual_tmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+addr 6 dual_czmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+mov 0 9
+imm 3 2
+sub 0 3
+call mask_for_bits
+mov 10 0
+addr 6 dual_cczmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+# For non-Clifford 56q qualification both actual phase families are required.
+imm 3 56
+cmp 8 3
+jnz emit_program
+addr 6 tmask
+load 0 6
+test 0 0
+jz refuse
+addr 6 cczmask
+load 0 6
+test 0 0
+jz refuse
+label emit_program
+# AXIOM native circuit packet emitter (ANF64), not a C generator.
+# The circuit is H^N X^SHIFT D_f X^SHIFT H^N Ddual^dagger H^N.
+# Binary output AXQP03 v3 with arbitrary N<=56 and H=3N.
+# The pre-existing exact PATH runner may refuse H>20; that is intentional.
+# R8 opcode, R9 first, R10 second, R11 third => emit_gate; preserves R8-R15.
+# Preparation H^N
+imm 14 0
+label emit_h_first
+addr 6 width
+load 3 6
+cmp 14 3
+jae first_h_done
+imm 8 1
+mov 9 14
+imm 10 0
+imm 11 0
+call emit_gate
+inc 14
+jmp emit_h_first
+label first_h_done
+# Shift oracle wrapper X^SHIFT
+call emit_shift_x
+# Primal phase oracle: m CZ, selected T and selected CCZ.
+imm 14 0
+label primal_cz
+addr 6 width
+load 3 6
+shr 3 1
+cmp 14 3
+jae primal_cz_done
+imm 8 10
+mov 9 14
+mov 10 14
+add 10 3
+imm 11 0
+call emit_gate
+inc 14
+jmp primal_cz
+label primal_cz_done
+imm 14 0
+imm 15 1
+label primal_t
+addr 6 width
+load 3 6
+shr 3 1
+cmp 14 3
+jae primal_t_done
+addr 6 tmask
+load 0 6
+and 0 15
+test 0 0
+jz primal_t_skip
+imm 8 8
+mov 9 14
+add 9 3
+imm 10 0
+imm 11 0
+call emit_gate
+label primal_t_skip
+shl 15 1
+inc 14
+jmp primal_t
+label primal_t_done
+imm 14 0
+imm 15 1
+label primal_ccz
+addr 6 width
+load 3 6
+shr 3 1
+imm 1 2
+sub 3 1
+cmp 14 3
+jae primal_ccz_done
+addr 6 cczmask
+load 0 6
+and 0 15
+test 0 0
+jz primal_ccz_skip
+imm 8 12
+mov 9 14
+addr 6 width
+load 3 6
+shr 3 1
+add 9 3
+mov 10 9
+inc 10
+mov 11 10
+inc 11
+call emit_gate
+label primal_ccz_skip
+shl 15 1
+inc 14
+jmp primal_ccz
+label primal_ccz_done
+# Finish shifted conjugation then second Hadamard transform.
+call emit_shift_x
+imm 14 0
+label emit_h_middle
+addr 6 width
+load 3 6
+cmp 14 3
+jae middle_h_done
+imm 8 1
+mov 9 14
+imm 10 0
+imm 11 0
+call emit_gate
+inc 14
+jmp emit_h_middle
+label middle_h_done
+# Independently supplied dual phase oracle, inverse phase.
+imm 14 0
+imm 15 1
+label dual_cz
+addr 6 width
+load 3 6
+shr 3 1
+cmp 14 3
+jae dual_cz_done
+addr 6 dual_czmask
+load 0 6
+and 0 15
+test 0 0
+jz dual_cz_skip
+imm 8 10
+mov 9 14
+mov 10 14
+add 10 3
+imm 11 0
+call emit_gate
+label dual_cz_skip
+shl 15 1
+inc 14
+jmp dual_cz
+label dual_cz_done
+imm 14 0
+imm 15 1
+label dual_tdg
+addr 6 width
+load 3 6
+shr 3 1
+cmp 14 3
+jae dual_tdg_done
+addr 6 dual_tmask
+load 0 6
+and 0 15
+test 0 0
+jz dual_tdg_skip
+imm 8 9
+mov 9 14
+imm 10 0
+imm 11 0
+call emit_gate
+label dual_tdg_skip
+shl 15 1
+inc 14
+jmp dual_tdg
+label dual_tdg_done
+imm 14 0
+imm 15 1
+label dual_ccz
+addr 6 width
+load 3 6
+shr 3 1
+imm 1 2
+sub 3 1
+cmp 14 3
+jae dual_ccz_done
+addr 6 dual_cczmask
+load 0 6
+and 0 15
+test 0 0
+jz dual_ccz_skip
+imm 8 12
+mov 9 14
+mov 10 14
+inc 10
+mov 11 10
+inc 11
+call emit_gate
+label dual_ccz_skip
+shl 15 1
+inc 14
+jmp dual_ccz
+label dual_ccz_done
+imm 14 0
+label emit_h_final
+addr 6 width
+load 3 6
+cmp 14 3
+jae final_h_done
+imm 8 1
+mov 9 14
+imm 10 0
+imm 11 0
+call emit_gate
+inc 14
+jmp emit_h_final
+label final_h_done
+# One target word is enough because width<=56.
+addr 6 op_count
+load 1 6
+shl 1 5
+addr 6 packet
+imm 3 64
+add 6 3
+add 6 1
+addr 7 query_target
+load 0 7
+store 6 0
+# Header: magic, version, width, count, total bytes, query kind, hash, zero.
+addr 6 packet
+imm 0 56282598955073
+store 6 0
+imm 3 8
+add 6 3
+imm 0 3
+store 6 0
+add 6 3
+addr 7 width
+load 0 7
+store 6 0
+add 6 3
+addr 7 op_count
+load 0 7
+store 6 0
+add 6 3
+mov 1 0
+shl 1 5
+imm 3 72
+add 1 3
+store 6 1
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+# Checksum over all 32-byte records plus 8-byte target word.
+addr 6 packet
+imm 3 64
+add 6 3
+mov 2 1
+sub 2 3
+call hash_bytes
+addr 6 packet
+imm 3 48
+add 6 3
+store 6 0
+# reserved header qword already BSS-zero
+addr 6 packet
+addr 7 op_count
+load 2 7
+shl 2 5
+imm 3 72
+add 2 3
+call write_output
+# Shift X wrapper: XOR conjugation of diagonal shifted phase.
+label emit_shift_x
+imm 14 0
+imm 15 1
+label xshift_loop
+addr 6 width
+load 3 6
+cmp 14 3
+jae xshift_end
+addr 6 secret
+load 0 6
+and 0 15
+test 0 0
+jz xshift_skip
+imm 8 5
+mov 9 14
+imm 10 0
+imm 11 0
+call emit_gate
+label xshift_skip
+shl 15 1
+inc 14
+jmp xshift_loop
+label xshift_end
+ret
+# Write a valid little-endian AXQP03 32-byte quantum instruction record.
+label emit_gate
+addr 6 op_count
+load 1 6
+imm 3 4096
+cmp 1 3
+jae refuse
+shl 1 5
+addr 6 packet
+imm 3 64
+add 6 3
+add 6 1
+store 6 8
+imm 3 8
+add 6 3
+store 6 9
+add 6 3
+store 6 10
+add 6 3
+store 6 11
+addr 6 op_count
+load 1 6
+inc 1
+store 6 1
+ret
+label mask_for_bits
+imm 1 1
+label build_mask_loop
+test 0 0
+jz build_mask_done
+shl 1 1
+dec 0
+jmp build_mask_loop
+label build_mask_done
+mov 0 1
+dec 0
+ret
+# Tokenization and checked integers. R12/R13 cursor/end remain bounded.
+label required_token
+call next_token
+test 0 0
+jz refuse
+ret
+label next_token
+imm 1 0
+addr 7 token
+label skip_space
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 9
+cmp 0 3
+jz skip_one
+imm 3 10
+cmp 0 3
+jz skip_one
+imm 3 13
+cmp 0 3
+jz skip_one
+imm 3 32
+cmp 0 3
+jz skip_one
+imm 3 35
+cmp 0 3
+jz skip_comment
+jmp token_loop
+label skip_one
+inc 12
+jmp skip_space
+label skip_comment
+inc 12
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 10
+cmp 0 3
+jz skip_one
+jmp skip_comment
+label token_loop
+cmp 12 13
+jae token_end
+load8 0 12
+imm 3 9
+cmp 0 3
+jz token_end
+imm 3 10
+cmp 0 3
+jz token_end
+imm 3 13
+cmp 0 3
+jz token_end
+imm 3 32
+cmp 0 3
+jz token_end
+imm 3 33
+cmp 0 3
+jb refuse
+imm 3 126
+cmp 0 3
+ja refuse
+imm 3 63
+cmp 1 3
+jae refuse
+store8 7 0
+inc 7
+inc 1
+inc 12
+jmp token_loop
+label token_end
+imm 0 0
+store8 7 0
+mov 0 1
+ret
+label token_empty
+imm 0 0
+store8 7 0
+ret
+# Exact keyword comparison, never a collision-prone hash dispatch.
+label unsigned_number
+call required_token
+addr 6 token
+load8 0 6
+imm 3 45
+cmp 0 3
+jz refuse
+imm 7 0
+jmp digits_begin
+label signed_number
+call required_token
+addr 6 token
+imm 7 2
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz digits_begin
+imm 7 1
+inc 6
+label digits_begin
+imm 0 0
+load8 1 6
+test 1 1
+jz refuse
+label digit_loop
+load8 1 6
+test 1 1
+jz number_done
+imm 3 48
+cmp 1 3
+jb refuse
+sub 1 3
+imm 3 9
+cmp 1 3
+ja refuse
+imm 3 1844674407370955161
+cmp 0 3
+ja refuse
+jb digit_accumulate
+imm 3 5
+cmp 1 3
+ja refuse
+label digit_accumulate
+imm 3 10
+mul 0 3
+add 0 1
+inc 6
+jmp digit_loop
+label number_done
+test 7 7
+jz number_return
+imm 3 2
+cmp 7 3
+jz signed_positive
+imm 3 65535
+cmp 0 3
+ja refuse
+neg 0
+jmp number_return
+label signed_positive
+imm 3 9223372036854775807
+cmp 0 3
+ja refuse
+label number_return
+ret
+label refuse
+imm 0 1
+imm 7 2
+addr 6 error_text
+imm 2 29
+syscall
+imm 0 60
+imm 7 65
+syscall
+label write_output
+# R6 bytes, R2 length. Retry short writes and EINTR.
+mov 12 6
+mov 13 2
+label write_loop
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_loop
+test 0 0
+jle refuse
+add 12 0
+sub 13 0
+jnz write_loop
+imm 0 60
+imm 7 0
+syscall
+# FNV1a64 over R6/R2, result R0. Artifact identity, not authentication.
+label hash_bytes
+imm 0 14695981039346656037
+imm 3 1099511628211
+label hash_loop
+test 2 2
+jz hash_done
+load8 1 6
+xor 0 1
+mul 0 3
+inc 6
+dec 2
+jmp hash_loop
+label hash_done
+ret
+label error_text
+db 65
+db 88
+db 81
+db 73
+db 82
+db 58
+db 32
+db 114
+db 101
+db 102
+db 117
+db 115
+db 101
+db 100
+db 32
+db 105
+db 110
+db 118
+db 97
+db 108
+db 105
+db 100
+db 32
+db 105
+db 110
+db 112
+db 117
+db 116
+db 10
+bss
+label input
+space 4096
+label token
+space 64
+label width
+space 8
+label secret
+space 8
+label tmask
+space 8
+label cczmask
+space 8
+label mode
+space 8
+label dual_tmask
+space 8
+label dual_cczmask
+space 8
+label dual_czmask
+space 8
+label op_count
+space 8
+label packet
+space 132000
+label query_target
+space 8

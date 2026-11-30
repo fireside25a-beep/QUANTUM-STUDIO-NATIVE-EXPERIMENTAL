@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\title{\color{navy}\bfseries Native Engineering Journal\\Measurement-driven Quantum AXIOM}
+\author{Alexandru Moraru}
+\date{30 November 2026 \quad Technical record 2.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+This journal records the native integration procedure, interface changes, independently checked execution outcomes, two discovered implementation defects, graphical readout qualification, and unresolved platform obligations. It accompanies the mathematical article rather than substituting operational tests for proofs.
+\end{abstract}
+\section{Engineering objective}
+The objective is one measured native execution with a shared producer and worker, not unrelated execution lanes with a common label. In the core, the exact phase schedule, CPU entropy, packed stabilizer operations, forced-chain construction, inverse observations, and spin experiment execute in a common command and event sequence. Downstream services are connected by observed values and typed receipts. They may use a separate native executable because their ABI and state representation differ. Such boundaries are named rather than hidden.
+\section{Integrity policy}
+The original research source and historic evidence were authenticated before modification. The integration is a new source layer. Its upstream arithmetic remains unchanged except for expressly described capacity, boundary, and control changes. The original native compiler assembles the machine and the new readout adapters. The previous release remains reproducible and available separately.
+\section{Core acceptance criterion}
+A run qualifies only when its measurement records, exact projected coefficients, normalization, full packed-tableau digest, and deterministic witness and echo observations pass independent comparisons. A successful process exit alone is insufficient. An entropy acquisition count is not evidence of hardware qubits.
+\newpage
+\section{Command and result contracts}
+The producer and worker share a 64-entry circular command ring. Every slot consists of two aligned machine words. A publication sequence is checked before the worker reads a record, and acknowledgment occurs after state update. At most one submitted operation is outstanding in this qualification. The original 11-bit logical indices are retained; this contract supports indices 0 through 2,047. The wide plaquette service uses its existing independent 3,072-position ABI.
+
+\begin{center}
+\begin{tabular}{p{.34\linewidth}p{.58\linewidth}}
+\toprule
+Contract & Meaning\\
+\midrule
+Profile boundary & Explicit command permitted only in exact profile after one measured five-position checkpoint\\
+Shared state & Exact coefficient snapshot retained; new zero tableau; common classical bit register\\
+Forward sequence & Strict monotonically increasing acknowledgment; no ring-slot reuse before acknowledgment\\
+Result schema & Mixed-profile version 4; actual coefficient snapshot, final tableau digest, typed measurement records\\
+Refusal & No successful result after malformed input; producer terminates and reaps worker\\
+\bottomrule
+\end{tabular}
+\end{center}
+The result header contains ten little-endian 64-bit words: magic, version, final logical width, acknowledged command count, event count, exact Hadamard count, final classical register, exact basis count, acquired entropy count, and elapsed CPU cycle telemetry. The exact checkpoint for the five-position stage has 32 basis entries of four signed 64-bit cyclotomic coefficients. An eight-byte digest follows. Every event has eight 64-bit words. In the exact event the final four words encode joint norm coefficients before and after projection; in the packed events the fifth word is the measurement denominator and the remaining words are reserved. This distinction is essential for correct decoding.
+
+The complete result has $80+32(32)+8+4616(64)=296{,}536$ bytes. Its length, tags, and event sequence are checked before downstream presentation. The digest is a noncryptographic observation of serialized table state; source identity uses SHA-256 separately.
+\newpage
+\section{Chronology of the experiment}
+\begin{center}
+\begin{tabular}{p{.32\linewidth}p{.55\linewidth}}
+\toprule
+Stage & Recorded observation\\
+\midrule
+Exact local schedule & Sharp two-variable satisfying mass, retained exact integer coordinates\\
+Entropy handoff & Balanced independent fifth position, actual CPU bit, typed projection\\
+Full-width fanout & Terminal observation equals transmitted bit; inverse endpoints zero\\
+GHZ & First, terminal and 80th observations agree; reset uses the observed bit\\
+Forced-chain preparation & 2,048 deterministic one observations, no hidden solver input\\
+Inverse preparation & 2,048 deterministic zero observations\\
+SpinLiquid & Original emitted 24,896-instruction circuit; 512 real digital readouts\\
+\bottomrule
+\end{tabular}
+\end{center}
+The complete experiment repeatedly traverses this chronology inside one native executable. The separate native executor is fed the measured replay coins only after the actual run and recomputes projection denominators and final table digest. The reference uses the preserved native stabilizer algorithms; a separate algebraic and Boolean check provides independent semantics, so matching implementation-family digests are not treated as an independent proof of the mathematics.
+
+The narrower hybrid suite spans widths 80, 128, 256, 512, 1,024 and 2,048. Thirty-two fresh trials covered both seed values and both GHZ outcomes. The six integration trials include three spin runs and three complete chain-plus-spin runs. Their exact and packed comparisons were accepted in full. The mathematical scope is finite implementation qualification; no architecture-independent performance extrapolation is made.
+\fig{.86}{native_scaling}
+\newpage
+\section{Defect discovery and correction}
+\subsection{Specialized reference input capacity}
+The preserved specialized Spin executor enlarges its declared reader envelope from approximately 0.5 million to 2.1 million bytes. Its underlying static input allocation nonetheless retained the old size. The discrepancy was identified during the longer combined replay, which was refused. A distinct reference build corrects the static allocation to match the already declared reader envelope; its instruction validation and arithmetic are unchanged. The original binary and source remain intact. A replay passing after this change is identified as a corrected native reference, not as the unchanged original executable.
+
+\subsection{Failure liveness}
+A malformed packet rejected by the producer must not leave its worker alive and holding the inherited output stream. The integration initially exhibited precisely this failure. The final native refusal path checks for a started worker, terminates it, waits for completion, and exits with a refusal code. The worker-side error publishes failure before exiting. Positive experiments were repeated after this change. Truncated, altered, and trailing input packets then return refusal without successful output; a forbidden non-Clifford operation and a profile switch before measurement also refuse.
+
+\subsection{Scientific correction}
+The ideal sharp schedule is expressed in the mathematical order unit clause followed by implication clause. The native generator orders canonical clauses by the literal tuple, which puts the implication first. The correct native sharp witness consequently uses the two clause angles in the reversed positional order. The finite grid maximum and analytic result were unchanged; a previous notebook replayed a valid but nonmaximizing case under the sharp-witness label. The current study uses the actual verified maximizing case, records the ordering convention, and checks the exact target ratio. This is an explicit correction, not a revised theorem.
+\newpage
+\section{Connected services}
+The QVU trace observes the selected phase tap through a native two-position phase-kickback circuit, not through direct result injection. Its actual Linux entropy-source tag and measured bits are retained. A native rational reconstruction maps the two observed indices to $0/1$ and $1/4$. The phase value then selects the endpoint fault location of the preserved plaquette emitter.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Tap & Phase & Period candidate & Fault site & Changed plaquettes\\
+\midrule
+0 & 0 & 1 & 0 & 31, 63\\
+1 & 1 & 4 & 2,047 & 31, 1,023\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each downstream plaquette experiment uses 2,048 data sites and 1,024 ancilla positions. Two measured rounds yield 2,048 records; a separate Pauli-anticommutation calculation predicts the observed syndrome difference across all 1,024 plaquettes. The native renderer consumes its actual measurement records. This is a genuine 3,072-position Clifford experiment, not universal dense evolution at that width.
+
+The measured phase value also enters the existing loaded Vine dataflow graph. Its persisted observation advances by one logical step and yields output 8 or 10 for input zero or one respectively. The graph cryptographic identity and persistent state are recorded. This is a native graph execution, not a full guest CPU emulator.
+
+A separate native formatter reads the actual three GHZ taps and builds the original 24-byte HyperTP receipt format with a CRC16. Only the reserved capsule interval changes in a copy of the original floppy image. The native BIOS monitor is not executed in the present host environment. The result is a valid read-only receipt artifact, not an assertion of guest boot, code execution inside the firmware, or a hardware security certification.
+\newpage
+\section{Native visualization}
+The redesigned visualization uses an eight-by-eight subpixel coverage atlas for smooth ring boundaries and a muted navy background. Atlas generation describes glyph geometry, not physics. Actual native records select one of four statuses: unmeasured, deterministic zero, probabilistic zero, or observed one. Every glyph is composed in the native framebuffer renderer, whose input parser verifies the expected measurement count, exact site ordering and allowed values. All 2,048 tile images are compared pixel-for-pixel against the independent coverage atlas. The direct native adapter emits exactly the 512 actual spin observations from the complete mixed-profile journal.
+
+\begin{center}\includegraphics[width=.94\linewidth]{../studio/native_ring_frame.png}\end{center}
+\textbf{Figure 1.} Native ring framebuffer. Teal and coral indicate observed zero and one; dark muted rings indicate unmeasured sites. The ring shape and glow do not imply a physical wavefunction or coherence.
+
+The earlier renderer is retained, and the new implementation is a separate compiled native presentation path. The historical full Studio application is not recovered from the partial historic source; the new renderer does not claim to replace all its interfaces.
+\newpage
+\section{Release acceptance and remaining gates}
+\begin{center}
+\begin{tabular}{p{.47\linewidth}p{.38\linewidth}}
+\toprule
+Check & Outcome\\
+\midrule
+Mixed-profile native qualification & 32 width trials, pass\\
+Integrated spin and full-chain trials & Six trials, pass\\
+Malformed and unsupported input & Five core refusal cases, pass\\
+Lean trust-zero declarations & Ten new, 65 cumulative\\
+Independent SAT and UNSAT certificates & Six formulas, pass\\
+Native direct render and syndrome checks & Both measured phase branches, pass\\
+LeanChecker Paranoid / kernel export & Blocked by incomplete compatible runtime\\
+Physical quantum hardware execution & Not performed\\
+Conventional HDL simulation / synthesis & Not performed\\
+Actual isolated BIOS boot & Not performed\\
+\bottomrule
+\end{tabular}
+\end{center}
+The public research question remains mathematically open. A wide native stabilizer computation does not substitute for a uniform success proof. The specific forced-chain result is exact and independently checkable, and the obstruction for one layer is not a bound for arbitrary depth.
+
+\section*{Next engineering obligations}
+A full freestanding port requires a protected 64-bit bootstrap, native capability-restricted allocation, a work dispatch service replacing the Linux fork ABI, an acknowledgment and failure mechanism with equivalent semantics, qualified clock and entropy interfaces, and isolated boot and hardware verification. A full independent proof export requires complete matching libraries. A mathematical extension requires treatment of residual clauses that do not admit the local unit rule.
+\end{document}

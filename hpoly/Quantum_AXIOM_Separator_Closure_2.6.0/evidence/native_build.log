@@ -1,0 +1,3 @@
+x86_64 native assembly, relocatable object, and freestanding linked ELF
+aarch64 native assembly, relocatable object, and freestanding linked ELF
+riscv64 native assembly, relocatable object, and freestanding linked ELF

@@ -1,0 +1,1104 @@
+{
+  "cases": [
+    {
+      "family": "original_16_duplicate",
+      "n": 1,
+      "gamma": 0,
+      "beta": 0,
+      "mass": {
+        "coefficients": [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 64
+      },
+      "gates": 84
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 1,
+      "gamma": 1,
+      "beta": 3,
+      "mass": {
+        "coefficients": [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 64
+      },
+      "gates": 84
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 1,
+      "gamma": 7,
+      "beta": 11,
+      "mass": {
+        "coefficients": [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 64
+      },
+      "gates": 84
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 1,
+      "gamma": 15,
+      "beta": 15,
+      "mass": {
+        "coefficients": [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 64
+      },
+      "gates": 84
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 1,
+      "target": 0,
+      "mass": {
+        "coefficients": [
+          64,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 64
+      },
+      "gates": 7
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 1,
+      "target": 1,
+      "mass": {
+        "coefficients": [
+          64,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 64
+      },
+      "gates": 9
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 1,
+      "target": 0,
+      "mass": {
+        "coefficients": [
+          64,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 64
+      },
+      "gates": 7
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 2,
+      "gamma": 0,
+      "beta": 0,
+      "mass": {
+        "coefficients": [
+          1024,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4096
+      },
+      "gates": 168
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 2,
+      "gamma": 1,
+      "beta": 3,
+      "mass": {
+        "coefficients": [
+          1024,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4096
+      },
+      "gates": 168
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 2,
+      "gamma": 7,
+      "beta": 11,
+      "mass": {
+        "coefficients": [
+          1024,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4096
+      },
+      "gates": 168
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 2,
+      "gamma": 15,
+      "beta": 15,
+      "mass": {
+        "coefficients": [
+          1024,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4096
+      },
+      "gates": 168
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 2,
+      "target": 0,
+      "mass": {
+        "coefficients": [
+          4096,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4096
+      },
+      "gates": 14
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 2,
+      "target": 3,
+      "mass": {
+        "coefficients": [
+          4096,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4096
+      },
+      "gates": 18
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 2,
+      "target": 1,
+      "mass": {
+        "coefficients": [
+          4096,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4096
+      },
+      "gates": 16
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 3,
+      "gamma": 0,
+      "beta": 0,
+      "mass": {
+        "coefficients": [
+          32768,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 262144
+      },
+      "gates": 252
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 3,
+      "gamma": 1,
+      "beta": 3,
+      "mass": {
+        "coefficients": [
+          32768,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 262144
+      },
+      "gates": 252
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 3,
+      "gamma": 7,
+      "beta": 11,
+      "mass": {
+        "coefficients": [
+          32768,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 262144
+      },
+      "gates": 252
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 3,
+      "gamma": 15,
+      "beta": 15,
+      "mass": {
+        "coefficients": [
+          32768,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 262144
+      },
+      "gates": 252
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 3,
+      "target": 0,
+      "mass": {
+        "coefficients": [
+          262144,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 262144
+      },
+      "gates": 21
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 3,
+      "target": 7,
+      "mass": {
+        "coefficients": [
+          262144,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 262144
+      },
+      "gates": 27
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 3,
+      "target": 2,
+      "mass": {
+        "coefficients": [
+          262144,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 262144
+      },
+      "gates": 23
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 4,
+      "gamma": 0,
+      "beta": 0,
+      "mass": {
+        "coefficients": [
+          1048576,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 16777216
+      },
+      "gates": 336
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 4,
+      "gamma": 1,
+      "beta": 3,
+      "mass": {
+        "coefficients": [
+          1048576,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 16777216
+      },
+      "gates": 336
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 4,
+      "gamma": 7,
+      "beta": 11,
+      "mass": {
+        "coefficients": [
+          1048576,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 16777216
+      },
+      "gates": 336
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 4,
+      "gamma": 15,
+      "beta": 15,
+      "mass": {
+        "coefficients": [
+          1048576,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 16777216
+      },
+      "gates": 336
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 4,
+      "target": 0,
+      "mass": {
+        "coefficients": [
+          16777216,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 16777216
+      },
+      "gates": 28
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 4,
+      "target": 15,
+      "mass": {
+        "coefficients": [
+          16777216,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 16777216
+      },
+      "gates": 36
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 4,
+      "target": 5,
+      "mass": {
+        "coefficients": [
+          16777216,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 16777216
+      },
+      "gates": 32
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 5,
+      "gamma": 0,
+      "beta": 0,
+      "mass": {
+        "coefficients": [
+          33554432,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 1073741824
+      },
+      "gates": 420
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 5,
+      "gamma": 1,
+      "beta": 3,
+      "mass": {
+        "coefficients": [
+          33554432,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 1073741824
+      },
+      "gates": 420
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 5,
+      "gamma": 7,
+      "beta": 11,
+      "mass": {
+        "coefficients": [
+          33554432,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 1073741824
+      },
+      "gates": 420
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 5,
+      "gamma": 15,
+      "beta": 15,
+      "mass": {
+        "coefficients": [
+          33554432,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 1073741824
+      },
+      "gates": 420
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 5,
+      "target": 0,
+      "mass": {
+        "coefficients": [
+          1073741824,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 1073741824
+      },
+      "gates": 35
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 5,
+      "target": 31,
+      "mass": {
+        "coefficients": [
+          1073741824,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 1073741824
+      },
+      "gates": 45
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 5,
+      "target": 10,
+      "mass": {
+        "coefficients": [
+          1073741824,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 1073741824
+      },
+      "gates": 39
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 6,
+      "gamma": 0,
+      "beta": 0,
+      "mass": {
+        "coefficients": [
+          1073741824,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 68719476736
+      },
+      "gates": 504
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 6,
+      "gamma": 1,
+      "beta": 3,
+      "mass": {
+        "coefficients": [
+          1073741824,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 68719476736
+      },
+      "gates": 504
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 6,
+      "gamma": 7,
+      "beta": 11,
+      "mass": {
+        "coefficients": [
+          1073741824,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 68719476736
+      },
+      "gates": 504
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 6,
+      "gamma": 15,
+      "beta": 15,
+      "mass": {
+        "coefficients": [
+          1073741824,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 68719476736
+      },
+      "gates": 504
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 6,
+      "target": 0,
+      "mass": {
+        "coefficients": [
+          68719476736,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 68719476736
+      },
+      "gates": 42
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 6,
+      "target": 63,
+      "mass": {
+        "coefficients": [
+          68719476736,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 68719476736
+      },
+      "gates": 54
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 6,
+      "target": 21,
+      "mass": {
+        "coefficients": [
+          68719476736,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 68719476736
+      },
+      "gates": 48
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 7,
+      "gamma": 0,
+      "beta": 0,
+      "mass": {
+        "coefficients": [
+          34359738368,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4398046511104
+      },
+      "gates": 588
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 7,
+      "gamma": 1,
+      "beta": 3,
+      "mass": {
+        "coefficients": [
+          34359738368,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4398046511104
+      },
+      "gates": 588
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 7,
+      "gamma": 7,
+      "beta": 11,
+      "mass": {
+        "coefficients": [
+          34359738368,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4398046511104
+      },
+      "gates": 588
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 7,
+      "gamma": 15,
+      "beta": 15,
+      "mass": {
+        "coefficients": [
+          34359738368,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4398046511104
+      },
+      "gates": 588
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 7,
+      "target": 0,
+      "mass": {
+        "coefficients": [
+          4398046511104,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4398046511104
+      },
+      "gates": 49
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 7,
+      "target": 127,
+      "mass": {
+        "coefficients": [
+          4398046511104,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4398046511104
+      },
+      "gates": 63
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 7,
+      "target": 42,
+      "mass": {
+        "coefficients": [
+          4398046511104,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 4398046511104
+      },
+      "gates": 55
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 8,
+      "gamma": 0,
+      "beta": 0,
+      "mass": {
+        "coefficients": [
+          1099511627776,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 281474976710656
+      },
+      "gates": 672
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 8,
+      "gamma": 1,
+      "beta": 3,
+      "mass": {
+        "coefficients": [
+          1099511627776,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 281474976710656
+      },
+      "gates": 672
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 8,
+      "gamma": 7,
+      "beta": 11,
+      "mass": {
+        "coefficients": [
+          1099511627776,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 281474976710656
+      },
+      "gates": 672
+    },
+    {
+      "family": "original_16_duplicate",
+      "n": 8,
+      "gamma": 15,
+      "beta": 15,
+      "mass": {
+        "coefficients": [
+          1099511627776,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 281474976710656
+      },
+      "gates": 672
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 8,
+      "target": 0,
+      "mass": {
+        "coefficients": [
+          281474976710656,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 281474976710656
+      },
+      "gates": 56
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 8,
+      "target": 255,
+      "mass": {
+        "coefficients": [
+          281474976710656,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 281474976710656
+      },
+      "gates": 72
+    },
+    {
+      "family": "repaired_forced_assignment",
+      "n": 8,
+      "target": 85,
+      "mass": {
+        "coefficients": [
+          281474976710656,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator": 281474976710656
+      },
+      "gates": 64
+    }
+  ],
+  "duplicate_cases": 32,
+  "forced_cases": 24,
+  "exact_three_clause_comparisons": 2048,
+  "status": "PASS"
+}

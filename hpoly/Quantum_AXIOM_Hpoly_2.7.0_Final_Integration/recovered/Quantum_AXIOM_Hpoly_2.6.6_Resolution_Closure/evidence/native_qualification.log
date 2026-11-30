@@ -1,0 +1,12 @@
+paired 16 leaves 1 median ns 404998
+paired 18 leaves 1 median ns 411549
+paired 32 leaves 1 median ns 410763
+paired 128 leaves 1 median ns 3753740
+paired 1024 leaves 1 median ns 1814971957
+paired 2046 leaves 1 median ns 16069314016
+paired 2047 leaves 1 median ns 14293580415
+ternary 2 leaves 4 median ns 1357511
+ternary 4 leaves 16 median ns 2166898
+ternary 8 leaves 256 median ns 2134278
+ternary 10 leaves 1024 median ns 10023787
+{'cases': 202, 'sat': 115, 'unsat': 87, 'exhaustive_assignments': 17802, 'reversible_assignments': 17800, 'native_repeated_cases': 213, 'refusals': 7}

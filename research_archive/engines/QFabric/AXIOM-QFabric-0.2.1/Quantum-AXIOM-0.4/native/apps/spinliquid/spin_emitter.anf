@@ -1,0 +1,264 @@
+# AXIOM-native ANF64 packet emitter, 2048-site tri-axis Clifford bond circuit.
+# CPU executes an explicit opt-in tableau path; NOT a Kitaev ground-state solver.
+# Input: SPIN MODE COIN (MODE=1 every fourth / MODE=2 full Z readout; COIN=0/1 replay).
+# Output: AXQS02 v2 64-byte header + 32-byte native gate records.
+# One discrete +pi/2 parity-phase-equivalent bond sweep at Clifford angle.
+code
+label start
+addr 12 input
+imm 13 0
+label input_read
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 255
+sub 2 13
+syscall
+test 0 0
+jl refuse
+jz input_done
+add 13 0
+imm 3 254
+cmp 13 3
+ja refuse
+jmp input_read
+label input_done
+addr 12 input
+add 13 12
+call required_token
+addr 6 token
+load8 0 6
+imm 3 83
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 80
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 73
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 78
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+test 0 0
+jnz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jz read_mode_4
+imm 3 2
+cmp 0 3
+jnz refuse
+imm 0 1
+jmp set_measure_stride
+label read_mode_4
+imm 0 4
+label set_measure_stride
+addr 6 measure_stride
+store 6 0
+call unsigned_number
+imm 3 1
+cmp 0 3
+ja refuse
+addr 6 replay_coin
+store 6 0
+call next_token
+test 0 0
+jnz refuse
+# X-bonds on (row,col even)->(row,col+1), all 1024 X edges.
+imm 14 0
+label x_bond
+mov 15 14
+inc 15
+imm 8 1
+mov 9 14
+call emit_one
+mov 9 15
+call emit_one
+imm 8 4
+mov 9 14
+call emit_pair
+imm 8 2
+mov 9 15
+call emit_one
+imm 8 4
+mov 9 14
+call emit_pair
+imm 8 1
+mov 9 14
+call emit_one
+mov 9 15
+call emit_one
+imm 3 2
+add 14 3
+imm 3 2048
+cmp 14 3
+jb x_bond
+# Y-bonds on odd col -> next even col, periodic *within same row*.
+imm 14 1
+label y_bond
+mov 15 14
+inc 15
+mov 0 14
+imm 3 63
+and 0 3
+cmp 0 3
+jnz y_no_wrap
+mov 15 14
+sub 15 3
+label y_no_wrap
+imm 8 3
+mov 9 14
+call emit_one
+mov 9 15
+call emit_one
+imm 8 1
+mov 9 14
+call emit_one
+mov 9 15
+call emit_one
+imm 8 4
+mov 9 14
+call emit_pair
+imm 8 2
+mov 9 15
+call emit_one
+imm 8 4
+mov 9 14
+call emit_pair
+imm 8 1
+mov 9 14
+call emit_one
+mov 9 15
+call emit_one
+imm 8 2
+mov 9 14
+call emit_one
+mov 9 15
+call emit_one
+imm 3 2
+add 14 3
+imm 3 2048
+cmp 14 3
+jb y_bond
+# Z-bonds on vertical rows 0..30 => 1984 nearest neighbors.
+imm 14 0
+label z_bond
+mov 15 14
+imm 3 64
+add 15 3
+imm 8 4
+mov 9 14
+call emit_pair
+imm 8 2
+mov 9 15
+call emit_one
+imm 8 4
+mov 9 14
+call emit_pair
+inc 14
+imm 3 1984
+cmp 14 3
+jb z_bond
+# Real tableau measurements on every 4th q, with explicitly supplied replay coin.
+imm 14 0
+label measure_loop
+imm 8 8
+mov 9 14
+imm 10 0
+addr 6 replay_coin
+load 11 6
+call emit_record
+addr 6 measure_stride
+load 3 6
+add 14 3
+imm 3 2048
+cmp 14 3
+jb measure_loop
+# Canonical AXQS02 header. Count is derived from emission, never guessed.
+addr 6 packet
+imm 0 55183137658945
+store 6 0
+imm 3 8
+add 6 3
+imm 0 2
+store 6 0
+add 6 3
+imm 0 2048
+store 6 0
+add 6 3
+addr 7 op_count
+load 0 7
+store 6 0
+add 6 3
+mov 2 0
+shl 2 5
+imm 3 64
+add 2 3
+store 6 2
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+# checksum of actual gate records
+addr 7 op_count
+load 2 7
+shl 2 5
+addr 6 packet
+imm 3 64
+add 6 3
+call hash_bytes
+addr 6 packet
+imm 3 48
+add 6 3
+store 6 0
+# header final reserved word is already zero (BSS)
+addr 7 op_count
+load 2 7
+shl 2 5
+imm 3 64
+add 2 3
+addr 6 packet
+jmp write_output
+label emit_one
+imm 10 0
+imm 11 0
+jmp emit_record
+label emit_pair
+mov 10 15
+imm 11 0
+jmp emit_record
+# Emit 4 x u64 records; caller is responsible for opcode/operand semantics.
+label emit_record
+addr 6 op_count
+load 0 6
+imm 3 60000
+cmp 0 3
+jae refuse
+mov 2 0
+shl 2 5
+addr 6 packet
+imm 3 64
+add 6 3
+add 6 2
+store 6 8
+imm 3 8
+add 6 3
+store 6 9
+add 6 3
+store 6 10
+add 6 3
+store 6 11
+inc 0
+addr 6 op_count
+store 6 0
+ret

@@ -1,0 +1,698 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "run": "80:0",
+      "width": 80,
+      "commands": 272,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "3e5ab17f27a613db",
+      "cycles": 1684226,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 5.218544
+    },
+    {
+      "run": "80:1",
+      "width": 80,
+      "commands": 272,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "8b67febe50b73aba",
+      "cycles": 3862992,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 5.001019
+    },
+    {
+      "run": "80:2",
+      "width": 80,
+      "commands": 272,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "8b67febe50b73aba",
+      "cycles": 1441074,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 3.459663
+    },
+    {
+      "run": "80:3",
+      "width": 80,
+      "commands": 272,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "8b67febe50b73aba",
+      "cycles": 1488176,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 2.865955
+    },
+    {
+      "run": "128:0",
+      "width": 128,
+      "commands": 416,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "567eb2bdc69561b5",
+      "cycles": 21928518,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 29.349099
+    },
+    {
+      "run": "128:1",
+      "width": 128,
+      "commands": 416,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "567eb2bdc69561b5",
+      "cycles": 15032236,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 14.790814
+    },
+    {
+      "run": "128:2",
+      "width": 128,
+      "commands": 416,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "567eb2bdc69561b5",
+      "cycles": 3035552,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 14.6419
+    },
+    {
+      "run": "128:3",
+      "width": 128,
+      "commands": 416,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "567eb2bdc69561b5",
+      "cycles": 3567872,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 5.653705
+    },
+    {
+      "run": "256:0",
+      "width": 256,
+      "commands": 800,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "e45c1dd3b8e1a4c5",
+      "cycles": 7324376,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 10.211828
+    },
+    {
+      "run": "256:1",
+      "width": 256,
+      "commands": 800,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "44761db48dc2aca4",
+      "cycles": 24943856,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 19.202295
+    },
+    {
+      "run": "256:2",
+      "width": 256,
+      "commands": 800,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "44761db48dc2aca4",
+      "cycles": 10164432,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 11.880097
+    },
+    {
+      "run": "256:3",
+      "width": 256,
+      "commands": 800,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "44761db48dc2aca4",
+      "cycles": 12327484,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 11.691942
+    },
+    {
+      "run": "512:0",
+      "width": 512,
+      "commands": 1568,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "20ea65ba723a3644",
+      "cycles": 40545118,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 40.658167
+    },
+    {
+      "run": "512:1",
+      "width": 512,
+      "commands": 1568,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "3d99b072e58f6c65",
+      "cycles": 39295614,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 35.246117
+    },
+    {
+      "run": "512:2",
+      "width": 512,
+      "commands": 1568,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "20ea65ba723a3644",
+      "cycles": 25756124,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 28.626568
+    },
+    {
+      "run": "512:3",
+      "width": 512,
+      "commands": 1568,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "3d99b072e58f6c65",
+      "cycles": 41241952,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 38.325406
+    },
+    {
+      "run": "1024:0",
+      "width": 1024,
+      "commands": 3104,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "10ec39baea587225",
+      "cycles": 132618166,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 125.663716
+    },
+    {
+      "run": "1024:1",
+      "width": 1024,
+      "commands": 3104,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "6692555bb0694c04",
+      "cycles": 159724682,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 173.787685
+    },
+    {
+      "run": "1024:2",
+      "width": 1024,
+      "commands": 3104,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "6692555bb0694c04",
+      "cycles": 242851116,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 200.023464
+    },
+    {
+      "run": "1024:3",
+      "width": 1024,
+      "commands": 3104,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "10ec39baea587225",
+      "cycles": 167051686,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 139.201442
+    },
+    {
+      "run": "2048:0",
+      "width": 2048,
+      "commands": 6176,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "6757160097516884",
+      "cycles": 444657640,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 468.432098
+    },
+    {
+      "run": "2048:1",
+      "width": 2048,
+      "commands": 6176,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "6757160097516884",
+      "cycles": 666095936,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 516.384154
+    },
+    {
+      "run": "2048:2",
+      "width": 2048,
+      "commands": 6176,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "1ca96a1376ee6ea5",
+      "cycles": 454471332,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 420.977479
+    },
+    {
+      "run": "2048:3",
+      "width": 2048,
+      "commands": 6176,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "1ca96a1376ee6ea5",
+      "cycles": 417924892,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 409.181714
+    },
+    {
+      "run": "2048:4",
+      "width": 2048,
+      "commands": 6176,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "6757160097516884",
+      "cycles": 541889252,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 467.956982
+    },
+    {
+      "run": "2048:5",
+      "width": 2048,
+      "commands": 6176,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "1ca96a1376ee6ea5",
+      "cycles": 474899890,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 441.852475
+    },
+    {
+      "run": "2048:6",
+      "width": 2048,
+      "commands": 6176,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "6757160097516884",
+      "cycles": 604155020,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 510.016894
+    },
+    {
+      "run": "2048:7",
+      "width": 2048,
+      "commands": 6176,
+      "rdseed_uses": 5,
+      "seed": 0,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "1ca96a1376ee6ea5",
+      "cycles": 476777782,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 443.438478
+    },
+    {
+      "run": "2048:8",
+      "width": 2048,
+      "commands": 6176,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "1ca96a1376ee6ea5",
+      "cycles": 421028072,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 408.251194
+    },
+    {
+      "run": "2048:9",
+      "width": 2048,
+      "commands": 6176,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 0,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "1ca96a1376ee6ea5",
+      "cycles": 440042872,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 407.955813
+    },
+    {
+      "run": "2048:10",
+      "width": 2048,
+      "commands": 6176,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "6757160097516884",
+      "cycles": 431078904,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 401.114219
+    },
+    {
+      "run": "2048:11",
+      "width": 2048,
+      "commands": 6176,
+      "rdseed_uses": 5,
+      "seed": 1,
+      "ghz": 1,
+      "satisfying_mass": 0.7285533905932737,
+      "exact_integer_coordinates": 128,
+      "tableau_replay_events": 7,
+      "digest": "6757160097516884",
+      "cycles": 635630620,
+      "proof_obligations": {
+        "exact_snapshot": "PASS",
+        "projected_norm": "PASS",
+        "fanout_echo": "PASS",
+        "GHZ_correlation": "PASS",
+        "independent_native_digest": "PASS"
+      },
+      "host_wall_ms": 495.394582
+    }
+  ],
+  "negative_controls": [
+    {
+      "case": "bad_opcode",
+      "exit": 65
+    },
+    {
+      "case": "bad_switch",
+      "exit": 65
+    }
+  ],
+  "distinct_seed_values": [
+    0,
+    1
+  ],
+  "distinct_ghz_values": [
+    0,
+    1
+  ],
+  "commands": 98752,
+  "exact_coords": 4096,
+  "independent_native_events": 224
+}

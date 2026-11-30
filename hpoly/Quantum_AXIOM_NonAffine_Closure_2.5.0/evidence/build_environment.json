@@ -1,0 +1,13 @@
+{
+  "host": "x86_64",
+  "kernel": "6.18.57",
+  "python": "3.12.14",
+  "assembler": "GNU assembler (GNU Binutils for Debian) 2.44",
+  "linker": "GNU ld (GNU Binutils for Debian) 2.44",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "cadical": "2.1.2",
+  "source_build_byte_identical": {
+    "native_shared_library": true,
+    "anf64_gate_executor": true
+  }
+}

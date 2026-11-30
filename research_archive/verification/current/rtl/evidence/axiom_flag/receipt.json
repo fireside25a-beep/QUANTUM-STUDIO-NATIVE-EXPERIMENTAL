@@ -1,0 +1,14 @@
+{
+  "source_sha256": "507381a1fc1dbf3514ba696b06e30d7ef92ca066f5b0fb8189e3f4648eba8292",
+  "binary_input_patterns": 128,
+  "output_bits": 3,
+  "compared_output_bits": 384,
+  "output_assertions": {
+    "violation": 16,
+    "flag_after_compute": 64,
+    "flag_after_uncompute": 64
+  },
+  "method": "parsed source AST, exhaustive binary 2-state evaluation vs independent specification",
+  "verdict": "PASS",
+  "scope": "not 4-state event simulation, synthesis, timing or physical verification"
+}

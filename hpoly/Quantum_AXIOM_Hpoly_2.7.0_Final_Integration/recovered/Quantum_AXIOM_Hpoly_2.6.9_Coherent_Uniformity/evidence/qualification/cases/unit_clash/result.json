@@ -1,0 +1,18 @@
+{
+  "name": "unit_clash",
+  "n": 1,
+  "clauses": [
+    [
+      1
+    ],
+    [
+      -1
+    ]
+  ],
+  "models": 0,
+  "tickets": 2,
+  "native_ns": 460905,
+  "cadical_ns": 2790836,
+  "cakelpr_ns": 1963558,
+  "encoded_bytes": 10
+}

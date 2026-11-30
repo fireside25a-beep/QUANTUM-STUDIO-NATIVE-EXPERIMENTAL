@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\title{\color{navy}\bfseries Quantum AXIOM Research\\Technical and Reproducibility Companion}
+\author{Alexandru Moraru\\\small Independent native scientific computation}
+\date{30 November 2026 \quad Research release 2.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+This companion describes the experimental architecture, provenance boundaries, native compiler paths, numerical representations, qualification procedures, formal checks, independent certificate verification, and RTL companion evidence supporting the explicit-clause quantum research. Results distinguish freshly reproduced measurements from preserved historical evidence and from blocked verification lanes. It is intended for independent researchers inspecting both the mathematical argument and the implementation.
+\end{abstract}
+\section{Research package at a glance}
+\fig{0.76}{architecture}
+
+\textbf{Figure 1.} Architecture of the evidence chain. The mathematical schedule does not use the SAT solver as uncounted advice. The native execution lanes produce actual compiled outputs, while the offline reference and certificate verifiers check them independently.
+
+The research tree preserves the full supplied source, binaries, and historical evidence, including the original native Quantum AXIOM, QFabric, HIL, and ancillary platform components. Fresh experimental results are separated from archived ones. The original payload of 18,765 files was authenticated against the supplied cryptographic receipts and rechecked after the runs. No reconstructed historical version is misrepresented as the exact lost release.
+
+\newpage
+\section{Mathematical and execution contracts}
+The ideal model consists of an explicit canonical 3-CNF, a supplied addressed schedule, a uniform initial state and fixed single- and multi-qubit gates. Clause penalties are violation indicators, and a data measurement is accepted only if it satisfies the original formula. The schedule generator remains a separate open obligation.
+
+\subsection{Native exact lane}
+QFabric uses first-party ANF64-Q source and a native compiler executing as an x86-64 ELF. The generator emits actual quantum instructions such as Hadamard, controlled-X, T, inverse-T and controlled-controlled-Z. A linked native source consists of the original runtime, the explicit program, exact gates and measurement code, state storage, and the preserved tableau adapter. Native machine execution returns a structured result with width, operation counts, measurement count, Hadamard denominator, classical bits, entropy count, and elapsed-cycle telemetry, followed by exact integer coefficients and measurement events.
+
+For $w=\exp(i\pi/4)$, an amplitude has four signed integer coordinates in $\mathbb{Z}[w]/(w^4+1)$ scaled by $2^{-h/2}$. Equivalent reversible decompositions can introduce additional pairs of Hadamards; numerator comparisons account for the corresponding power-of-two scaling. The expected work-bit coordinates are exactly zero. The inherited supported profile is retained without silently changing its arithmetic range.
+
+\subsection{Native fixed-point lane}
+The R3 AXQIR compiler lowers the textual quantum intermediate representation into a machine packet. The native dense executable reports integer real and imaginary amplitude coordinates at scale $2^{30}$. CCZ is expanded into a constant-length H/T/CNOT-class gate sequence when needed. The two-control phase identity reduces the number of reversible flags for even exponents. A packet and a native output are archived for every execution. These are actual first-party computations; host orchestration is not the quantum arithmetic core.
+
+\subsection{Ideal reference lane}
+The independent verifier applies the phase diagonal directly using literal truth values, then evaluates each local mixer using pairwise sum and difference. It does not read the reversible gate list, the native program, or the measured result when computing its expectation. Integer coefficients are exact. Q30 amplitudes are compared numerically after scale conversion. The reference is finite executable evidence only, not a proposed SAT decision engine.
+
+\newpage
+\section{Fresh experiment matrix}
+\begin{center}
+\small
+\begin{tabular}{p{.43\linewidth}p{.21\linewidth}p{.25\linewidth}}
+\toprule
+Suite & Outcome & Meaning\\
+\midrule
+Signed/mixed/deep schedules & 153 exact / 247 Q30 & All applicable native comparisons passed\\
+Even-phase implication grid & 4,096 exact / 4,096 Q30 & Exhaustive discrete native schedule grid\\
+Full ideal alphabet & 16,384 distinct & Exact numerator ring; rational probability intervals\\
+Original phase readout & 12/12 & Native output and independent exact Walsh check\\
+Parity lane & 202/202 & Witness and row-combination verification\\
+HIL journal reversal & 4/4 & 2 SAT, 1 UNSAT, 1 UNKNOWN\\
+Distinct new SAT formula audit & 36/36 & 31 SAT models, 5 UNSAT LRAT traces\\
+New Lean components & 18/18 & Total 55 declarations audited\\
+\bottomrule
+\end{tabular}
+\end{center}
+The native schedule suites cover signed three-literal clauses, every supported even clause-angle index, selected mixer patterns, all distinct mixer angles, forced clauses, overlapping constraints, and schedules of two through six layers. Exactly 153 cases in the general suite are within the QFabric exact-width and Hadamard range, and all 247 are exercised using the R3 fixed-point lane. The implication grid includes every one-layer pair of even clause angles and distinct mixer indices. An exact ideal-alphabet analysis extends the finite calculation to the odd clause indices, without claiming native execution of unsupported gates.
+\fig{0.73}{q30_precision}
+\textbf{Figure 2.} Recorded maximum error against the exact direct reference versus the generated native gate count. The dashed line is a finite qualification criterion, not a numerical error theorem.
+
+Acceptance thresholds used in the new finite Q30 suite were absolute amplitude error below $10^{-4}$, work-bit leakage below $10^{-6}$, and absolute norm defect below $10^{-4}$. No failing case is counted as a pass. The observed maxima were substantially below the acceptance thresholds.
+\newpage
+\section{Preserved platform regression}
+\subsection{QFabric and compiler integrity}
+A fresh native-only qualification rebuilt nine native ANF64-Q executable exports, performed branch-by-branch exact state and event comparisons, checked high classical-bit behavior and conditional state updates, rejected an unmeasured condition, and independently detected a changed T/adjoint-T source. Six fresh hardware-entropy runs recorded their expected RDSEED counts. The native 2,048-position tableau replay matched all deterministic result bytes; the elapsed-cycle field was excluded.
+
+The separate external-oracle qualification completed after the original pinned evaluator evidence was made available to the disposable replay. It checked 1,506 pinned baseline files; verified regeneration of the tableau adapter; passed 36 exact native/compiler tests, 21 tableau comparisons with two refusals, 40 CPU/shared-memory/vQPU runs with four refusals, and 20 native conditional programs. The original signed baseline and executable identities were also verified. The initial incomplete replay is retained as a diagnostic, not silently merged with the successful run.
+
+\subsection{Quantum AXIOM qualification}
+The inherited R4.5.1 qualification rebuilt native exact-state, resonance, spin, and trace-bridge programs; checked compiler and executor identity across four native generations; and repeated the established R4.3/R4.4 regressions including the bounded 56-position profile. R4.6.2 additionally passed:
+\begin{itemize}
+\item 169 native QFT calculations with independent reference checks and refusal cases;
+\item 77 arbitrary-state IQFT acceptance tests, including invalid packet/state refusals;
+\item all eleven intermediate widths from 9 through 19;
+\item 13 full-vector comparisons across the two native IQFT algorithms, seven emitter runs and four negative cases;
+\item eight large-tableau plaquette circuits of 3,072 positions, 16,384 measured events and eight negative cases.
+\end{itemize}
+These profiles cannot be combined into a claim of arbitrary dense simulation of 3,072 qubits. Exact, structured, sparse, dense and tableau representations have different resource envelopes. The evidence demonstrates source-linked execution of each stated supported profile.
+
+\subsection{Native HIL and independent witnesses}
+The SAT3 HIL lane compiled its original ANF64 modules. The CPU entropy journal was reversed and reversed again, with exact identity on all four replay cases. The planted 20-variable case had 85 checked clauses; the planted 2,048-variable case had 8,724 checked clauses. The contradictory case presented two opposing forced-literal clauses. The 200-variable critical case with 852 clauses remained UNKNOWN in the bounded native path. Neither the hardware entropy nor a repeated simulation is a physical quantum device.
+\newpage
+\section{Formal and certificate verification}
+\begin{center}
+\small
+\begin{tabular}{p{.30\linewidth}p{.26\linewidth}p{.33\linewidth}}
+\toprule
+Verifier & Status & Scope\\
+\midrule
+Lean 4.19 kernel & PASS 55 declarations & 26 archived, 11 previous extension, 18 current\\
+Lean 4.19 trust zero & PASS & Imported module typechecking and axiom audit\\
+CaDiCaL 2.1.2 & PASS 36/36 & Actual DIMACS verdicts and witnesses/proofs\\
+RUP-only LRAT verifier & PASS 5/5 new & Explicit positive-hint proof checking\\
+CakeLPR & PASS 10 total & Five archived rerun and five new UNSAT certificates\\
+Corrupt LRAT controls & REJECTED & Both independent proof-checking lanes reject\\
+LeanChecker / Paranoid 4.36 & BLOCKED & Missing private standard-library module\\
+Lean4Lean / Nanoda / Con-Leche / Con-Ron & NOT VALIDATED & No compatible fresh export\\
+CakePB / VeriPB & NOT APPLICABLE & No pseudo-Boolean proof object submitted\\
+\bottomrule
+\end{tabular}
+\end{center}
+A theorem statement, compiled Lean object and explicit printed axiom dependencies are included for every audited declaration. The trust-zero run is an additional stricter kernel configuration; it is not an independent Lean version or an independent kernel. The independent export tools were probed, but missing compatible standard-library artifacts prevent meaningful validation of the fresh declarations. Tool startup or version output alone does not establish that a theorem was checked.
+
+The mathematical Lean modules use standard Boolean, list, and finite bitvector operations. The new declarations prove repeated-literal and tautology behavior, semantic preservation of clause deduplication, exact two- and three-control parity polynomials, work-bit cleanup, the implication truth table, exact Gaussian-integer forced-state arithmetic, and an integer sum-of-squares inequality. The continuous Hilbert-space and asymptotic results remain ordinary proofs; a fully formal gate-semantics model is a separate open research obligation.
+
+CaDiCaL is an external verifier that does not generate the native schedule or feed a witness to it. Every SAT model is independently checked against the explicit formula. Every counted UNSAT proof is checked for an actual empty-clause derivation and accepted by CakeLPR's explicit verdict. Exit code alone is insufficient for proof acceptance; the negative controls deliberately demonstrate that distinction.
+\newpage
+\section{RTL and ancillary machine evidence}
+The preserved DATS-M1 SystemVerilog cell describes a separate combinational carrier adapter with one-hot state and relation rails and four witness categories. A new Boolean clause-flag RTL companion models the computational-basis truth predicate and XOR compute/uncompute. It is not an implementation of a physical quantum gate or a replacement for ANF64-Q.
+
+An independent two-state checker parses the actual combinational source into an abstract syntax tree, executes every binary input combination, and compares the output rails against a separately derived truth specification. The resulting binary truth table and parsed source representation are retained.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+RTL companion & Input patterns & Output bits & Bit checks\\
+\midrule
+DATS-M1 cell & 1,048,576 & 13 & 13,631,488\\
+Clause flag & 128 & 3 & 384\\
+\bottomrule
+\end{tabular}
+\end{center}
+A deliberate mutation that omits flag uncomputation is rejected. The exhaustive check applies only to two-state combinational semantics of the supplied source. A conventional HDL event simulator was not available; unknown/high-impedance propagation, synthesis, timing, formal equivalence to a fabricated circuit and physical measurements are not established.
+
+The original dataflow platform was freshly built and its original framework, instruction-subset crystallizer, VM and native renderer tests completed. The preserved HyperTP monitor was rebuilt as a raw BIOS image from native assembly and reproduced byte for byte. The static controller verification passed 42 checks, including 24 capsule bit corruptions. A relocated test of the original compiler and graph checks passed 31 checks against the retained input foundation. The earlier external-path failure is explicitly logged. Actual guest boot, new interactive Studio UI, framebuffer capture, and physical hardware qualification are outside this release.
+
+\section{Interpretation of provenance}
+Historical artifacts retain their original content, including the old research hypotheses, source text, binary outputs, archived timing receipts and original negative findings. The fresh native schedules, formal components, verification transcripts, rendered scientific figures, and companion notebooks are separately identifiable. A content manifest links all original entries to their retained bytes; a release-wide manifest covers the new scientific artifacts as well. Original third-party toolchain fragments are preserved as supplied, but compatibility is not inferred from their presence. External tool distributions are not required for reading the results and are not presented as newly authored research.
+
+\newpage
+\section{Reproducibility and independent contribution}
+An independent reproduction should keep the historical sources read-only, rebuild from the preserved first-party compiler sources in a clean work area, and record exact command outcomes with distinct result destinations. For native clause schedules, reproduce the standard finite suite and the implication grid; an independent reference derives the expected integer coefficients from the literal predicate rather than relying on native output. In the fixed-point branch, inspect all amplitude, norm and work-bit leakage checks.
+
+To review the mathematical contribution, first verify the analytic duplicate-clause obstruction, exact forced-literal construction, and implication-component bound. The sharp fixed-alphabet maximum is both analytically established and independently reconstructed with integer cyclotomic arithmetic. The state preparation condition at the implication antecedent is crucial: the phase layer assigns identical coefficients to two assignments with different second bits.
+
+For research extension, select a precisely specified model before proposing a result. A candidate schedule must count preprocessing and must not exploit a precomputed SAT answer. Proving successful behavior on a finite corpus does not establish uniform complexity. A negative result about one depth or one native representation cannot be generalized to arbitrary depth or to the entire quantum class without a separate theorem.
+
+\begin{itemize}
+\item \textbf{Proof work:} strengthen or formalize the one-layer obstruction and explore depth-dependent mass bounds using the explicit local interaction structure.
+\item \textbf{Construction work:} design a genuinely uniform schedule generator and characterize the subclass on which it succeeds.
+\item \textbf{Native work:} extend the exact arithmetic to all sixteenth-root phases, retaining explicit normalization and checked work-bit cleanup.
+\item \textbf{Independent verification:} provide a compatible full export toolchain, reproduce external proof-kernel checks, and execute the RTL testbenches using conventional HDL tools.
+\end{itemize}
+\fig{0.54}{research_status}
+\textbf{Figure 3.} The distinction between proved results, restricted obstructions and the remaining conjecture guides independent contributions.
+
+\section*{Final qualification statement}
+All result claims above are scoped to the actual finite or analytic evidence. The project is an open research release, not a declaration that $\NP\subseteq\BQP$ or its negation has been proved.
+\end{document}

@@ -1,0 +1,208 @@
+{
+  "intake": {
+    "file": "Final top 2.zip",
+    "sha256": "aec08ca6a779ccaf73a6049310646407ec501aea3564dada866247e36e6224ac",
+    "bytes": 198527922,
+    "root_directory_entry": "Final top/"
+  },
+  "archives": [
+    {
+      "archive": "Quantum_AXIOM_NonAffine_Closure_2.5.0.zip",
+      "origin": "Final top/Quantum_AXIOM_NonAffine_Closure_2.5.0.zip",
+      "sha256": "9333b3a2c1222b5ae21f2e5a431aa10202d91a4d080155546194763f70b33ae6",
+      "bytes": 7339271,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Hpoly_2.6.10_Amplification_Oracle.zip",
+      "origin": "Final top/Quantum_AXIOM_Hpoly_2.6.10_Amplification_Oracle.zip",
+      "sha256": "115245c12de828516c95298d00d448ac2d021762de01d9dcd265c3059ffe4692",
+      "bytes": 2681596,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Research_2.2_01_Research_and_Verification.zip",
+      "origin": "Final top/Quantum_AXIOM_Research_2.2_01_Research_and_Verification.zip",
+      "sha256": "88f7c73fe7d60b353de642619920b75f8750192ecb21476d472a9347a39670f6",
+      "bytes": 36673243,
+      "volume": 2,
+      "destination": "research_archive/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Hpoly_2.6.6_Resolution_Closure.zip",
+      "origin": "Final top/Quantum_AXIOM_Hpoly_2.6.6_Resolution_Closure.zip",
+      "sha256": "1a3491518e5b75594c0021d87225587e0b0e9abcf8adc8074e3b7f1e2cc4af19",
+      "bytes": 5316080,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Hpoly_2.6.1_RECONSTRUCTED.zip",
+      "origin": "Final top/Quantum_AXIOM_Hpoly_2.6.1_RECONSTRUCTED.zip",
+      "sha256": "20a3a784c3c7e92b9954e5da5826ddc75634e3ee788503b6ab14c8059bb408a1",
+      "bytes": 7344276,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Separator_Closure_2.6.0.zip",
+      "origin": "Final top/Quantum_AXIOM_Separator_Closure_2.6.0.zip",
+      "sha256": "103ef0f0f2524c813142969c470e1f95d810575cc4143d126a5d80ece2f6d860",
+      "bytes": 4777634,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Hpoly_2.6.4_Conditional_Closure.zip",
+      "origin": "Final top/Quantum_AXIOM_Hpoly_2.6.4_Conditional_Closure.zip",
+      "sha256": "fabef52a6d246293c79c3714b74c58095650c2d23a10d222f5ae008568bf2a9f",
+      "bytes": 2611848,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Affine_Closure_2.4.0.zip",
+      "origin": "Final top/Quantum_AXIOM_Affine_Closure_2.4.0.zip",
+      "sha256": "7752660eeef5860631fe0e3c5921740cf3efe981ef9e3d90d75bcc71993c7ce3",
+      "bytes": 2676249,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Research_2.1_02_Native_Engines.zip",
+      "origin": "Final top/Quantum_AXIOM_Research_2.1_02_Native_Engines.zip",
+      "sha256": "648e4f1f77731e6316b50e99bac4a562e3414ee97310bddf661a6229467e5de5",
+      "bytes": 40078713,
+      "volume": 2,
+      "destination": "research_archive/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Hpoly_Publication_2.6.3.zip",
+      "origin": "Final top/Quantum_AXIOM_Hpoly_Publication_2.6.3.zip",
+      "sha256": "5051b977ca30348ac1cc84d00e39eccc66b6e898a6f3de9a4813d14deb7849aa",
+      "bytes": 16048327,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Hpoly_2.6.2_Formal_Integration.zip",
+      "origin": "Final top/Quantum_AXIOM_Hpoly_2.6.2_Formal_Integration.zip",
+      "sha256": "e44eeb8145e08d9e0d7b98b40cd84fcd8b9f9b4fd8fe4cd308fed023a8cd2802",
+      "bytes": 9257278,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Hpoly_2.7.0_Final_Integration.zip",
+      "origin": "Final top/Quantum_AXIOM_Hpoly_2.7.0_Final_Integration.zip",
+      "sha256": "0bd72bcf31e147110c236d4af6ddde4cf06245b70267c3b731bf464de910d0c1",
+      "bytes": 13413283,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Hpoly_2.6.7_Diagonal_Final.zip",
+      "origin": "Final top/Quantum_AXIOM_Hpoly_2.6.7_Diagonal_Final.zip",
+      "sha256": "3f93cb5199a351b78d48dbaff66ef649f7e8fca372dac708703b025140babe48",
+      "bytes": 389830,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Hpoly_2.7.3_Class_Inclusion.zip",
+      "origin": "Final top/Quantum_AXIOM_Hpoly_2.7.3_Class_Inclusion.zip",
+      "sha256": "2259702fbeb52af1cece0ea8780ede37ac6efa7ae49a72d1b609985c6335eac5",
+      "bytes": 5882197,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Hpoly_2.7.1_Oracle_Compiler.zip",
+      "origin": "Final top/Quantum_AXIOM_Hpoly_2.7.1_Oracle_Compiler.zip",
+      "sha256": "ef2150df55130c93321c3ef40c8e0f2dd44d04faa9e847c74e854ae3cae651d3",
+      "bytes": 5877852,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Hpoly_2.6.5_Recursive_Generator.zip",
+      "origin": "Final top/Quantum_AXIOM_Hpoly_2.6.5_Recursive_Generator.zip",
+      "sha256": "bf1fbd973b8b680c5d8bcd9a05f823bc7c448e105437a5ca6ff342e33938eb90",
+      "bytes": 4276435,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Research_2.1_03_Experiments_and_Platforms.zip",
+      "origin": "Final top/Quantum_AXIOM_Research_2.1_03_Experiments_and_Platforms.zip",
+      "sha256": "8c5b62a4d5dc11f3eb81703c4ff1f8b099b6da64f01df9410db18e11c0d74ac9",
+      "bytes": 72951621,
+      "volume": 3,
+      "destination": "research_archive/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Hpoly_2.6.8_Block_Contraction.zip",
+      "origin": "Final top/Quantum_AXIOM_Hpoly_2.6.8_Block_Contraction.zip",
+      "sha256": "c110e60a54cfd22fde2485ac0d916ed7da54b03e1313e77f02c94790ec8f261c",
+      "bytes": 2154618,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Research_2.3_05_Canonical_Studio_and_Theoretical_Direction.zip",
+      "origin": "Final top/Quantum_AXIOM_Research_2.3_05_Canonical_Studio_and_Theoretical_Direction.zip",
+      "sha256": "3944de60643f6165404c9c20aaa0cc2a27b2353c71d1751b1060c4d1545b7892",
+      "bytes": 10871368,
+      "volume": 3,
+      "destination": "research_archive/",
+      "recovered_from_previous_session": false
+    },
+    {
+      "archive": "Quantum_AXIOM_Hpoly_2.7.2_Recursive_Connection_Audit.zip",
+      "origin": "previous verified 2.7.2 release",
+      "sha256": "6adcd433297b20be4f36d24865100af9a0739b6deea855d737b8d5ebaaa343d3",
+      "bytes": 5691329,
+      "volume": 1,
+      "destination": "hpoly/",
+      "recovered_from_previous_session": true
+    },
+    {
+      "archive": "Quantum_AXIOM_Research_2.1_04_Unified_Native_Machine.zip",
+      "origin": "recovered historical original archive",
+      "sha256": "0c3669ae99fa57421900dd491b8de45522ea3ce4688bd587813d530f39f9b1fe",
+      "bytes": 4348390,
+      "volume": 3,
+      "destination": "research_archive/",
+      "recovered_from_previous_session": true
+    },
+    {
+      "archive": "Quantum_AXIOM_Research_2.2_05_Canonical_Studio_and_Theoretical_Direction.zip",
+      "origin": "recovered historical original archive",
+      "sha256": "e62fe62d84096f58a697bb29bc5a63a99b500b6f02d09421b4538a70fa48e617",
+      "bytes": 5740991,
+      "volume": 3,
+      "destination": "research_archive/history/2.2/",
+      "recovered_from_previous_session": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+'QuantumAXIOM.Separator.factor_binary' does not depend on any axioms
+'QuantumAXIOM.Separator.factor_finite' depends on axioms: [propext]
+'QuantumAXIOM.Separator.product_append' depends on axioms: [propext]
+'QuantumAXIOM.Separator.positive_branch' depends on axioms: [propext, Quot.sound]
+'QuantumAXIOM.Separator.marginal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumAXIOM.Separator.cancellation' depends on axioms: [propext]
+'QuantumAXIOM.Separator.conditional_fraction' depends on axioms: [propext]
+'QuantumAXIOM.Separator.complement_ratio' depends on axioms: [propext, Quot.sound]
+'QuantumAXIOM.Separator.telescope' depends on axioms: [propext]
+'QuantumAXIOM.Separator.conjugation_match' does not depend on any axioms
+'QuantumAXIOM.Separator.clean_flag' does not depend on any axioms
+'QuantumAXIOM.Separator.star_product' depends on axioms: [propext]
+'QuantumAXIOM.Separator.star_count' depends on axioms: [propext]
+'QuantumAXIOM.Separator.hybrid_count' depends on axioms: [propext]

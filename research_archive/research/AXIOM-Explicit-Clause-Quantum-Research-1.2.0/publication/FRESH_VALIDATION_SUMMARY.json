@@ -1,0 +1,74 @@
+{
+  "release": "1.2.0",
+  "conjecture_OQ1": "REFUTED",
+  "conjecture_OQ2": "OPEN",
+  "native_reproduction": "PASS",
+  "original_formal_declarations": 26,
+  "new_formal_declarations": 11,
+  "native_circuits": 12,
+  "independent_coefficients_per_method": 1408,
+  "max_complex_error": 1.623873147094338e-05,
+  "max_ancilla_leakage": 2.8389959281106976e-09,
+  "cadical_versions": [
+    "2.1.2",
+    "2.1.3"
+  ],
+  "cake_lpr_verified_unsat_certificates": 10,
+  "parity_checks": 202,
+  "hil": [
+    {
+      "case": "planted_n20",
+      "n": 20,
+      "m": 85,
+      "exit": 10,
+      "independently_checked_clauses": 85,
+      "journal_reversal": "PASS",
+      "total_ms": 15.098
+    },
+    {
+      "case": "planted_2048",
+      "n": 2048,
+      "m": 8724,
+      "exit": 10,
+      "independently_checked_clauses": 8724,
+      "journal_reversal": "PASS",
+      "total_ms": 687.878
+    },
+    {
+      "case": "contradictory_2048",
+      "n": 2048,
+      "m": 2,
+      "exit": 20,
+      "independently_checked_clauses": 2,
+      "journal_reversal": "PASS",
+      "total_ms": 10.375
+    },
+    {
+      "case": "critical_random_n200",
+      "n": 200,
+      "m": 852,
+      "exit": 0,
+      "independently_checked_clauses": null,
+      "journal_reversal": "PASS",
+      "total_ms": 4864.553
+    }
+  ],
+  "exact_reference": {
+    "duplicate_cases": 32,
+    "forced_cases": 24,
+    "exact_three_clause_comparisons": 2048,
+    "status": "PASS"
+  },
+  "external_tool_fingerprints": {
+    "lean_4_19": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+    "cadical_2_1_3": "3c7d860b0492309be6ebb54d60e68841a06d2cf92e833ef033d13aa666e1a80c",
+    "cadical_2_1_2": "2a0137451efde370d67b88aec26f1e902870f095b1204b07049a103bc6bbd647",
+    "cake_lpr": "688e465d65451c089fb6509785b4e929e8725d81e3cb1d689b3ec5c600f96ea9"
+  },
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "python": "3.12.14",
+  "scope": "No physical QPU, no universal proof, no compatible 4.36 export.",
+  "independent_C11_exact_comparisons": 2048,
+  "gcc_asan_ubsan": "PASS; leak detection disabled after LeakSanitizer environment failure"
+}

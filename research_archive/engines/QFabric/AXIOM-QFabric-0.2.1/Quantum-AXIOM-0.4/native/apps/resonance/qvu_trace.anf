@@ -1,0 +1,284 @@
+# AXIOM-native QVU1 trace -> exact continued-fraction period candidate.
+# Input: PHASE n max_den \n followed by *real* native_q_execute --trace output.
+# Require one measured phase bit per qubit index, QVU_FINAL, no duplicates.
+# Output sealed native AXRS05 64-byte record, mode 1; not a QFT emulator.
+code
+label start
+addr 12 input
+imm 13 0
+label trace_read
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 8192
+sub 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz trace_read
+test 0 0
+jl refuse
+jz trace_parse
+add 13 0
+imm 3 8191
+cmp 13 3
+ja refuse
+jmp trace_read
+label trace_parse
+addr 12 input
+add 13 12
+call required_token
+addr 7 word_phase
+call token_equals
+test 0 0
+jz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 20
+cmp 0 3
+ja refuse
+addr 6 width
+store 6 0
+mov 1 0
+imm 0 1
+label compute_Q
+shl 0 1
+dec 1
+jnz compute_Q
+addr 6 Q
+store 6 0
+call unsigned_number
+test 0 0
+jz refuse
+imm 3 4294967296
+cmp 0 3
+ja refuse
+addr 6 max_den
+store 6 0
+imm 0 1
+addr 6 mode
+store 6 0
+label trace_scan
+call next_token
+test 0 0
+jz refuse
+addr 7 word_measure
+call token_equals
+test 0 0
+jnz parse_measure
+addr 7 word_final
+call token_equals
+test 0 0
+jnz trace_final
+addr 7 word_refused
+call token_equals
+test 0 0
+jnz refuse
+jmp trace_scan
+label parse_measure
+# step=.. qubit=.. cbit=.. draw=.. outcome=.. source=..
+call required_token
+addr 7 prefix_step
+call parse_prefixed_unsigned
+call required_token
+addr 7 prefix_qubit
+call parse_prefixed_unsigned
+addr 6 width
+load 3 6
+cmp 0 3
+jae refuse
+addr 6 current_qubit
+store 6 0
+call required_token
+addr 7 prefix_cbit
+call parse_prefixed_unsigned
+addr 6 current_qubit
+load 3 6
+cmp 0 3
+jnz refuse
+call required_token
+addr 7 prefix_draw
+call parse_prefixed_unsigned
+# Draw is just provenance, never a new entropy source.
+call required_token
+addr 7 prefix_outcome
+call parse_prefixed_unsigned
+imm 3 1
+cmp 0 3
+ja refuse
+addr 6 current_outcome
+store 6 0
+call required_token
+addr 7 word_source_replay
+call token_equals
+test 0 0
+jnz source_valid
+addr 7 word_source_live
+call token_equals
+test 0 0
+jz refuse
+label source_valid
+addr 6 current_qubit
+load 3 6
+mov 1 3
+imm 0 1
+label shift_measured_mask
+test 1 1
+jz measured_mask_ready
+shl 0 1
+dec 1
+jmp shift_measured_mask
+label measured_mask_ready
+addr 6 seen
+load 2 6
+mov 1 2
+and 1 0
+test 1 1
+jnz refuse
+or 2 0
+store 6 2
+addr 6 current_outcome
+load 1 6
+test 1 1
+jz no_outcome_bit
+addr 6 phase_y
+load 1 6
+or 1 0
+store 6 1
+label no_outcome_bit
+addr 6 event_count
+load 0 6
+inc 0
+store 6 0
+jmp trace_scan
+label trace_final
+# Confirm QVU_FINAL's declared native register width matches PHASE input.
+call required_token
+addr 7 prefix_qubits
+call parse_prefixed_unsigned
+addr 6 width
+load 3 6
+cmp 0 3
+jnz refuse
+addr 6 event_count
+load 0 6
+addr 6 width
+load 1 6
+cmp 0 1
+jnz refuse
+# Validate that all n phase bits were actually observed.
+addr 6 Q
+load 0 6
+dec 0
+addr 6 seen
+load 1 6
+cmp 0 1
+jnz refuse
+call run_cf
+# AXRS05: mode=1, n, y from real measurement, CF candidate q.
+addr 6 record
+imm 0 58481672607809
+store 6 0
+imm 3 8
+add 6 3
+addr 7 width
+load 0 7
+shl 0 16
+imm 1 257
+or 0 1
+store 6 0
+add 6 3
+imm 0 0
+store 6 0
+add 6 3
+addr 7 phase_y
+load 0 7
+store 6 0
+add 6 3
+addr 7 answer
+load 0 7
+store 6 0
+add 6 3
+addr 7 numerator
+load 0 7
+store 6 0
+add 6 3
+addr 7 denominator
+load 0 7
+store 6 0
+addr 6 record
+imm 2 56
+call hash_bytes
+addr 6 record
+imm 3 56
+add 6 3
+store 6 0
+addr 6 record
+imm 2 64
+jmp write_output
+# Compares full current token with zero-terminated word pointed by R7.
+# Returns R0=1 on exact match, R0=0 otherwise.
+label token_equals
+addr 6 token
+label equals_loop
+load8 0 6
+load8 1 7
+cmp 0 1
+jnz equals_fail
+test 0 0
+jz equals_ok
+inc 6
+inc 7
+jmp equals_loop
+label equals_fail
+imm 0 0
+ret
+label equals_ok
+imm 0 1
+ret
+# Validates ASCII prefix R7 and leaves R6 at beginning of suffix.
+label token_prefix
+addr 6 token
+label prefix_loop
+load8 1 7
+test 1 1
+jz prefix_done
+load8 0 6
+cmp 0 1
+jnz refuse
+inc 6
+inc 7
+jmp prefix_loop
+label prefix_done
+ret
+label parse_prefixed_unsigned
+call token_prefix
+imm 0 0
+imm 2 0
+label field_digits
+load8 1 6
+test 1 1
+jz field_done
+imm 3 48
+cmp 1 3
+jb refuse
+sub 1 3
+imm 3 9
+cmp 1 3
+ja refuse
+imm 3 429496729
+cmp 0 3
+ja refuse
+imm 3 10
+mul 0 3
+add 0 1
+inc 2
+inc 6
+jmp field_digits
+label field_done
+test 2 2
+jz refuse
+ret

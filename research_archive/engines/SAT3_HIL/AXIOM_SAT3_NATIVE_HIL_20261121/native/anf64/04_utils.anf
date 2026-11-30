@@ -1,0 +1,252 @@
+# AXIOM native SAT3 utilities: genuine CPU CPUID/RDSEED attempt, RNG,
+# output, variable/literal evaluation. No OS RNG substituted.
+label entropy_init
+# Original AXIOM quantum_machine.anf also branches on RDSEED CF using jb.
+# CPUID(0) checks maximum basic leaf, CPUID(7,0): EBX[18] RDSEED.
+imm 0 0
+cpuid
+imm 3 7
+cmp 0 3
+jb entropy_unsupported
+imm 0 7
+imm 1 0
+cpuid
+imm 0 262144
+and 3 0
+test 3 3
+jz entropy_unsupported
+imm 8 16
+label entropy_rdseed_retry
+rdseed 0
+jb entropy_rdseed_success
+dec 8
+jnz entropy_rdseed_retry
+jmp entropy_unsupported
+label entropy_rdseed_success
+addr 6 hw_status
+imm 3 1
+store 6 3
+addr 6 rng_state
+store 6 0
+addr 6 hw_rdseed_msg
+imm 2 33
+call write_error
+jmp entropy_seeded
+label entropy_unsupported
+imm 0 20261121
+addr 6 rng_state
+store 6 0
+addr 6 hw_fallback_msg
+imm 2 36
+call write_error
+label entropy_seeded
+# Mix real RDSEED or declared deterministic fallback with nonzero constant.
+addr 6 rng_state
+load 0 6
+imm 3 13907095936298285211
+xor 0 3
+addr 6 rng_state
+store 6 0
+ret
+# next_random: xorshift64; native CPU, not a quantum measurement.
+label next_random
+addr 3 rng_state
+load 0 3
+mov 1 0
+shl 1 13
+xor 0 1
+mov 1 0
+shr 1 7
+xor 0 1
+mov 1 0
+shl 1 17
+xor 0 1
+store 3 0
+ret
+# eval_literal: RAX signed literal, RAX=1 iff literal holds.
+# destroys R8,RBX,RCX, RDX. R9-R15 preserved.
+label eval_literal
+mov 8 0
+mov 1 0
+test 1 1
+jge eval_var_abs
+neg 1
+label eval_var_abs
+addr 3 assignment
+add 3 1
+load8 0 3
+# true positive literal iff assignment bit 1; negated iff bit 0.
+test 8 8
+jge eval_done
+imm 3 1
+xor 0 3
+label eval_done
+ret
+# eval_clause: RAX = clause id (zero based), RAX = count true literals.
+# destroys R8-R11, RCX, RBX, RDX, RSI, RDI.
+label eval_clause
+mov 10 0
+imm 11 0
+imm 9 0
+label clause_eval_loop
+addr 6 literals
+mov 0 10
+shl 0 1
+add 0 10
+add 0 9
+shl 0 3
+add 6 0
+load 0 6
+call eval_literal
+add 11 0
+inc 9
+imm 3 3
+cmp 9 3
+jb clause_eval_loop
+mov 0 11
+ret
+# write_static: RSI address, RDX count, stdout
+label write_static
+imm 0 1
+imm 7 1
+syscall
+ret
+# write_error: RSI address, RDX count, stderr
+label write_error
+imm 0 1
+imm 7 2
+syscall
+ret
+# out_char RAX ASCII byte to output buffer via R10 output index
+label out_char
+addr 6 output_buffer
+add 6 10
+store8 6 0
+inc 10
+ret
+# out_num RAX signed positive 1..2048. Pushes digits to stack, pop reversed.
+label out_num
+imm 11 0
+mov 9 0
+label num_push
+xor 2 2
+imm 3 10
+div 3
+imm 3 48
+add 2 3
+push 2
+inc 11
+test 0 0
+jnz num_push
+label num_pop
+pop 0
+call out_char
+dec 11
+jnz num_pop
+ret
+# Emit algorithmic work counters to stderr; not wall clock or gate count.
+label emit_stats
+addr 3 d_mode
+load 0 3
+test 0 0
+jnz emit_dpll_stats
+addr 6 walk_flip_msg
+imm 2 23
+call write_error
+addr 3 walk_total_flips
+load 0 3
+call emit_num_error
+addr 6 walk_uphill_msg
+imm 2 24
+call write_error
+addr 3 walk_uphill
+load 0 3
+call emit_num_error
+addr 6 walk_restart_msg
+imm 2 26
+call write_error
+addr 3 restart_counter
+load 0 3
+call emit_num_error
+ret
+label emit_dpll_stats
+addr 6 dpll_sweeps_msg
+imm 2 21
+call write_error
+addr 3 d_scans
+load 0 3
+call emit_num_error
+addr 6 dpll_nodes_msg
+imm 2 24
+call write_error
+addr 3 d_nodes
+load 0 3
+call emit_num_error
+addr 6 dpll_conflicts_msg
+imm 2 24
+call write_error
+addr 3 d_conflicts
+load 0 3
+call emit_num_error
+ret
+label emit_num_error
+imm 10 0
+call out_num
+imm 0 10
+call out_char
+addr 6 output_buffer
+mov 2 10
+call write_error
+ret
+# sat output, 1-based signed DIMACS witness, verified internally.
+label output_sat
+# check each clause natively BEFORE SAT claim
+imm 12 0
+label sat_check_loop
+cmp 12 15
+jae sat_check_complete
+mov 0 12
+call eval_clause
+test 0 0
+jz reject
+inc 12
+jmp sat_check_loop
+label sat_check_complete
+call emit_stats
+addr 6 sat_msg
+imm 2 14
+call write_static
+imm 10 0
+imm 0 118
+call out_char
+imm 0 32
+call out_char
+imm 12 1
+label witness_loop
+cmp 12 14
+ja witness_complete
+addr 6 assignment
+add 6 12
+load8 0 6
+test 0 0
+jnz witness_positive
+imm 0 45
+call out_char
+label witness_positive
+mov 0 12
+call out_num
+imm 0 32
+call out_char
+inc 12
+jmp witness_loop
+label witness_complete
+imm 0 48
+call out_char
+imm 0 10
+call out_char
+addr 6 output_buffer
+mov 2 10
+call write_static
+imm 7 10
+imm 0 60
+syscall

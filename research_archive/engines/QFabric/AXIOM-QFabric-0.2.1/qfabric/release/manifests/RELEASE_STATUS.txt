@@ -1,0 +1,15 @@
+AXIOM-QFabric-0.2.1
+Native ANF64-Q source -> self-hosted native compiler -> native x86-64 ELF -> mmap shared CPU/vQPU worker
+Core runtime language: ANF64/QISA; no C/C++/Rust/Python runtime
+Default verification: sh qfabric/VERIFY_ALL.sh (native-only; passes)
+Optional independent mathematical oracles: AXIOM_EXTERNAL_ORACLES=1 sh qfabric/VERIFY_ALL.sh (passes)
+Native exported binaries: 9
+New selected branches compared with retained native exact coefficients: 8 pass
+New RDSEED native observations: 6 pass
+New compiler unmeasured-Cbit refusal: pass
+New source mutation qt vs qtdg changes state: pass
+New C37/C63 high-bit conditional correction: pass
+Optional 2048-q tableau preservation: byte-identical state digest and events pass
+Inherited native/oracle 36 checks pass; optional tableau 21 and 2 refusals pass
+CPU-feedforward 40 runs and 4 refusals pass; high Cbit full conditional 20 checks pass
+Frozen G11 signed 306-file inventory and Ed25519 verification: pass

@@ -1,0 +1,15 @@
+abel required_token
+call next_token
+test 0 0
+jz refuse
+ret
+label next_token
+imm 1 0
+addr 7 token
+label skip_space
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 9
+cmp 0 3
+jANF64 compiler refused input

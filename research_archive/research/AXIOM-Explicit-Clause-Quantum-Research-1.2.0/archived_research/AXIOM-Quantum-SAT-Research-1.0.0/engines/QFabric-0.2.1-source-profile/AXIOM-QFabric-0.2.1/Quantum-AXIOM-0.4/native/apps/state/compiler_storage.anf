@@ -1,0 +1,21 @@
+bss
+label input
+space 131073
+label token
+space 64
+label nqubits
+space 8
+label ncbits
+space 8
+label op_count
+space 8
+label hcount
+space 8
+label defined_cbits
+space 8
+label masks
+space 64
+label output
+space 64
+label records
+space 32768

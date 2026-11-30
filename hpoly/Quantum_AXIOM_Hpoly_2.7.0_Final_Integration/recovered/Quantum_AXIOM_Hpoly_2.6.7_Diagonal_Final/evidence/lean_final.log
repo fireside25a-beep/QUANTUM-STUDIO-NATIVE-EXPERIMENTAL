@@ -1,0 +1,19 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'AXIOM.Hpoly.BinaryProjection.family3_exact_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.diagonal_work_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.no_ternary_work_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.no_resolution_uniform_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.diagonal_direct_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.central_diagonal_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS clean compilation: exact object bytes
+'AXIOM.Hpoly.BinaryProjection.family3_exact_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.diagonal_work_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.no_ternary_work_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.no_resolution_uniform_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.diagonal_direct_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.central_diagonal_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS independent trust-zero kernel recheck

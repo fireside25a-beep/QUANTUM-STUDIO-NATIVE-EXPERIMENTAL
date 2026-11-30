@@ -1,0 +1,1 @@
+For v=x0*x1*x2, U_v^k|x> = (-1)^(k*v)|x>. For even k, violating assignment 111 is unmarked; for odd k it is marked. Thus clause-phase multiplication is XOR, not OR. This is an exact algebraic limitation of the naive construction, not a limitation of the hardware or proof of P versus NP. Tests cover k=1..8, x=0..7; Q30 finite-precision drift is recorded in raw logs.

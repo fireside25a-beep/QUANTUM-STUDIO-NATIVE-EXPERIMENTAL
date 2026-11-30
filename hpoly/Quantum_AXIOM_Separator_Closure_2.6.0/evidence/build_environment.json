@@ -1,0 +1,16 @@
+{
+  "host": "x86_64",
+  "kernel": "6.18.57",
+  "python": "3.12.14",
+  "gnu_ld": "GNU ld (GNU Binutils for Debian) 2.44",
+  "llvm": "19.1",
+  "lld": "LLD 15.0.1 (compatible with GNU linkers)",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "cadical": "2.1.2",
+  "native_ports": [
+    "x86_64",
+    "aarch64",
+    "riscv64"
+  ],
+  "executed_port": "x86_64"
+}

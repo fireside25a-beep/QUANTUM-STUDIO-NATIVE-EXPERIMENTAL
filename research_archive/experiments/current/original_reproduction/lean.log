@@ -1,0 +1,32 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+LEAN_MODULE_PASS AXIOM.BooleanCNF
+LEAN_MODULE_PASS AXIOM.Parity
+LEAN_MODULE_PASS AXIOM.Decision
+LEAN_MODULE_PASS AXIOM.Bitvector
+'AXIOM.clauseEnergy_zero' does not depend on any axioms
+'AXIOM.clauseEnergy_le_one' does not depend on any axioms
+'AXIOM.energy_zero_iff' depends on axioms: [propext, Quot.sound]
+'AXIOM.energy_le_length' depends on axioms: [propext, Quot.sound]
+'AXIOM.exactSatEquivalence' depends on axioms: [propext, Quot.sound]
+'AXIOM.noCounterWrap' depends on axioms: [propext, Quot.sound]
+'AXIOM.countUncompute' depends on axioms: [propext, Quot.sound]
+'AXIOM.evenEncoding' does not depend on any axioms
+'AXIOM.oddEncoding' does not depend on any axioms
+'AXIOM.xor3_preserves_equation' does not depend on any axioms
+'AXIOM.certificateEquality' depends on axioms: [propext]
+'AXIOM.parityCertificateUnsat' depends on axioms: [propext]
+'AXIOM.projectedClosed' does not depend on any axioms
+'AXIOM.orNotAffine' depends on axioms: [propext]
+'AXIOM.noAffineProjection' depends on axioms: [propext]
+'AXIOM.complementAcceptance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.uniqueSignalNumerator' depends on axioms: [propext, Quot.sound]
+'AXIOM.necessaryRepetitionBound' depends on axioms: [propext, Quot.sound]
+'AXIOM.phaseGapIdentity' depends on axioms: [propext, Quot.sound]
+'AXIOM.bitvectorComputeUncompute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.correctedViolationOR' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'AXIOM.zeroFlagCorrect' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'AXIOM.xorInterchange' does not depend on any axioms
+'AXIOM.rowMix' does not depend on any axioms
+'AXIOM.linearSystemClosed' does not depend on any axioms
+'AXIOM.cannotEncodeORByLinearSystem' depends on axioms: [propext]
+LEAN_AUDIT_PASS

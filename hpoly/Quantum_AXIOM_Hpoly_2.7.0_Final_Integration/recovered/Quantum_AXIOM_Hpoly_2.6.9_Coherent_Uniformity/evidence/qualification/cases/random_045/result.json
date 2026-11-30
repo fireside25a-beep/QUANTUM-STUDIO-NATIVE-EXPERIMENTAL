@@ -1,0 +1,16 @@
+{
+  "name": "random_045",
+  "n": 9,
+  "clauses": [
+    [
+      -9,
+      7
+    ]
+  ],
+  "models": 384,
+  "tickets": 512,
+  "native_ns": 1918655,
+  "cadical_ns": 1871586,
+  "cakelpr_ns": 0,
+  "encoded_bytes": 138
+}

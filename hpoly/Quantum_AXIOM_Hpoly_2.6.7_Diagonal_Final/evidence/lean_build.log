@@ -1,0 +1,8 @@
+'AXIOM.Hpoly.BinaryProjection.family3_exact_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.diagonal_work_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.no_ternary_work_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.no_resolution_uniform_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.diagonal_direct_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.central_diagonal_final' depends on axioms: [propext, Classical.choice, Quot.sound]

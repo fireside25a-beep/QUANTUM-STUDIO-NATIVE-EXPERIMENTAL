@@ -1,0 +1,53 @@
+[
+  {
+    "component": "Lean official Linux x86-64 release",
+    "source": "https://github.com/leanprover/lean4/releases/tag/v4.36.0",
+    "version": "v4.36.0",
+    "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
+  },
+  {
+    "component": "nanoda",
+    "source": "https://github.com/coproduct-opensource/nanoda",
+    "commit": "6ba649836ff52755d77bbe5bc732a129b7173486"
+  },
+  {
+    "component": "lean4lean",
+    "source": "https://github.com/Kha/lean4lean",
+    "commit": "8223d223ed98661882e95d9d6a7126df7097cd76"
+  },
+  {
+    "component": "con-leche",
+    "source": "https://github.com/leanprover/con-leche",
+    "commit": "bc6676101c488e21ce71a317b33905534d497e14"
+  },
+  {
+    "component": "con-ron",
+    "source": "https://github.com/leanprover/con-ron",
+    "commit": "08ea7af1fe15d0ab48805630983a6ab4c5ab0f03"
+  },
+  {
+    "component": "cake_lpr",
+    "source": "https://github.com/tanyongkiam/cake_lpr",
+    "commit": "033aad53d1733bd4b8ca41cf6f1b5fb5d84f8de2"
+  },
+  {
+    "component": "VeriPB",
+    "source": "https://gitlab.com/MIAOresearch/software/VeriPB",
+    "commit": "f50be28430c8d141cbdbaa7f6dfae316d150f8e4"
+  },
+  {
+    "component": "CakePB",
+    "source": "https://gitlab.com/MIAOresearch/software/CakePB",
+    "commit": "438b8f835f369014578223e0dd6c674e86733682"
+  },
+  {
+    "component": "flint",
+    "source": "https://github.com/flintlib/flint",
+    "commit": "153ada56fe46f07dbc6a0e9c0be9decaa43dc3a1"
+  },
+  {
+    "component": "leanblueprint",
+    "source": "https://github.com/PatrickMassot/leanblueprint",
+    "commit": "56e066d30fb7b608a63f4241fee80982d7eae3ef"
+  }
+]

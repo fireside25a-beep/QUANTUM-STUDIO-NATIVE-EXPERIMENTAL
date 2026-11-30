@@ -1,0 +1,10 @@
+ 6
+addr 6 numerator
+store 6 0
+ret
+label run_shift
+addr 6 shift_k
+load 0 6
+addr 6 Q
+load 1 6
+# Shift k is reduced modulo Q; Q is ANF64 compiler refused input

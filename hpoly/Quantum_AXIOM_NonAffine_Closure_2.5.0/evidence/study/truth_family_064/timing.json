@@ -1,0 +1,1 @@
+{"coherent_replay_ns":95467,"compile_ns":100000,"independent_factor_ns":58848,"independent_graph_ns":42057,"lookup_ns":2228251,"lrat_check_ns":0,"native_count_ns":1889,"predicate_ns":1752798,"solver_ns":1702618}

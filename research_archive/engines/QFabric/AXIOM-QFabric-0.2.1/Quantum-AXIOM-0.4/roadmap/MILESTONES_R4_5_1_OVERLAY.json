@@ -1,0 +1,103 @@
+{
+  "revision": "R4.5.1",
+  "base_milestone_revision": "R4.3",
+  "pinned_base_milestone_sha256": "4cd6e6c31ef72e32286b7ab0ff76876baf74adf56b4fd1bea1a90ce28abdc0b8",
+  "controlling_plans": "../CONTROLLING_PLANS",
+  "original_milestones": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16",
+    "P17",
+    "P18",
+    "P19",
+    "Q00",
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17"
+  ],
+  "milestone_status_rule": "No original milestone marked complete; only verified bounded vertical slices added",
+  "latest_native_slices": [
+    {
+      "name": "AXQIR2 STATE compiler + exact non-Clifford multi-output + conditional execution",
+      "qualified_limits": {
+        "qubits": 8,
+        "hadamards_executed": 12,
+        "operations": 1024,
+        "classical_bits": 8,
+        "opcodes": 25
+      },
+      "receipts": [
+        "QUALIFICATION/STATE_NATIVE_ANALYTICAL_TESTS.json",
+        "QUALIFICATION/FRESH_STATE_TESTS.log"
+      ]
+    },
+    {
+      "name": "SpinLiquid native 2048-site fixed Clifford-angle bond/readout/PPM path",
+      "qualified_limits": {
+        "qubits": 2048,
+        "readout_modes": [
+          512,
+          2048
+        ]
+      },
+      "receipts": [
+        "QUALIFICATION/SPIN_NATIVE_QUALIFICATION.json",
+        "QUALIFICATION/SPIN_MODE2_MEASURED.PPM"
+      ]
+    },
+    {
+      "name": "Resonance native period candidate solver and QVU real-trace integration",
+      "qualified_limits": {
+        "classical_phase_bits": 52,
+        "qvu1_live_example_phase_bits": 2
+      },
+      "receipts": [
+        "QUALIFICATION/RESONANCE_ARITHMETIC_RESULTS.json",
+        "QUALIFICATION/QVU_TRACE_INTEGRATION_RESULT.json"
+      ]
+    },
+    {
+      "name": "Preserved regression suite reverified",
+      "receipts": [
+        "QUALIFICATION/FRESH_R4_3_REGRESSION.log",
+        "QUALIFICATION/FRESH_R4_4_56Q_REGRESSION.log",
+        "QUALIFICATION/FRESH_ORIGINAL_PINS.log"
+      ]
+    }
+  ],
+  "still_open": [
+    "Arbitrary large non-Clifford multi-output execution",
+    "automatic sampled measurement and normalized postselected state",
+    "full 20-qubit inverse QFT and general 2048-qubit spectral runs",
+    "validated Kitaev phase/anyons/QEC and framebuffer native interaction",
+    "entire R2/R3 38-milestone scope"
+  ]
+}

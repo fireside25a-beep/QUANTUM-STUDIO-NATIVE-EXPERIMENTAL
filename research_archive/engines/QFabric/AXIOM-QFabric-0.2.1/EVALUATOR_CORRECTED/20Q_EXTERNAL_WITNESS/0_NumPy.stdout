@@ -1,0 +1,1 @@
+{"backend": "numpy", "qubits": 20, "gates": 22, "target": 0, "compute_ms": 161.856841, "state_bytes": 16777216, "amp_re": 0.0009765625000000002, "amp_im": 0.0, "prob": 9.536743164062504e-07, "norm": 1.0000000000000002}

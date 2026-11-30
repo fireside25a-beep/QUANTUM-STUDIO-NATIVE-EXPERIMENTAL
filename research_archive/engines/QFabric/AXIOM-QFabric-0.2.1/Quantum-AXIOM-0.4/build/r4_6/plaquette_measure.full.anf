@@ -1,0 +1,589 @@
+# ANF64-native 2048-spin Kitaev hexagonal plaquette ancilla measurement emitter.
+# SPINPLA <fault_site> <fault_axis(1=X,2=Y,3=Z)> <plaquette_count 1..1024>
+# Data sites 0..2047 plus 1024 independent reusable ancillas 2048..3071.
+# Two exact measurement rounds. Round1 projects onto the +1 Wp flux sector
+# via explicit postselection. Round2 measures after applying one Pauli fault;
+# each selected coin must match a genuine resulting 6-body Wp outcome.
+# This is NOT a Kitaev Hamiltonian ground-state preparation/braiding proof.
+code
+label start
+addr 12 input
+imm 13 0
+label input_read
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 255
+sub 2 13
+syscall
+test 0 0
+jl refuse
+jz input_done
+add 13 0
+imm 3 254
+cmp 13 3
+ja refuse
+jmp input_read
+label input_done
+addr 12 input
+add 13 12
+call required_token
+addr 6 token
+load8 0 6
+imm 3 83
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 80
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 73
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 78
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 80
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 76
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 65
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+test 0 0
+jnz refuse
+call unsigned_number
+imm 3 2048
+cmp 0 3
+jae refuse
+addr 6 fault_site
+store 6 0
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 3
+cmp 0 3
+ja refuse
+addr 6 fault_axis
+store 6 0
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 1024
+cmp 0 3
+ja refuse
+addr 6 plaq_count
+store 6 0
+call next_token
+test 0 0
+jnz refuse
+# Each round measures Wp=X Y Z X Y Z with a clean ancilla; first
+# round explicit postselection is not a claim of effortless preparation.
+imm 15 0
+label round_start
+imm 14 0
+label plaquette_start
+call compute_hex
+# Rotate X,Y to Z on all six data sites.
+imm 12 0
+label pre_next
+call get_vertex
+imm 3 1
+cmp 13 3
+jz pre_x
+imm 3 2
+cmp 13 3
+jz pre_y
+jmp pre_done
+label pre_x
+imm 8 1
+call emit_one
+jmp pre_done
+label pre_y
+imm 8 3
+call emit_one
+imm 8 1
+call emit_one
+label pre_done
+inc 12
+imm 3 6
+cmp 12 3
+jb pre_next
+# CNOT six data sites into ancilla p+2048.
+imm 12 0
+label cx_next
+call get_vertex
+imm 8 4
+mov 10 14
+imm 3 2048
+add 10 3
+imm 11 0
+call emit_record
+inc 12
+imm 3 6
+cmp 12 3
+jb cx_next
+# Restore data bases before ancilla Z measurement.
+imm 12 0
+label undo_next
+call get_vertex
+imm 3 1
+cmp 13 3
+jz undo_x
+imm 3 2
+cmp 13 3
+jz undo_y
+jmp undo_done
+label undo_x
+imm 8 1
+call emit_one
+jmp undo_done
+label undo_y
+imm 8 1
+call emit_one
+imm 8 2
+call emit_one
+label undo_done
+inc 12
+imm 3 6
+cmp 12 3
+jb undo_next
+# Compute exact anti-commutation parity with injected Pauli fault.
+imm 11 0
+test 15 15
+jz coin_ready
+imm 12 0
+label coin_next
+call get_vertex
+addr 6 fault_site
+load 0 6
+cmp 9 0
+jnz coin_skip
+addr 6 fault_axis
+load 0 6
+cmp 13 0
+jz coin_skip
+imm 3 1
+xor 11 3
+label coin_skip
+inc 12
+imm 3 6
+cmp 12 3
+jb coin_next
+label coin_ready
+imm 8 8
+mov 9 14
+imm 3 2048
+add 9 3
+imm 10 0
+call emit_record
+inc 14
+addr 6 plaq_count
+load 3 6
+cmp 14 3
+jb plaquette_start
+test 15 15
+jnz finalize
+# Inject the user-selected actual data-site Pauli between measurements.
+addr 6 fault_axis
+load 8 6
+imm 3 4
+add 8 3
+addr 6 fault_site
+load 9 6
+call emit_one
+inc 15
+jmp round_start
+label finalize
+# Canonical versioned AXQS02 tableau packet header.
+addr 6 packet
+imm 0 55183137658945
+store 6 0
+imm 3 8
+add 6 3
+imm 0 2
+store 6 0
+add 6 3
+imm 0 3072
+store 6 0
+add 6 3
+addr 7 op_count
+load 0 7
+store 6 0
+add 6 3
+mov 2 0
+shl 2 5
+imm 3 64
+add 2 3
+store 6 2
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+addr 7 op_count
+load 2 7
+shl 2 5
+addr 6 packet
+imm 3 64
+add 6 3
+call hash_bytes
+addr 6 packet
+imm 3 48
+add 6 3
+store 6 0
+addr 7 op_count
+load 2 7
+shl 2 5
+imm 3 64
+add 2 3
+addr 6 packet
+jmp write_output
+# Canonical toroidal A/B honeycomb cell geometry.
+label compute_hex
+mov 8 14
+imm 3 31
+and 8 3
+mov 9 14
+shr 9 5
+mov 10 8
+inc 10
+and 10 3
+mov 11 9
+add 11 3
+and 11 3
+mov 0 14
+shl 0 1
+mov 1 0
+inc 1
+mov 2 9
+shl 2 5
+or 2 10
+shl 2 1
+mov 3 11
+shl 3 5
+or 3 10
+shl 3 1
+inc 3
+mov 12 3
+dec 12
+mov 13 11
+shl 13 5
+or 13 8
+shl 13 1
+inc 13
+addr 6 six_sites
+store 6 0
+imm 8 8
+add 6 8
+store 6 1
+add 6 8
+store 6 2
+add 6 8
+store 6 3
+add 6 8
+store 6 12
+add 6 8
+store 6 13
+ret
+# Vertex selector: input R12=0..5; output R9=site, R13=Pauli axis.
+label get_vertex
+addr 6 six_sites
+mov 3 12
+shl 3 3
+add 6 3
+load 9 6
+addr 6 pauli_axes
+add 6 12
+load8 13 6
+ret
+label emit_one
+imm 10 0
+imm 11 0
+jmp emit_record
+label emit_record
+addr 6 op_count
+load 0 6
+imm 3 60000
+cmp 0 3
+jae refuse
+mov 2 0
+shl 2 5
+addr 6 packet
+imm 3 64
+add 6 3
+add 6 2
+store 6 8
+imm 3 8
+add 6 3
+store 6 9
+add 6 3
+store 6 10
+add 6 3
+store 6 11
+inc 0
+addr 6 op_count
+store 6 0
+ret
+label pauli_axes
+db 1
+db 2
+db 3
+db 1
+db 2
+db 3
+# Tokenization and checked integers. R12/R13 cursor/end remain bounded.
+label required_token
+call next_token
+test 0 0
+jz refuse
+ret
+label next_token
+imm 1 0
+addr 7 token
+label skip_space
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 9
+cmp 0 3
+jz skip_one
+imm 3 10
+cmp 0 3
+jz skip_one
+imm 3 13
+cmp 0 3
+jz skip_one
+imm 3 32
+cmp 0 3
+jz skip_one
+imm 3 35
+cmp 0 3
+jz skip_comment
+jmp token_loop
+label skip_one
+inc 12
+jmp skip_space
+label skip_comment
+inc 12
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 10
+cmp 0 3
+jz skip_one
+jmp skip_comment
+label token_loop
+cmp 12 13
+jae token_end
+load8 0 12
+imm 3 9
+cmp 0 3
+jz token_end
+imm 3 10
+cmp 0 3
+jz token_end
+imm 3 13
+cmp 0 3
+jz token_end
+imm 3 32
+cmp 0 3
+jz token_end
+imm 3 33
+cmp 0 3
+jb refuse
+imm 3 126
+cmp 0 3
+ja refuse
+imm 3 63
+cmp 1 3
+jae refuse
+store8 7 0
+inc 7
+inc 1
+inc 12
+jmp token_loop
+label token_end
+imm 0 0
+store8 7 0
+mov 0 1
+ret
+label token_empty
+imm 0 0
+store8 7 0
+ret
+# Exact keyword comparison, never a collision-prone hash dispatch.
+label unsigned_number
+call required_token
+addr 6 token
+load8 0 6
+imm 3 45
+cmp 0 3
+jz refuse
+imm 7 0
+jmp digits_begin
+label signed_number
+call required_token
+addr 6 token
+imm 7 2
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz digits_begin
+imm 7 1
+inc 6
+label digits_begin
+imm 0 0
+load8 1 6
+test 1 1
+jz refuse
+label digit_loop
+load8 1 6
+test 1 1
+jz number_done
+imm 3 48
+cmp 1 3
+jb refuse
+sub 1 3
+imm 3 9
+cmp 1 3
+ja refuse
+imm 3 1844674407370955161
+cmp 0 3
+ja refuse
+jb digit_accumulate
+imm 3 5
+cmp 1 3
+ja refuse
+label digit_accumulate
+imm 3 10
+mul 0 3
+add 0 1
+inc 6
+jmp digit_loop
+label number_done
+test 7 7
+jz number_return
+imm 3 2
+cmp 7 3
+jz signed_positive
+imm 3 65535
+cmp 0 3
+ja refuse
+neg 0
+jmp number_return
+label signed_positive
+imm 3 9223372036854775807
+cmp 0 3
+ja refuse
+label number_return
+ret
+label refuse
+imm 0 1
+imm 7 2
+addr 6 error_text
+imm 2 29
+syscall
+imm 0 60
+imm 7 65
+syscall
+label write_output
+# R6 bytes, R2 length. Retry short writes and EINTR.
+mov 12 6
+mov 13 2
+label write_loop
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_loop
+test 0 0
+jle refuse
+add 12 0
+sub 13 0
+jnz write_loop
+imm 0 60
+imm 7 0
+syscall
+# FNV1a64 over R6/R2, result R0. Artifact identity, not authentication.
+label hash_bytes
+imm 0 14695981039346656037
+imm 3 1099511628211
+label hash_loop
+test 2 2
+jz hash_done
+load8 1 6
+xor 0 1
+mul 0 3
+inc 6
+dec 2
+jmp hash_loop
+label hash_done
+ret
+label error_text
+db 65
+db 88
+db 81
+db 73
+db 82
+db 58
+db 32
+db 114
+db 101
+db 102
+db 117
+db 115
+db 101
+db 100
+db 32
+db 105
+db 110
+db 118
+db 97
+db 108
+db 105
+db 100
+db 32
+db 105
+db 110
+db 112
+db 117
+db 116
+db 10
+bss
+label input
+space 256
+label token
+space 64
+label fault_site
+space 8
+label fault_axis
+space 8
+label plaq_count
+space 8
+label six_sites
+space 48
+label op_count
+space 8
+label packet
+space 2100000

@@ -1,0 +1,307 @@
+# Source-linked native decoding from a complete measured plaquette packet.
+# Reads exactly AXQS(two rounds) || AXQO(two rounds). Writes AXQS(three rounds)
+# with an X correction chosen from the syndrome, reset of measured ancillas,
+# and the original first round's gates. No expected fault is supplied.
+code
+label start
+addr 12 inp
+imm 13 0
+label read_next
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 1310881
+sub 2 13
+syscall
+test 0 0
+jl fail
+jz read_done
+add 13 0
+imm 3 1310880
+cmp 13 3
+ja fail
+jmp read_next
+label read_done
+imm 3 1310880
+cmp 13 3
+jnz fail
+addr 6 inp
+load 0 6
+imm 3 55183137658945
+cmp 0 3
+jnz fail
+imm 3 8
+add 6 3
+load 0 6
+imm 2 2
+cmp 0 2
+jnz fail
+add 6 3
+load 0 6
+imm 2 3072
+cmp 0 2
+jnz fail
+add 6 3
+load 0 6
+imm 2 38913
+cmp 0 2
+jnz fail
+add 6 3
+load 0 6
+imm 2 1245280
+cmp 0 2
+jnz fail
+addr 6 inp
+imm 3 64
+add 6 3
+imm 2 1245216
+call hash_bytes
+addr 6 inp
+imm 3 48
+add 6 3
+load 1 6
+cmp 0 1
+jnz fail
+addr 6 inp
+imm 3 1245280
+add 6 3
+load 0 6
+imm 3 55183070550081
+cmp 0 3
+jnz fail
+imm 3 8
+add 6 3
+load 0 6
+imm 2 2
+cmp 0 2
+jnz fail
+add 6 3
+load 0 6
+imm 2 3072
+cmp 0 2
+jnz fail
+add 6 3
+load 0 6
+imm 2 38913
+cmp 0 2
+jnz fail
+add 6 3
+load 0 6
+imm 2 2048
+cmp 0 2
+jnz fail
+# Validate both rounds, extract all nonzero syndrome positions.
+imm 14 0
+imm 15 0
+label scan_next
+addr 6 inp
+imm 3 1245344
+add 6 3
+mov 0 14
+shl 0 5
+add 6 0
+load 0 6
+mov 1 14
+imm 3 19
+mul 1 3
+imm 3 18
+add 1 3
+cmp 0 1
+jnz fail
+imm 3 8
+add 6 3
+load 0 6
+mov 1 14
+imm 3 2048
+add 1 3
+cmp 0 1
+jnz fail
+imm 3 8
+add 6 3
+load 0 6
+test 0 0
+jnz fail
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jb fail
+imm 3 2
+cmp 0 3
+ja fail
+addr 6 inp
+imm 3 1278112
+add 6 3
+mov 0 14
+shl 0 5
+add 6 0
+load 0 6
+mov 1 14
+imm 3 19
+mul 1 3
+imm 3 19475
+add 1 3
+cmp 0 1
+jnz fail
+imm 3 8
+add 6 3
+load 0 6
+mov 1 14
+imm 3 2048
+add 1 3
+cmp 0 1
+jnz fail
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+ja fail
+test 0 0
+jz skip_syndrome
+imm 3 2
+cmp 15 3
+jae fail
+addr 7 syndrome
+mov 3 15
+shl 3 3
+add 7 3
+store 7 14
+inc 15
+label skip_syndrome
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz fail
+inc 14
+imm 3 1024
+cmp 14 3
+jb scan_next
+imm 3 2
+cmp 15 3
+jnz fail
+# Match actual two-defect syndrome against the Pauli incidence graph.
+# Choose lowest site for a possible syndrome degeneracy.
+addr 6 syndrome
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+shl 9 32
+or 8 9
+addr 6 geometry
+imm 14 0
+label find_site
+load 0 6
+cmp 0 8
+jz found_site
+imm 3 8
+add 6 3
+inc 14
+imm 3 2048
+cmp 14 3
+jb find_site
+jmp fail
+label found_site
+# Copy exact original gate packet.
+addr 6 inp
+addr 7 out
+imm 15 1245280
+label copy_old
+load8 0 6
+store8 7 0
+inc 6
+inc 7
+dec 15
+jnz copy_old
+# append X on selected data-site, then X on two ancilla bits that were 1.
+imm 0 5
+store 7 0
+imm 3 8
+add 7 3
+store 7 14
+imm 3 24
+add 7 3
+addr 6 syndrome
+imm 15 2
+label repair_anc
+imm 0 5
+store 7 0
+imm 3 8
+add 7 3
+load 0 6
+imm 3 2048
+add 0 3
+store 7 0
+imm 3 24
+add 7 3
+imm 3 8
+add 6 3
+dec 15
+jnz repair_anc
+# Reapply identical 19-gate plaquette measurements to corrected state.
+addr 6 inp
+imm 3 64
+add 6 3
+imm 15 622592
+label copy_round
+load8 0 6
+store8 7 0
+inc 6
+inc 7
+dec 15
+jnz copy_round
+# Seal new complete command stream.
+addr 6 out
+imm 3 24
+add 6 3
+imm 0 58372
+store 6 0
+imm 3 8
+add 6 3
+imm 0 1867968
+store 6 0
+addr 6 out
+imm 3 64
+add 6 3
+imm 2 1867904
+call hash_bytes
+addr 6 out
+imm 3 48
+add 6 3
+store 6 0
+addr 12 out
+imm 13 1867968
+label write_next
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jnz write_next
+imm 0 60
+imm 7 0
+syscall
+label fail
+imm 0 60
+imm 7 65
+syscall
+label hash_bytes
+imm 0 14695981039346656037
+imm 3 1099511628211
+label hash_next
+load8 1 6
+xor 0 1
+mul 0 3
+inc 6
+dec 2
+jnz hash_next
+ret

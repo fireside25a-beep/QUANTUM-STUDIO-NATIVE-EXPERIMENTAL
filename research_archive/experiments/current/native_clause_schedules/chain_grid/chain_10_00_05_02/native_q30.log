@@ -1,0 +1,9 @@
+QVU_FINAL qubits=4 cbits=1 operations=54 classical=0 norm=1152921469323984201 seedtag=0000000000000000
+QVU_AMP index=0 re=78622915 im=-458247987
+QVU_AMP index=1 re=347058377 im=189812522
+QVU_AMP index=2 re=78622922 im=458247979
+QVU_AMP index=3 re=726683431 im=189812527
+QVU_AMP index=8 re=-5 im=-10
+QVU_AMP index=9 re=0 im=-4
+QVU_AMP index=10 re=-5 im=2
+QVU_AMP index=11 re=0 im=-3

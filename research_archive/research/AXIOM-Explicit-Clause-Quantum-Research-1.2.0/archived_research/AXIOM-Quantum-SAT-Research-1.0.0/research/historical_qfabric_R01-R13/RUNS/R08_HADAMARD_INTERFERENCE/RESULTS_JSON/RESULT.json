@@ -1,0 +1,673 @@
+{
+  "version": "R3 20261113; not verified PolyCell 2048",
+  "compiler_sha256": "3294fdab7f2e57ac0cd018ba1795c6b345e56321f15c22abe8daae9c30d03f0e",
+  "executor_sha256": "39866c5e780e8501dedd5469521b51c58fb06f2c7e34500f16a2ffabed97aee3",
+  "tests": [
+    {
+      "tag": "n3_k0",
+      "qubits": 3,
+      "ccz_repetitions": 0,
+      "gates": 6,
+      "compile_ns": 476288,
+      "execute_ns": 1453001,
+      "qvb_bytes": 144,
+      "qvb_sha256": "27f862687063eb1e7bf963c190504fb39ce3e8d952cb35e1755f5ebd51631381",
+      "expected_probability_zero": 1,
+      "observed_probability_zero": 0.9999999944120646,
+      "max_real_q30_error": 3,
+      "max_imag_q30": 0,
+      "native_exit": 0,
+      "pass_tolerance_40_real_12_imag_q30": true,
+      "amps": {
+        "0": [
+          1073741821,
+          0
+        ],
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          0,
+          0
+        ],
+        "3": [
+          0,
+          0
+        ],
+        "4": [
+          0,
+          0
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          0,
+          0
+        ],
+        "7": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "tag": "n3_k1",
+      "qubits": 3,
+      "ccz_repetitions": 1,
+      "gates": 23,
+      "compile_ns": 423589,
+      "execute_ns": 1030734,
+      "qvb_bytes": 416,
+      "qvb_sha256": "b34446faf08028775fa11b0d18582c9989e75fd321ba13d363bbf557902a9841",
+      "expected_probability_zero": 0.5625,
+      "observed_probability_zero": 0.5624999874271454,
+      "max_real_q30_error": 9,
+      "max_imag_q30": 3,
+      "native_exit": 0,
+      "pass_tolerance_40_real_12_imag_q30": true,
+      "amps": {
+        "0": [
+          805306359,
+          -3
+        ],
+        "1": [
+          268435453,
+          -2
+        ],
+        "2": [
+          268435454,
+          0
+        ],
+        "3": [
+          -268435455,
+          -1
+        ],
+        "4": [
+          268435455,
+          0
+        ],
+        "5": [
+          -268435454,
+          0
+        ],
+        "6": [
+          -268435454,
+          0
+        ],
+        "7": [
+          268435454,
+          0
+        ]
+      }
+    },
+    {
+      "tag": "n3_k2",
+      "qubits": 3,
+      "ccz_repetitions": 2,
+      "gates": 40,
+      "compile_ns": 440845,
+      "execute_ns": 870763,
+      "qvb_bytes": 688,
+      "qvb_sha256": "28fe72ad16996a03716cae0d139330e784990314d0adbbb8fbb479868b9149ff",
+      "expected_probability_zero": 1,
+      "observed_probability_zero": 0.9999999739229681,
+      "max_real_q30_error": 14,
+      "max_imag_q30": 5,
+      "native_exit": 0,
+      "pass_tolerance_40_real_12_imag_q30": true,
+      "amps": {
+        "0": [
+          1073741810,
+          -5
+        ],
+        "1": [
+          -1,
+          -3
+        ],
+        "2": [
+          0,
+          -1
+        ],
+        "3": [
+          2,
+          0
+        ],
+        "4": [
+          0,
+          0
+        ],
+        "5": [
+          3,
+          0
+        ],
+        "6": [
+          2,
+          0
+        ],
+        "7": [
+          -3,
+          2
+        ]
+      }
+    },
+    {
+      "tag": "n3_k3",
+      "qubits": 3,
+      "ccz_repetitions": 3,
+      "gates": 57,
+      "compile_ns": 281315,
+      "execute_ns": 1185498,
+      "qvb_bytes": 960,
+      "qvb_sha256": "7758f44d41b6edbe60ffd9c6ae6ad4ff5c2740715e48faa66887da7fe56dd4bc",
+      "expected_probability_zero": 0.5625,
+      "observed_probability_zero": 0.5624999762512747,
+      "max_real_q30_error": 17,
+      "max_imag_q30": 8,
+      "native_exit": 0,
+      "pass_tolerance_40_real_12_imag_q30": true,
+      "amps": {
+        "0": [
+          805306351,
+          -8
+        ],
+        "1": [
+          268435454,
+          -3
+        ],
+        "2": [
+          268435455,
+          -3
+        ],
+        "3": [
+          -268435451,
+          0
+        ],
+        "4": [
+          268435455,
+          -2
+        ],
+        "5": [
+          -268435450,
+          1
+        ],
+        "6": [
+          -268435450,
+          2
+        ],
+        "7": [
+          268435453,
+          4
+        ]
+      }
+    },
+    {
+      "tag": "n3_k4",
+      "qubits": 3,
+      "ccz_repetitions": 4,
+      "gates": 74,
+      "compile_ns": 471401,
+      "execute_ns": 992537,
+      "qvb_bytes": 1232,
+      "qvb_sha256": "c9d800d846e7303ef38582c6ffec8f8e15fe654dd446c984bcbd2cf8e360d118",
+      "expected_probability_zero": 1,
+      "observed_probability_zero": 0.9999999534338719,
+      "max_real_q30_error": 25,
+      "max_imag_q30": 10,
+      "native_exit": 0,
+      "pass_tolerance_40_real_12_imag_q30": true,
+      "amps": {
+        "0": [
+          1073741799,
+          -10
+        ],
+        "1": [
+          -1,
+          -4
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          6,
+          1
+        ],
+        "4": [
+          1,
+          -3
+        ],
+        "5": [
+          6,
+          2
+        ],
+        "6": [
+          6,
+          2
+        ],
+        "7": [
+          -4,
+          7
+        ]
+      }
+    },
+    {
+      "tag": "n4_k0",
+      "qubits": 4,
+      "ccz_repetitions": 0,
+      "gates": 8,
+      "compile_ns": 406083,
+      "execute_ns": 1038556,
+      "qvb_bytes": 176,
+      "qvb_sha256": "fe76eaf4c52164650c8688f51a420054faf870b9f4a3199d250daedcca9a7095",
+      "expected_probability_zero": 1,
+      "observed_probability_zero": 0.9999999850988388,
+      "max_real_q30_error": 8,
+      "max_imag_q30": 0,
+      "native_exit": 0,
+      "pass_tolerance_40_real_12_imag_q30": true,
+      "amps": {
+        "0": [
+          1073741816,
+          0
+        ],
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          0,
+          0
+        ],
+        "3": [
+          0,
+          0
+        ],
+        "4": [
+          0,
+          0
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          0,
+          0
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          0,
+          0
+        ],
+        "9": [
+          0,
+          0
+        ],
+        "10": [
+          0,
+          0
+        ],
+        "11": [
+          0,
+          0
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0,
+          0
+        ],
+        "15": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "tag": "n4_k1",
+      "qubits": 4,
+      "ccz_repetitions": 1,
+      "gates": 25,
+      "compile_ns": 295665,
+      "execute_ns": 1083494,
+      "qvb_bytes": 448,
+      "qvb_sha256": "de2667f73093b5f5518c7cee6678cdd309737ede47d9d39401f1d20f39a716c7",
+      "expected_probability_zero": 0.5625,
+      "observed_probability_zero": 0.5624999804422262,
+      "max_real_q30_error": 14,
+      "max_imag_q30": 5,
+      "native_exit": 0,
+      "pass_tolerance_40_real_12_imag_q30": true,
+      "amps": {
+        "0": [
+          805306354,
+          -5
+        ],
+        "1": [
+          268435451,
+          -3
+        ],
+        "2": [
+          268435452,
+          0
+        ],
+        "3": [
+          -268435455,
+          -2
+        ],
+        "4": [
+          268435454,
+          0
+        ],
+        "5": [
+          -268435453,
+          0
+        ],
+        "6": [
+          -268435453,
+          0
+        ],
+        "7": [
+          268435452,
+          0
+        ],
+        "8": [
+          0,
+          0
+        ],
+        "9": [
+          0,
+          0
+        ],
+        "10": [
+          0,
+          0
+        ],
+        "11": [
+          0,
+          0
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0,
+          0
+        ],
+        "15": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "tag": "n4_k2",
+      "qubits": 4,
+      "ccz_repetitions": 2,
+      "gates": 42,
+      "compile_ns": 446904,
+      "execute_ns": 1039428,
+      "qvb_bytes": 720,
+      "qvb_sha256": "d6d3bcdbda8d60cc18078211f0a1f1c9ec89bf078a97f9827a2de8bb4bb84be7",
+      "expected_probability_zero": 1,
+      "observed_probability_zero": 0.9999999590218072,
+      "max_real_q30_error": 22,
+      "max_imag_q30": 9,
+      "native_exit": 0,
+      "pass_tolerance_40_real_12_imag_q30": true,
+      "amps": {
+        "0": [
+          1073741802,
+          -9
+        ],
+        "1": [
+          0,
+          -5
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          2,
+          0
+        ],
+        "4": [
+          0,
+          -3
+        ],
+        "5": [
+          2,
+          1
+        ],
+        "6": [
+          2,
+          1
+        ],
+        "7": [
+          -5,
+          5
+        ],
+        "8": [
+          0,
+          0
+        ],
+        "9": [
+          0,
+          0
+        ],
+        "10": [
+          0,
+          0
+        ],
+        "11": [
+          0,
+          0
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0,
+          0
+        ],
+        "15": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "tag": "n4_k3",
+      "qubits": 4,
+      "ccz_repetitions": 3,
+      "gates": 59,
+      "compile_ns": 534616,
+      "execute_ns": 1174832,
+      "qvb_bytes": 992,
+      "qvb_sha256": "d6013372cb01d235d2f71295af4ca8095e2c9fca2ba95f78fa54f070a111d1a4",
+      "expected_probability_zero": 0.5625,
+      "observed_probability_zero": 0.5624999636784203,
+      "max_real_q30_error": 26,
+      "max_imag_q30": 9,
+      "native_exit": 0,
+      "pass_tolerance_40_real_12_imag_q30": true,
+      "amps": {
+        "0": [
+          805306342,
+          -9
+        ],
+        "1": [
+          268435452,
+          -5
+        ],
+        "2": [
+          268435454,
+          -3
+        ],
+        "3": [
+          -268435450,
+          0
+        ],
+        "4": [
+          268435454,
+          -3
+        ],
+        "5": [
+          -268435449,
+          1
+        ],
+        "6": [
+          -268435448,
+          1
+        ],
+        "7": [
+          268435448,
+          5
+        ],
+        "8": [
+          0,
+          0
+        ],
+        "9": [
+          0,
+          0
+        ],
+        "10": [
+          0,
+          0
+        ],
+        "11": [
+          0,
+          0
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0,
+          0
+        ],
+        "15": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "tag": "n4_k4",
+      "qubits": 4,
+      "ccz_repetitions": 4,
+      "gates": 76,
+      "compile_ns": 692284,
+      "execute_ns": 1061821,
+      "qvb_bytes": 1264,
+      "qvb_sha256": "689f4c20dd64c4aa5aa25a98e01c662f524a5673f97910fe231fb78fd664992f",
+      "expected_probability_zero": 1,
+      "observed_probability_zero": 0.9999999385327112,
+      "max_real_q30_error": 33,
+      "max_imag_q30": 12,
+      "native_exit": 0,
+      "pass_tolerance_40_real_12_imag_q30": true,
+      "amps": {
+        "0": [
+          1073741791,
+          -12
+        ],
+        "1": [
+          0,
+          -5
+        ],
+        "2": [
+          0,
+          -5
+        ],
+        "3": [
+          5,
+          0
+        ],
+        "4": [
+          1,
+          -3
+        ],
+        "5": [
+          7,
+          1
+        ],
+        "6": [
+          5,
+          2
+        ],
+        "7": [
+          -8,
+          5
+        ],
+        "8": [
+          0,
+          0
+        ],
+        "9": [
+          0,
+          0
+        ],
+        "10": [
+          0,
+          0
+        ],
+        "11": [
+          0,
+          0
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0,
+          0
+        ],
+        "15": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "all_pass": true,
+  "method": "H^n (CCZ_012)^k H^n |0^n>, n=3 or n=4; exact integer Q30 comparison, independent analytic Walsh transform",
+  "entropy_bits_used": 0,
+  "physical_energy_joules": null,
+  "hardware_qubits_verified": 0,
+  "peak_rss_kib": 95772
+}

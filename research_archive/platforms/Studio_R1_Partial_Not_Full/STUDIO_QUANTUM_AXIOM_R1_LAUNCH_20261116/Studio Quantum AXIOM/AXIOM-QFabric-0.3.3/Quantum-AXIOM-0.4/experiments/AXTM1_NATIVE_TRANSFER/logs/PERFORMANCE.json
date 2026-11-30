@@ -1,0 +1,73 @@
+{
+  "timestamp_utc": "2026-11-15T23:38:57Z",
+  "architecture": "x86_64",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "timing_contract": "101 interleaved paired rounds; os.posix_spawn -> wait4. Each case is a fresh ANF64-native process, pre-created input file and output discarded. Warm OS caches. Includes process startup and I/O; not pure compute time.",
+  "observed_rss_kib": null,
+  "rss_reason": "Native process ends too rapidly for reliable RSS sampling. Python-spawn wait4 peak includes the launcher pre-exec mapping, so it is excluded. Direct /usr/bin/time returned 0 KiB in repeated attempts, below the reliable reporting resolution.",
+  "memory_measurement": "Exact static ELF PT_LOAD virtual mappings only, NOT dynamic RSS nor unbounded working-memory limit.",
+  "sample_sizes": 101,
+  "native_binary_metadata": {
+    "original": {
+      "elf_disk_bytes": 7739,
+      "load_segments": [
+        {
+          "file_bytes": 7739,
+          "virtual_memory_bytes": 7739,
+          "flags": "R E"
+        },
+        {
+          "file_bytes": 0,
+          "virtual_memory_bytes": 132232,
+          "flags": "RW"
+        }
+      ],
+      "static_load_mapping_total_bytes": 139971,
+      "note": "ELF PT_LOAD virtual mapping size is not measured RSS or total process memory."
+    },
+    "transfer": {
+      "elf_disk_bytes": 9093,
+      "load_segments": [
+        {
+          "file_bytes": 9093,
+          "virtual_memory_bytes": 9093,
+          "flags": "R E"
+        },
+        {
+          "file_bytes": 0,
+          "virtual_memory_bytes": 133008,
+          "flags": "RW"
+        }
+      ],
+      "static_load_mapping_total_bytes": 142101,
+      "note": "ELF PT_LOAD virtual mapping size is not measured RSS or total process memory."
+    }
+  },
+  "output_exactness": "separately checked in VALIDATION.json",
+  "statistics": {
+    "original_native_56q_matched": {
+      "sample_count": 101,
+      "median_spawn_to_completion_ms": 0.183307,
+      "p10_ms": 0.161664,
+      "p90_ms": 0.261113,
+      "min_ms": 0.156016,
+      "max_ms": 0.519904
+    },
+    "transfer_native_56q_matched": {
+      "sample_count": 101,
+      "median_spawn_to_completion_ms": 0.19217,
+      "p10_ms": 0.163296,
+      "p90_ms": 0.298541,
+      "min_ms": 0.158389,
+      "max_ms": 2.937332
+    },
+    "transfer_native_56q_noncancelling": {
+      "sample_count": 101,
+      "median_spawn_to_completion_ms": 0.18571,
+      "p10_ms": 0.162996,
+      "p90_ms": 0.263367,
+      "min_ms": 0.156627,
+      "max_ms": 0.427815
+    }
+  }
+}

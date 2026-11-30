@@ -1,0 +1,10 @@
+{
+  "support": [
+    19,
+    22,
+    24,
+    29
+  ],
+  "refusal": "REFUSAL: non-peelable parity component",
+  "status": "PASS"
+}

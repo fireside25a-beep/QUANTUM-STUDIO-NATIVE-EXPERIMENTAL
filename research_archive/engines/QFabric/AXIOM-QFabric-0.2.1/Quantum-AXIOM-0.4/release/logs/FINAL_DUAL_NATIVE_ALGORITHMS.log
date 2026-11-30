@@ -1,0 +1,21 @@
+PASS two native IQFT algorithms n 1 max_Q30_diff 0 analytic_error 5.5764282087596024e-12
+PASS two native IQFT algorithms n 2 max_Q30_diff 0 analytic_error 1.4760781646614376e-09
+PASS two native IQFT algorithms n 3 max_Q30_diff 1 analytic_error 2.003209942881851e-09
+PASS two native IQFT algorithms n 4 max_Q30_diff 1 analytic_error 2.1425470920039773e-09
+PASS two native IQFT algorithms n 5 max_Q30_diff 2 analytic_error 3.0196519784996736e-09
+PASS two native IQFT algorithms n 6 max_Q30_diff 4 analytic_error 3.4814200599724917e-09
+PASS two native IQFT algorithms n 7 max_Q30_diff 4 analytic_error 4.331318938567288e-09
+PASS two native IQFT algorithms n 8 max_Q30_diff 4 analytic_error 3.605270988236601e-09
+PASS two native IQFT algorithms n 9 max_Q30_diff 5 analytic_error 4.780017058808434e-09
+PASS two native IQFT algorithms n 10 max_Q30_diff 5 analytic_error 3.946951614936397e-09
+PASS two native IQFT algorithms n 12 max_Q30_diff 5 analytic_error 4.046524395898545e-09
+PASS two native IQFT algorithms n 16 max_Q30_diff 6 analytic_error 3.745273398082891e-09
+PASS two native IQFT algorithms n 20 max_Q30_diff 7 analytic_error 3.9089613515252695e-09
+PASS native emitter and FFT mode 1 1
+PASS native emitter and FFT mode 2 1
+PASS native emitter and FFT mode 4 2
+PASS native emitter and FFT mode 8 3
+PASS native emitter and FFT mode 12 1
+PASS native emitter and FFT mode 16 2
+PASS native emitter and FFT mode 20 3
+PASS 13 native dual-algorithm full-vector comparisons + 7 native emitter runs + 4 negative cases

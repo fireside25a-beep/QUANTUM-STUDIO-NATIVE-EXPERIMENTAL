@@ -1,0 +1,12 @@
+label mask_for_bits
+imm 1 1
+label build_mask_loop
+test 0 0
+jz build_mask_done
+shl 1 1
+dec 0
+jmp build_mask_loop
+label build_mask_done
+mov 0 1
+dec 0
+ret

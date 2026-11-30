@@ -1,0 +1,235 @@
+{
+  "engine": "CAELUM 0.4.1 native C ABI 1.3",
+  "task": "3-variable polynomial frustration energy discovery, bounded model",
+  "not_sat_solver": true,
+  "inputs": 3,
+  "train_rows": 125,
+  "cases": [
+    {
+      "label": "discover",
+      "argv": [
+        "lab-discover",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/frustrated_xor_125.csv",
+        "2",
+        "12345",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.cpr"
+      ],
+      "exit": 0,
+      "wall_ms": 4.273,
+      "stdout": "lab=experiment_a source=12345 seed=0000000000012345 attempts=0 receipt=/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.cpr\n",
+      "stderr": ""
+    },
+    {
+      "label": "replay",
+      "argv": [
+        "lab-replay",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/frustrated_xor_125.csv",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.cpr"
+      ],
+      "exit": 0,
+      "wall_ms": 1.377,
+      "stdout": "experiment_a_replay=byte_exact_sha256_and_source_rebuild_verified\n",
+      "stderr": ""
+    },
+    {
+      "label": "export",
+      "argv": [
+        "lab-export",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/frustrated_xor_125.csv",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.cpr",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.cpm",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.basis"
+      ],
+      "exit": 0,
+      "wall_ms": 9.276,
+      "stdout": "law_export=hash_bound_transformed_basis transaction=committed\n",
+      "stderr": ""
+    },
+    {
+      "label": "predict_000",
+      "argv": [
+        "lab-predict-export",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.cpm",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.basis",
+        "0",
+        "0",
+        "0"
+      ],
+      "exit": 0,
+      "wall_ms": 0.85,
+      "stdout": "prediction=1.3768542386706486 basis=hash_verified\n",
+      "stderr": ""
+    },
+    {
+      "label": "predict_001",
+      "argv": [
+        "lab-predict-export",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.cpm",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.basis",
+        "0",
+        "0",
+        "1"
+      ],
+      "exit": 0,
+      "wall_ms": 1.623,
+      "stdout": "prediction=1.3768542386706486 basis=hash_verified\n",
+      "stderr": ""
+    },
+    {
+      "label": "predict_010",
+      "argv": [
+        "lab-predict-export",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.cpm",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.basis",
+        "0",
+        "1",
+        "0"
+      ],
+      "exit": 0,
+      "wall_ms": 0.989,
+      "stdout": "prediction=1.3768542386706486 basis=hash_verified\n",
+      "stderr": ""
+    },
+    {
+      "label": "predict_011",
+      "argv": [
+        "lab-predict-export",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.cpm",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.basis",
+        "0",
+        "1",
+        "1"
+      ],
+      "exit": 0,
+      "wall_ms": 0.803,
+      "stdout": "prediction=1.9138344374669942 basis=hash_verified\n",
+      "stderr": ""
+    },
+    {
+      "label": "predict_100",
+      "argv": [
+        "lab-predict-export",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.cpm",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.basis",
+        "1",
+        "0",
+        "0"
+      ],
+      "exit": 0,
+      "wall_ms": 0.86,
+      "stdout": "prediction=1.3768542386706486 basis=hash_verified\n",
+      "stderr": ""
+    },
+    {
+      "label": "predict_101",
+      "argv": [
+        "lab-predict-export",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.cpm",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.basis",
+        "1",
+        "0",
+        "1"
+      ],
+      "exit": 0,
+      "wall_ms": 1.03,
+      "stdout": "prediction=1.3768542386706486 basis=hash_verified\n",
+      "stderr": ""
+    },
+    {
+      "label": "predict_110",
+      "argv": [
+        "lab-predict-export",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.cpm",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.basis",
+        "1",
+        "1",
+        "0"
+      ],
+      "exit": 0,
+      "wall_ms": 0.815,
+      "stdout": "prediction=1.3768542386706486 basis=hash_verified\n",
+      "stderr": ""
+    },
+    {
+      "label": "predict_111",
+      "argv": [
+        "lab-predict-export",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.cpm",
+        "/mnt/data/NP_3SAT_NATIVE_RUN_20261121/caelum_3var/law.basis",
+        "1",
+        "1",
+        "1"
+      ],
+      "exit": 0,
+      "wall_ms": 1.116,
+      "stdout": "prediction=1.9138344374669942 basis=hash_verified\n",
+      "stderr": ""
+    }
+  ],
+  "source_dataset_sha256": "7ae301fe2c6124cc53a73335e39ea3ecdbfab3ec705cc7e831f2e02cdde47130",
+  "accuracy": {
+    "prediction_cases": [
+      {
+        "bits": "000",
+        "expected": 3,
+        "observed": 1.3768542386706486,
+        "abs_error": 1.6231457613293514,
+        "exact_to_1e-9": false
+      },
+      {
+        "bits": "001",
+        "expected": 1,
+        "observed": 1.3768542386706486,
+        "abs_error": 0.3768542386706486,
+        "exact_to_1e-9": false
+      },
+      {
+        "bits": "010",
+        "expected": 1,
+        "observed": 1.3768542386706486,
+        "abs_error": 0.3768542386706486,
+        "exact_to_1e-9": false
+      },
+      {
+        "bits": "011",
+        "expected": 1,
+        "observed": 1.9138344374669942,
+        "abs_error": 0.9138344374669942,
+        "exact_to_1e-9": false
+      },
+      {
+        "bits": "100",
+        "expected": 1,
+        "observed": 1.3768542386706486,
+        "abs_error": 0.3768542386706486,
+        "exact_to_1e-9": false
+      },
+      {
+        "bits": "101",
+        "expected": 1,
+        "observed": 1.3768542386706486,
+        "abs_error": 0.3768542386706486,
+        "exact_to_1e-9": false
+      },
+      {
+        "bits": "110",
+        "expected": 1,
+        "observed": 1.3768542386706486,
+        "abs_error": 0.3768542386706486,
+        "exact_to_1e-9": false
+      },
+      {
+        "bits": "111",
+        "expected": 3,
+        "observed": 1.9138344374669942,
+        "abs_error": 1.0861655625330058,
+        "exact_to_1e-9": false
+      }
+    ],
+    "exact_to_1e-9": 0,
+    "max_abs_error": 1.6231457613293514,
+    "RMSE": 0.8185006686676307,
+    "status": "FAIL_EXPECTED_EXACT_RECONSTRUCTION",
+    "cause_hypothesis": "forward BIC selection selected only x1*x2, needs further diagnosis before attributing general cause"
+  }
+}

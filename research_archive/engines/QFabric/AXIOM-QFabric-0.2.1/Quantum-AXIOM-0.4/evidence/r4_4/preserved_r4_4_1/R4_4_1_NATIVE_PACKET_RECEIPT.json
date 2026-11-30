@@ -1,0 +1,89 @@
+{
+  "binary_sha256": {
+    "existing_symbolic": "4921809b5a29cfa4323677de07c3383be7224fa526b8da3d475c2188bf1f7e15",
+    "new_packet_executor": "b9b3984e0f7eb12fa3d3267b202351cc0f63db4deb3b083606df70dbd648f52b",
+    "older_emitter": "95256e1fa887e74f1ed7eb7b51b4023f936fe4ee03a282dc39695411bb0564e1",
+    "rebuilt_emitter": "77a195ca3b93635694c52505cbd36a539060fe80ae18220ef0b11cdb54374d48"
+  },
+  "certificate_sha256": "4c1b89cd4fcaa7fd34a0792709443945841d67359d6d7ede65855ac9cb32dd16",
+  "certificate_words": [
+    3556808840547383361,
+    56,
+    123456789,
+    268435455,
+    67108863,
+    168,
+    56,
+    56,
+    52,
+    0,
+    1,
+    1,
+    2,
+    123456789,
+    18196124005384018511,
+    0
+  ],
+  "date": "2026-11-13",
+  "gate_counts": {
+    "CCZ": 52,
+    "CZ": 56,
+    "H": 168,
+    "T_plus_TDG": 56,
+    "X": 32
+  },
+  "historical_source_pin_restoration": {
+    "historical_R4_3_recheck": "PASS",
+    "historical_ledger": "roadmap/MILESTONES.json",
+    "historical_ledger_sha256": "4cd6e6c31ef72e32286b7ab0ff76876baf74adf56b4fd1bea1a90ce28abdc0b8",
+    "historical_source_pin_check": "PASS_23",
+    "new_overlay": "roadmap/MILESTONES_R4_4_1.json",
+    "receipt": "evidence/r4_4/RECHECK_R4_3_AFTER_LEDGER_FIX.log"
+  },
+  "limits": [
+    "restricted family only",
+    "no arbitrary 56q non-Clifford executor",
+    "no full state vector",
+    "no cryptographic hidden-secret hardness",
+    "no general hardware speed claim",
+    "no AXHST11 56q history"
+  ],
+  "packet_gate_records": 364,
+  "packet_length_bytes": 11720,
+  "packet_sha256": "4705255a75b49ad8f6567772dd1c403d5457d82ca1f53c6c49829a1b3bf3235e",
+  "program": "56-qubit Maiorana-McFarland bent hidden shift with T/TDG and CCZ",
+  "receipts": [
+    "evidence/r4_4/packet_full_verification.log",
+    "evidence/r4_4/RECHECK_ORIGINAL_56Q.log",
+    "evidence/r4_4/RECHECK_R4_3.log",
+    "evidence/r4_4/RECHECK_R4_3_AFTER_LEDGER_FIX.log"
+  ],
+  "revision": "R4.4.1",
+  "runtime_and_emitter": "AXIOM ANF64 self-hosted native ELF; test scripts are not quantum runtime",
+  "source_sha256": {
+    "bent_engine.anf": "c69bde583dab3fcf496da5f048670ecc7a7eebc049a10bcd4c0b2baccf34751c",
+    "emitter_gates.anf": "6f7393628443ef40436b0838ac4f666dc72b5e4a0f17c64b347269c33b246439",
+    "emitter_input.anf": "b61f2b42e20478d4e581b4f19309f76ea49789b974364ad77b0c3d13e9e6b778",
+    "emitter_storage.anf": "ae242d1d5680e41603d069c4a27c37bfefd58924766a2d14fa34d564a3553a9c",
+    "error_message.anf": "6761695d1cee1d3af58e57d43c021593e369dec41b31efe09466b6e29d6e8750",
+    "mask_helper.anf": "e34992cdbb11a76b246516670c96d7eda8796229e93aaf8d9f3a7add35f748df",
+    "packet_executor.anf": "7646a6a3c66a89c05fd5d54afa4784a55da3e7fdaae918e7c34df6fea058404d",
+    "packet_executor_helpers.anf": "8bd8af79a742e312309881a603fa2dc390fa9b903276e998609361ac0064d1f4",
+    "packet_executor_storage.anf": "fed2736aeb1a6e817d03e7bd93f6ec4701a64a9df24e4f110a223f2ba6f810a3",
+    "packet_support.anf": "f3c0c7ceb547f5e8bce4c3ecb5eac613690f6fbf0f3f55ec885f6a21d2675c2f",
+    "parse_helpers.anf": "78093fc24e3feaadd04171b8f116a335b0eda9443b25af81c1eddcc6f6a4f2d3",
+    "storage.anf": "76fe73f19d2ef40a6c797311f2d2ca15c6cdf9bfa5cf30c229adbb67888a51a1"
+  },
+  "status": "PASS_RESTRICTED_EXACT_FAMILY",
+  "verified_cases": {
+    "alternative_target_exact_zero": true,
+    "binary_integrity_checks": 4,
+    "checksum_valid_packet_refusals": 10,
+    "dual_mismatch_refusals": 1,
+    "full_R4_3_regression": "PASS",
+    "full_even_width_sweep": 27,
+    "labeled_width_cases": 7,
+    "native_exact_PATH_same_packet_cross_checks": 2,
+    "original_R4_4_bounded_oracle": "PASS"
+  }
+}

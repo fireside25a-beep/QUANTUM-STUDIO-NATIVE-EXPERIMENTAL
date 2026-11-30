@@ -1,0 +1,1 @@
+{"passed":true,"refusals":{"corrupt_clause_truth_table":"REFUSED","corrupt_marginal":"REFUSED","corrupt_product":"REFUSED","corrupt_terminal_count":"REFUSED","duplicate_factor_consumption":"REFUSED","explicit_four_literal_clause":"REFUSED","invalid_order":"REFUSED","out_of_range_literal":"REFUSED","unterminated_clause":"REFUSED"}}

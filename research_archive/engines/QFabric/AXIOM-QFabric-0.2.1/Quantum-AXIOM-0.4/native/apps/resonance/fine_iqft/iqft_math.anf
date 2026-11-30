@@ -1,0 +1,104 @@
+# Table-assembled positive e^(+i*2*pi*y*2^j/2^n) preparation phases.
+# Remainder-free dyadic roots, normalized Q30 constants, no external math.
+label make_input_phase
+addr 6 phase_c
+imm 0 1073741824
+store 6 0
+addr 6 phase_s
+imm 0 0
+store 6 0
+addr 6 width
+load 0 6
+addr 6 current_q
+load 3 6
+sub 0 3
+addr 6 bits_left
+store 6 0
+imm 0 1
+addr 6 bit_mask
+store 6 0
+imm 0 0
+addr 6 bit_index
+store 6 0
+label root_bit_loop
+addr 6 bit_index
+load 0 6
+addr 6 bits_left
+load 3 6
+cmp 0 3
+jae roots_done
+addr 6 requested
+load 1 6
+addr 6 bit_mask
+load 3 6
+and 1 3
+test 1 1
+jz root_skip
+addr 6 bits_left
+load 8 6
+dec 8
+sub 8 0
+shl 8 3
+addr 6 roots_cos
+add 6 8
+load 10 6
+addr 6 roots_sin
+add 6 8
+load 11 6
+addr 6 phase_c
+load 8 6
+addr 6 phase_s
+load 9 6
+mov 0 8
+mul 0 10
+mov 1 9
+mul 1 11
+sub 0 1
+sar 0 30
+addr 6 temp_c
+store 6 0
+mov 0 8
+mul 0 11
+mov 1 9
+mul 1 10
+add 0 1
+sar 0 30
+addr 6 phase_s
+store 6 0
+addr 6 temp_c
+load 0 6
+addr 6 phase_c
+store 6 0
+label root_skip
+addr 6 bit_mask
+load 0 6
+shl 0 1
+store 6 0
+addr 6 bit_index
+load 0 6
+inc 0
+store 6 0
+jmp root_bit_loop
+label roots_done
+ret
+# Multiplication: (r+i*j)(cos+i*sin), all scaled Q30.
+# Parameters: R8=r, R9=imag, R10=cos, R11=sin -> R0=real,R1=imag.
+label complex_multiply
+mov 0 8
+mul 0 10
+mov 1 9
+mul 1 11
+sub 0 1
+sar 0 30
+addr 6 temp_real
+store 6 0
+mov 0 8
+mul 0 11
+mov 1 9
+mul 1 10
+add 0 1
+sar 0 30
+mov 1 0
+addr 6 temp_real
+load 0 6
+ret

@@ -1,0 +1,16 @@
+claim,status,scope,evidence
+Exact discrete one-layer obstruction,proved,restricted clause mixer alphabet and independent components,analytic manuscript and exact enumeration
+Two-layer implication construction,proved,disjoint implication components,exact Gaussian matrix and constructive schedule
+Unit-propagation completeness,proved restricted,formula with complete consistent unit propagation,analytic proof plus Lean lemmas and certificate instances
+Native measured profile handoff,qualified,exact profile to separately initialized packed tableau,32 runs and negative controls
+Wide reversible chain,qualified,2048 logical tableau coordinates,3 complete runs and native replay
+Native SpinLiquid composition,qualified,512 measured spins in same worker,6 spin runs and independent native replay
+Connected plaquette service,qualified,3072-position separate native service driven by observed tap,2 branches and independent Pauli check
+Native ring renderer,qualified,record-to-pixel conversion not physical display,2 native frames and pixel checks
+Host entropy,qualified,CPU RDSEED and host getrandom not physical-qubit HIL,recorded entropy counts and branch traces
+Independent Lean check,qualified component-level,10 new declarations at trust zero,compiled objects and audit log
+Independent UNSAT certificates,qualified,6 chain SAT and UNSAT formulas across 3 widths,CaDiCaL and CakeLPR
+RTL,qualified two-state source evaluation,512 binary patterns no HDL simulation or synthesis,parsed AST and receipt
+HyperTP,qualified capsule only,reserved 24 byte read-only input handoff,byte comparison not guest boot
+LeanChecker Paranoid,blocked,full compatible export environment absent,retained probe logs
+General addressed polynomial depth generator,open,uniform BQP decision for general explicit 3-CNF,not established by restricted theorem or experiments

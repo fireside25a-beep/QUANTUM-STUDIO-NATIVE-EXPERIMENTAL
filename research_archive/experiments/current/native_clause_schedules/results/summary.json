@@ -1,0 +1,17 @@
+{
+  "cases": 247,
+  "qfabric_pass": 153,
+  "r3_pass": 247,
+  "qfabric_integer_coefficients": 18112,
+  "r3_data_amplitudes": 6204,
+  "max_width": 12,
+  "max_r3_hadamards": 163,
+  "max_r3_gates": 1310,
+  "max_abs_error": 2.4799682831005014e-07,
+  "max_ancilla_leak": 2.91479514136217e-13,
+  "max_norm_defect": 9.893996548715478e-07,
+  "compiler_hashes": {
+    "qfabric": "790d53f225e810b96bdb230c0f26d056a42f7bf66c0c54634978b63ea83a6127",
+    "r3": "3294fdab7f2e57ac0cd018ba1795c6b345e56321f15c22abe8daae9c30d03f0e"
+  }
+}

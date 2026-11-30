@@ -1,0 +1,10 @@
+'AXIOM.UnifiedMachine.forcedOne' does not depend on any axioms
+'AXIOM.UnifiedMachine.inverseOnOne' does not depend on any axioms
+'AXIOM.UnifiedMachine.forcedNorm' does not depend on any axioms
+'AXIOM.UnifiedMachine.reversibleEcho' depends on axioms: [propext, Quot.sound]
+'AXIOM.UnifiedMachine.implicationOnFixedAntecedent' depends on axioms: [propext]
+'AXIOM.UnifiedMachine.chainFromTrue' depends on axioms: [propext]
+'AXIOM.UnifiedMachine.chainSatisfiedIffAllTrue' depends on axioms: [propext]
+'AXIOM.UnifiedMachine.xorEcho' does not depend on any axioms
+'AXIOM.UnifiedMachine.fanoutEcho' depends on axioms: [propext]
+'AXIOM.UnifiedMachine.localUnitFromFalsePrefix' depends on axioms: [propext]

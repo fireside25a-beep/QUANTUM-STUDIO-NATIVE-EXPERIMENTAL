@@ -1,0 +1,20 @@
+{
+  "name": "mixed_32",
+  "n": 3,
+  "m": 1,
+  "models": 6,
+  "free": 0,
+  "native_ns": 459593,
+  "cadical_ns": 2282768,
+  "cakelpr_ns": 0,
+  "reversible": 8,
+  "status": "SAT",
+  "route": "native_anf64_binary_projection",
+  "complete": true,
+  "backdoor": [],
+  "free_backdoor": 0,
+  "leaves": 1,
+  "projection_stages": 3,
+  "resolution_pairs": 0,
+  "witness": "0x0"
+}

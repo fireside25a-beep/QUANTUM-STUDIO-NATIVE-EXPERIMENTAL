@@ -1,0 +1,553 @@
+{
+  "version": "R3 20261113, not PolyCell 2048",
+  "formula": "violations a=x0*x1*x2, b=x0*x1; OR(a,b)=b",
+  "method": "naive a XOR b versus corrected a XOR b XOR (a AND b) = b; here a AND b=a",
+  "compiler_sha256": "3294fdab7f2e57ac0cd018ba1795c6b345e56321f15c22abe8daae9c30d03f0e",
+  "executor_sha256": "39866c5e780e8501dedd5469521b51c58fb06f2c7e34500f16a2ffabed97aee3",
+  "results": [
+    {
+      "mode": "naive",
+      "x": 0,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "0",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 2969767,
+      "execute_ns": 2525448,
+      "qvb_bytes": 368,
+      "qvb_sha256": "a062256d83038166109b52504cc09ac51e34e727b2ca87ab0ffb5bb5743f9e8d",
+      "gate_count": 20
+    },
+    {
+      "mode": "naive",
+      "x": 1,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "1",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 1724892,
+      "execute_ns": 6678547,
+      "qvb_bytes": 384,
+      "qvb_sha256": "2a7cf0aaf30e10341b3c3e3d4683a0e8b58a0aa8f819a0384e6a1d46678f386d",
+      "gate_count": 20
+    },
+    {
+      "mode": "naive",
+      "x": 2,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "2",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 531820,
+      "execute_ns": 4543577,
+      "qvb_bytes": 384,
+      "qvb_sha256": "967406e48a9860056bc1d7f3c48af9447fe258a25153a4a9d62b3846ab1ee074",
+      "gate_count": 20
+    },
+    {
+      "mode": "naive",
+      "x": 3,
+      "a": 0,
+      "b": 1,
+      "expected_sign": -1,
+      "amp": [
+        [
+          "3",
+          "-1073741825",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 485739,
+      "execute_ns": 1712062,
+      "qvb_bytes": 400,
+      "qvb_sha256": "e85637aea6bb727918a0c546cb5a85fb5bc67cd448f6e0910e7530d61c1a0dc9",
+      "gate_count": 20
+    },
+    {
+      "mode": "naive",
+      "x": 4,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "4",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 442305,
+      "execute_ns": 10451132,
+      "qvb_bytes": 384,
+      "qvb_sha256": "42ca2120bd1d9e0f1d4f80d0385d3a9b9fdee4ec462fa4796820b5bdcfeb760f",
+      "gate_count": 20
+    },
+    {
+      "mode": "naive",
+      "x": 5,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "5",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 7465325,
+      "execute_ns": 2241169,
+      "qvb_bytes": 400,
+      "qvb_sha256": "269a43a255e6c59d38f0bf096980828b78989aea763bbf91338c16c3b6a6e267",
+      "gate_count": 20
+    },
+    {
+      "mode": "naive",
+      "x": 6,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "6",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 851498,
+      "execute_ns": 1924986,
+      "qvb_bytes": 400,
+      "qvb_sha256": "076ca49abdb808df60f49aa1b28a2e84b221fb297f94ce6fb7b247960ef5cf81",
+      "gate_count": 20
+    },
+    {
+      "mode": "naive",
+      "x": 7,
+      "a": 1,
+      "b": 1,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "5",
+          "-1",
+          "0"
+        ],
+        [
+          "7",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 497364,
+      "execute_ns": 6741034,
+      "qvb_bytes": 416,
+      "qvb_sha256": "16b10be2237ac4a1859b1f2b667ad9c83a3ec181a9b0d9a19ee667649d069eb6",
+      "gate_count": 20
+    },
+    {
+      "mode": "corrected",
+      "x": 0,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "0",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 468621,
+      "execute_ns": 1659450,
+      "qvb_bytes": 640,
+      "qvb_sha256": "a7964d79c983e7817c3baa94da91ee94d7fa36de6b483fef70349d9da8d49c4a",
+      "gate_count": 37
+    },
+    {
+      "mode": "corrected",
+      "x": 1,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "1",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 498678,
+      "execute_ns": 1686573,
+      "qvb_bytes": 656,
+      "qvb_sha256": "ef7f8f1f5bb9bfa5ffb43d5b184168aad489258911906dc335c9d6749b10e98e",
+      "gate_count": 37
+    },
+    {
+      "mode": "corrected",
+      "x": 2,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "2",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 2090373,
+      "execute_ns": 3731642,
+      "qvb_bytes": 656,
+      "qvb_sha256": "d4d27feb7b2c983bfeef0442eebafa4d4fa99535755c2033370aebe592cf367e",
+      "gate_count": 37
+    },
+    {
+      "mode": "corrected",
+      "x": 3,
+      "a": 0,
+      "b": 1,
+      "expected_sign": -1,
+      "amp": [
+        [
+          "3",
+          "-1073741827",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 3160488,
+      "execute_ns": 2215912,
+      "qvb_bytes": 672,
+      "qvb_sha256": "90ade6a21e6e05e64f57396785bafa9184a274395b04f5877d9bd37f4b03a857",
+      "gate_count": 37
+    },
+    {
+      "mode": "corrected",
+      "x": 4,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "4",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 894259,
+      "execute_ns": 9444591,
+      "qvb_bytes": 656,
+      "qvb_sha256": "bb2e4ecf685c3e5644b56dd59cb991a926bb07192cd069139f396a6660ec739c",
+      "gate_count": 37
+    },
+    {
+      "mode": "corrected",
+      "x": 5,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "5",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 2222652,
+      "execute_ns": 3691884,
+      "qvb_bytes": 672,
+      "qvb_sha256": "d9b3caee995c039a8af8fe3291b137ca9c29552d3fdba975a776efc92f361e67",
+      "gate_count": 37
+    },
+    {
+      "mode": "corrected",
+      "x": 6,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "6",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 523422,
+      "execute_ns": 1841205,
+      "qvb_bytes": 672,
+      "qvb_sha256": "7a8488feae8d1256b0cfa5b19473020a6ebb4022ce42a1550f975ec59c5eefa3",
+      "gate_count": 37
+    },
+    {
+      "mode": "corrected",
+      "x": 7,
+      "a": 1,
+      "b": 1,
+      "expected_sign": -1,
+      "amp": [
+        [
+          "5",
+          "-3",
+          "0"
+        ],
+        [
+          "7",
+          "-1073741825",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 2514955,
+      "execute_ns": 3897997,
+      "qvb_bytes": 688,
+      "qvb_sha256": "601f68daac2598427a25dcb16a73185e1aa7564ea2b8dfc0268a038156216a4e",
+      "gate_count": 37
+    },
+    {
+      "mode": "reduced",
+      "x": 0,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "0",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 449604,
+      "execute_ns": 11659155,
+      "qvb_bytes": 96,
+      "qvb_sha256": "202fd09ea1cf594d974d3a9440a5390bf20b08ab60fe8f82cec3232de24f056e",
+      "gate_count": 3
+    },
+    {
+      "mode": "reduced",
+      "x": 1,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "1",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 4375151,
+      "execute_ns": 2942962,
+      "qvb_bytes": 112,
+      "qvb_sha256": "5bed4b5ae117a00af826bd0667de3c00b8cff7a880963ea2c842135f8c68afc8",
+      "gate_count": 3
+    },
+    {
+      "mode": "reduced",
+      "x": 2,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "2",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 7597307,
+      "execute_ns": 2912345,
+      "qvb_bytes": 112,
+      "qvb_sha256": "a177654f4bca257052a78297ade6a9a9a759812bcc43af7376b8d86e5d54ad03",
+      "gate_count": 3
+    },
+    {
+      "mode": "reduced",
+      "x": 3,
+      "a": 0,
+      "b": 1,
+      "expected_sign": -1,
+      "amp": [
+        [
+          "3",
+          "-1073741825",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 1780301,
+      "execute_ns": 6175800,
+      "qvb_bytes": 128,
+      "qvb_sha256": "0d91044d02d07796fa6d476091a83f903374a042afbe6866dea0e17e1c14d701",
+      "gate_count": 3
+    },
+    {
+      "mode": "reduced",
+      "x": 4,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "4",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 495541,
+      "execute_ns": 1959000,
+      "qvb_bytes": 112,
+      "qvb_sha256": "99004f0a341a7ba6d435f46835050a581577b2618e2cabc7ec737a17f30cb098",
+      "gate_count": 3
+    },
+    {
+      "mode": "reduced",
+      "x": 5,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "5",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 676531,
+      "execute_ns": 6366875,
+      "qvb_bytes": 128,
+      "qvb_sha256": "1762f0ed884990a88de4aa4f51f3385a1726cc932ae2746af8c90e7a79b1ebba",
+      "gate_count": 3
+    },
+    {
+      "mode": "reduced",
+      "x": 6,
+      "a": 0,
+      "b": 0,
+      "expected_sign": 1,
+      "amp": [
+        [
+          "6",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 519766,
+      "execute_ns": 2947754,
+      "qvb_bytes": 128,
+      "qvb_sha256": "bb66fcae8949c8862002a1698d01697a882139549996c0e0c0c2d2cc65bbc77a",
+      "gate_count": 3
+    },
+    {
+      "mode": "reduced",
+      "x": 7,
+      "a": 1,
+      "b": 1,
+      "expected_sign": -1,
+      "amp": [
+        [
+          "7",
+          "-1073741825",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compile_rc": 0,
+      "execute_rc": 0,
+      "compile_ns": 482081,
+      "execute_ns": 2228586,
+      "qvb_bytes": 144,
+      "qvb_sha256": "6a5a176f2dde143ee50d5c6474d8b067164d2e561a842b164fba9c05b3f18526",
+      "gate_count": 3
+    }
+  ],
+  "passes": 24,
+  "total": 24,
+  "naive_wrong_as_OR": [
+    7
+  ],
+  "limits": "Native CPU Q30 pathway, not measured physical HIL or 2048 qubits. No energy readings or uniform speedup. Some cases show extra Q30 amplitudes of magnitude <=3; explicitly treated as numerical leakage, not exact zero."
+}

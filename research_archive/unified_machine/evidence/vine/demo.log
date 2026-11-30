@@ -1,0 +1,5 @@
+VINE_LIVE_VM_OK logical_time=2 output=22 snapshot=0 zone_epoch=2
+ARTIFACT state=/workspace/scratch/48e9cc21f825/work/unified/Quantum_AXIOM_Unified_Research_2.1/evidence/vine/vine_state.bin
+ARTIFACT storage=/workspace/scratch/48e9cc21f825/work/unified/Quantum_AXIOM_Unified_Research_2.1/evidence/vine/vine_store.bin
+ARTIFACT frame=/workspace/scratch/48e9cc21f825/work/unified/Quantum_AXIOM_Unified_Research_2.1/evidence/vine/vine_frame.ppm
+ARTIFACT package=/workspace/scratch/48e9cc21f825/work/unified/Quantum_AXIOM_Unified_Research_2.1/evidence/vine/vine_app.vpkg

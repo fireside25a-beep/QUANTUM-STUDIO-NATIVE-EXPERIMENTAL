@@ -1,0 +1,17 @@
+bss
+label input
+space 256
+label token
+space 64
+label fault_site
+space 8
+label fault_axis
+space 8
+label plaq_count
+space 8
+label six_sites
+space 48
+label op_count
+space 8
+label packet
+space 2100000

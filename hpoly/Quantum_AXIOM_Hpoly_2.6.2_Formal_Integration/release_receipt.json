@@ -1,0 +1,18 @@
+{
+  "all_formal_objects_reproduced": true,
+  "canonical_replay_files": 6027,
+  "cases": 333,
+  "finite_theorems": 350,
+  "formal_custom_axioms": false,
+  "formal_objects": 13,
+  "horn_cases": 92,
+  "lean_version": "4.19.0",
+  "new_theorems": 452,
+  "reversible_assignments": 28663,
+  "runtime": "ANF64 primary; original AXQIR/QVU; LLVM optional affine",
+  "scope": "unconditional Horn; conditional arbitrary 3-CNF",
+  "theorems": 461,
+  "trust0_passed": true,
+  "universal_hpoly": "OPEN",
+  "version": "2.6.2"
+}

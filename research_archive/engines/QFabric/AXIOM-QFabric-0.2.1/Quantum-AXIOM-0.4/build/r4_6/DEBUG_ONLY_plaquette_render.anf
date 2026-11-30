@@ -1,0 +1,297 @@
+# Native ANF64 1024-hex flux renderer. Source: measured AXQO02 event records.
+# Only accepts the full 2048-data+1024-ancilla two-round qualified native run.
+# P6 1920x1080 RGB frame to stdout; never synthesizes measurement results.
+code
+label start
+addr 12 input
+imm 13 0
+label input_read
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 65601
+sub 2 13
+syscall
+test 0 0
+jl fail
+jz input_done
+add 13 0
+imm 3 65600
+cmp 13 3
+ja fail
+jmp input_read
+label input_done
+imm 3 65600
+cmp 13 3
+jnz fail
+addr 6 input
+load 0 6
+imm 3 55183070550081
+cmp 0 3
+jnz fail
+imm 3 8
+add 6 3
+load 0 6
+imm 3 2
+cmp 0 3
+jnz fail
+add 6 3
+load 0 6
+imm 3 3072
+cmp 0 3
+jnz fail
+add 6 3
+load 0 6
+imm 3 38913
+cmp 0 3
+jnz fail
+add 6 3
+load 0 6
+imm 3 2048
+cmp 0 3
+jnz fail
+addr 6 input
+imm 3 48
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz fail
+imm 3 8
+add 6 3
+load 0 6
+imm 3 4767744
+cmp 0 3
+jnz fail
+# Verify actual event indexes, ancilla addresses, binary outcome/denominator.
+imm 14 0
+label event_next
+mov 0 14
+shl 0 5
+addr 6 input
+imm 3 64
+add 6 3
+add 6 0
+load 8 6
+mov 0 14
+imm 3 1024
+cmp 0 3
+jb first_round
+sub 0 3
+imm 3 19
+mul 0 3
+imm 3 19475
+add 0 3
+jmp verify_step
+label first_round
+imm 3 19
+mul 0 3
+imm 3 18
+add 0 3
+label verify_step
+cmp 8 0
+jnz fail
+imm 3 8
+add 6 3
+load 9 6
+mov 0 14
+imm 3 1023
+and 0 3
+imm 3 2048
+add 0 3
+cmp 9 0
+jnz fail
+imm 3 8
+add 6 3
+load 10 6
+imm 3 1
+cmp 10 3
+ja fail
+add 6 3
+load 11 6
+imm 3 1
+cmp 11 3
+jb fail
+imm 3 2
+cmp 11 3
+ja fail
+imm 3 1024
+cmp 14 3
+jae second_round
+# Every initial postselected plaquette must be +1.
+test 10 10
+jnz fail
+imm 3 2
+cmp 11 3
+jnz event_end
+addr 6 states
+add 6 14
+imm 0 1
+store8 6 0
+jmp event_end
+label second_round
+# Exact prior flux sector + Pauli fault implies deterministic second readout.
+imm 3 1
+cmp 11 3
+jnz fail
+test 10 10
+jz event_end
+addr 6 states
+mov 3 14
+imm 0 1024
+sub 3 0
+add 6 3
+imm 0 2
+store8 6 0
+label event_end
+inc 14
+imm 3 2048
+cmp 14 3
+jb event_next
+# Actual measured states determine each cell's color, never a mock field.
+imm 14 0
+label draw_cell
+addr 6 states
+add 6 14
+load8 8 6
+imm 5 867148
+imm 3 1
+cmp 8 3
+jnz not_uncertain
+imm 5 58879
+label not_uncertain
+imm 3 2
+cmp 8 3
+jnz not_defect
+imm 5 16726832
+label not_defect
+mov 9 14
+shr 9 5
+imm 3 24
+mul 9 3
+imm 3 156
+add 9 3
+mov 10 14
+imm 3 31
+and 10 3
+imm 3 24
+mul 10 3
+imm 3 576
+add 10 3
+call paint_cell
+inc 14
+imm 3 1024
+cmp 14 3
+jb draw_cell
+addr 6 ppm_header
+imm 2 17
+call write_all
+addr 6 frame
+imm 2 6220800
+call write_all
+imm 0 60
+imm 7 0
+syscall
+# Paint native measured flux as 16x16 pixels in each hex unit-cell position.
+label paint_cell
+imm 11 0
+label paint_row
+imm 15 0
+label paint_col
+mov 0 9
+add 0 11
+imm 3 1920
+mul 0 3
+add 0 10
+add 0 15
+imm 3 3
+mul 0 3
+addr 7 frame
+add 7 0
+mov 0 5
+shr 0 16
+store8 7 0
+inc 7
+mov 0 5
+shr 0 8
+imm 3 255
+and 0 3
+store8 7 0
+inc 7
+mov 0 5
+and 0 3
+store8 7 0
+inc 15
+imm 3 16
+cmp 15 3
+jb paint_col
+inc 11
+cmp 11 3
+jb paint_row
+ret
+label write_all
+mov 12 6
+mov 13 2
+label write_again
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_again
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jnz write_again
+ret
+label fail
+addr 6 diagnostic
+store 6 14
+imm 3 8
+add 6 3
+store 6 8
+add 6 3
+store 6 9
+add 6 3
+store 6 10
+add 6 3
+store 6 11
+addr 6 diagnostic
+imm 0 1
+imm 7 2
+imm 2 40
+syscall
+imm 0 60
+imm 7 65
+syscall
+label ppm_header
+db 80
+db 54
+db 10
+db 49
+db 57
+db 50
+db 48
+db 32
+db 49
+db 48
+db 56
+db 48
+db 10
+db 50
+db 53
+db 53
+db 10
+bss
+label input
+space 65601
+label diagnostic
+space 40
+label states
+space 1024
+label frame
+space 6220800

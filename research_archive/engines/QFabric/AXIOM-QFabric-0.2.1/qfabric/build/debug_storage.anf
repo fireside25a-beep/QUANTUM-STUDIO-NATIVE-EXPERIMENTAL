@@ -1,0 +1,27 @@
+bss
+label shared_ptr
+space 8
+label worker_pid
+space 8
+label qubits_requested
+space 8
+label rdseed_supported
+space 8
+label worker_mode
+space 8
+label entropy_qubit
+space 8
+label entropy_cbit
+space 8
+label output_header
+space 80
+label cpu_tsc_start
+space 8
+label cpu_tsc_elapsed
+space 8
+label entropy_norm0_a
+space 8
+label entropy_norm0_b
+space 8
+label debug_data
+space 64

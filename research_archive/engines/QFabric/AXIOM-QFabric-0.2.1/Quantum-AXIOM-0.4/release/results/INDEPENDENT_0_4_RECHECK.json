@@ -1,0 +1,20 @@
+{
+  "product": "Quantum AXIOM 0.4.0",
+  "source_parent_archive_sha256": "dc6a0258f25555902f9e21d3f40930a2f57a69462a15b2a3f5aa80fe03e8dcac",
+  "fresh_archival_native_suite": "PASS",
+  "original_signed_G11": "PASS",
+  "complete_G11_historical_verification": "PASS",
+  "verified_with_unchanged_native_sources": {
+    "native_sources_same": true,
+    "engine_same": true,
+    "tests_same": true,
+    "bin_same": true
+  },
+  "benchmark_notes": "Qualification results apply only to separately qualified families, widths, precision and hardware; no universal quantum speed claim",
+  "evidence": [
+    "release/logs/INDEPENDENT_0_4_NATIVE_RECHECK.log",
+    "release/logs/INDEPENDENT_0_4_RELEASE_WRAPPER_RECHECK.log",
+    "release/logs/INDEPENDENT_0_4_G11_SIGNATURE_RECHECK.log",
+    "release/logs/G11_FULL_HISTORICAL_RECHECK.log"
+  ]
+}

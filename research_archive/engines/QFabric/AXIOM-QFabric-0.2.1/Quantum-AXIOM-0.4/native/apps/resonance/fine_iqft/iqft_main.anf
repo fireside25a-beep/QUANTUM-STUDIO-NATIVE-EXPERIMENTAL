@@ -1,0 +1,236 @@
+# Quantum AXIOM ANF64 standalone 1..20-qubit state-coupled inverse QFT.
+# Input: IQFT width frequency_index (complete Fourier product input).
+# All gates execute on the complex state. Q30 fixed point, 64-bit signed.
+# Output: IQ20 binary execution record; not an implicit claim of exact IQFT.
+code
+label start
+addr 12 input
+imm 13 0
+label input_read
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 255
+sub 2 13
+syscall
+test 0 0
+jl refuse
+jz input_done
+add 13 0
+imm 3 254
+cmp 13 3
+ja refuse
+jmp input_read
+label input_done
+addr 12 input
+add 13 12
+call required_token
+addr 6 token
+load8 0 6
+imm 3 73
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 81
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 70
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 84
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+test 0 0
+jz mode_ok
+imm 3 83
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+test 0 0
+jnz refuse
+addr 6 want_state
+imm 0 1
+store 6 0
+label mode_ok
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 20
+cmp 0 3
+ja refuse
+addr 6 width
+store 6 0
+addr 6 want_state
+load 3 6
+test 3 3
+jz check_width_done
+imm 3 12
+cmp 0 3
+ja refuse
+label check_width_done
+imm 8 1
+mov 9 0
+label n_build
+shl 8 1
+dec 9
+jnz n_build
+addr 6 nstates
+store 6 8
+call unsigned_number
+addr 6 nstates
+load 3 6
+cmp 0 3
+jae refuse
+addr 6 requested
+store 6 0
+call next_token
+test 0 0
+jnz refuse
+# Native Linux anonymous mmap: dynamically size state to 2^n * 16 bytes.
+imm 0 9
+imm 7 0
+addr 6 nstates
+load 6 6
+shl 6 4
+imm 2 3
+imm 10 34
+imm 8 -1
+imm 9 0
+syscall
+test 0 0
+jl refuse
+addr 6 state_ptr
+store 6 0
+# Initialize exactly one amplitude |0..0> with Q30 unity.
+addr 6 state_ptr
+load 6 6
+imm 0 1073741824
+store 6 0
+# Prepare |F_y> as a product of Hadamards and individually computed
+# high-resolution dyadic phase rotations. The initial input is NOT a
+# hardcoded table of measured outcomes.
+imm 0 0
+addr 6 current_q
+store 6 0
+label prepare_loop
+call apply_h
+call make_input_phase
+call apply_one_phase
+addr 6 prep_count
+load 0 6
+inc 0
+store 6 0
+addr 6 current_q
+load 0 6
+inc 0
+store 6 0
+addr 6 width
+load 3 6
+cmp 0 3
+jb prepare_loop
+# IQFT = reverse bit order, then H(q_j) followed by every fine-angle
+# controlled phase on q_j, q_k for k>j. Angles -pi/2^(k-j).
+imm 0 0
+addr 6 current_q
+store 6 0
+label reverse_loop
+addr 6 width
+load 8 6
+shr 8 1
+addr 6 current_q
+load 0 6
+cmp 0 8
+jae reverse_done
+addr 6 swap_q0
+store 6 0
+addr 6 width
+load 8 6
+dec 8
+sub 8 0
+addr 6 swap_q1
+store 6 8
+call apply_swap
+addr 6 swap_count
+load 0 6
+inc 0
+store 6 0
+addr 6 current_q
+load 0 6
+inc 0
+store 6 0
+jmp reverse_loop
+label reverse_done
+imm 0 0
+addr 6 current_q
+store 6 0
+label iqft_outer
+call apply_h
+addr 6 h_iqft
+load 0 6
+inc 0
+store 6 0
+addr 6 current_q
+load 0 6
+inc 0
+addr 6 cp_q1
+store 6 0
+label iqft_cp_loop
+addr 6 cp_q1
+load 0 6
+addr 6 width
+load 3 6
+cmp 0 3
+jae iqft_cp_done
+addr 6 current_q
+load 0 6
+addr 6 cp_q0
+store 6 0
+addr 6 cp_q1
+load 8 6
+sub 8 0
+addr 6 cangle
+store 6 8
+call apply_controlled_phase
+addr 6 cp_count
+load 0 6
+inc 0
+store 6 0
+addr 6 cp_q1
+load 0 6
+inc 0
+store 6 0
+jmp iqft_cp_loop
+label iqft_cp_done
+addr 6 current_q
+load 0 6
+inc 0
+store 6 0
+addr 6 width
+load 3 6
+cmp 0 3
+jb iqft_outer
+call emit_record
+addr 6 want_state
+load 0 6
+test 0 0
+jz normal_output
+addr 6 state_ptr
+load 6 6
+addr 7 nstates
+load 2 7
+shl 2 4
+jmp write_output
+label normal_output
+addr 6 record
+imm 2 120
+jmp write_output

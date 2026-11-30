@@ -1,0 +1,27 @@
+[
+  {
+    "label": "R3-original",
+    "files_byte_identical": 395,
+    "status": "PASS"
+  },
+  {
+    "label": "AXIOM-SAT3-HIL",
+    "files_byte_identical": 288,
+    "status": "PASS"
+  },
+  {
+    "label": "CAELUM-AXIOM-XOR",
+    "files_byte_identical": 528,
+    "status": "PASS"
+  },
+  {
+    "label": "QFabric-0.2.1",
+    "files_byte_identical": 82,
+    "status": "PASS"
+  },
+  {
+    "label": "QFabric historical R01/R03-R13",
+    "files_byte_identical": 414,
+    "status": "PASS"
+  }
+]

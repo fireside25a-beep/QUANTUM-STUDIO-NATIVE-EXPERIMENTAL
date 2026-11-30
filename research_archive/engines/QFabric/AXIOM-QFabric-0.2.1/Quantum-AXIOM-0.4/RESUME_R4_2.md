@@ -1,0 +1,9 @@
+# Resume point — R4.2 checked source handoff
+
+Do not restart from the C11 experiment. Do not default to Clifford. The first verified new general-purpose computational slice is opt-in AXQIR2 PATH → AXQP03 exact amplitude, compiled entirely from ANF64 and tested with independent state evolution. Both this path and independently repaired optional AXQS02 tableau remain versioned and separate. Preserve the original G11 source/ELFs and its signed inventory.
+
+Known verified receipts: R3 seven regression tests, signed G11 original manifest, exact original 308-file ZIP match, 483 independent native amplitude checks, 173 source→native packet→executor comparisons, 219 compiler rejects/fuzz refusals, 318 semantic-invalid packets with correct checksums refused, 1114 independent cross-workspace path amplitudes and 441 opt-in tableau cases with 2217 measurement events, plus the new PATH compiler built byte-identically by ANF64 G0/G1/G2/G3.
+
+The only completed *new* target is a queried exact computational-basis amplitude with bounded H-path complexity. For general quantum programs, next verify broader non-Clifford execution and explicit measurement semantics; implement richer AXQIR-S/P/R with ownership/effects, native multi-target/sparse methods and exact state conversion only when actually implemented and independently verified. Wider tableau is optional and must never become a hidden default. After general semantic compiler correctness, continue the remaining language, QEC, ABI, scientific interoperability, Studio and formal qualification gates defined in the original plans. Record failures and limits without relabeling partial milestone progress.
+
+Original alt `native/nonclifford_paths/source/*.anf` was preserved from the parallel R4 worktree; its AXQPATH-specific frontend is not the canonical AXQIR2 compiler in this handoff and is not claimed independently qualified here. No C/Rust/Python runtime extension has been added.

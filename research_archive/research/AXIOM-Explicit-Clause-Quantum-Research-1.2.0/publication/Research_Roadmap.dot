@@ -1,0 +1,10 @@
+digraph G {graph [rankdir=TB,bgcolor="#F4F7FB",pad=.35,nodesep=.28,ranksep=.43,labelloc=t,label="AXIOM QUANTUM RESEARCH 1.2.0 | CLAIM MAP",fontname="DejaVu Sans",fontsize=23,fontcolor="#20344B"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=13,color="#BACAD5",fontcolor="#20344B",margin=".17,.12"];edge [color="#8299AC",penwidth=1.5,arrowsize=.7];
+input [label="Explicit 3-CNF · exact local predicate",fillcolor="#D4F2E2",color="#2D9E68"];
+old [label="REFUTED · OQ-1\n16 duplicated clauses cancel every global cost phase\nAll schedules give satisfying mass 2⁻ⁿ on the family",fillcolor="#FCE0DF",color="#C34B50"];
+new [label="PROVED · revised local circuit\nCanonical clauses + individually addressed phases/mixers\nPolynomial realization, two clean ancillas",fillcolor="#D4F2E2",color="#2D9E68"];
+forced [label="PROVED · forced-literal family\nOne layer gives exact satisfying mass 1",fillcolor="#D4F2E2",color="#2D9E68"];
+open [label="OPEN · OQ-2\nUniform polynomial schedule, satisfying mass ≥ 1/Q(L)\nAll satisfiable inputs",fillcolor="#FFF0BF",color="#C59719",penwidth=2];
+cond [label="CONDITIONAL ONLY\nIf OQ-2 is proved: NP ⊆ BQP and coNP ⊆ BQP",fillcolor="#E5E1F9",color="#7765BB"];
+evidence [label="FRESH EVIDENCE · 37 Lean declarations\n12 native circuits | 10 CakeLPR checks | 202 parity cases\n2,048 exact C11/Python comparisons",fillcolor="#DFEAF6",color="#4B82D0"];
+input -> old;input -> new;new -> forced;new -> open;open -> cond [style=dashed,label=" if proved",fontname="DejaVu Sans",fontsize=10];new -> evidence [style=dotted];{rank=same; old; new;} }

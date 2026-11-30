@@ -1,0 +1,1 @@
+{'networks': 102, 'sat': 99, 'unsat': 3, 'exhaustive_assignments': 10702, 'native_repeated_identical': 103, 'independently_checked_unsat': 3, 'reversible_assignments': 10766, 'refusal_packets': 9}

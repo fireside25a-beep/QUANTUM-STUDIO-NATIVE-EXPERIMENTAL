@@ -1,0 +1,122 @@
+{
+  "G11_extended_pipeline": "Attempted in isolated rebuilt engine; timed out during independently randomized Clifford oracle. Do not claim full historical run passed.",
+  "R4_2_source_root_original_unchanged": true,
+  "actual_automatic_clifford_execution_in_PRIMARY_PATH": false,
+  "dynamic_scope": "Old R4 regression suite and new 1787-case CCZ/CCX oracle verified separately; labels alone do not imply every branch is tested.",
+  "lanes": {
+    "compatibility_AXQIR_R3": {
+      "address_references": 54,
+      "call_and_branch_references": 164,
+      "duplicate_definitions": [],
+      "files_exist": true,
+      "function_reachability_note": "Static symbol resolution only, not proof of runtime branch coverage.",
+      "labels_defined": 70,
+      "source_sha256": {
+        "native/axqir/data.anf": "bbbb7ff3cb21cc9ff59568772254ee3585755334c6b5701134ac344c4f1b7837",
+        "native/axqir/dense.anf": "2ec1b8df9e662420ebfa07d746227989aa49eb13c0f4c793aadc06e2143c4d61",
+        "native/axqir/machine.anf": "f98e5004dfe5f46b3d89a40186a274919f3d5c9ec1c9b22c6a8e73cf5439c99f",
+        "native/axqir/parse.anf": "7aeeb8c159d52d6476eb23226c04c05f05e8701a45b4e2c72040f19ed5dfb8f4",
+        "native/axqir/support.anf": "0db9002ae684eab8c9cf0c7f111f35272f6811ec84db44e57e073a5d7972c5ab"
+      },
+      "sources": [
+        "native/axqir/parse.anf",
+        "native/axqir/support.anf",
+        "native/axqir/machine.anf",
+        "native/axqir/dense.anf",
+        "native/axqir/data.anf"
+      ],
+      "unreferenced_labels_or_data": [],
+      "unresolved_internal_symbols": []
+    },
+    "opt_in_TABLEAU": {
+      "address_references": 99,
+      "call_and_branch_references": 124,
+      "duplicate_definitions": [],
+      "files_exist": true,
+      "function_reachability_note": "Static symbol resolution only, not proof of runtime branch coverage.",
+      "labels_defined": 94,
+      "source_sha256": {
+        "native/optin_tableau_v2/01_entry.anf": "83a0fb96b1498cf91ba1f5dc7f8ae7e6b2274dc8235230ec9f4c83d89fb8d6f7",
+        "native/optin_tableau_v2/02_tableau.anf": "1890b3cb3decaf5fc5933daae5170ec4aa144ee1ef513e2bff01c0a11d6be7ed",
+        "native/optin_tableau_v2/03_storage.anf": "007924c6f479a35239b5f3d0f26ae6776ec184685b78bcd9c98174a4cda5f123"
+      },
+      "sources": [
+        "native/optin_tableau_v2/01_entry.anf",
+        "native/optin_tableau_v2/02_tableau.anf",
+        "native/optin_tableau_v2/03_storage.anf"
+      ],
+      "unreferenced_labels_or_data": [
+        "rowloop"
+      ],
+      "unresolved_internal_symbols": []
+    },
+    "primary_PATH_compiler": {
+      "address_references": 39,
+      "call_and_branch_references": 118,
+      "duplicate_definitions": [],
+      "files_exist": true,
+      "function_reachability_note": "Static symbol resolution only, not proof of runtime branch coverage.",
+      "labels_defined": 61,
+      "source_sha256": {
+        "native/axqir/support.anf": "0db9002ae684eab8c9cf0c7f111f35272f6811ec84db44e57e073a5d7972c5ab",
+        "native/path_compiler/data.anf": "a885b449f51dd83a248069e62229e23ae9d4d01f4d58cd207e7c6de2955bb699",
+        "native/path_compiler/parse.anf": "d69c93c27ccc3e531ca699a4485cccc745732019f5c81a3ff85f5f7dfa860193"
+      },
+      "sources": [
+        "native/path_compiler/parse.anf",
+        "native/axqir/support.anf",
+        "native/path_compiler/data.anf"
+      ],
+      "unreferenced_labels_or_data": [
+        "aux",
+        "seedtag",
+        "signed_number"
+      ],
+      "unresolved_internal_symbols": []
+    },
+    "primary_PATH_executor": {
+      "address_references": 49,
+      "call_and_branch_references": 131,
+      "duplicate_definitions": [],
+      "files_exist": true,
+      "function_reachability_note": "Static symbol resolution only, not proof of runtime branch coverage.",
+      "labels_defined": 65,
+      "source_sha256": {
+        "native/nonclifford_paths/core.anf": "dee81353f51dffceef1ce91d83b0e7edc5d015e257b1f813c811323aa13df2fe",
+        "native/nonclifford_paths/storage.anf": "13784b3be0d4afb58b03bd3d492f749da78270242f75c85179f3518a4af85a0c"
+      },
+      "sources": [
+        "native/nonclifford_paths/core.anf",
+        "native/nonclifford_paths/storage.anf"
+      ],
+      "unreferenced_labels_or_data": [],
+      "unresolved_internal_symbols": []
+    }
+  },
+  "original_G11_engine_byte_identical": true,
+  "original_G11_engine_file_count": 308,
+  "scope": "R4.3 native source link reference audit, static and integration checks",
+  "scripts": {
+    "G11_compatibility_native_compiler": {
+      "exists": true,
+      "path": "scripts/r3/build_native.sh"
+    },
+    "R4_3_integrated_qualification": {
+      "exists": true,
+      "path": "scripts/r4_3/VERIFY_R4_3.sh"
+    },
+    "explicit_optin_tableau": {
+      "exists": true,
+      "path": "scripts/r4/build_optin_tableau.sh"
+    },
+    "original_G11_full_pipeline": {
+      "exists": true,
+      "path": "engine/scripts/RUN_VERIFICATION.sh"
+    },
+    "primary_native_compiler_and_executor": {
+      "exists": true,
+      "path": "scripts/r4/build_native_path.sh"
+    }
+  },
+  "uncertified_source": "native/nonclifford_paths/source/assemble.anf is preserved alternate frontend, not part of primary build and not verified by primary test script"
+}

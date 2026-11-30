@@ -1,0 +1,61 @@
+QVU_STEP step=0 op=1 q0=0 q1=0 c0=0 hash=2d3b5969aa44cc25 classical=0
+QVU_STEP step=1 op=1 q0=1 q1=0 c0=0 hash=5824e1d799b18725 classical=0
+QVU_STEP step=2 op=2 q0=2 q1=0 c0=0 hash=a34bb1eb07e18725 classical=0
+QVU_STEP step=3 op=4 q0=2 q1=0 c0=0 hash=7faba85b60ae2f95 classical=0
+QVU_STEP step=4 op=2 q0=2 q1=0 c0=0 hash=72a66af870ba9f95 classical=0
+QVU_STEP step=5 op=1 q0=0 q1=0 c0=0 hash=7bbb73aff46d0609 classical=0
+QVU_STEP step=6 op=1 q0=1 q1=0 c0=0 hash=1996f777cc57b9dd classical=0
+QVU_STEP step=7 op=2 q0=0 q1=0 c0=0 hash=9c782216e31a2d5d classical=0
+QVU_STEP step=8 op=2 q0=1 q1=0 c0=0 hash=b2701095c11ec55d classical=0
+QVU_STEP step=9 op=1 q0=1 q1=0 c0=0 hash=efa11ca00f3601e5 classical=0
+QVU_STEP step=10 op=9 q0=0 q1=1 c0=0 hash=865615c328ea3f65 classical=0
+QVU_STEP step=11 op=1 q0=1 q1=0 c0=0 hash=17986e7c637e415d classical=0
+QVU_STEP step=12 op=2 q0=0 q1=0 c0=0 hash=a68b77f72d0ea5dd classical=0
+QVU_STEP step=13 op=2 q0=1 q1=0 c0=0 hash=fdbec2d8aa82b35d classical=0
+QVU_STEP step=14 op=1 q0=0 q1=0 c0=0 hash=f50f7ecc7febaf15 classical=0
+QVU_STEP step=15 op=1 q0=1 q1=0 c0=0 hash=d46a5734d7b52c1d classical=0
+QVU_STEP step=16 op=2 q0=0 q1=0 c0=0 hash=d46a5734d7b52c1d classical=0
+QVU_STEP step=17 op=4 q0=0 q1=0 c0=0 hash=8bca043303ffd538 classical=0
+QVU_STEP step=18 op=2 q0=0 q1=0 c0=0 hash=eecbacace0cd4478 classical=0
+QVU_STEP step=19 op=4 q0=0 q1=0 c0=0 hash=ad77c988d2273815 classical=0
+QVU_STEP step=20 op=2 q0=2 q1=0 c0=0 hash=0dae105585a24815 classical=0
+QVU_STEP step=21 op=4 q0=2 q1=0 c0=0 hash=abcd00d66cde341d classical=0
+QVU_STEP step=22 op=2 q0=2 q1=0 c0=0 hash=d46a5734d7b52c1d classical=0
+QVU_STEP step=23 op=1 q0=0 q1=0 c0=0 hash=f0ab68ce7593481b classical=0
+QVU_STEP step=24 op=1 q0=1 q1=0 c0=0 hash=64d42ce16061e079 classical=0
+QVU_STEP step=25 op=2 q0=0 q1=0 c0=0 hash=ccfa5b4cb7cadaf9 classical=0
+QVU_STEP step=26 op=2 q0=1 q1=0 c0=0 hash=8bef292be48f0279 classical=0
+QVU_STEP step=27 op=1 q0=1 q1=0 c0=0 hash=53218169c791531f classical=0
+QVU_STEP step=28 op=9 q0=0 q1=1 c0=0 hash=beef17924663a58b classical=0
+QVU_STEP step=29 op=1 q0=1 q1=0 c0=0 hash=e828d4c2354ef0b9 classical=0
+QVU_STEP step=30 op=2 q0=0 q1=0 c0=0 hash=9d618f40b7edd439 classical=0
+QVU_STEP step=31 op=2 q0=1 q1=0 c0=0 hash=d8c35a20148437b9 classical=0
+QVU_STEP step=32 op=1 q0=0 q1=0 c0=0 hash=158f8614511798f1 classical=0
+QVU_STEP step=33 op=1 q0=1 q1=0 c0=0 hash=4bb384171afd33cd classical=0
+QVU_STEP step=34 op=2 q0=0 q1=0 c0=0 hash=4bb384171afd33cd classical=0
+QVU_STEP step=35 op=4 q0=0 q1=0 c0=0 hash=6ad6ad903f3ec595 classical=0
+QVU_STEP step=36 op=2 q0=0 q1=0 c0=0 hash=e942bad3959b8d15 classical=0
+QVU_STEP step=37 op=4 q0=0 q1=0 c0=0 hash=b0367927c5a4a1dd classical=0
+QVU_STEP step=38 op=2 q0=2 q1=0 c0=0 hash=915216baebc7e9dd classical=0
+QVU_STEP step=39 op=4 q0=2 q1=0 c0=0 hash=89630acd2fca8bcd classical=0
+QVU_STEP step=40 op=2 q0=2 q1=0 c0=0 hash=4bb384171afd33cd classical=0
+QVU_STEP step=41 op=1 q0=0 q1=0 c0=0 hash=71952d92a7be1760 classical=0
+QVU_STEP step=42 op=1 q0=1 q1=0 c0=0 hash=1f20354825f046d6 classical=0
+QVU_STEP step=43 op=2 q0=0 q1=0 c0=0 hash=8c3d771797d67416 classical=0
+QVU_STEP step=44 op=2 q0=1 q1=0 c0=0 hash=87f67f322db0bf16 classical=0
+QVU_STEP step=45 op=1 q0=1 q1=0 c0=0 hash=8b4f2c139d7f8847 classical=0
+QVU_STEP step=46 op=9 q0=0 q1=1 c0=0 hash=0ad84e46efd75f83 classical=0
+QVU_STEP step=47 op=1 q0=1 q1=0 c0=0 hash=034b8078501800d9 classical=0
+QVU_STEP step=48 op=2 q0=0 q1=0 c0=0 hash=4aff752e221e6159 classical=0
+QVU_STEP step=49 op=2 q0=1 q1=0 c0=0 hash=b08bed93544f3559 classical=0
+QVU_STEP step=50 op=1 q0=0 q1=0 c0=0 hash=7f89f99d7f896355 classical=0
+QVU_STEP step=51 op=1 q0=1 q1=0 c0=0 hash=7d49ded8f02c4d9d classical=0
+QVU_STEP step=52 op=2 q0=0 q1=0 c0=0 hash=7d49ded8f02c4d9d classical=0
+QVU_STEP step=53 op=4 q0=0 q1=0 c0=0 hash=c7022d06d1484557 classical=0
+QVU_STEP step=54 op=2 q0=0 q1=0 c0=0 hash=b05603a7ca431617 classical=0
+QVU_STEP step=55 op=4 q0=0 q1=0 c0=0 hash=7c133855b19e324d classical=0
+QVU_FINAL qubits=4 cbits=1 operations=56 classical=0 norm=1152921502459363354 seedtag=0000000000000000
+QVU_AMP index=0 re=-536870909 im=0
+QVU_AMP index=1 re=-536870909 im=0
+QVU_AMP index=2 re=-536870914 im=0
+QVU_AMP index=3 re=-536870914 im=0

@@ -1,0 +1,9 @@
+# Experimental consequence: affine coherent witness preparation
+
+**Completed mathematical scope.** For consistent A x = b over GF(2), row reduction determines pivots and free coordinates. Hadamards on free bits, X offsets and controlled-X coupling to pivots prepare the equal superposition of every satisfying assignment. Every original row can be measured through a reusable ancilla without disturbing the state because it has a deterministic parity. For inconsistency, a row-combination mask u proves u A = 0 and u b = 1.
+
+**Native experimental protocol.** Supply the original packed equations, compile the circuit natively, execute it on the original packed tableau engine, and check every deterministic readout independently. For small systems enumerate basis support independently. For inconsistent systems reconstruct the contradictory row from the mask. Invalid inputs and capacity refusal are not UNSAT.
+
+**General research conjecture.** Is there a uniform classical polynomial-time generator of a polynomial-size coherent circuit whose ordinary measurement yields a valid witness for every satisfiable arbitrary 3-CNF with inverse-polynomial probability, without an answer oracle or postselection? If so, repeat and verify the witness in polynomial time to obtain NP ⊆ BQP, with coNP ⊆ BQP by complement closure. This consequence is conditional. The affine result is proved in its scope; the general conjecture is neither claimed resolved nor tautologically assumed.
+
+**Independent review.** The completed experimental corpus, native compiler and separate native checker, Lean statements and proofs, original execution records, and code-level documentation enable independent auditing. Future non-affine experiments must report the entire preparation cost, all attempted outcomes, resource use, and negative controls.

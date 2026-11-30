@@ -1,0 +1,43 @@
+{
+  "module_order": [
+    "HpolySemantics",
+    "LocalRelations",
+    "Amplification",
+    "ThreeCNF",
+    "Complexity",
+    "HornClosure",
+    "HornCNF",
+    "Reversible",
+    "AdditionalBounds",
+    "BasisPreparation",
+    "HornGenerator",
+    "ProtocolResource",
+    "Normalization",
+    "NativeAudit",
+    "AffineSemantics",
+    "VerifiedRankCertificates",
+    "NonAffineSemantics",
+    "FiniteCertificates"
+  ],
+  "theorem_count": 1611,
+  "counts_by_module": {
+    "HpolySemantics": 9,
+    "LocalRelations": 348,
+    "Amplification": 14,
+    "ThreeCNF": 12,
+    "Complexity": 10,
+    "HornClosure": 18,
+    "HornCNF": 4,
+    "Reversible": 8,
+    "AdditionalBounds": 8,
+    "BasisPreparation": 13,
+    "HornGenerator": 8,
+    "ProtocolResource": 3,
+    "Normalization": 4,
+    "NativeAudit": 350,
+    "AffineSemantics": 11,
+    "VerifiedRankCertificates": 30,
+    "NonAffineSemantics": 16,
+    "FiniteCertificates": 745
+  }
+}

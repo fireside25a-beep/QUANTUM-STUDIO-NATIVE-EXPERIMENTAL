@@ -1,0 +1,3 @@
+Native ANF64 compiler rebuild byte-identical: PASS
+R3_COMPILER_BYTE_IDENTITY_PASS
+QFABRIC_2048_NATIVE_REBUILD_AND_REPLAY_PASS (except RDTSC field)

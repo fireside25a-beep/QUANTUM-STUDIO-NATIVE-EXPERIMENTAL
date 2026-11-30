@@ -1,0 +1,49 @@
+label cpu_program
+rdtsc
+imm 3 4294967295
+and 0 3
+shl 2 32
+or 0 2
+addr 6 cpu_tsc_start
+store 6 0
+qfabric
+qh Q0
+qh Q1
+qh Q2
+qh Q3
+qh Q4
+qcx Q0 Q2
+qcx Q1 Q2
+qtdg Q2
+qtdg Q2
+qcx Q1 Q2
+qcx Q0 Q2
+qh Q2
+qtdg Q2
+qtdg Q2
+qh Q2
+qcx Q0 Q3
+qcx Q2 Q3
+qt Q3
+qt Q3
+qcx Q2 Q3
+qcx Q0 Q3
+qh Q3
+qtdg Q3
+qtdg Q3
+qh Q3
+qcx Q1 Q4
+qcx Q3 Q4
+qtdg Q4
+qtdg Q4
+qcx Q3 Q4
+qcx Q1 Q4
+qh Q4
+qtdg Q4
+qtdg Q4
+qh Q4
+jmp finish_cpu
+label configured_width
+dq 5
+label configured_profile
+dq 0

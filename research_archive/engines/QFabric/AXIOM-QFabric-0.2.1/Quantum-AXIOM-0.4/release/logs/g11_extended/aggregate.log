@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "release": "AXIOM Native Fabric G11 native quantum machine",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "execution_suites": {
+    "clifford32_native": {
+      "status": "PASS",
+      "path": "evidence/native_clifford_validation.json",
+      "sha256": "91b806c07df8d37659d286b4730276e3cb77de53be3a0675ff7b70902f01a857"
+    },
+    "dense_algorithmic_programs": {
+      "status": "PASS",
+      "path": "evidence/quantum_algorithms_acceptance.json",
+      "sha256": "05bf19f2fc34a8f8a7fefbf03105896337beaeb5e128dd60b66a05a2419bda19"
+    },
+    "dense_program_replays": {
+      "status": "PASS",
+      "path": "evidence/dense_program_validation.json",
+      "sha256": "e98f107c7c672518759d63855ec9d73a882971056a6a0984b28c06179d637e74"
+    },
+    "exhaustive_tableau_faults": {
+      "status": "PASS",
+      "path": "evidence/full_memory_fault_matrix.json",
+      "sha256": "23eea47b665e5ddeef7b329d6bf49c62f472e99d02bb7760f52a71a2f5128e47"
+    },
+    "state_fault_campaign": {
+      "status": "PASS",
+      "path": "evidence/fault_campaign.json",
+      "sha256": "ada7c829b97ccdfe5395e384ca4e92a87fe6bea0d57571ba7b38b0e7436113e4"
+    },
+    "basis_repetition": {
+      "status": "PASS",
+      "path": "evidence/basis_repetition_validation.json",
+      "sha256": "114108f282abb179e3dfd20e41d6b15ae1611141f9a27c3667ee2cb085643119"
+    },
+    "native_source_self_hosting": {
+      "status": "PASS",
+      "path": "evidence/native_self_hosting.json",
+      "sha256": "d9cc7a5748da9afbac9be787f98ac532b7684aa95482c7bda7a60aac0043b6f8"
+    },
+    "native_quantum_machine": {
+      "status": "PASS",
+      "path": "evidence/native_machine_acceptance.json",
+      "sha256": "0052ac1d5467ca51b545b6f2151c06a932cf46e70e0d7eafdbd16932824bf42a"
+    },
+    "kernel_sandbox": {
+      "status": "PASS",
+      "path": "evidence/security_platform_assurance.json",
+      "sha256": "b5f0a5632a8c0ae7dd2485a1eebcbc246422d4e49616b41da0210aad30de8655"
+    },
+    "source_only_rebuild": {
+      "status": "PASS",
+      "path": "evidence/source_only_rebuild.json",
+      "sha256": "a892581c3724cf51c33068ad70b1052f339451d510ec30c6beb2447fa391fbe3"
+    },
+    "seed_generations": {
+      "status": "PASS",
+      "path": "evidence/native_seed_generations.json",
+      "sha256": "ba776bbb80417da1aeb77a9a371c197a95ca51e800803aecb01133c88fb0b2f2"
+    },
+    "mathematical_laws": {
+      "status": "PASS",
+      "path": "evidence/mathematical_laws.json",
+      "sha256": "9500ccee1f05f0eb562e97da06de6cb5bac2d6167b5159caa67b1602000611e2"
+    },
+    "closed_routine_state_lineage": {
+      "status": "PASS",
+      "path": "evidence/closed_routine_lineage.json",
+      "sha256": "e9aa3cdb3ef87826d32cf8052bd64f7ba57a7b706d6c17de3c43bcfe464ceb01"
+    },
+    "native_benchmark": {
+      "status": "PASS",
+      "path": "evidence/native_benchmark.json",
+      "sha256": "6510f27146b77538875c3182f4159bc440b44b83ff77da13541e5ae6cff85338"
+    }
+  },
+  "tools": {
+    "python": "Python 3.13.5",
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "binutils": "GNU ld (GNU Binutils for Debian) 2.44",
+    "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+    "libc": "glibc 2.41"
+  },
+  "counts": {
+    "dense_random_programs": 110,
+    "dense_random_operations": 2123,
+    "dense_measurement_events": 235,
+    "release_regression_tests": 13,
+    "direct_random_programs": 35,
+    "direct_inverse_checks": 6,
+    "single_bit_repairs": 18432,
+    "two_lane_refusals": 768,
+    "payload_bit_refusals": 1408,
+    "example_source_compiles": 13,
+    "basis_cases": 16,
+    "clean_rebuilt_outputs": 61,
+    "seed_generations": 24,
+    "complex_oracle_programs": 48,
+    "dense_inverse_programs": 48,
+    "native_compiler_generations": 3,
+    "native_machine_quantum_programs": 51,
+    "native_machine_frames_compared": 728,
+    "maximum_native_guest_depth": 16,
+    "native_journal_roundtrips": 51,
+    "native_seed_generation_restorations": 12
+  },
+  "limits": {
+    "physical_coherent_qubits_demonstrated": 0,
+    "native_source_self_hosting": true,
+    "compiler_source_language": "ANF64 native/quantum assembly",
+    "dense_site_limit": 20,
+    "clifford_sites": 32,
+    "windows_arm64_tested": false,
+    "machine_level_nesting_tested": true,
+    "uses_os_guest_virtualization": false,
+    "history_requirement": "complete retained journal including original seed and every canonical preimage",
+    "machine_gas_limit": 1024,
+    "machine_nested_guest_limit": 16
+  },
+  "release_readiness": {
+    "requested_compiler_history_nesting_additions_implemented": true,
+    "classification": "VERIFIED_NATIVE_QUANTUM_MACHINE",
+    "remaining_research_boundaries": [
+      "physical coherent-qubit behavior not demonstrated",
+      "bootstrap from exact latest previously saved trained/live SNN checkpoint not established",
+      "cross-platform backends not executed",
+      "dense Q30 engine remains a separate mathematical execution profile"
+    ],
+    "reference_sanitizer_result": {
+      "status": "PASS",
+      "exit_code": 0,
+      "cases": 195,
+      "real_snn_feedback_spikes": 195,
+      "transactional_refusals": 195,
+      "exported_state_sha256": "259efb1ee884b119caf7cf600c792d22e007996674c6d1778a3acd11a5c368c0"
+    }
+  }
+}

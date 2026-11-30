@@ -1,0 +1,15 @@
+{
+  "byte_identical": true,
+  "files": {
+    "contraction-aarch64.elf": "6d1f8003ab44dbfe611356cfe464b81dcb70f14ef241fbe61966c12e12b11553",
+    "contraction-aarch64.o": "8a02d024407122796b0cb381e5f9343253c3675df8bb39a39064886b2075664b",
+    "contraction-aarch64.s": "0612d5842df151316c33210b4dcd476af430474639d88a59b9694f3bde074031",
+    "contraction-riscv64.elf": "1f29840011c99581b1f79d7f55f5ca2b6278d7574d15834dbb235acb23eaa96e",
+    "contraction-riscv64.o": "d42f48484a31a05e72ac2e2ee3f56b9a290925bf3e608cbb91f58407d4f35291",
+    "contraction-riscv64.s": "22ec0225f727a7d7f167ed489271652ae4384d4aeb7c9ced8c489ad64c7a45a5",
+    "contraction-x86_64.elf": "12eb24e0d6031bd4e5636d7fe4c07511290e010bb3e1d84e62c5004472f83eec",
+    "contraction-x86_64.o": "3280ea18dc451a87fe2eb8428d1baba47b6fdff5c17850fae3100eb490f3a285",
+    "contraction-x86_64.s": "008948268cea447db9f7de05161b0b2bac352012b829435ce8fbd0a7f0478b30",
+    "libqax_contraction.so": "e0ff27e507fb17b4f54f131afdd47d8c7a538967d21a8bf4e2d724a98a7cd0a5"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "original_P_milestones": 20,
+  "R3_Q_milestones": 18,
+  "R2_retained_byte_exact": true,
+  "original_engineering_plan_retained": true,
+  "Q_dependency_graph_acyclic": true,
+  "R3_source": "User supplied 00/01 text. Referenced R3 files 02\u201306 were not provided and are not claimed inspected.",
+  "master_sha256": "cfb2995632f8d209567e520b9e1160f14818dffb2687dc200704f682f743c012"
+}

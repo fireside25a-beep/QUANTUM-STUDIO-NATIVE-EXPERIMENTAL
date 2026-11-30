@@ -1,0 +1,26 @@
+[
+  {
+    "run": 1,
+    "size": 64,
+    "magic": "0x31304445455351",
+    "version": 1,
+    "flags": 7,
+    "os_getrandom": true,
+    "rdseed_carried_success": true,
+    "cpu_vendor_cpuid": true,
+    "sha256": "fef4b92cb7540e049b6c3d7852cf4497fed594d9b35877bb6e27e07bf952eea8",
+    "cpu_vendor": "AuthenticAMD"
+  },
+  {
+    "run": 2,
+    "size": 64,
+    "magic": "0x31304445455351",
+    "version": 1,
+    "flags": 7,
+    "os_getrandom": true,
+    "rdseed_carried_success": true,
+    "cpu_vendor_cpuid": true,
+    "sha256": "982f98b26f5c0145ca2b68822957a7b862d7df689d5e08645b28e7b89111e8bd",
+    "cpu_vendor": "AuthenticAMD"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "case": "mixer_03",
+  "data_qubits": 1,
+  "width": 3,
+  "clauses": 0,
+  "layers": 1,
+  "qfabric_hadamards": 3,
+  "ideal_mass": 0.9999999999999996,
+  "qfabric": "PASS",
+  "qfabric_coefficients": 32,
+  "qfabric_ms": 5.351207,
+  "r3": "PASS",
+  "r3_gates": 6,
+  "r3_hadamards": 3,
+  "r3_amplitudes": 2,
+  "max_abs_error": 5.576539230389699e-12,
+  "ancilla_leak": 0,
+  "norm_defect": 1.5772272377034824e-11,
+  "r3_ms": 10.440229
+}

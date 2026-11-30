@@ -1,0 +1,26 @@
+{
+  "first_cases": [
+    "opcode-0-a-0-b-0",
+    "opcode-14-a-0-b-0",
+    "opcode-8-a-2-b-0",
+    "opcode-4-a-0-b-0",
+    "opcode-10-a-1-b-1",
+    "opcode-11-a-0-b-0",
+    "opcode-1-a-0-b-1",
+    "opcode-9-a-0-b-1",
+    "unsupported-policy",
+    "reserved",
+    "count-mismatch",
+    "length",
+    "version",
+    "magic",
+    "padding-outside-width",
+    "width-2049",
+    "21-hadamards",
+    "resource-limit"
+  ],
+  "invalid_semantic_packets_with_correct_checksums": 318,
+  "native_image_sha256": "bdf15a28ca79f97a5f944863e226d1c92e5573782461a05a6abca6e45a9c47ce",
+  "qualification_only": true,
+  "result": "PASS"
+}

@@ -1,0 +1,19 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'AXIOM.Hpoly.BinaryProjection.all_marked_certified_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.detector_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.block_generator_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.diagonal_family_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.detected_block_sound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.block_generate_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.family3_block_one_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.block_circuit_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS byte-identical clean Lean object
+'AXIOM.Hpoly.BinaryProjection.all_marked_certified_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.detector_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.block_generator_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.diagonal_family_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.detected_block_sound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.block_generate_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.family3_block_one_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.block_circuit_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS independent trust-zero kernel recheck

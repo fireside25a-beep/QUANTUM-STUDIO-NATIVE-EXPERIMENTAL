@@ -1,0 +1,15 @@
+digraph R {
+ graph [rankdir=TB,bgcolor="#F4F7FB",pad=".35",nodesep=".36",ranksep=".49",fontname="DejaVu Sans",label="QUANTUM AXIOM | OPEN RESEARCH ROADMAP",labelloc=t,fontsize=24,fontcolor="#20344B"];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=13,color="#B6C6D3",fontcolor="#20344B",margin=".18,.13"];
+ edge [color="#8195A8",penwidth=1.7,arrowsize=.7];
+ input [label="Explicit 3-CNF F\nInput length L | n variables | m clauses",fillcolor="#E4ECF4"];
+ energy [label="PROVED · exact clause energy\nE_F(x) = 0 iff x satisfies F",fillcolor="#D5F2E2",color="#329C68"];
+ affine [label="PROVED · restricted affine subclass\nGaussian elimination + checkable receipts\nNo exact affine projection of OR",fillcolor="#D5F2E2",color="#329C68"];
+ phase [label="PROVED · reversible phase predicate\nPolynomial gate cost; not a decider",fillcolor="#D5F2E2",color="#329C68"];
+ readout [label="PROVED BOUNDARY\nSingle-phase readout: unique witness signal ≤ 4/2ⁿ\nOracle-only bounds do not apply to all explicit solvers",fillcolor="#FCE5E2",color="#C56A61"];
+ mixer [label="PROVED · finite-angle clause–mixer realization\nO(n + p(n + m)) gates | n + O(1) qubits\nExact witness check: no false positives",fillcolor="#D5F2E2",color="#329C68"];
+ open [label="OPEN CONJECTURE OQ-1\nConstruct uniform polynomial-time G(F)\nProve satisfying mass W(F,G(F)) ≥ 1/Q(L) on every SAT input",fillcolor="#FFF0B9",color="#C69B32",penwidth=2.4];
+ implication [label="CONDITIONAL IMPLICATION\nIf OQ-1 is proved: 3-SAT ∈ BQP\nNP ⊆ BQP and coNP ⊆ BQP",fillcolor="#E5E2FA",color="#7866BB",penwidth=1.7];
+ input -> energy; energy -> {affine phase mixer}; phase -> readout; mixer -> open; open -> implication [style=dashed,label="  only if proved",fontname="DejaVu Sans",fontsize=11,fontcolor="#7866BB"];
+ {rank=same; affine; phase; mixer}
+}

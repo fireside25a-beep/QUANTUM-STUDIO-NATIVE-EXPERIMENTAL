@@ -1,0 +1,1099 @@
+{
+  "provenance": "AXIOM R3 native first-party compiler/executor, NOT 2048 qubit physical hardware",
+  "hypothesis": "Repeated identical CCZ phase marks parity of violations; k copies have sign (-1)^(k*x0*x1*x2)",
+  "tests": 64,
+  "passes": 64,
+  "failures": [],
+  "records": [
+    {
+      "k": 1,
+      "x": 0,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          0,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.005455700000311481,
+      "qvb_sha256": "ab8d3c12c937f2515b8dbf38af4548aea611cc63a63b8e31fa8c53dfee5b51d5"
+    },
+    {
+      "k": 1,
+      "x": 1,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          1,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0020845020007982384,
+      "qvb_sha256": "a0b99a710e6fc8a16457d288c9849d16fbd08a831ccc9c6a68655819e3bd1487"
+    },
+    {
+      "k": 1,
+      "x": 2,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          2,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0019918479993066285,
+      "qvb_sha256": "21c587c4a2d618f6a35b341a2bd8801d10f64f84a85bf1f6426805b4e893dc63"
+    },
+    {
+      "k": 1,
+      "x": 3,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          3,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0056884920013544615,
+      "qvb_sha256": "95b38e630f57322241075831bc4ff08545a086dba82ad6a8232420ce098932c5"
+    },
+    {
+      "k": 1,
+      "x": 4,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          4,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0019357160017534625,
+      "qvb_sha256": "6fab0ab3107f9f9ab10d12c832bebf677d4c9ed11e34770c9d636505dd21bb26"
+    },
+    {
+      "k": 1,
+      "x": 5,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          5,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.1264358070002345,
+      "qvb_sha256": "e0a650e2fc1322ac4961b39e294704763d81b1e346d88545cda556b68c56f136"
+    },
+    {
+      "k": 1,
+      "x": 6,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          6,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0021780799979751464,
+      "qvb_sha256": "3ed78bcef464fa567f3e91b0858d7e576f2760165dcf734c27344977dd4079b2"
+    },
+    {
+      "k": 1,
+      "x": 7,
+      "expected": -1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          7,
+          -1073741825,
+          0
+        ]
+      ],
+      "elapsed": 0.002146860999346245,
+      "qvb_sha256": "a55fbefccb763e077e59ac56429d7ee9f3499aed5c39da62b19e3323b37396d4"
+    },
+    {
+      "k": 2,
+      "x": 0,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          0,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.001886288999230601,
+      "qvb_sha256": "f937cf378894551840dbbd2cf238486bba4dadacd4106baf820007364c6dcabd"
+    },
+    {
+      "k": 2,
+      "x": 1,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          1,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.001441112002794398,
+      "qvb_sha256": "e604951c69c7ae88eb826c570020b5fa2a29984e83ca55b6c6e69de55b744df1"
+    },
+    {
+      "k": 2,
+      "x": 2,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          2,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0025491070009593386,
+      "qvb_sha256": "c091695357e2ef9fb4ee4a81ae192e4dc41e3a60d021fe1ee89d50731f495b35"
+    },
+    {
+      "k": 2,
+      "x": 3,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          3,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0058379250003781635,
+      "qvb_sha256": "f49ce3969706dc4680f6ea3f611b69d6576003efd6004a573a74eecd9813fa24"
+    },
+    {
+      "k": 2,
+      "x": 4,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          4,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0017796489992178977,
+      "qvb_sha256": "1ac76ba0b616cfe63cfdb39c738dee380d350720853c5f28f7a4f521e12d4261"
+    },
+    {
+      "k": 2,
+      "x": 5,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          5,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.008237070000177482,
+      "qvb_sha256": "fe31f4af6a044109ebc896af7d288cb218e68e477bd79617caf93a4a3920f92e"
+    },
+    {
+      "k": 2,
+      "x": 6,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          6,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0015437039983225986,
+      "qvb_sha256": "ad8f92eb22afcb32a61b312e49055d1fd29e115bbc046ead8bcba47f24a788e8"
+    },
+    {
+      "k": 2,
+      "x": 7,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          7,
+          1073741826,
+          -1
+        ]
+      ],
+      "elapsed": 0.001719466999929864,
+      "qvb_sha256": "2420aadf4b5878431d646654282759afb0eea5e0ab7287fd36db6f4825f8bae6"
+    },
+    {
+      "k": 3,
+      "x": 0,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          0,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.001617553996766219,
+      "qvb_sha256": "7705f465dd21c7e932431a4ff4ce81d6cf2e6307e4949d66558c0efd090019c4"
+    },
+    {
+      "k": 3,
+      "x": 1,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          1,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.002325284996913979,
+      "qvb_sha256": "19af92176d238084dde8183f596fda0f95ace7a3a55f0c3618ec871d2ed206ca"
+    },
+    {
+      "k": 3,
+      "x": 2,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          2,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0014838790011708625,
+      "qvb_sha256": "aa8753c7171d21a1139550117ccb6e8d8a9ff13e1f0d63fce6ea0a7c96f2a71d"
+    },
+    {
+      "k": 3,
+      "x": 3,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          3,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.004666436998377321,
+      "qvb_sha256": "fac4313d30864fd98be34ddb58cbecc197bb18b4857e54a3b01ee95c1f534cc3"
+    },
+    {
+      "k": 3,
+      "x": 4,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          4,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.006196097998326877,
+      "qvb_sha256": "d7c03a608237260163b0d5c47d3a3d182a599bba95b2114a77a733ba6391f383"
+    },
+    {
+      "k": 3,
+      "x": 5,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          5,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.008829833001072984,
+      "qvb_sha256": "958fb88d1617ee91d941deaa14a61594b6b13b863cd07048806372115586734d"
+    },
+    {
+      "k": 3,
+      "x": 6,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          6,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0014476840005954728,
+      "qvb_sha256": "df7fe336e6395c1505e0f7bca48f65dc4b058117d700e0df98900af7948c238f"
+    },
+    {
+      "k": 3,
+      "x": 7,
+      "expected": -1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          7,
+          -1073741825,
+          0
+        ]
+      ],
+      "elapsed": 0.005755441001383588,
+      "qvb_sha256": "092a521df856daa0982087c8ec99081e0e9d661f12a5eb64184b7ad80525d256"
+    },
+    {
+      "k": 4,
+      "x": 0,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          0,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.001854899001045851,
+      "qvb_sha256": "57b66f2047dfd81595d2c81c558fd00a634acdc62471e50f006b6c4bf5d73d3a"
+    },
+    {
+      "k": 4,
+      "x": 1,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          1,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.006638407001446467,
+      "qvb_sha256": "0c7e97925efc241f349b4e6415f9e1beb56a80b4104f59607946ebc00a645728"
+    },
+    {
+      "k": 4,
+      "x": 2,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          2,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.00825895899833995,
+      "qvb_sha256": "cbb7f6e4ec40d8d6a2b7929111b6d6b2846882ffffa60b5ddaa932c256d5c15d"
+    },
+    {
+      "k": 4,
+      "x": 3,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          3,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0031843620017752983,
+      "qvb_sha256": "c2331c83a1b21fb8e7ccc2f2a4064dfbfcecd0a08bd1373e3d0f5d2bd8f0731c"
+    },
+    {
+      "k": 4,
+      "x": 4,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          4,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.00147974100036663,
+      "qvb_sha256": "8d0f215b2fea8bdef21b42c75835fe98b22ff096ebd2aac1f24423ed777f1fad"
+    },
+    {
+      "k": 4,
+      "x": 5,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          5,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0072287110015167855,
+      "qvb_sha256": "bc233d2faf544d6838c8b8c2310b5ef3854d5d680179c4d294c8135e58c01ee8"
+    },
+    {
+      "k": 4,
+      "x": 6,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          6,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.006012122001266107,
+      "qvb_sha256": "6f8f6b5422f85107bbeef1b5098627bd0554e23969b32683ac85de2cb9dce5a8"
+    },
+    {
+      "k": 4,
+      "x": 7,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          7,
+          1073741826,
+          -1
+        ]
+      ],
+      "elapsed": 0.0018443310000293422,
+      "qvb_sha256": "92ec6f9125c78d844698992ca465acf491607bf1e6a09d8dee363c8f09911a98"
+    },
+    {
+      "k": 5,
+      "x": 0,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          0,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0055738390001351945,
+      "qvb_sha256": "5a38672d7f97bc0337500243b39368549e4f76aee9b0f26d4ffb7cd94c0eed78"
+    },
+    {
+      "k": 5,
+      "x": 1,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          1,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0017222189999301918,
+      "qvb_sha256": "d78f5f9875f67acb9b4ed50194d8932a6d3e4ebf026f11e0d012b22812b0c30c"
+    },
+    {
+      "k": 5,
+      "x": 2,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          2,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.007391843999357661,
+      "qvb_sha256": "36639cff70cd5034627b7801d0c5510fd84feba6c760b5c7249b0f2f9893da58"
+    },
+    {
+      "k": 5,
+      "x": 3,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          3,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.008363663997442927,
+      "qvb_sha256": "89ad69759363c82df3ffe56a059ffdf97d32a31a35cd5af54d01f2e217fbd64a"
+    },
+    {
+      "k": 5,
+      "x": 4,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          4,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.01613482199900318,
+      "qvb_sha256": "91556817f2b7fd449a106790f4c23b17f9afedd2a5df79773d6249af6f10d794"
+    },
+    {
+      "k": 5,
+      "x": 5,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          5,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.002116621999448398,
+      "qvb_sha256": "249ac4fe6cf34a3191da671d128219db26abdf71f3daea5f804c11594204eb2d"
+    },
+    {
+      "k": 5,
+      "x": 6,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          6,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.001995216000068467,
+      "qvb_sha256": "88500078c493b8282bbc4de9a7a6ac3ac0092fdc28514a3abc8489141d131071"
+    },
+    {
+      "k": 5,
+      "x": 7,
+      "expected": -1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          7,
+          -1073741825,
+          0
+        ]
+      ],
+      "elapsed": 0.020734427002025768,
+      "qvb_sha256": "026d38c9b6e97c1495dc2c86c0f4a4428697084cb11c20468b0c44ad9f0e854c"
+    },
+    {
+      "k": 6,
+      "x": 0,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          0,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.008883411999704549,
+      "qvb_sha256": "720e6c0231fd65259da947637938bf6bedb51c25038e38bfb33cc6c4c0d992da"
+    },
+    {
+      "k": 6,
+      "x": 1,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          1,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.006822495997766964,
+      "qvb_sha256": "9a8692279231d7845db6e8d2e7c0b2f57884f02b18625347da421f34b7e02e17"
+    },
+    {
+      "k": 6,
+      "x": 2,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          2,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.004882250999798998,
+      "qvb_sha256": "0c7631389547cfa52eac87ae3536b87b1d33145e9e3df9ea697ef847c8ab8504"
+    },
+    {
+      "k": 6,
+      "x": 3,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          3,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.19203712200032896,
+      "qvb_sha256": "c726d4ebdcd3eaba5bf250f8b4fea5839bfe0730156bc74c2ab74a182330b21a"
+    },
+    {
+      "k": 6,
+      "x": 4,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          4,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.02873800400266191,
+      "qvb_sha256": "f77c04588c23956c5233cfa0e970b33644be737df01940f2dede2f1d4adb4ed4"
+    },
+    {
+      "k": 6,
+      "x": 5,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          5,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0027118149992020335,
+      "qvb_sha256": "ea3083623f0600f251323991b1c2385abe0073357f100433b59a4f5543b0c865"
+    },
+    {
+      "k": 6,
+      "x": 6,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          6,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0016981420012598392,
+      "qvb_sha256": "540b946dbdcc1a97145ce74aa0ffa035302bc725291fd5456882db42c670d17f"
+    },
+    {
+      "k": 6,
+      "x": 7,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          7,
+          1073741826,
+          -1
+        ]
+      ],
+      "elapsed": 0.0020285209975554608,
+      "qvb_sha256": "6bb864a2b441e509e0abba9e225525e6fc048346d3841b1162e79cc85945455d"
+    },
+    {
+      "k": 7,
+      "x": 0,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          0,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.004312885997933336,
+      "qvb_sha256": "ed41773ffb9dd3415adfbc58a2ed483746635c50de209cdb85c30d241d7e5f05"
+    },
+    {
+      "k": 7,
+      "x": 1,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          1,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.002096383999742102,
+      "qvb_sha256": "5d7d59e691ae04d234f368e62acf09e09d8905745ac7701834d161f24d0a6331"
+    },
+    {
+      "k": 7,
+      "x": 2,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          2,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.012377885002933908,
+      "qvb_sha256": "2d653ee92b257e84c49a4e4d60f7370ad80758d6caa612297f17890e132f3265"
+    },
+    {
+      "k": 7,
+      "x": 3,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          3,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0028114449996792246,
+      "qvb_sha256": "b8d397e8393058903b795392efe5656b0a5fd19e4963720345de857132022b59"
+    },
+    {
+      "k": 7,
+      "x": 4,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          4,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.00454743099908228,
+      "qvb_sha256": "2566f5e2ce679fdc9b3f060b504fb73145458924dbf7c7f1a6cfa4ae3a1cacbf"
+    },
+    {
+      "k": 7,
+      "x": 5,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          5,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.008989687001303537,
+      "qvb_sha256": "cce825c2599bb8dd1932e0ac738f718fce6f82119d02bbb51f34b54afcfe1d5d"
+    },
+    {
+      "k": 7,
+      "x": 6,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          6,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0016068180011643562,
+      "qvb_sha256": "e73a70c1e8761c1cd6c036fa633da00b928241bfe01516dd9ce8ae2d551f1e33"
+    },
+    {
+      "k": 7,
+      "x": 7,
+      "expected": -1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          7,
+          -1073741825,
+          0
+        ]
+      ],
+      "elapsed": 0.007873585000197636,
+      "qvb_sha256": "510407c9102b87807c52d6e44e894e01ef85e9c33654c22bce50d219b5a1c183"
+    },
+    {
+      "k": 8,
+      "x": 0,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          0,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0015509189979638904,
+      "qvb_sha256": "72985b48cd7f9d27b63a7a6a0292504b0a81a3846347ceb24128e1f593688131"
+    },
+    {
+      "k": 8,
+      "x": 1,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          1,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0030910610003047623,
+      "qvb_sha256": "d38cec4dfa7011a67354b3ee3f18459a6b5bd57b87092d1bc58a605c3ec06c93"
+    },
+    {
+      "k": 8,
+      "x": 2,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          2,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.006562028000189457,
+      "qvb_sha256": "68592ac2c70a9f1a0291f7df4c22c3f0c8c493846b74ea3677e07fcb3887ccad"
+    },
+    {
+      "k": 8,
+      "x": 3,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          3,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0016099470012704842,
+      "qvb_sha256": "642b8f03256a2e8f30008537e4ed37160ed8075a820eec0ea0d3c40099e5d8df"
+    },
+    {
+      "k": 8,
+      "x": 4,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          4,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.005053532997408183,
+      "qvb_sha256": "31d580b9442f954dbe48fab27385551f79f36f27693838596e01813a73cfd53b"
+    },
+    {
+      "k": 8,
+      "x": 5,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          5,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.004646290999517078,
+      "qvb_sha256": "9849d0a39d671920bc2d524416ee517aa2c612e6ef196234f89ee6ba95238a31"
+    },
+    {
+      "k": 8,
+      "x": 6,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          6,
+          1073741824,
+          0
+        ]
+      ],
+      "elapsed": 0.0014225829982024152,
+      "qvb_sha256": "7d6a1a38c7d77a0a4144867e637dfae610fb215be849b11929a450ad8d72069d"
+    },
+    {
+      "k": 8,
+      "x": 7,
+      "expected": 1,
+      "pass_test": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "amps": [
+        [
+          7,
+          1073741826,
+          -1
+        ]
+      ],
+      "elapsed": 0.004227256002195645,
+      "qvb_sha256": "53df128276d1fe2549d8231cc9b9131023596d51387214d0cef87978440227cc"
+    }
+  ],
+  "compiler_sha256": "3294fdab7f2e57ac0cd018ba1795c6b345e56321f15c22abe8daae9c30d03f0e",
+  "executor_sha256": "39866c5e780e8501dedd5469521b51c58fb06f2c7e34500f16a2ffabed97aee3"
+}

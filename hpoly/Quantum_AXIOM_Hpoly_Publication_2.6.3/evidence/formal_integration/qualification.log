@@ -1,0 +1,21 @@
+truth_031 32 SAT assignments 8
+truth_063 64 SAT assignments 8
+truth_095 96 SAT assignments 8
+truth_127 128 SAT assignments 8
+truth_159 160 SAT assignments 8
+truth_191 192 SAT assignments 8
+truth_223 224 SAT assignments 8
+truth_255 256 SAT assignments 8
+horn_rand_31 288 UNSAT assignments 512
+horn_rand_63 320 UNSAT assignments 512
+chain_127 321 SAT assignments 64
+chain_127_unsat 322 UNSAT assignments 63
+chain_2047 323 SAT assignments 64
+chain_2047_unsat 324 UNSAT assignments 63
+chain_8192 325 SAT assignments 64
+chain_8192_unsat 326 UNSAT assignments 63
+clique_64 327 SAT assignments 64
+clique_64_unsat 328 UNSAT assignments 63
+clique_192 329 SAT assignments 64
+clique_192_unsat 330 UNSAT assignments 63
+{'cases': 333, 'horn_cases': 92, 'sat': 271, 'unsat': 62, 'reverse_assignments': 28663, 'gate_programs': 333, 'compiled_gates': 790523, 'literal_checks': 10894642, 'invalid_packets': 6, 'hardware': 'x86_64'}

@@ -1,0 +1,291 @@
+{
+  "project": "AXIOM QFabric 0.1.0",
+  "tests": {
+    "compiler_bootstrap": {
+      "passes": 4,
+      "sha256": "790d53f225e810b96bdb230c0f26d056a42f7bf66c0c54634978b63ea83a6127",
+      "identical": true
+    },
+    "selected_branches": {
+      "passes": 4,
+      "cases": [
+        {
+          "outcome": [
+            0,
+            0
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "2fed7b12915da0597eeba4fbda1b72678b3a65de97ba656efce7b49e253c7cf9",
+          "cycles": 168974,
+          "wall_ms": 0.362987
+        },
+        {
+          "outcome": [
+            0,
+            1
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "25056653aba8e9fbfb179a5823db77d2aa29bbbd2f004156ffcf9e4265e6d63f",
+          "cycles": 189696,
+          "wall_ms": 0.308066
+        },
+        {
+          "outcome": [
+            1,
+            0
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "189b546328aaad977743bc3a355ab4e8d8bc3947dc80f17147a6d3bdaea9bf73",
+          "cycles": 224822,
+          "wall_ms": 0.333483
+        },
+        {
+          "outcome": [
+            1,
+            1
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "693994d7bf234cd9b046825ab83b810829cf82258d8bc573a30cecf5484da189",
+          "cycles": 219284,
+          "wall_ms": 0.32459
+        }
+      ]
+    },
+    "rdseed": {
+      "passes": 12,
+      "observed_outcomes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cases": [
+        {
+          "outcome": [
+            0,
+            1
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "5cf88024ee1fa611c18e7f1151e04a2bda69b1a975ab7bbd208851c90c744019",
+          "cycles": 240214,
+          "wall_ms": 0.329337
+        },
+        {
+          "outcome": [
+            1,
+            0
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "e142a63163cada1f3bc803ad9d7afe7213c2f24bc36bf1f612378abcae955e98",
+          "cycles": 201838,
+          "wall_ms": 0.303299
+        },
+        {
+          "outcome": [
+            0,
+            0
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "769d08b888b5213fdd8153194297a796ed37a5c0f421f283fb1af2f0c8cb33c3",
+          "cycles": 176332,
+          "wall_ms": 0.319643
+        },
+        {
+          "outcome": [
+            1,
+            0
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "d252c4d278890066953004367cb5868f1870be3995658c46104e6ea8798567af",
+          "cycles": 255034,
+          "wall_ms": 0.342997
+        },
+        {
+          "outcome": [
+            1,
+            1
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "25055b28bf1b240812336df898006329731a60b075ac806bc7f9d41b8f3f5869",
+          "cycles": 212290,
+          "wall_ms": 0.294145
+        },
+        {
+          "outcome": [
+            1,
+            0
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "2f19f948748b28cd39542513d57aee05dc0253fcd4fbee491e25c166edf261f2",
+          "cycles": 215176,
+          "wall_ms": 0.331541
+        },
+        {
+          "outcome": [
+            0,
+            1
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "e95209630638d15d32fd4e0ee773aa5fc95ca375683adf38a9aefa4012514eed",
+          "cycles": 241202,
+          "wall_ms": 0.308767
+        },
+        {
+          "outcome": [
+            0,
+            1
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "037e37bbe055056a7cbf1496d94d9e029e588331d82c9e895568d1c3389a033c",
+          "cycles": 213980,
+          "wall_ms": 0.294235
+        },
+        {
+          "outcome": [
+            1,
+            1
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "f3c98f01810960fce20038718884e7804d8bb71cce01f1b30fb0a93973d40cd6",
+          "cycles": 204542,
+          "wall_ms": 0.283539
+        },
+        {
+          "outcome": [
+            1,
+            0
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "6ba941b120c7c32f15a9ac595caa7e5c59ad6671eff9561d4d0ba8869c0c9dcd",
+          "cycles": 279786,
+          "wall_ms": 0.375656
+        },
+        {
+          "outcome": [
+            0,
+            1
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "dc7c74d17122e6c2ff0ed6b256dea2c93ea66f4238dc478556ad529af14d9c79",
+          "cycles": 288600,
+          "wall_ms": 0.535192
+        },
+        {
+          "outcome": [
+            1,
+            0
+          ],
+          "max_abs_error": 2.7755575615628914e-17,
+          "output_sha256": "a9d2734d83017f979050e403014b5164fdb14d5a421df2739e4e9f52260513ac",
+          "cycles": 264056,
+          "wall_ms": 0.337409
+        }
+      ]
+    },
+    "native_nonclifford_triple": {
+      "passes": 1,
+      "max_abs_error": 5.551115123125783e-17,
+      "wall_ms": 0.316799
+    },
+    "conditional_nonclifford": {
+      "passes": 2,
+      "cases": [
+        {
+          "measured_bit": 0,
+          "max_abs_error": 1.1102230246251565e-16,
+          "wall_ms": 0.352362
+        },
+        {
+          "measured_bit": 1,
+          "max_abs_error": 1.1102230246251565e-16,
+          "wall_ms": 0.35188
+        }
+      ]
+    },
+    "source_mutation_changes_execution": {
+      "passes": 1
+    },
+    "width8_ccz_q7": {
+      "passes": 1,
+      "max_abs_error": 0.0,
+      "wall_ms": 0.434303
+    },
+    "fail_closed": {
+      "passes": 10,
+      "cases": [
+        {
+          "case": "qreg_overflow",
+          "stage": "compiler",
+          "exit": 74
+        },
+        {
+          "case": "creg_overflow",
+          "stage": "compiler",
+          "exit": 74
+        },
+        {
+          "case": "qreg_nonnumeric",
+          "stage": "compiler",
+          "exit": 74
+        },
+        {
+          "case": "unknown_gate",
+          "stage": "compiler",
+          "exit": 74
+        },
+        {
+          "case": "read_before_measure",
+          "stage": "compiler",
+          "exit": 74
+        },
+        {
+          "case": "read_before_measure_t",
+          "stage": "compiler",
+          "exit": 74
+        },
+        {
+          "case": "qreg_runtime_not_backed",
+          "stage": "runtime",
+          "exit": 65
+        },
+        {
+          "case": "alias_control_target",
+          "stage": "runtime",
+          "exit": 65
+        },
+        {
+          "case": "alias_ccz",
+          "stage": "runtime",
+          "exit": 65
+        },
+        {
+          "case": "missing_hardware_branch",
+          "stage": "runtime",
+          "exit": 65
+        }
+      ]
+    },
+    "unequal_fresh_born_refusal": {
+      "passes": 1
+    }
+  },
+  "failures": [],
+  "source_identity": {
+    "baseline_compiler_sha256": "a7abb2690dc7d1216443a89cbbe46696566ed68629959e4facb9db0d41fb7c9f",
+    "original_gate_source_sha256": "ad50455bcf28a0dba8a17d2048ad8d0a28b1bc89eb358610274eea894136be7a",
+    "original_measurement_source_sha256": "48ff7f7afc54d2d8fc5a9392659ebd069dc611f8f77f90ef2615feba4f849c40",
+    "new_compiler_sha256": "790d53f225e810b96bdb230c0f26d056a42f7bf66c0c54634978b63ea83a6127"
+  }
+}

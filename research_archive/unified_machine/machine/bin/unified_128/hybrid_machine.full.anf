@@ -1,0 +1,3184 @@
+# AXIOM QFabric — native ANF64 SPSC mmap fabric with forked CPU producer and
+# quantum-state consumer. This is a shared-memory *software* vQPU, not PCIe MMIO.
+# Command slot = two aligned u64 words, published by producer counter.
+# op (low 8), q0 (bits 8..18), q1 (bits 19..29), q2/selector (bits 30..40).
+# Worker reuses the EXACT native cyclotomic AXQM05 gate/measurement algorithms.
+# Source-linked n=3 teleportation test; runtime is parameterized to <=8.
+code
+label start
+# mmap 32768 bytes MAP_SHARED|MAP_ANONYMOUS; no external packet input.
+imm 0 9
+imm 7 0
+imm 6 131072
+imm 2 3
+imm 10 33
+imm 8 -1
+imm 9 0
+syscall
+imm 3 -4095
+cmp 0 3
+jae reject
+addr 6 shared_ptr
+store 6 0
+addr 6 configured_width
+load 0 6
+addr 6 qubits_requested
+store 6 0
+# Fork worker with shared mmap inherited across processes.
+imm 0 57
+syscall
+test 0 0
+jl reject
+jz worker_start
+addr 6 worker_pid
+store 6 0
+jmp cpu_program
+
+# R8=opcode R9=q0 R10=q1/cbit R11=q2/measurement selector.
+# Single producer, single consumer; all aligned 64-bit stores on x86-64.
+label qsubmit
+# Save command data; `syscall` clobbers R1/R11.
+mov 14 8
+mov 15 9
+mov 12 10
+mov 13 11
+addr 6 shared_ptr
+load 6 6
+load 0 6
+mov 7 6
+imm 3 8
+add 7 3
+load 1 7
+mov 2 0
+sub 2 1
+imm 3 64
+cmp 2 3
+jae reject
+mov 8 0
+imm 3 63
+and 8 3
+shl 8 4
+imm 3 128
+add 8 3
+add 8 6
+mov 9 15
+shl 9 8
+or 9 14
+mov 2 12
+shl 2 19
+or 9 2
+mov 2 13
+shl 2 30
+or 9 2
+store 8 9
+imm 3 8
+add 8 3
+mov 2 0
+inc 2
+store 8 2
+# Publish producer sequence only after both slot words.
+store 6 2
+# Wait for the worker acknowledgement; finite retry counter.
+mov 15 2
+imm 14 0
+label qsubmit_wait
+addr 6 shared_ptr
+load 6 6
+mov 7 6
+imm 3 24
+add 7 3
+load 1 7
+test 1 1
+jnz reject
+imm 3 16
+add 6 3
+load 0 6
+cmp 0 15
+jae qsubmit_done
+inc 14
+imm 3 20000000
+cmp 14 3
+jae reject
+imm 0 24
+syscall
+jmp qsubmit_wait
+label qsubmit_done
+addr 6 shared_ptr
+load 6 6
+imm 3 24
+add 6 3
+load 0 6
+test 0 0
+jnz reject
+ret
+
+label worker_start
+imm 0 1
+addr 6 worker_mode
+store 6 0
+call worker_cpu_caps
+addr 6 configured_profile
+load 0 6
+imm 3 1
+cmp 0 3
+ja reject
+addr 6 qfabric_profile
+store 6 0
+test 0 0
+jnz tableau_worker_start
+# Original exact-state implementation supports a bounded 8-qubit register.
+addr 6 qubits_requested
+load 0 6
+imm 3 1
+cmp 0 3
+jb reject
+imm 3 8
+cmp 0 3
+ja reject
+addr 6 nqubits
+store 6 0
+addr 6 ncbits
+imm 0 64
+store 6 0
+addr 6 nqubits
+load 1 6
+imm 0 1
+label worker_nstates
+shl 0 1
+dec 1
+jnz worker_nstates
+addr 6 nstates
+store 6 0
+addr 6 state
+imm 0 1
+store 6 0
+addr 6 masks
+imm 0 1
+imm 1 8
+imm 3 8
+label worker_masks
+store 6 0
+shl 0 1
+add 6 3
+dec 1
+jnz worker_masks
+# Classical C0..C63 masking uses a separate 64-entry bit table.
+addr 6 qfabric_classical_masks
+imm 0 1
+imm 1 64
+imm 3 8
+label worker_classical_masks
+store 6 0
+shl 0 1
+add 6 3
+dec 1
+jnz worker_classical_masks
+imm 12 0
+jmp worker_loop
+label worker_cpu_caps
+# CPUID.(EAX=7,ECX=0):EBX[18] RDSEED; feature gate before instruction.
+imm 0 7
+imm 1 0
+cpuid
+imm 0 262144
+and 3 0
+addr 6 rdseed_supported
+store 6 3
+ret
+label tableau_worker_start
+addr 6 qubits_requested
+load 0 6
+imm 3 1
+cmp 0 3
+jb reject
+imm 3 2048
+cmp 0 3
+ja reject
+addr 6 tb_nqubits
+store 6 0
+jmp qtb_init
+
+label unified_transition
+# only exact -> tableau, only after a measured 5-qubit exact stage, no operands
+addr 6 qfabric_profile
+load 0 6
+test 0 0
+jnz reject
+test 9 9
+jnz reject
+test 10 10
+jnz reject
+test 11 11
+jnz reject
+addr 6 nqubits
+load 0 6
+imm 3 5
+cmp 0 3
+jnz reject
+addr 6 event_count
+load 0 6
+imm 3 1
+cmp 0 3
+jnz reject
+# Save exact coefficients in shared snapshot area, separate from ring/events.
+addr 6 shared_ptr
+load 6 6
+imm 3 4096
+add 6 3
+addr 7 state
+imm 15 1024
+label unified_snapshot_copy
+load8 0 7
+store8 6 0
+inc 7
+inc 6
+dec 15
+jnz unified_snapshot_copy
+# Retain common classical register and exact event; initialize disjoint new
+# packed tableau at fixed logical width. No quantum state migration.
+addr 6 unified_transition_seq
+store 6 12
+addr 6 unified_transition_active
+imm 0 1
+store 6 0
+addr 6 qfabric_profile
+store 6 0
+addr 6 tb_nqubits
+imm 0 128
+store 6 0
+jmp qtb_init
+
+label worker_loop
+addr 6 shared_ptr
+load 6 6
+load 0 6
+mov 7 6
+imm 3 8
+add 7 3
+load 1 7
+cmp 1 0
+jb worker_have
+imm 0 24
+syscall
+jmp worker_loop
+label worker_have
+mov 12 1
+imm 3 65536
+cmp 12 3
+ja reject
+mov 2 1
+imm 3 63
+and 2 3
+shl 2 4
+imm 3 128
+add 2 3
+add 2 6
+load 0 2
+imm 3 8
+add 2 3
+load 3 2
+mov 1 12
+inc 1
+cmp 3 1
+jnz reject
+mov 8 0
+imm 3 255
+and 8 3
+mov 9 0
+shr 9 8
+imm 3 2047
+and 9 3
+mov 10 0
+shr 10 19
+and 10 3
+mov 11 0
+shr 11 30
+and 11 3
+imm 3 9
+cmp 8 3
+jz worker_halt
+imm 3 26
+cmp 8 3
+jz unified_transition
+addr 6 qfabric_profile
+load 3 6
+test 3 3
+jnz tableau_dispatch
+# Full pre-execution bounds and alias checks for each micro-op.
+addr 6 nqubits
+load 3 6
+cmp 9 3
+jae reject
+imm 3 4
+cmp 8 3
+jz worker_pair
+imm 3 7
+cmp 8 3
+jz worker_triple
+imm 3 8
+cmp 8 3
+jz worker_measure
+imm 3 16
+cmp 8 3
+jz worker_if1x
+imm 3 17
+cmp 8 3
+jz worker_if1z
+imm 3 18
+cmp 8 3
+jz worker_if0x
+imm 3 19
+cmp 8 3
+jz worker_if0z
+imm 3 20
+cmp 8 3
+jz worker_if1t
+imm 3 21
+cmp 8 3
+jz worker_if0t
+imm 3 22
+cmp 8 3
+jz worker_if1tdg
+imm 3 23
+cmp 8 3
+jz worker_if0tdg
+imm 3 24
+cmp 8 3
+jz worker_if1h
+imm 3 25
+cmp 8 3
+jz worker_if0h
+imm 3 0
+cmp 10 3
+jnz reject
+cmp 11 3
+jnz reject
+imm 3 1
+cmp 8 3
+jz gate_h
+imm 3 2
+cmp 8 3
+jz gate_t
+imm 3 3
+cmp 8 3
+jz gate_tdg
+imm 3 5
+cmp 8 3
+jz gate_x
+imm 3 6
+cmp 8 3
+jz gate_z
+imm 3 11
+cmp 8 3
+jz gate_s
+imm 3 12
+cmp 8 3
+jz gate_sdg
+jmp reject
+label worker_pair
+addr 6 nqubits
+load 3 6
+cmp 10 3
+jae reject
+cmp 9 10
+jz reject
+imm 3 0
+cmp 11 3
+jnz reject
+jmp gate_cx
+label worker_triple
+addr 6 nqubits
+load 3 6
+cmp 10 3
+jae reject
+cmp 11 3
+jae reject
+cmp 9 10
+jz reject
+cmp 9 11
+jz reject
+cmp 10 11
+jz reject
+jmp gate_ccz
+label worker_if1x
+imm 3 64
+cmp 10 3
+jae reject
+test 11 11
+jnz reject
+jmp gate_if1x
+label worker_if1z
+imm 3 64
+cmp 10 3
+jae reject
+test 11 11
+jnz reject
+jmp gate_if1z
+label worker_if0x
+imm 3 64
+cmp 10 3
+jae reject
+test 11 11
+jnz reject
+jmp gate_if0x
+label worker_if0z
+imm 3 64
+cmp 10 3
+jae reject
+test 11 11
+jnz reject
+jmp gate_if0z
+label worker_if1t
+imm 3 64
+cmp 10 3
+jae reject
+test 11 11
+jnz reject
+jmp gate_if1t
+label worker_if0t
+imm 3 64
+cmp 10 3
+jae reject
+test 11 11
+jnz reject
+jmp gate_if0t
+label worker_if1tdg
+imm 3 64
+cmp 10 3
+jae reject
+test 11 11
+jnz reject
+jmp gate_if1tdg
+label worker_if0tdg
+imm 3 64
+cmp 10 3
+jae reject
+test 11 11
+jnz reject
+jmp gate_if0tdg
+label worker_if1h
+imm 3 64
+cmp 10 3
+jae reject
+test 11 11
+jnz reject
+jmp gate_if1h
+label worker_if0h
+imm 3 64
+cmp 10 3
+jae reject
+test 11 11
+jnz reject
+jmp gate_if0h
+# Explicit opt-in packed tableau backend; never used for general QISA mode.
+label tableau_dispatch
+addr 6 tb_nqubits
+load 3 6
+cmp 9 3
+jae reject
+imm 3 8
+cmp 8 3
+jz tableau_measure
+imm 3 16
+cmp 8 3
+jz tableau_if1x
+imm 3 17
+cmp 8 3
+jz tableau_if1z
+imm 3 18
+cmp 8 3
+jz tableau_if0x
+imm 3 19
+cmp 8 3
+jz tableau_if0z
+imm 3 1
+cmp 8 3
+jz tableau_gate
+imm 3 4
+cmp 8 3
+jz tableau_gate
+imm 3 5
+cmp 8 3
+jz tableau_gate
+imm 3 6
+cmp 8 3
+jz tableau_gate
+imm 3 11
+cmp 8 3
+jz tableau_gate
+imm 3 12
+cmp 8 3
+jz tableau_gate
+jmp reject
+label tableau_if1x
+imm 8 5
+jmp tableau_cond_one
+label tableau_if1z
+imm 8 6
+jmp tableau_cond_one
+label tableau_if0x
+imm 8 5
+jmp tableau_cond_zero
+label tableau_if0z
+imm 8 6
+label tableau_cond_zero
+addr 6 classical
+load 0 6
+call tableau_classmask
+and 0 2
+test 0 0
+jnz gate_done
+jmp tableau_gate
+label tableau_cond_one
+addr 6 classical
+load 0 6
+call tableau_classmask
+and 0 2
+test 0 0
+jz gate_done
+jmp tableau_gate
+label tableau_classmask
+# C0..C63 in separate syndrome register file; return R2 mask.
+imm 3 64
+cmp 10 3
+jae reject
+test 11 11
+jnz reject
+addr 6 tb_masks
+mov 2 10
+shl 2 3
+add 6 2
+load 2 6
+ret
+label tableau_gate
+# Translate QFabric -> verified original AXQIR-S tableau opcode contract.
+imm 3 4
+cmp 8 3
+jnz tableau_not_cx
+addr 6 tb_nqubits
+load 3 6
+cmp 10 3
+jae reject
+cmp 9 10
+jz reject
+label tableau_not_cx
+imm 3 0
+cmp 11 3
+jnz reject
+imm 3 6
+cmp 8 3
+jnz tableau_not_z
+imm 8 7
+label tableau_not_z
+imm 3 11
+cmp 8 3
+jnz tableau_not_s
+imm 8 2
+label tableau_not_s
+imm 3 12
+cmp 8 3
+jnz tableau_opcode_ready
+imm 8 3
+label tableau_opcode_ready
+addr 6 tb_arg_a
+store 6 9
+call tb_mask_for_a
+imm 3 4
+cmp 8 3
+jnz tableau_masks_ready
+call tb_mask_for_b
+label tableau_masks_ready
+call tb_gate_apply
+jmp gate_done
+label tableau_measure
+imm 3 64
+cmp 10 3
+jae reject
+imm 3 2
+cmp 11 3
+ja reject
+addr 6 tb_cbit
+store 6 10
+addr 6 tb_requested_outcome
+store 6 11
+addr 6 tb_arg_a
+store 6 9
+addr 6 tb_supplied_coin
+store 6 11
+call tb_mask_for_a
+addr 6 tb_requested_outcome
+load 0 6
+imm 3 2
+cmp 0 3
+jnz tableau_measure_selected
+# Fresh entropy input is only used for a genuine probabilistic pivot.
+addr 6 rdseed_supported
+load 0 6
+test 0 0
+jz reject
+imm 2 32
+label tableau_rdseed_retry
+rdseed 0
+jb tableau_rdseed_ok
+dec 2
+jnz tableau_rdseed_retry
+jmp reject
+label tableau_rdseed_ok
+imm 3 1
+and 0 3
+addr 6 tb_supplied_coin
+store 6 0
+addr 6 shared_ptr
+load 6 6
+imm 3 72
+add 6 3
+load 0 6
+inc 0
+store 6 0
+label tableau_measure_selected
+call tb_measure_z
+# Read independently computed native tableau outcome and denominator.
+addr 6 tb_event_count
+load 0 6
+dec 0
+shl 0 5
+addr 6 tb_events
+add 6 0
+imm 3 16
+add 6 3
+load 0 6
+addr 7 tb_measured_outcome
+store 7 0
+imm 3 8
+add 6 3
+load 0 6
+addr 7 tb_measured_denominator
+store 7 0
+addr 6 tb_requested_outcome
+load 1 6
+imm 3 2
+cmp 1 3
+jz tableau_measure_actual
+addr 6 tb_measured_outcome
+load 0 6
+cmp 0 1
+jnz reject
+label tableau_measure_actual
+# Copy actual measurement result into common 64-bit classical C register.
+addr 6 tb_cbit
+load 10 6
+addr 6 tb_masks
+mov 0 10
+shl 0 3
+add 6 0
+load 2 6
+addr 6 classical
+load 0 6
+mov 1 2
+not 1
+and 0 1
+addr 6 tb_measured_outcome
+load 1 6
+test 1 1
+jz tableau_classical_zero
+or 0 2
+label tableau_classical_zero
+addr 6 classical
+store 6 0
+# Typed native event [step, qubit, cbit, measured outcome, denominator,0,0,0].
+addr 6 event_count
+load 0 6
+imm 3 1024
+cmp 0 3
+jae reject
+mov 1 0
+shl 1 6
+addr 6 events
+add 6 1
+store 6 12
+imm 3 8
+add 6 3
+addr 7 tb_arg_a
+load 0 7
+store 6 0
+add 6 3
+store 6 10
+add 6 3
+addr 7 tb_measured_outcome
+load 0 7
+store 6 0
+add 6 3
+addr 7 tb_measured_denominator
+load 0 7
+store 6 0
+addr 6 event_count
+load 0 6
+inc 0
+store 6 0
+jmp gate_done
+
+label tableau_worker_halt
+# FNV digest of the exact 2N-row tableau (plus typed measurement events).
+addr 6 tb_tableau
+load 6 6
+addr 7 tb_stride
+load 1 7
+addr 7 tb_nqubits
+load 2 7
+shl 2 1
+mul 1 2
+call tb_fnv_bytes
+addr 6 shared_ptr
+load 6 6
+imm 3 96
+add 6 3
+store 6 0
+# Copy canonical common typed event records to shared ring result buffer.
+addr 6 shared_ptr
+load 6 6
+imm 3 12288
+add 6 3
+addr 7 events
+addr 2 event_count
+load 15 2
+shl 15 6
+test 15 15
+jz tableau_no_events
+label tableau_copy_events
+load8 0 7
+store8 6 0
+inc 7
+inc 6
+dec 15
+jnz tableau_copy_events
+label tableau_no_events
+addr 6 shared_ptr
+load 6 6
+mov 7 6
+imm 3 64
+add 7 3
+imm 0 1
+store 7 0
+mov 7 6
+imm 3 8
+add 7 3
+mov 0 12
+inc 0
+store 7 0
+mov 7 6
+imm 3 16
+add 7 3
+store 7 0
+imm 0 60
+imm 7 0
+syscall
+
+label worker_measure
+imm 3 64
+cmp 10 3
+jae reject
+imm 3 2
+cmp 11 3
+ja worker_bad
+jz worker_entropy_measure
+jmp gate_measure
+label worker_bad
+jmp reject
+label worker_entropy_measure
+addr 6 entropy_qubit
+store 6 9
+addr 6 entropy_cbit
+store 6 10
+# Exact selected branch protocol supports deterministic 0/1 or equal weights.
+# A fresh hardware RDSEED bit is used only when branches are equiprobable.
+addr 6 rdseed_supported
+load 0 6
+test 0 0
+jz reject
+imm 15 0
+call norm_all
+addr 6 norm_a
+load 0 6
+addr 6 entropy_norm0_a
+store 6 0
+addr 6 norm_b
+load 0 6
+addr 6 entropy_norm0_b
+store 6 0
+imm 15 1
+call norm_all
+addr 6 norm_a
+load 0 6
+addr 6 entropy_norm0_a
+load 9 6
+cmp 9 0
+jnz reject
+addr 6 norm_b
+load 0 6
+addr 6 entropy_norm0_b
+load 10 6
+cmp 10 0
+jnz reject
+# Equal branch weight or both zero; reject zero norm.
+mov 0 9
+or 0 10
+test 0 0
+jz reject
+imm 2 32
+label rdseed_again
+rdseed 0
+jb rdseed_success
+dec 2
+jnz rdseed_again
+jmp reject
+label rdseed_success
+imm 3 1
+and 0 3
+mov 11 0
+addr 6 entropy_qubit
+load 9 6
+addr 6 entropy_cbit
+load 10 6
+addr 6 shared_ptr
+load 6 6
+imm 3 72
+add 6 3
+load 0 6
+inc 0
+store 6 0
+jmp gate_measure
+
+# Reused original gate kernels transfer here after each actual operation.
+label gate_done
+# Publish actual classical bits + selected probabilities to parent.
+addr 6 shared_ptr
+load 6 6
+mov 7 6
+imm 3 32
+add 7 3
+addr 2 classical
+load 0 2
+store 7 0
+mov 7 6
+imm 3 40
+add 7 3
+addr 2 event_count
+load 0 2
+store 7 0
+mov 7 6
+imm 3 48
+add 7 3
+addr 2 hcount
+load 0 2
+store 7 0
+mov 7 6
+imm 3 56
+add 7 3
+addr 2 nstates
+load 0 2
+store 7 0
+# Publish con/ack last so parent observes complete gate effect.
+mov 7 6
+imm 3 8
+add 7 3
+mov 0 12
+inc 0
+store 7 0
+mov 7 6
+imm 3 16
+add 7 3
+store 7 0
+jmp worker_loop
+label worker_halt
+addr 6 qfabric_profile
+load 0 6
+test 0 0
+jnz tableau_worker_halt
+addr 6 event_count
+load 0 6
+imm 3 320
+cmp 0 3
+ja reject
+# Export actual post-projection cyclotomic coefficients & measurement events.
+addr 6 shared_ptr
+load 6 6
+imm 3 4096
+add 6 3
+addr 7 state
+addr 2 nstates
+load 15 2
+shl 15 5
+label copy_final_state
+load8 0 7
+store8 6 0
+inc 7
+inc 6
+dec 15
+jnz copy_final_state
+addr 6 shared_ptr
+load 6 6
+imm 3 12288
+add 6 3
+addr 7 events
+addr 2 event_count
+load 15 2
+shl 15 6
+test 15 15
+jz no_events
+label copy_final_events
+load8 0 7
+store8 6 0
+inc 7
+inc 6
+dec 15
+jnz copy_final_events
+label no_events
+# Publish complete/acked command and exit worker. No interpreter remains.
+addr 6 shared_ptr
+load 6 6
+mov 7 6
+imm 3 64
+add 7 3
+imm 0 1
+store 7 0
+mov 7 6
+imm 3 8
+add 7 3
+mov 0 12
+inc 0
+store 7 0
+mov 7 6
+imm 3 16
+add 7 3
+store 7 0
+imm 0 60
+imm 7 0
+syscall
+
+# After receiving STOP acknowledgement, parent waits for child and writes
+# binary output: [8 u64 header][32 bytes per basis][64 bytes per M event].
+label finish_cpu
+imm 8 9
+imm 9 0
+imm 10 0
+imm 11 0
+call qsubmit
+imm 0 61
+addr 6 worker_pid
+load 7 6
+imm 6 0
+imm 2 0
+imm 10 0
+syscall
+addr 6 shared_ptr
+load 6 6
+imm 3 64
+mov 7 6
+add 7 3
+load 0 7
+imm 3 1
+cmp 0 3
+jnz reject
+# Native CPU cycle count across the complete job (scheduler included).
+rdtsc
+imm 3 4294967295
+and 0 3
+shl 2 32
+or 0 2
+addr 6 cpu_tsc_start
+load 1 6
+sub 0 1
+addr 6 cpu_tsc_elapsed
+store 6 0
+addr 6 shared_ptr
+load 6 6
+# Exact output header.
+addr 7 output_header
+imm 0 355110488238
+store 7 0
+imm 3 8
+add 7 3
+imm 0 2
+addr 2 unified_parent_profile
+load 1 2
+add 0 1
+store 7 0
+add 7 3
+addr 2 qubits_requested
+load 0 2
+store 7 0
+add 7 3
+load 0 6
+store 7 0
+add 7 3
+mov 2 6
+imm 3 40
+add 2 3
+load 0 2
+store 7 0
+imm 3 8
+add 7 3
+mov 2 6
+imm 3 48
+add 2 3
+load 0 2
+store 7 0
+imm 3 8
+add 7 3
+mov 2 6
+imm 3 32
+add 2 3
+load 0 2
+store 7 0
+imm 3 8
+add 7 3
+mov 2 6
+imm 3 56
+add 2 3
+load 0 2
+store 7 0
+imm 3 8
+add 7 3
+mov 2 6
+imm 3 72
+add 2 3
+load 0 2
+store 7 0
+imm 3 8
+add 7 3
+addr 2 cpu_tsc_elapsed
+load 0 2
+store 7 0
+# Write header then backend-typed result. v2 exact state; v3 tableau digest.
+imm 0 1
+imm 7 1
+addr 6 output_header
+imm 2 80
+syscall
+imm 3 80
+cmp 0 3
+jnz reject
+addr 6 unified_parent_profile
+load 0 6
+test 0 0
+jnz finish_tableau_output
+addr 6 shared_ptr
+load 6 6
+addr 3 nstates
+# Parent copy has nstates=0; use shared word[56] from worker instead.
+mov 7 6
+imm 3 56
+add 7 3
+load 2 7
+shl 2 5
+imm 3 4096
+add 6 3
+mov 15 2
+label write_state
+imm 0 1
+imm 7 1
+mov 2 15
+syscall
+test 0 0
+jle reject
+add 6 0
+sub 15 0
+jnz write_state
+addr 6 shared_ptr
+load 6 6
+mov 7 6
+imm 3 40
+add 7 3
+load 15 7
+shl 15 6
+test 15 15
+jz output_done
+imm 3 12288
+add 6 3
+label write_events
+imm 0 1
+imm 7 1
+mov 2 15
+syscall
+test 0 0
+jle reject
+add 6 0
+sub 15 0
+jnz write_events
+jmp output_done
+label finish_tableau_output
+addr 6 unified_parent_profile
+load 0 6
+imm 3 2
+cmp 0 3
+jnz unified_digest_only
+addr 6 shared_ptr
+load 6 6
+imm 3 4096
+add 6 3
+imm 15 1024
+label unified_write_snapshot
+imm 0 1
+imm 7 1
+mov 2 15
+syscall
+test 0 0
+jle reject
+add 6 0
+sub 15 0
+jnz unified_write_snapshot
+label unified_digest_only
+addr 6 shared_ptr
+load 6 6
+imm 3 96
+add 6 3
+imm 0 1
+imm 7 1
+imm 2 8
+syscall
+imm 3 8
+cmp 0 3
+jnz reject
+addr 6 shared_ptr
+load 6 6
+mov 7 6
+imm 3 40
+add 7 3
+load 15 7
+shl 15 6
+test 15 15
+jz output_done
+imm 3 12288
+add 6 3
+jmp write_events
+label output_done
+imm 0 60
+imm 7 0
+syscall
+label reject
+addr 6 worker_mode
+load 0 6
+test 0 0
+jz unified_parent_reject
+addr 6 shared_ptr
+load 6 6
+test 6 6
+jz exit_failed
+imm 3 24
+add 6 3
+imm 0 65
+store 6 0
+jmp exit_failed
+label unified_parent_reject
+addr 6 worker_pid
+load 7 6
+test 7 7
+jle exit_failed
+imm 0 62
+imm 6 9
+syscall
+imm 0 61
+addr 6 worker_pid
+load 7 6
+imm 6 0
+imm 2 0
+imm 10 0
+syscall
+label exit_failed
+imm 0 60
+imm 7 65
+syscall
+
+label cpu_program
+rdtsc
+imm 3 4294967295
+and 0 3
+shl 2 32
+or 0 2
+addr 6 cpu_tsc_start
+store 6 0
+qfabric
+qh Q0
+qh Q1
+qx Q1
+qt Q0
+qt Q1
+qcx Q0 Q1
+qtdg Q1
+qcx Q0 Q1
+qx Q1
+qx Q0
+qtdg Q0
+qx Q0
+qh Q0
+qtdg Q0
+qtdg Q0
+qh Q0
+qh Q1
+qt Q1
+qt Q1
+qh Q1
+qh Q4
+qmeas C0 Q4
+imm 8 26
+imm 9 0
+imm 10 0
+imm 11 0
+call qsubmit
+addr 6 unified_parent_profile
+imm 0 2
+store 6 0
+addr 6 qubits_requested
+imm 0 128
+store 6 0
+qif1 C0 qx Q0
+qcx Q0 Q1
+qcx Q1 Q2
+qcx Q2 Q3
+qcx Q3 Q4
+qcx Q4 Q5
+qcx Q5 Q6
+qcx Q6 Q7
+qcx Q7 Q8
+qcx Q8 Q9
+qcx Q9 Q10
+qcx Q10 Q11
+qcx Q11 Q12
+qcx Q12 Q13
+qcx Q13 Q14
+qcx Q14 Q15
+qcx Q15 Q16
+qcx Q16 Q17
+qcx Q17 Q18
+qcx Q18 Q19
+qcx Q19 Q20
+qcx Q20 Q21
+qcx Q21 Q22
+qcx Q22 Q23
+qcx Q23 Q24
+qcx Q24 Q25
+qcx Q25 Q26
+qcx Q26 Q27
+qcx Q27 Q28
+qcx Q28 Q29
+qcx Q29 Q30
+qcx Q30 Q31
+qcx Q31 Q32
+qcx Q32 Q33
+qcx Q33 Q34
+qcx Q34 Q35
+qcx Q35 Q36
+qcx Q36 Q37
+qcx Q37 Q38
+qcx Q38 Q39
+qcx Q39 Q40
+qcx Q40 Q41
+qcx Q41 Q42
+qcx Q42 Q43
+qcx Q43 Q44
+qcx Q44 Q45
+qcx Q45 Q46
+qcx Q46 Q47
+qcx Q47 Q48
+qcx Q48 Q49
+qcx Q49 Q50
+qcx Q50 Q51
+qcx Q51 Q52
+qcx Q52 Q53
+qcx Q53 Q54
+qcx Q54 Q55
+qcx Q55 Q56
+qcx Q56 Q57
+qcx Q57 Q58
+qcx Q58 Q59
+qcx Q59 Q60
+qcx Q60 Q61
+qcx Q61 Q62
+qcx Q62 Q63
+qcx Q63 Q64
+qcx Q64 Q65
+qcx Q65 Q66
+qcx Q66 Q67
+qcx Q67 Q68
+qcx Q68 Q69
+qcx Q69 Q70
+qcx Q70 Q71
+qcx Q71 Q72
+qcx Q72 Q73
+qcx Q73 Q74
+qcx Q74 Q75
+qcx Q75 Q76
+qcx Q76 Q77
+qcx Q77 Q78
+qcx Q78 Q79
+qcx Q79 Q80
+qcx Q80 Q81
+qcx Q81 Q82
+qcx Q82 Q83
+qcx Q83 Q84
+qcx Q84 Q85
+qcx Q85 Q86
+qcx Q86 Q87
+qcx Q87 Q88
+qcx Q88 Q89
+qcx Q89 Q90
+qcx Q90 Q91
+qcx Q91 Q92
+qcx Q92 Q93
+qcx Q93 Q94
+qcx Q94 Q95
+qcx Q95 Q96
+qcx Q96 Q97
+qcx Q97 Q98
+qcx Q98 Q99
+qcx Q99 Q100
+qcx Q100 Q101
+qcx Q101 Q102
+qcx Q102 Q103
+qcx Q103 Q104
+qcx Q104 Q105
+qcx Q105 Q106
+qcx Q106 Q107
+qcx Q107 Q108
+qcx Q108 Q109
+qcx Q109 Q110
+qcx Q110 Q111
+qcx Q111 Q112
+qcx Q112 Q113
+qcx Q113 Q114
+qcx Q114 Q115
+qcx Q115 Q116
+qcx Q116 Q117
+qcx Q117 Q118
+qcx Q118 Q119
+qcx Q119 Q120
+qcx Q120 Q121
+qcx Q121 Q122
+qcx Q122 Q123
+qcx Q123 Q124
+qcx Q124 Q125
+qcx Q125 Q126
+qcx Q126 Q127
+qmeas C1 Q127
+qcx Q126 Q127
+qcx Q125 Q126
+qcx Q124 Q125
+qcx Q123 Q124
+qcx Q122 Q123
+qcx Q121 Q122
+qcx Q120 Q121
+qcx Q119 Q120
+qcx Q118 Q119
+qcx Q117 Q118
+qcx Q116 Q117
+qcx Q115 Q116
+qcx Q114 Q115
+qcx Q113 Q114
+qcx Q112 Q113
+qcx Q111 Q112
+qcx Q110 Q111
+qcx Q109 Q110
+qcx Q108 Q109
+qcx Q107 Q108
+qcx Q106 Q107
+qcx Q105 Q106
+qcx Q104 Q105
+qcx Q103 Q104
+qcx Q102 Q103
+qcx Q101 Q102
+qcx Q100 Q101
+qcx Q99 Q100
+qcx Q98 Q99
+qcx Q97 Q98
+qcx Q96 Q97
+qcx Q95 Q96
+qcx Q94 Q95
+qcx Q93 Q94
+qcx Q92 Q93
+qcx Q91 Q92
+qcx Q90 Q91
+qcx Q89 Q90
+qcx Q88 Q89
+qcx Q87 Q88
+qcx Q86 Q87
+qcx Q85 Q86
+qcx Q84 Q85
+qcx Q83 Q84
+qcx Q82 Q83
+qcx Q81 Q82
+qcx Q80 Q81
+qcx Q79 Q80
+qcx Q78 Q79
+qcx Q77 Q78
+qcx Q76 Q77
+qcx Q75 Q76
+qcx Q74 Q75
+qcx Q73 Q74
+qcx Q72 Q73
+qcx Q71 Q72
+qcx Q70 Q71
+qcx Q69 Q70
+qcx Q68 Q69
+qcx Q67 Q68
+qcx Q66 Q67
+qcx Q65 Q66
+qcx Q64 Q65
+qcx Q63 Q64
+qcx Q62 Q63
+qcx Q61 Q62
+qcx Q60 Q61
+qcx Q59 Q60
+qcx Q58 Q59
+qcx Q57 Q58
+qcx Q56 Q57
+qcx Q55 Q56
+qcx Q54 Q55
+qcx Q53 Q54
+qcx Q52 Q53
+qcx Q51 Q52
+qcx Q50 Q51
+qcx Q49 Q50
+qcx Q48 Q49
+qcx Q47 Q48
+qcx Q46 Q47
+qcx Q45 Q46
+qcx Q44 Q45
+qcx Q43 Q44
+qcx Q42 Q43
+qcx Q41 Q42
+qcx Q40 Q41
+qcx Q39 Q40
+qcx Q38 Q39
+qcx Q37 Q38
+qcx Q36 Q37
+qcx Q35 Q36
+qcx Q34 Q35
+qcx Q33 Q34
+qcx Q32 Q33
+qcx Q31 Q32
+qcx Q30 Q31
+qcx Q29 Q30
+qcx Q28 Q29
+qcx Q27 Q28
+qcx Q26 Q27
+qcx Q25 Q26
+qcx Q24 Q25
+qcx Q23 Q24
+qcx Q22 Q23
+qcx Q21 Q22
+qcx Q20 Q21
+qcx Q19 Q20
+qcx Q18 Q19
+qcx Q17 Q18
+qcx Q16 Q17
+qcx Q15 Q16
+qcx Q14 Q15
+qcx Q13 Q14
+qcx Q12 Q13
+qcx Q11 Q12
+qcx Q10 Q11
+qcx Q9 Q10
+qcx Q8 Q9
+qcx Q7 Q8
+qcx Q6 Q7
+qcx Q5 Q6
+qcx Q4 Q5
+qcx Q3 Q4
+qcx Q2 Q3
+qcx Q1 Q2
+qcx Q0 Q1
+qif1 C0 qx Q0
+qmeas0 C5 Q0
+qmeas0 C6 Q127
+qh Q0
+qcx Q0 Q1
+qcx Q1 Q2
+qcx Q2 Q3
+qcx Q3 Q4
+qcx Q4 Q5
+qcx Q5 Q6
+qcx Q6 Q7
+qcx Q7 Q8
+qcx Q8 Q9
+qcx Q9 Q10
+qcx Q10 Q11
+qcx Q11 Q12
+qcx Q12 Q13
+qcx Q13 Q14
+qcx Q14 Q15
+qcx Q15 Q16
+qcx Q16 Q17
+qcx Q17 Q18
+qcx Q18 Q19
+qcx Q19 Q20
+qcx Q20 Q21
+qcx Q21 Q22
+qcx Q22 Q23
+qcx Q23 Q24
+qcx Q24 Q25
+qcx Q25 Q26
+qcx Q26 Q27
+qcx Q27 Q28
+qcx Q28 Q29
+qcx Q29 Q30
+qcx Q30 Q31
+qcx Q31 Q32
+qcx Q32 Q33
+qcx Q33 Q34
+qcx Q34 Q35
+qcx Q35 Q36
+qcx Q36 Q37
+qcx Q37 Q38
+qcx Q38 Q39
+qcx Q39 Q40
+qcx Q40 Q41
+qcx Q41 Q42
+qcx Q42 Q43
+qcx Q43 Q44
+qcx Q44 Q45
+qcx Q45 Q46
+qcx Q46 Q47
+qcx Q47 Q48
+qcx Q48 Q49
+qcx Q49 Q50
+qcx Q50 Q51
+qcx Q51 Q52
+qcx Q52 Q53
+qcx Q53 Q54
+qcx Q54 Q55
+qcx Q55 Q56
+qcx Q56 Q57
+qcx Q57 Q58
+qcx Q58 Q59
+qcx Q59 Q60
+qcx Q60 Q61
+qcx Q61 Q62
+qcx Q62 Q63
+qcx Q63 Q64
+qcx Q64 Q65
+qcx Q65 Q66
+qcx Q66 Q67
+qcx Q67 Q68
+qcx Q68 Q69
+qcx Q69 Q70
+qcx Q70 Q71
+qcx Q71 Q72
+qcx Q72 Q73
+qcx Q73 Q74
+qcx Q74 Q75
+qcx Q75 Q76
+qcx Q76 Q77
+qcx Q77 Q78
+qcx Q78 Q79
+qcx Q79 Q80
+qcx Q80 Q81
+qcx Q81 Q82
+qcx Q82 Q83
+qcx Q83 Q84
+qcx Q84 Q85
+qcx Q85 Q86
+qcx Q86 Q87
+qcx Q87 Q88
+qcx Q88 Q89
+qcx Q89 Q90
+qcx Q90 Q91
+qcx Q91 Q92
+qcx Q92 Q93
+qcx Q93 Q94
+qcx Q94 Q95
+qcx Q95 Q96
+qcx Q96 Q97
+qcx Q97 Q98
+qcx Q98 Q99
+qcx Q99 Q100
+qcx Q100 Q101
+qcx Q101 Q102
+qcx Q102 Q103
+qcx Q103 Q104
+qcx Q104 Q105
+qcx Q105 Q106
+qcx Q106 Q107
+qcx Q107 Q108
+qcx Q108 Q109
+qcx Q109 Q110
+qcx Q110 Q111
+qcx Q111 Q112
+qcx Q112 Q113
+qcx Q113 Q114
+qcx Q114 Q115
+qcx Q115 Q116
+qcx Q116 Q117
+qcx Q117 Q118
+qcx Q118 Q119
+qcx Q119 Q120
+qcx Q120 Q121
+qcx Q121 Q122
+qcx Q122 Q123
+qcx Q123 Q124
+qcx Q124 Q125
+qcx Q125 Q126
+qcx Q126 Q127
+qmeas C2 Q0
+qmeas C3 Q127
+qmeas C4 Q79
+qif1 C2 qx Q0
+qmeas0 C7 Q0
+jmp finish_cpu
+label configured_width
+dq 5
+label configured_profile
+dq 0
+
+# Exact quantum gates on bounded multi-output cyclotomic state.
+# Operations preserve execution ip in R12 and packet gate operands R8-R11.
+label gate_h
+addr 6 hcount
+load 0 6
+inc 0
+imm 3 12
+cmp 0 3
+ja reject
+store 6 0
+call mask_a
+imm 14 0
+label h_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+mov 0 14
+and 0 5
+test 0 0
+jnz h_next
+mov 15 14
+xor 15 5
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+mov 0 15
+shl 0 5
+addr 7 state
+add 7 0
+imm 0 0
+addr 2 coefficient_index
+store 2 0
+label h_coeff
+load 0 6
+load 1 7
+mov 2 0
+add 2 1
+sub 0 1
+store 6 2
+store 7 0
+imm 3 8
+add 6 3
+add 7 3
+addr 2 coefficient_index
+load 0 2
+inc 0
+store 2 0
+imm 3 4
+cmp 0 3
+jb h_coeff
+label h_next
+inc 14
+jmp h_state
+label gate_s
+imm 15 2
+call phase_one
+jmp gate_done
+label gate_sdg
+imm 15 6
+call phase_one
+jmp gate_done
+label gate_z
+imm 15 4
+call phase_one
+jmp gate_done
+label gate_t
+imm 15 1
+call phase_one
+jmp gate_done
+label gate_tdg
+imm 15 7
+call phase_one
+jmp gate_done
+label gate_x
+call flip_qubit
+jmp gate_done
+label gate_y
+# Y = i X Z; apply Z then X then global i. Exact phase preserved.
+imm 15 4
+call phase_one
+call flip_qubit
+imm 14 0
+imm 15 2
+label y_global
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+call rotate_entry
+inc 14
+jmp y_global
+label phase_one
+call mask_a
+imm 14 0
+label phase_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae phase_complete
+mov 0 14
+and 0 5
+test 0 0
+jz phase_skip
+call rotate_entry
+label phase_skip
+inc 14
+jmp phase_state
+label phase_complete
+ret
+# R14=basis index, R15=omega^exponent, exponent 0..7.
+label rotate_entry
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+imm 0 0
+addr 2 coefficient_index
+store 2 0
+label rotate_coefficient
+load 1 6
+addr 2 coefficient_index
+load 3 2
+add 3 15
+imm 0 7
+and 3 0
+imm 0 4
+cmp 3 0
+jb positive_phase
+neg 1
+label positive_phase
+imm 0 3
+and 3 0
+shl 3 3
+addr 7 scratch
+add 7 3
+store 7 1
+imm 3 8
+add 6 3
+addr 2 coefficient_index
+load 0 2
+inc 0
+store 2 0
+imm 3 4
+cmp 0 3
+jb rotate_coefficient
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+addr 7 scratch
+imm 0 0
+addr 2 coefficient_index
+store 2 0
+label rotate_copy
+load 2 7
+store 6 2
+imm 3 8
+add 6 3
+add 7 3
+addr 2 coefficient_index
+load 0 2
+inc 0
+store 2 0
+imm 3 4
+cmp 0 3
+jb rotate_copy
+ret
+label flip_qubit
+call mask_a
+imm 14 0
+label flip_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae flip_complete
+mov 0 14
+and 0 5
+test 0 0
+jnz flip_skip
+mov 15 14
+xor 15 5
+call swap_entries
+label flip_skip
+inc 14
+jmp flip_state
+label flip_complete
+ret
+label gate_cx
+call mask_a
+addr 6 mask_a_saved
+store 6 5
+call mask_b
+addr 6 mask_b_saved
+store 6 5
+imm 14 0
+label cx_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+addr 6 mask_a_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz cx_skip
+addr 6 mask_b_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jnz cx_skip
+mov 15 14
+xor 15 5
+call swap_entries
+label cx_skip
+inc 14
+jmp cx_state
+label gate_swap
+call mask_a
+addr 6 mask_a_saved
+store 6 5
+call mask_b
+addr 6 mask_b_saved
+store 6 5
+imm 14 0
+label swap_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+addr 6 mask_a_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jnz swap_skip
+addr 6 mask_b_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz swap_skip
+mov 15 14
+addr 6 mask_a_saved
+load 5 6
+xor 15 5
+addr 6 mask_b_saved
+load 5 6
+xor 15 5
+call swap_entries
+label swap_skip
+inc 14
+jmp swap_state
+label gate_ccx
+call mask_a
+addr 6 mask_a_saved
+store 6 5
+call mask_b
+addr 6 mask_b_saved
+store 6 5
+call mask_c
+addr 6 mask_c_saved
+store 6 5
+imm 14 0
+label ccx_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+addr 6 mask_a_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz ccx_skip
+addr 6 mask_b_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz ccx_skip
+addr 6 mask_c_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jnz ccx_skip
+mov 15 14
+xor 15 5
+call swap_entries
+label ccx_skip
+inc 14
+jmp ccx_state
+label gate_cz
+call mask_a
+addr 6 mask_a_saved
+store 6 5
+call mask_b
+addr 6 mask_b_saved
+store 6 5
+imm 14 0
+label cz_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+addr 6 mask_a_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz cz_skip
+addr 6 mask_b_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz cz_skip
+imm 15 4
+call rotate_entry
+label cz_skip
+inc 14
+jmp cz_state
+label gate_ccz
+call mask_a
+addr 6 mask_a_saved
+store 6 5
+call mask_b
+addr 6 mask_b_saved
+store 6 5
+call mask_c
+addr 6 mask_c_saved
+store 6 5
+imm 14 0
+label ccz_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+addr 6 mask_a_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz ccz_skip
+addr 6 mask_b_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz ccz_skip
+addr 6 mask_c_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz ccz_skip
+imm 15 4
+call rotate_entry
+label ccz_skip
+inc 14
+jmp ccz_state
+label gate_if1x
+call check_classical
+jz gate_done
+call flip_qubit
+jmp gate_done
+label gate_if0x
+call check_classical
+jnz gate_done
+call flip_qubit
+jmp gate_done
+# Real mid-circuit conditional non-Clifford and Clifford gates.
+# Only selected replay branch controls execution; unsupported controls refused.
+label gate_if1t
+call check_classical
+jz gate_done
+imm 15 1
+call phase_one
+jmp gate_done
+label gate_if0t
+call check_classical
+jnz gate_done
+imm 15 1
+call phase_one
+jmp gate_done
+label gate_if1tdg
+call check_classical
+jz gate_done
+imm 15 7
+call phase_one
+jmp gate_done
+label gate_if0tdg
+call check_classical
+jnz gate_done
+imm 15 7
+call phase_one
+jmp gate_done
+label gate_if1h
+call check_classical
+jz gate_done
+jmp gate_h
+label gate_if0h
+call check_classical
+jnz gate_done
+jmp gate_h
+label gate_if1z
+call check_classical
+jz gate_done
+imm 15 4
+call phase_one
+jmp gate_done
+label gate_if0z
+call check_classical
+jnz gate_done
+imm 15 4
+call phase_one
+jmp gate_done
+label check_classical
+addr 6 qfabric_classical_masks
+mov 0 10
+shl 0 3
+add 6 0
+load 1 6
+addr 6 classical
+load 0 6
+and 0 1
+test 0 0
+ret
+# Mask lookup helpers; all return R5.
+label mask_a
+addr 6 masks
+mov 0 9
+shl 0 3
+add 6 0
+load 5 6
+ret
+label mask_b
+addr 6 masks
+mov 0 10
+shl 0 3
+add 6 0
+load 5 6
+ret
+label mask_c
+addr 6 masks
+mov 0 11
+shl 0 3
+add 6 0
+load 5 6
+ret
+# R14,R15 are two distinct basis indices; swap their 4-word coefficients.
+label swap_entries
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+mov 0 15
+shl 0 5
+addr 7 state
+add 7 0
+imm 0 0
+addr 2 coefficient_index
+store 2 0
+label swap_words
+load 0 6
+load 1 7
+store 6 1
+store 7 0
+imm 3 8
+add 6 3
+add 7 3
+addr 2 coefficient_index
+load 0 2
+inc 0
+store 2 0
+imm 3 4
+cmp 0 3
+jb swap_words
+ret
+
+# Measurement is an exact *selected* Born branch, not a random draw.
+# The retained state is UNNORMALIZED after projection. Both joint branch
+# norms are exact A+B sqrt(2) over 2^H; later conditional gates act on it.
+# Event: [step,qubit,cbit,outcome,before_A,before_B,after_A,after_B].
+label gate_measure
+call project_measure
+jmp gate_done
+label gate_reset
+call project_measure
+test 11 11
+jz gate_done
+call flip_qubit
+jmp gate_done
+label project_measure
+imm 15 2
+call norm_all
+addr 6 norm_a
+load 0 6
+addr 7 before_a
+store 7 0
+addr 6 norm_b
+load 0 6
+addr 7 before_b
+store 7 0
+mov 15 11
+call norm_all
+addr 6 norm_a
+load 0 6
+addr 7 branch_a
+store 7 0
+addr 6 norm_b
+load 0 6
+addr 7 branch_b
+store 7 0
+addr 6 branch_a
+load 0 6
+addr 6 branch_b
+load 1 6
+or 0 1
+test 0 0
+jz reject
+# Record actual selected measurement and its exact Born weight.
+addr 6 event_count
+load 0 6
+mov 1 0
+shl 1 6
+addr 7 events
+add 7 1
+store 7 12
+imm 3 8
+add 7 3
+store 7 9
+add 7 3
+store 7 10
+add 7 3
+store 7 11
+add 7 3
+addr 6 before_a
+load 1 6
+store 7 1
+add 7 3
+addr 6 before_b
+load 1 6
+store 7 1
+add 7 3
+addr 6 branch_a
+load 1 6
+store 7 1
+add 7 3
+addr 6 branch_b
+load 1 6
+store 7 1
+addr 6 event_count
+inc 0
+store 6 0
+# Collapse/project in-place, preserving the original 2^-H denominator.
+call mask_a
+addr 6 mask_a_saved
+store 6 5
+imm 14 0
+label project_basis
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae project_classical
+addr 6 mask_a_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz projected_zero
+imm 0 1
+label projected_zero
+cmp 0 11
+jz project_next
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+imm 1 0
+store 6 1
+imm 3 8
+add 6 3
+store 6 1
+add 6 3
+store 6 1
+add 6 3
+store 6 1
+label project_next
+inc 14
+jmp project_basis
+label project_classical
+# Classical bit b is overwritten, no stale-measurement reuse.
+addr 6 qfabric_classical_masks
+mov 0 10
+shl 0 3
+add 6 0
+load 1 6
+addr 6 classical
+load 0 6
+mov 2 1
+not 2
+and 0 2
+test 11 11
+jz project_save_classical
+or 0 1
+label project_save_classical
+store 6 0
+ret
+# Calculate exact sum |amplitude|^2 numerator as (A+B sqrt(2))/2^H.
+# R15=2 sums all; R15=0/1 sums just requested measured-qubit branch.
+label norm_all
+imm 0 0
+addr 6 norm_a
+store 6 0
+addr 6 norm_b
+store 6 0
+imm 14 0
+label norm_basis
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae norm_complete
+imm 3 2
+cmp 15 3
+jz norm_include
+call mask_a
+mov 0 14
+and 0 5
+test 0 0
+jz norm_bit_zero
+imm 0 1
+label norm_bit_zero
+cmp 0 15
+jnz norm_skip
+label norm_include
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+load 5 6
+imm 3 8
+add 6 3
+load 7 6
+add 6 3
+load 2 6
+add 6 3
+load 0 6
+mov 6 2
+mov 2 0
+# a=R5 b=R7 c=R6 d=R2, no unsafe stack-register use.
+mov 0 5
+mul 0 5
+mov 1 7
+mul 1 7
+add 0 1
+mov 1 6
+mul 1 6
+add 0 1
+mov 1 2
+mul 1 2
+add 0 1
+addr 3 norm_a
+load 1 3
+add 1 0
+store 3 1
+# Exact cross coefficient B=a*b+b*c+c*d-a*d.
+mov 0 5
+mul 0 7
+mov 1 7
+mul 1 6
+add 0 1
+mov 1 6
+mul 1 2
+add 0 1
+mov 1 5
+mul 1 2
+sub 0 1
+addr 3 norm_b
+load 1 3
+add 1 0
+store 3 1
+
+label norm_skip
+inc 14
+jmp norm_basis
+label norm_complete
+ret
+
+bss
+label input
+space 65536
+label nqubits
+space 8
+label ncbits
+space 8
+label op_count
+space 8
+label payload_hash
+space 8
+label nstates
+space 8
+label hcount
+space 8
+label event_count
+space 8
+label classical
+space 8
+label masks
+space 64
+label state
+space 8192
+label scratch
+space 32
+label events
+space 65536
+label output
+space 75000
+label norm_a
+space 8
+label norm_b
+space 8
+label before_a
+space 8
+label before_b
+space 8
+label branch_a
+space 8
+label branch_b
+space 8
+label mask_a_saved
+space 8
+label mask_b_saved
+space 8
+label mask_c_saved
+space 8
+label coefficient_index
+space 8
+
+# Generated once from native/optin_tableau_v2/01_entry.anf, 02_tableau.anf, 03_storage.anf.
+# All labels scoped; actual original tableau gate and measurement code reused.
+code
+label qtb_init
+# mmap a dynamically sized packed 2n+1 row tb_tableau.
+addr 6 tb_nqubits
+load 0 6
+imm 3 63
+add 0 3
+shr 0 6
+addr 6 tb_nwords
+store 6 0
+mov 1 0
+shl 1 3
+addr 6 tb_zbytes
+store 6 1
+shl 1 1
+imm 3 8
+add 1 3
+addr 6 tb_stride
+store 6 1
+addr 6 tb_nqubits
+load 2 6
+shl 2 1
+inc 2
+mul 1 2
+addr 6 tb_alloc_bytes
+store 6 1
+imm 0 9
+imm 7 0
+mov 6 1
+imm 2 3
+imm 10 34
+imm 8 -1
+imm 9 0
+syscall
+imm 3 -4095
+cmp 0 3
+jae reject
+addr 6 tb_tableau
+store 6 0
+# Fill tb_masks: [1<<0, 1<<1, ..., 1<<63].
+addr 6 tb_masks
+imm 0 1
+imm 1 64
+imm 3 8
+label tb_fill_masks
+store 6 0
+shl 0 1
+add 6 3
+dec 1
+jnz tb_fill_masks
+# Initialize destabilizer X_i, stabilizer Z_i: logical |0...0>.
+imm 8 0
+label tb_initialize_next
+addr 6 tb_nqubits
+load 3 6
+cmp 8 3
+jae tb_initialize_done
+mov 9 8
+call tb_mask_for_a
+mov 0 8
+call tb_row_address
+addr 1 tb_off_a
+load 1 1
+add 6 1
+addr 1 tb_mask_a
+load 1 1
+store 6 1
+mov 0 8
+addr 1 tb_nqubits
+load 1 1
+add 0 1
+call tb_row_address
+addr 1 tb_zbytes
+load 1 1
+add 6 1
+addr 1 tb_off_a
+load 1 1
+add 6 1
+addr 1 tb_mask_a
+load 1 1
+store 6 1
+inc 8
+jmp tb_initialize_next
+label tb_initialize_done
+addr 6 unified_transition_active
+load 0 6
+test 0 0
+jz worker_loop
+addr 6 unified_transition_seq
+load 12 6
+jmp gate_done
+
+label tb_mask_for_a
+mov 0 9
+shr 0 6
+shl 0 3
+addr 6 tb_off_a
+store 6 0
+mov 0 9
+imm 3 63
+and 0 3
+shl 0 3
+addr 6 tb_masks
+add 6 0
+load 0 6
+addr 6 tb_mask_a
+store 6 0
+ret
+# tb_mask_for_b: tb_input R10=q, does not clobber R8..R15.
+label tb_mask_for_b
+mov 0 10
+shr 0 6
+shl 0 3
+addr 6 tb_off_b
+store 6 0
+mov 0 10
+imm 3 63
+and 0 3
+shl 0 3
+addr 6 tb_masks
+add 6 0
+load 0 6
+addr 6 tb_mask_b
+store 6 0
+ret
+# tb_row_address: R0=row index => R6=tb_tableau[row]; clobber R0/R1/R6.
+label tb_row_address
+addr 6 tb_tableau
+load 6 6
+addr 1 tb_stride
+load 1 1
+mul 0 1
+add 6 0
+ret
+# tb_test_xrow: R0=row index => R0 = (nonzero iff X bit of tb_arg_a)
+label tb_test_xrow
+call tb_row_address
+addr 1 tb_off_a
+load 1 1
+add 6 1
+load 0 6
+addr 1 tb_mask_a
+load 1 1
+and 0 1
+ret
+# hash FNV-1a: R6 pointer, R1 length => R0 hash.
+label tb_fnv_bytes
+imm 0 14695981039346656037
+test 1 1
+jz tb_fnv_end
+imm 3 1099511628211
+label tb_fnv_loop
+load8 2 6
+xor 0 2
+mul 0 3
+inc 6
+dec 1
+jnz tb_fnv_loop
+label tb_fnv_end
+ret
+
+# Aaronson-Gottesman exact two-bank symplectic tb_tableau.
+# Rows store [X packed words][Z packed words][Hermitian sign bit].
+# Operators limited to H,S,Sdg,CX,X,Y,Z and Z measurement.
+label tb_gate_apply
+addr 6 tb_current_gate
+store 6 8
+imm 8 0
+label tb_gate_row_next
+addr 6 tb_nqubits
+load 3 6
+shl 3 1
+cmp 8 3
+jae tb_gate_complete
+addr 6 tb_current_gate
+load 3 6
+imm 2 4
+cmp 3 2
+jz tb_gate_row_cx
+call tb_apply_one_row
+jmp tb_gate_row_complete
+label tb_gate_row_cx
+call tb_apply_cx_row
+label tb_gate_row_complete
+inc 8
+jmp tb_gate_row_next
+label tb_gate_complete
+ret
+label tb_apply_one_row
+mov 0 8
+call tb_row_address
+mov 9 6
+addr 3 tb_off_a
+load 3 3
+add 9 3
+mov 10 9
+addr 3 tb_zbytes
+load 3 3
+add 10 3
+mov 7 6
+shl 3 1
+add 7 3
+addr 3 tb_mask_a
+load 11 3
+load 0 9
+load 1 10
+load 2 7
+addr 6 tb_current_gate
+load 3 6
+imm 6 1
+cmp 3 6
+jz tb_apply_h
+imm 6 2
+cmp 3 6
+jz tb_apply_s
+imm 6 3
+cmp 3 6
+jz tb_apply_sdg
+imm 6 5
+cmp 3 6
+jz tb_apply_x
+imm 6 6
+cmp 3 6
+jz tb_apply_y
+imm 6 7
+cmp 3 6
+jz tb_apply_z
+jmp reject
+label tb_apply_h
+mov 3 0
+and 3 1
+and 3 11
+test 3 3
+jz tb_h_skip_sign
+imm 6 1
+xor 2 6
+label tb_h_skip_sign
+mov 3 0
+xor 3 1
+and 3 11
+xor 0 3
+xor 1 3
+jmp tb_save_one_row
+label tb_apply_s
+mov 3 0
+and 3 1
+and 3 11
+test 3 3
+jz tb_s_skip_sign
+imm 6 1
+xor 2 6
+label tb_s_skip_sign
+mov 3 0
+and 3 11
+xor 1 3
+jmp tb_save_one_row
+label tb_apply_sdg
+mov 3 1
+not 3
+and 3 0
+and 3 11
+test 3 3
+jz tb_sdg_skip_sign
+imm 6 1
+xor 2 6
+label tb_sdg_skip_sign
+mov 3 0
+and 3 11
+xor 1 3
+jmp tb_save_one_row
+label tb_apply_x
+mov 3 1
+jmp tb_apply_pauli_phase
+label tb_apply_y
+mov 3 0
+xor 3 1
+jmp tb_apply_pauli_phase
+label tb_apply_z
+mov 3 0
+label tb_apply_pauli_phase
+and 3 11
+test 3 3
+jz tb_save_one_row
+imm 6 1
+xor 2 6
+label tb_save_one_row
+store 9 0
+store 10 1
+store 7 2
+ret
+label tb_apply_cx_row
+push 12
+push 13
+mov 0 8
+call tb_row_address
+mov 9 6
+addr 3 tb_off_a
+load 3 3
+add 9 3
+mov 10 9
+addr 3 tb_zbytes
+load 3 3
+add 10 3
+mov 11 6
+addr 3 tb_off_b
+load 3 3
+add 11 3
+mov 5 11
+addr 3 tb_zbytes
+load 3 3
+add 5 3
+mov 7 6
+shl 3 1
+add 7 3
+# Four relevant Pauli bits XA,ZA,XB,ZB as booleans.
+load 0 9
+addr 6 tb_mask_a
+load 6 6
+and 0 6
+test 0 0
+jz tb_cx_xa_zero
+imm 0 1
+label tb_cx_xa_zero
+load 1 10
+and 1 6
+test 1 1
+jz tb_cx_za_zero
+imm 1 1
+label tb_cx_za_zero
+load 2 11
+addr 6 tb_mask_b
+load 6 6
+and 2 6
+test 2 2
+jz tb_cx_xb_zero
+imm 2 1
+label tb_cx_xb_zero
+load 3 5
+and 3 6
+test 3 3
+jz tb_cx_zb_zero
+imm 3 1
+label tb_cx_zb_zero
+# r ^= x_a & z_b & (x_b XOR z_a XOR 1)
+mov 12 2
+xor 12 1
+imm 13 1
+xor 12 13
+and 12 0
+and 12 3
+load 6 7
+xor 6 12
+store 7 6
+# x_b ^= x_a; z_a ^= z_b
+imm 13 0
+cmp 0 13
+jz tb_cx_skip_xb
+load 6 11
+addr 13 tb_mask_b
+load 13 13
+xor 6 13
+store 11 6
+label tb_cx_skip_xb
+imm 13 0
+cmp 3 13
+jz tb_cx_skip_za
+load 6 10
+addr 13 tb_mask_a
+load 13 13
+xor 6 13
+store 10 6
+label tb_cx_skip_za
+pop 13
+pop 12
+ret
+# Popcount 64 SWAR, R0 in/out, only clobbers R1,R2,R3.
+label tb_popcount64
+mov 1 0
+shr 1 1
+imm 2 6148914691236517205
+and 1 2
+sub 0 1
+imm 2 3689348814741910323
+mov 1 0
+and 1 2
+mov 3 0
+shr 3 2
+and 3 2
+add 1 3
+mov 0 1
+mov 1 0
+shr 1 4
+add 0 1
+imm 2 1085102592571150095
+and 0 2
+imm 2 72340172838076673
+mul 0 2
+shr 0 56
+ret
+# tb_row_multiply: dest <- dest * source, preserving Hermitian phases.
+# Exact delta = |Xd&Zd|+|Xs&Zs|-|Xxor&Zxor|+2|Zd&Xs| (mod 4).
+# Input R0 dest row, R1 source row; all R8..R15 restored.
+label tb_row_multiply
+push 8
+push 9
+push 10
+push 11
+push 12
+push 13
+push 14
+push 15
+mov 8 0
+addr 6 tb_rowmul_dest
+store 6 8
+mov 9 1
+mov 0 8
+call tb_row_address
+mov 13 6
+mov 0 9
+call tb_row_address
+mov 14 6
+addr 6 tb_nwords
+load 15 6
+imm 8 0
+imm 9 0
+label tb_rowmul_word
+mov 6 8
+shl 6 3
+add 6 13
+load 10 6
+addr 3 tb_zbytes
+load 3 3
+mov 7 6
+add 7 3
+load 11 7
+mov 6 8
+shl 6 3
+add 6 14
+load 12 6
+mov 7 6
+add 7 3
+load 5 7
+mov 0 10
+and 0 11
+call tb_popcount64
+add 9 0
+mov 0 12
+and 0 5
+call tb_popcount64
+add 9 0
+mov 0 10
+xor 0 12
+mov 1 11
+xor 1 5
+and 0 1
+call tb_popcount64
+sub 9 0
+mov 0 11
+and 0 12
+call tb_popcount64
+shl 0 1
+add 9 0
+mov 6 8
+shl 6 3
+add 6 13
+mov 0 10
+xor 0 12
+store 6 0
+addr 3 tb_zbytes
+load 3 3
+add 6 3
+mov 0 11
+xor 0 5
+store 6 0
+inc 8
+cmp 8 15
+jb tb_rowmul_word
+# Stabilizer rows MUST commute and retain Hermitian +/- phase.
+# A destabilizer can anticommute with the tb_pivot; the product then has
+# an odd i-phase. Canonically hermitianize only that destabilizer row;
+# its sign convention is auxiliary, never a physical stabilizer sign.
+imm 3 1
+mov 0 9
+and 0 3
+test 0 0
+jz tb_rowmul_phase_valid
+addr 6 tb_rowmul_dest
+load 0 6
+addr 6 tb_nqubits
+load 3 6
+cmp 0 3
+jae reject
+label tb_rowmul_phase_valid
+shr 9 1
+imm 3 1
+and 9 3
+addr 1 tb_zbytes
+load 1 1
+shl 1 1
+mov 6 13
+add 6 1
+mov 7 14
+add 7 1
+load 0 6
+load 2 7
+xor 0 2
+xor 0 9
+store 6 0
+pop 15
+pop 14
+pop 13
+pop 12
+pop 11
+pop 10
+pop 9
+pop 8
+ret
+# tb_copy_row(dest, src) and tb_zero_row(dest) preserve loop registers.
+label tb_copy_row
+push 8
+push 9
+push 10
+push 11
+mov 8 0
+mov 9 1
+mov 0 8
+call tb_row_address
+mov 10 6
+mov 0 9
+call tb_row_address
+mov 11 6
+addr 6 tb_stride
+load 1 6
+shr 1 3
+label tb_copy_word
+load 0 11
+store 10 0
+imm 3 8
+add 10 3
+add 11 3
+dec 1
+jnz tb_copy_word
+pop 11
+pop 10
+pop 9
+pop 8
+ret
+label tb_zero_row
+push 8
+mov 8 0
+call tb_row_address
+addr 7 tb_stride
+load 1 7
+shr 1 3
+imm 0 0
+imm 3 8
+label tb_zero_word
+store 6 0
+add 6 3
+dec 1
+jnz tb_zero_word
+pop 8
+ret
+# MZ: if any stabilizer anticommutes -> probability 1/2, supplied bit.
+# Else multiply commuting stabilizer witnesses -> exact deterministic sign.
+label tb_measure_z
+addr 6 tb_nqubits
+load 8 6
+mov 9 8
+shl 9 1
+label tb_find_pivot
+cmp 8 9
+jae tb_deterministic_measure
+mov 0 8
+call tb_test_xrow
+test 0 0
+jnz tb_random_measure
+inc 8
+jmp tb_find_pivot
+label tb_random_measure
+addr 6 tb_pivot
+store 6 8
+# Eliminate other rows BEFORE copying tb_pivot into its destabilizer.
+# Copying first would cancel the new destabilizer itself and break
+# Bell/GHZ measurement correlations (actual reproduced defect).
+imm 8 0
+label tb_eliminate_x
+addr 6 tb_nqubits
+load 3 6
+shl 3 1
+cmp 8 3
+jae tb_pivot_clear
+addr 6 tb_pivot
+load 9 6
+cmp 8 9
+jz tb_eliminated
+mov 0 8
+call tb_test_xrow
+test 0 0
+jz tb_eliminated
+mov 0 8
+mov 1 9
+call tb_row_multiply
+label tb_eliminated
+inc 8
+jmp tb_eliminate_x
+label tb_pivot_clear
+addr 6 tb_pivot
+load 1 6
+mov 0 1
+addr 6 tb_nqubits
+load 3 6
+sub 0 3
+call tb_copy_row
+addr 6 tb_pivot
+load 0 6
+call tb_zero_row
+addr 6 tb_pivot
+load 0 6
+call tb_row_address
+addr 1 tb_zbytes
+load 1 1
+mov 7 6
+add 7 1
+addr 1 tb_off_a
+load 1 1
+add 7 1
+addr 1 tb_mask_a
+load 1 1
+store 7 1
+addr 1 tb_zbytes
+load 1 1
+shl 1 1
+add 6 1
+addr 1 tb_supplied_coin
+load 0 1
+store 6 0
+imm 1 2
+call tb_record_event
+ret
+label tb_deterministic_measure
+addr 6 tb_nqubits
+load 0 6
+shl 0 1
+call tb_zero_row
+imm 8 0
+label tb_deterministic_rows
+addr 6 tb_nqubits
+load 9 6
+cmp 8 9
+jae tb_deterministic_finish
+mov 0 8
+call tb_test_xrow
+test 0 0
+jz tb_deterministic_next
+mov 0 9
+shl 0 1
+mov 1 8
+add 1 9
+call tb_row_multiply
+label tb_deterministic_next
+inc 8
+jmp tb_deterministic_rows
+label tb_deterministic_finish
+addr 6 tb_nqubits
+load 0 6
+shl 0 1
+call tb_row_address
+addr 1 tb_zbytes
+load 1 1
+shl 1 1
+add 6 1
+load 0 6
+imm 1 1
+call tb_record_event
+ret
+# One evidence record, 32 bytes: instruction_id, qubit, outcome, denominator.
+label tb_record_event
+mov 10 0
+mov 11 1
+addr 6 tb_event_count
+load 3 6
+mov 2 3
+shl 2 5
+addr 7 tb_events
+add 7 2
+store 7 12
+imm 2 8
+add 7 2
+addr 6 tb_arg_a
+load 0 6
+store 7 0
+add 7 2
+store 7 10
+add 7 2
+store 7 11
+inc 3
+addr 6 tb_event_count
+store 6 3
+ret
+
+bss
+label tb_input
+space 524353
+label tb_output
+space 64
+label tb_events
+space 524288
+label tb_masks
+space 512
+label tb_nqubits
+space 8
+label tb_op_count
+space 8
+label tb_nwords
+space 8
+label tb_zbytes
+space 8
+label tb_stride
+space 8
+label tb_alloc_bytes
+space 8
+label tb_tableau
+space 8
+label tb_tableau_bytes
+space 8
+label tb_output_digest
+space 8
+label tb_event_count
+space 8
+label tb_arg_a
+space 8
+label tb_supplied_coin
+space 8
+label tb_off_a
+space 8
+label tb_mask_a
+space 8
+label tb_off_b
+space 8
+label tb_mask_b
+space 8
+label tb_current_gate
+space 8
+label tb_pivot
+space 8
+label tb_rowloop
+space 8
+label tb_rowmul_dest
+space 8
+
+bss
+label shared_ptr
+space 8
+label worker_pid
+space 8
+label qubits_requested
+space 8
+label rdseed_supported
+space 8
+label worker_mode
+space 8
+label qfabric_profile
+space 8
+label tb_cbit
+space 8
+label tb_requested_outcome
+space 8
+label tb_measured_outcome
+space 8
+label tb_measured_denominator
+space 8
+label entropy_qubit
+space 8
+label entropy_cbit
+space 8
+label output_header
+space 80
+label cpu_tsc_start
+space 8
+label cpu_tsc_elapsed
+space 8
+label entropy_norm0_a
+space 8
+label entropy_norm0_b
+space 8
+# Independent 64-bit classical-register masks C0..C63; the original
+# 8-entry qubit mask array remains byte-identical in the signed baseline.
+label qfabric_classical_masks
+space 512
+
+bss
+label unified_transition_seq
+space 8
+label unified_transition_active
+space 8
+label unified_parent_profile
+space 8
+label spin_index
+space 8
+label spin_read_count
+space 8
+label spin_input
+space 796737
+label chain_index
+space 8
+label chain_phase
+space 8

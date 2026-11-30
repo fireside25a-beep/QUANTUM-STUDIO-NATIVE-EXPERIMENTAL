@@ -1,0 +1,3 @@
+x86_64 freestanding native objects and linked ELF
+aarch64 freestanding native objects and linked ELF
+riscv64 freestanding native objects and linked ELF

@@ -1,0 +1,12 @@
+id,claim,status,scope
+T1,NP inclusion iff coNP inclusion,PROVED STANDARD,complement closure and reduction
+L2,Zero energy iff satisfaction,PROVED,Boolean semantics
+T3,Reversible phase predicate,PROVED,polynomial predicate not search
+T4,Affine restricted decision and OR obstruction,PROVED RESTRICTED,GF2 complete blocks and relation preservation
+T5,Single phase readout probability,PROVED RESTRICTED,specified readout
+T6,Duplicate clause family defeats OQ-1,PROVED REFUTATION,original global finite-angle ansatz for repeated clauses
+OQ-1,Original universal schedule guarantee,REFUTED,see T6
+T7,Individual clause and variable gate realization,PROVED,ordinary mathematics and checked Boolean components
+T8,One-layer forced assignment,PROVED RESTRICTED,consistent forced-literal formulas
+OQ-2,Uniform polynomial schedule with inverse-polynomial mass,OPEN,canonical individually addressed family
+T9,OQ-2 implies both class inclusions,PROVED CONDITIONAL,not a solution of OQ-2

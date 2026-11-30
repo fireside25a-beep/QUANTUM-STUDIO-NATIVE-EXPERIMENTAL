@@ -1,0 +1,12 @@
+test_01_dense_release_packet_identity (__main__.NativeIR.test_01_dense_release_packet_identity) ... ok
+test_02_machine_release_packets_and_history (__main__.NativeIR.test_02_machine_release_packets_and_history) ... ok
+test_03_native_generation_and_changed_source (__main__.NativeIR.test_03_native_generation_and_changed_source) ... ok
+test_04_random_dense_differential (__main__.NativeIR.test_04_random_dense_differential) ... ok
+test_05_random_machine_direct_compiler (__main__.NativeIR.test_05_random_machine_direct_compiler) ... ok
+test_06_refusal_corpus (__main__.NativeIR.test_06_refusal_corpus) ... ok
+test_07_boundaries_and_formatting (__main__.NativeIR.test_07_boundaries_and_formatting) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.610s
+
+OK

@@ -1,0 +1,35 @@
+{
+  "name": "contradict_block",
+  "n": 3,
+  "clauses": [
+    [
+      3,
+      -1,
+      -2
+    ],
+    [
+      3,
+      -1,
+      2
+    ],
+    [
+      3,
+      1,
+      -2
+    ],
+    [
+      3,
+      1,
+      2
+    ],
+    [
+      -3
+    ]
+  ],
+  "models": 0,
+  "tickets": 8,
+  "native_ns": 444263,
+  "cadical_ns": 1687135,
+  "cakelpr_ns": 4078722,
+  "encoded_bytes": 30
+}

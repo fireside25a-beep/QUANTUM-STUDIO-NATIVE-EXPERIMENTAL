@@ -1,0 +1,22 @@
+{
+  "name": "block_1_08",
+  "n": 3,
+  "m": 1,
+  "models": 7,
+  "free": 1,
+  "native_ns": 350605,
+  "cadical_ns": 2946387,
+  "cakelpr_ns": 0,
+  "reversible": 8,
+  "status": "SAT",
+  "route": "native_anf64_binary_projection",
+  "complete": true,
+  "backdoor": [
+    2
+  ],
+  "free_backdoor": 1,
+  "leaves": 1,
+  "projection_stages": 3,
+  "resolution_pairs": 0,
+  "witness": "0x1"
+}

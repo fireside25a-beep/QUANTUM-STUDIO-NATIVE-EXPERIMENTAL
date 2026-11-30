@@ -1,0 +1,86 @@
+{
+  "sessions": [
+    {
+      "name": "session_00",
+      "tap": 1,
+      "parity": 1,
+      "bell": 1,
+      "hidden": 123456789,
+      "phase": 1,
+      "peak": 262144,
+      "site": 1984,
+      "syndrome_counts": [
+        0,
+        2,
+        0
+      ],
+      "next_mode": 2,
+      "qfabric_commands": 57695,
+      "qfabric_events": 4616
+    },
+    {
+      "name": "session_01",
+      "tap": 0,
+      "parity": 0,
+      "bell": 0,
+      "hidden": 123456788,
+      "phase": 0,
+      "peak": 0,
+      "site": 0,
+      "syndrome_counts": [
+        0,
+        2,
+        0
+      ],
+      "next_mode": 1,
+      "qfabric_commands": 57695,
+      "qfabric_events": 4616
+    },
+    {
+      "name": "session_02",
+      "tap": 1,
+      "parity": 1,
+      "bell": 0,
+      "hidden": 123456788,
+      "phase": 1,
+      "peak": 262144,
+      "site": 1984,
+      "syndrome_counts": [
+        0,
+        2,
+        0
+      ],
+      "next_mode": 2,
+      "qfabric_commands": 57695,
+      "qfabric_events": 4616
+    }
+  ],
+  "route_cases": 7800,
+  "native_faults": [
+    {
+      "name": "fault_entropy_unavailable",
+      "exit": 65,
+      "stdout": 0,
+      "seconds": 0.0006947729998501018
+    },
+    {
+      "name": "fault_worker_early_exit",
+      "exit": 65,
+      "stdout": 0,
+      "seconds": 0.0006409480001821066
+    },
+    {
+      "name": "fault_entropy_exhausted",
+      "exit": 65,
+      "stdout": 0,
+      "seconds": 0.0006635580002694041
+    },
+    {
+      "name": "injected_producer_early_exit",
+      "exit": 73,
+      "stdout": 0,
+      "seconds": 0.0016975379994619288,
+      "scope": "inherited stdout and stderr reached EOF; worker did not retain either pipe"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+id,claim,status,scope,evidence_or_location
+T1,NP inclusion iff coNP inclusion,PROVED STANDARD IMPLICATION,BQP complement closure and 3-SAT completeness,paper section 1; archived Decision.lean for arithmetic
+L2,Violation count zero iff formula satisfied,PROVED,exact Boolean semantics,paper section 2; archived BooleanCNF.lean
+T3,Reversible zero-energy phase oracle polynomial gate cost,PROVED IN ORDINARY MATHEMATICS,predicate only; component Lean arithmetic,archived monograph T1; paper section 2
+T4,Complete XOR-block subclass admits polynomial decision and receipts,PROVED RESTRICTED,recognized full affine blocks,archived monograph T2; Parity.lean plus paper
+T5,No existential affine projection of ordinary 3-OR,PROVED RESTRICTED,affine relation preservation only,archived Parity.lean; paper section 2
+T6,Exact single-phase readout probability and repetition bound,PROVED RESTRICTED,specified Hadamard-phase-Hadamard circuit,archived Decision.lean arithmetic; paper section 3
+T7,Opaque unique-mark query obstruction,STANDARD PROOF ARCHIVED,oracle-only model; not explicit 3-CNF,archived monograph T5
+T8,Finite-angle clause-mixer circuit uniform realization,PROVED IN ORDINARY MATHEMATICS,exact ideal finite gate set; any supplied schedule,paper section 4
+OQ-1,Uniform efficient schedule guarantees inverse-polynomial satisfying mass,OPEN,all valid explicit satisfiable formulas,conjecture/OPEN_CONJECTURE.md
+T9,If OQ-1 then NP and coNP included in BQP,PROVED CONDITIONAL,requires proof of OQ-1; not conclusion of this release,paper section 5

@@ -1,0 +1,687 @@
+{
+  "revision": "R4.4.1",
+  "date": "2026-11-13",
+  "status": "ACTIVE_DEVELOPMENT_VERIFIED_BOUNDED_SLICE",
+  "milestones": [
+    {
+      "id": "P00",
+      "title": "Frozen baseline and recovered source map",
+      "status": "IMPLEMENTED_PARTIAL_VERIFIED_SLICES",
+      "depends_on": [],
+      "scope_and_acceptance": "Dependencies: none. Maps to original M0.\n\nCopy G11.1 into a separate development tree. Reproduce the signed inventory, existing suites, three native compiler generations and full seed-chain checks. Record exact commands and environment. Inventory DEXr inspiration by source hash without vendoring it. Gate: clean extracted baseline passes and every claimed executable maps to source; failures fixed before new features. Deliver versioned baseline receipt and compatibility contract.",
+      "implementation_receipts": [],
+      "completion": "PARTIAL",
+      "verified_slices": [
+        {
+          "name": "Immutable signed engine and native bootstrap identity",
+          "status": "VERIFIED_EXACT",
+          "receipts": [
+            "evidence/r3/BASELINE_IDENTITY.json",
+            "evidence/r3/native_ir.json"
+          ]
+        },
+        {
+          "name": "G11 signed source exact preservation",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r4/G11_SIGNATURE_VERIFY.log",
+          "scope": "306 signed payload files and 308 original engine ZIP files byte-identical; R3 seven regression tests passed",
+          "revision_scope": "R4.2 bounded slice"
+        }
+      ],
+      "latest_revision_status": "PARTIAL_VERIFIED_EXACT_BOUNDED"
+    },
+    {
+      "id": "P01",
+      "title": "AXIR and existing engines connected",
+      "status": "IMPLEMENTED_PARTIAL_VERIFIED_SLICES",
+      "depends_on": [
+        "P00"
+      ],
+      "scope_and_acceptance": "Dependencies: P00. Maps to M1.\n\nImplement typed serialization, verifier, source spans, effects and adapters for actual G11 source formats. Lower common Clifford programs into both existing profiles, then cover their distinct operations. Gate: compare executed results with direct G11 compilation, exact tableau comparisons, declared dense numerical checks, malformed-input tests and byte-stable serialization. Deliver a native compiler CLI and format specification.",
+      "implementation_receipts": [],
+      "completion": "PARTIAL",
+      "verified_slices": [
+        {
+          "name": "Native G11 semantic compatibility compiler",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r3/native_ir.json",
+          "scope": "Exact packet compatibility and native execution within documented G11 contracts; dense arithmetic remains Q30",
+          "revision_scope": "Earlier compatibility-only revision, preserved in history; not a PASS for latest TABLEAU changes"
+        },
+        {
+          "name": "AXQIR2 PATH source-to-packet compatibility slice",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r4/NATIVE_PATH_COMPILER_ORACLE.json",
+          "scope": "Native ANF64 text compiler, 173 valid compiled+executed; no full typed IR or all G11 paths claimed",
+          "revision_scope": "R4.2 bounded slice"
+        }
+      ],
+      "latest_revision_status": "PARTIAL_VERIFIED_EXACT_BOUNDED"
+    },
+    {
+      "id": "P02",
+      "title": "AXIOM language foundation",
+      "status": "PLANNED",
+      "depends_on": [
+        "P01"
+      ],
+      "scope_and_acceptance": "Dependencies: P01.\n\nImplement grammar, names, modules, typed expressions, functions, arrays, records, structured control, error values, compile-time constants and deterministic imports. Lower the first multi-module quantum/classical application through AXIR into an actual executable. Gate: parser/formatter round trips, type rejection corpus, shadowing/scoping tests, stable diagnostics, native output and independent result checks. The deliverable is a working language slice, followed by incrementally implemented language constructs.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P03",
+      "title": "Quantum expressions, ownership and effects",
+      "status": "PLANNED",
+      "depends_on": [
+        "P02"
+      ],
+      "scope_and_acceptance": "Dependencies: P02.\n\nImplement the semantics in section 4.2, including composition, controlled unitary, adjoint, safe borrowing, explicit measurement/reset, dynamic classical feedback and parameterized gates. Gate: entangled and product inputs, alias rejection, return-path ownership, invalid adjoints and read-after-measurement policy; compare dynamic branches using exact replay and independent branch-distribution checks. Do not require optimized and unoptimized sampling to consume identical random draws unless the operation mapping preserves that contract.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P04",
+      "title": "Verified pass engine",
+      "status": "PLANNED",
+      "depends_on": [
+        "P01",
+        "P03"
+      ],
+      "scope_and_acceptance": "Dependencies: P01, P03. Maps to M2.\n\nImplement cancellation, basis translation, local Clifford synthesis, common subexpressions for pure classical values, constant propagation, and dependency-aware scheduling of passes. Add independent semantic validators, transformation minimization for failing cases and named invariants. Gate: exhaustive small cases plus independent differential corpora; verify pre/post conditions and observable outputs. Preserve effects. Proof claims apply only to the formally specified subset actually proved.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P05",
+      "title": "Target legality, placement and schedule",
+      "status": "PLANNED",
+      "depends_on": [
+        "P04"
+      ],
+      "scope_and_acceptance": "Dependencies: P04. Maps to M3.\n\nImplement explicit gate sets, connectivity, directionality, dynamic capabilities, feedback dependencies and timing constraints from real target metadata. Digital target constraints execute on the real native engine and are labeled digital. Gate: every emitted instruction is legal; routing preserves semantics; schedules satisfy dependencies and timing inputs; deterministic tie breaking. Absent physical timing is not replaced by fictional calibration.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P06",
+      "title": "Native ABI and portable host code generation",
+      "status": "PLANNED",
+      "depends_on": [
+        "P01",
+        "P02"
+      ],
+      "scope_and_acceptance": "Dependencies: P01, P02.\n\nSpecify ownership, allocation, lifetimes, errors, calling conventions, array descriptors, threads and callback effects. Produce object files, libraries and executables with explicit relocations and symbols. Qualify Linux x86-64 first, then macOS ARM64 and Windows x86-64 with actual execution receipts. CPU feature dispatch needs checked baseline paths. Gate: cross-language calls in both directions, malformed handles, layout tests, linker tests, clean installation and real execution on each platform. Cross-compilation alone earns build status, not native-run status.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P07",
+      "title": "Fortran native integration and lowering",
+      "status": "PLANNED",
+      "depends_on": [
+        "P02",
+        "P06"
+      ],
+      "scope_and_acceptance": "Dependencies: P02, P06.\n\nBuild a genuine Fortran module that calls native AXIOM, and an AXIOM caller of compiled Fortran procedures. Handle noncontiguous arrays, rank, bounds, column-major layout, complex values and descriptor lifetimes. Then implement a direct source subset or pinned semantic-IR lowering route with preserved Fortran semantics. Gate: numerical kernels and feedback execute without a Python launcher; comparison against an independent Fortran compiler; negative alias/lifetime cases; each accepted language feature has a RUN test. Preserve host Fortran I/O/runtime explicitly when used.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P08",
+      "title": "Broader language compatibility",
+      "status": "PLANNED",
+      "depends_on": [
+        "P06",
+        "P07"
+      ],
+      "scope_and_acceptance": "Dependencies: P06, P07.\n\nImplement Ada and Pascal-family native integrations, then compact Forth stack-effect lowering. Extend Rust, C/C++, Zig/Nim and managed/dynamic language bindings according to the matrix. Each adapter must compile and execute actual source examples. Gate: callbacks, exceptions, array layout, lifetimes and quantum-result propagation are tested separately per language. No language counts as source-lowered from an FFI-only demonstration. Deliver an executable compatibility dashboard generated from receipts.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P09",
+      "title": "Deterministic reusable compilation",
+      "status": "PLANNED",
+      "depends_on": [
+        "P04",
+        "P06"
+      ],
+      "scope_and_acceptance": "Dependencies: P04, P06.\n\nDesign canonical work identities and an incremental dependency graph inspired by the DEXr contracts. Include all semantic inputs and validate cached outputs. Parallelize only independent compiler work with stable ordering of results. Gate: cold/warm builds agree byte-for-byte; target, input capture, compiler, calibration and pass changes invalidate affected nodes; corrupted cache entries are refused; thread counts do not change outputs. Measure cache cost and hit benefits against full rebuilds. Do not cache fresh measurement outcomes as new execution.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P10",
+      "title": "Native hybrid runtime",
+      "status": "PLANNED",
+      "depends_on": [
+        "P03",
+        "P06"
+      ],
+      "scope_and_acceptance": "Dependencies: P03, P06.\n\nImplement classical feedback loops, batched executions, cancellation, resource accounting, device/CPU job state transitions and deterministic replay. Preserve trace IDs and failure recovery. Quantum job completion is supported by backend evidence, not an optimistic queue status. Gate: real mid-program measurement and feedback, worker interruption, error propagation, bounded allocation and recovery from partial output; recorded replay matches its stated semantics. No KVM or OS guest substitution.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P11",
+      "title": "Interchange and scientific numerical workloads",
+      "status": "PLANNED",
+      "depends_on": [
+        "P04",
+        "P07",
+        "P10"
+      ],
+      "scope_and_acceptance": "Dependencies: P04, P07, P10. Maps to M4/M5.\n\nImplement OpenQASM and QIR profiles plus real Rust/Python APIs. Add parameter binding, Hamiltonian/observable representation, expectation estimation and gradient methods with validity conditions. Classical reverse-mode AD and quantum parameter-shift rules remain distinct; fixed-point derivatives need an explicit mathematical policy rather than differentiation through arbitrary rounding. Gate: analytical small problems, independent finite-difference checks where valid, convergence/error studies and actual compiled scientific workloads. Preserve result uncertainty and units.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P12",
+      "title": "Safe uncomputation and resource synthesis",
+      "status": "PLANNED",
+      "depends_on": [
+        "P03",
+        "P04"
+      ],
+      "scope_and_acceptance": "Dependencies: P03, P04.\n\nImplement reversible classical arithmetic/oracle synthesis, ancilla lifetime analysis, cleanup conditions and resource-aware decomposition. Separate safe cleanup from reset and retained-history restoration. Gate: exhaustive truth tables for small arithmetic, full complex-state checks for coherent inputs, ancilla return-state checks, and resource comparisons against unoptimized code. A classical function is not automatically converted to an advantageous quantum algorithm.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P13",
+      "title": "Logical quantum and fault-tolerant compilation",
+      "status": "PLANNED",
+      "depends_on": [
+        "P05",
+        "P12"
+      ],
+      "scope_and_acceptance": "Dependencies: P05, P12.\n\nAdd logical operation types, code parameters, syndrome/decoder interfaces, Clifford+T synthesis and resource estimation with declared physical-error assumptions. Begin with an executable small error-correction workflow and independent injected-error oracle. Expand to a logical schedule and resource model. Gate: decoder correctness on the bounded campaign, logical operation semantics, accounting identities and sensitivity analysis. Predicted resources and simulated correction are labeled as such; hardware correction requires hardware evidence.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P14",
+      "title": "Wider executors and heterogeneous targets",
+      "status": "IMPLEMENTED_PARTIAL_VERIFIED_SLICES",
+      "depends_on": [
+        "P05",
+        "P10",
+        "P11"
+      ],
+      "scope_and_acceptance": "Dependencies: P05, P10, P11.\n\nImplement parameterized stabilizer storage beyond the fixed G11 width as a new ABI version. Evaluate and implement a selected exact sparse method or tensor-network executor with explicit precision/truncation policy. Add CPU vectorization and GPU execution only for kernels supported by measured gains. Gate: overlap checks against independent dense/stabilizer oracles; memory-growth curves; numerical error bounds; actual GPU results on available hardware. A larger declared register size alone is not a wider executor.",
+      "implementation_receipts": [],
+      "completion": "PARTIAL",
+      "latest_evidence": "evidence/r4_4/packet_full_verification.log",
+      "next_gate": "Independent small-width oracle, measurement/reset/feedback, wide symplectic checks, packet fuzzing and measured scaling",
+      "verified_slices": [
+        {
+          "name": "Sparse-path targeted amplitude beyond G11 widths",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r4/EXACT_PATHS_NATIVE_ORACLE.json",
+          "scope": "Exact one-target amplitude tested up to n=2048, H<=20, not full-state/midcircuit measurements",
+          "revision_scope": "R4.2 bounded slice"
+        },
+        {
+          "name": "Opt-in versioned tableau width expansion",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r4/OPTIONAL_TABLEAU_ORACLE.json",
+          "scope": "Independent bounded dense oracle with widths up to 256, not default",
+          "revision_scope": "R4.2 bounded slice"
+        },
+        {
+          "name": "AXIOM-native exact three-qubit CCZ/CCX with full source→packet→executor qualification",
+          "status": "VERIFIED_EXACT_BOUNDED",
+          "scope": "CCZ phase and Toffoli reversible oracle gate on a queried amplitude; n<=2048, H<=20, work <=35m; no general full state, measurement, hardware or new language claimed",
+          "receipt": "evidence/r4_3/THREE_QUBIT_NATIVE_ORACLE.json",
+          "cases": 1787
+        },
+        {
+          "name": "ANF64 native 56q emitted gate packet validated and executed with exact bent Walsh reduction",
+          "status": "VERIFIED_EXACT_RESTRICTED_FAMILY",
+          "receipt": "evidence/r4_4/packet_full_verification.log",
+          "scope": "Native AXQP03 gate-stream validation and exact amplitude oracle for restricted even-N 4..56 hidden-shift family; independent native 4/6q PATH cross-execution and 10 checksum-correct negative cases. Not a general purpose 56q simulator."
+        }
+      ],
+      "latest_revision_status": "PARTIAL_VERIFIED_EXACT_BOUNDED"
+    },
+    {
+      "id": "P15",
+      "title": "Formal semantics and adversarial qualification",
+      "status": "IMPLEMENTED_PARTIAL_VERIFIED_SLICES",
+      "depends_on": [
+        "P02",
+        "P04",
+        "P10"
+      ],
+      "scope_and_acceptance": "Dependencies: P02, P04, P10.\n\nWrite executable reference semantics for the core language, formalize a small critical subset and prove selected transformations. Add parser/packet fuzzing, compiler differential testing, sanitizer runs in a compatible host, race checks and crash minimization. Gate: proof artifacts build, fuzz crashes fixed and retained as regressions, independent oracles do not share the tested lowering code, sanitizer blockers are resolved for the supported host. Report exact tested/proved scope.",
+      "implementation_receipts": [],
+      "verified_slices": [
+        {
+          "name": "Parser and packet negative qualification",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r4/SEMANTIC_REJECTION_CORRECT_HASH.json",
+          "scope": "318 deliberate semantic-invalid packets with valid checksums refused; not a formal proof",
+          "revision_scope": "R4.2 bounded slice"
+        },
+        {
+          "name": "Three-qubit operand/semantic rejection qualification",
+          "status": "VERIFIED_EXACT_BOUNDED",
+          "scope": "8 native compiler source refusals and 23 native packet semantic refusals with correctly recomputed checksums; no formal proof of all packets",
+          "receipt": "evidence/r4_3/THREE_QUBIT_NATIVE_ORACLE.json"
+        }
+      ],
+      "completion": "PARTIAL",
+      "latest_revision_status": "PARTIAL_VERIFIED_EXACT_BOUNDED"
+    },
+    {
+      "id": "P16",
+      "title": "Language self-hosting progression",
+      "status": "IMPLEMENTED_PARTIAL_VERIFIED_SLICES",
+      "depends_on": [
+        "P02",
+        "P04",
+        "P06",
+        "P15"
+      ],
+      "scope_and_acceptance": "Dependencies: P02, P04, P06, P15.\n\nPreserve the existing ANF64 self-hosting result. Implement the new language's lexer, parser, type checker and selected lowerer in AXIOM, then compile successive native generations. Gate: changed compiler source produces the expected changed behavior, independent unseen programs execute, three complete generations converge where specified, and a bootstrap dependency graph identifies every trusted constructor. A Rust host driver does not establish that the new high-level compiler self-hosts.",
+      "implementation_receipts": [],
+      "verified_slices": [
+        {
+          "name": "Existing ANF64 G0–G3 byte-stable compilation of new slice",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r4/FINAL_QUALIFICATION_RUN.log",
+          "scope": "Self-hosted bootstrap constructor stage identity; high-level AXIOM compiler does NOT self-host yet",
+          "revision_scope": "R4.2 bounded slice"
+        }
+      ],
+      "completion": "PARTIAL",
+      "latest_revision_status": "PARTIAL_VERIFIED_EXACT_BOUNDED"
+    },
+    {
+      "id": "P17",
+      "title": "Developer application",
+      "status": "PLANNED",
+      "depends_on": [
+        "P02",
+        "P06",
+        "P10"
+      ],
+      "scope_and_acceptance": "Dependencies: P02, P06, P10.\n\nBuild formatter, language server, debugger, source-level stepping, IR/pass viewer, circuit/ownership view and native project management. Extend into a native desktop Studio backed by real compiler APIs and trace data. Gate: editing a real multi-module project, diagnosing and fixing an error, compiling, running, inspecting a measurement branch and reopening the project all succeed in recorded interaction. No invented state visualizations or disconnected demo UI. Accessibility, undo, cancellation and crash recovery are product acceptance cases.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P18",
+      "title": "Device execution and physical research",
+      "status": "PLANNED",
+      "depends_on": [
+        "P05",
+        "P10",
+        "P15"
+      ],
+      "scope_and_acceptance": "Dependencies: P05, P10, P15. Maps to M6.\n\nImplement a provider or local device transport using actual credentials/capabilities when available, with a real submit/retrieve path. For any new local physical quantum architecture, specify the physical encoding, preparation, gates, readout, coherence protocol and control path before claiming qubit execution. Gate: retrievable job/result evidence or measured local apparatus results with instrument provenance. CPU-native quantum-state code is a legitimate software backend; a physical coherence claim needs measured physical evidence. Work on offline compilation continues independently.",
+      "implementation_receipts": []
+    },
+    {
+      "id": "P19",
+      "title": "Performance, publication and release",
+      "status": "PLANNED",
+      "depends_on": [
+        "P00",
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P15",
+        "P17"
+      ],
+      "scope_and_acceptance": "Dependencies: qualified features from P00–P18. Maps to M7.\n\nDefine a release tier and its mandatory feature set before freezing it. The first compiler release requires P00–P07, a qualified P08 subset, P09–P10, and applicable P15/P17 gates. Research features only enter that release after their own gates pass. Publish complete supported/unsupported matrices, hashes, signatures, dependency lockfiles, license notices, SBOM, migration notes, CLI/API manuals and build recipes. Packaging is app-only plus complete source/evidence, with one canonical root and split volumes below 300 MB only when needed.\n\nGate: fresh extraction builds and executes the advertised matrix; installed documentation commands run; updates and rollback work; actual CI and release assets correspond to the same commit. No remote push is implied by this planning task. A top-grade claim needs both technical quality and independent reproduction.",
+      "implementation_receipts": []
+    }
+  ],
+  "release_rule": "P19 requires the declared release subset; all additional advertised features require their own completed gates.",
+  "authorization": "User explicitly resumed; later STOP/PAUSE overrides immediately",
+  "canonical_substrate": "AXIOM/ANF64 self-hosted core; optional assembly hot kernels only; no new C/Rust/Python implementation base",
+  "quantum_milestones": [
+    {
+      "id": "Q00",
+      "title": "Baseline",
+      "depends_on": [],
+      "status": "IMPLEMENTED_PARTIAL_VERIFIED_SLICES",
+      "receipts": [],
+      "completion": "PARTIAL",
+      "verified_slices": [
+        {
+          "name": "Immutable signed engine and native bootstrap identity",
+          "status": "VERIFIED_EXACT",
+          "receipts": [
+            "evidence/r3/BASELINE_IDENTITY.json",
+            "evidence/r3/native_ir.json"
+          ]
+        },
+        {
+          "name": "G11 signed source exact preservation",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r4/G11_UNCHANGED_ORIGINAL_ZIP.json",
+          "scope": "Original 308 engine files exact; signed 306-payload manifest verified",
+          "revision_scope": "R4.2 bounded slice"
+        }
+      ],
+      "latest_revision_status": "PARTIAL_VERIFIED_EXACT_BOUNDED"
+    },
+    {
+      "id": "Q01",
+      "title": "Semantics and taxonomy",
+      "depends_on": [
+        "Q00"
+      ],
+      "status": "PLANNED",
+      "receipts": []
+    },
+    {
+      "id": "Q02",
+      "title": "Native semantic IR seam",
+      "depends_on": [
+        "Q00",
+        "Q01"
+      ],
+      "status": "IMPLEMENTED_PARTIAL_VERIFIED_SLICES",
+      "receipts": [],
+      "completion": "PARTIAL",
+      "verified_slices": [
+        {
+          "name": "Native G11 semantic compatibility compiler",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r3/native_ir.json",
+          "scope": "Exact packet compatibility and native execution within documented G11 contracts; dense arithmetic remains Q30",
+          "revision_scope": "Earlier compatibility-only revision, preserved in history; not a PASS for latest TABLEAU changes"
+        },
+        {
+          "name": "AXQIR2 PATH source-to-packet compatibility slice",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r4/NATIVE_PATH_COMPILER_ORACLE.json",
+          "scope": "Complete source→native binary→exact amplitude for accepted subset; no full AXQIR-S/P/R or high-level compiler",
+          "revision_scope": "R4.2 bounded slice"
+        }
+      ],
+      "latest_revision_status": "PARTIAL_VERIFIED_EXACT_BOUNDED"
+    },
+    {
+      "id": "Q03",
+      "title": "Scalable exact tableau",
+      "depends_on": [
+        "Q01",
+        "Q02"
+      ],
+      "status": "IMPLEMENTED_PARTIAL_VERIFIED_SLICES",
+      "receipts": [],
+      "completion": "PARTIAL",
+      "latest_evidence": "evidence/r3/tableau_smoke/SMOKE.json",
+      "next_gate": "Independent small-width oracle, measurement/reset/feedback, wide symplectic checks, packet fuzzing and measured scaling",
+      "verified_slices": [
+        {
+          "name": "Optional exact tableau Bell correlation and replay",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r4/OPTIONAL_TABLEAU_ORACLE.json",
+          "scope": "441 cases/2217 measurement events, wide 256 GHZ tested; user-selectable opt-in only",
+          "revision_scope": "R4.2 bounded slice"
+        }
+      ],
+      "latest_revision_status": "PARTIAL_VERIFIED_EXACT_BOUNDED"
+    },
+    {
+      "id": "Q04",
+      "title": "Alternate stabilizer paths",
+      "depends_on": [
+        "Q03"
+      ],
+      "status": "PLANNED",
+      "receipts": []
+    },
+    {
+      "id": "Q05",
+      "title": "CPU kernels",
+      "depends_on": [
+        "Q03",
+        "Q04"
+      ],
+      "status": "PLANNED",
+      "receipts": []
+    },
+    {
+      "id": "Q06",
+      "title": "Near-Clifford",
+      "depends_on": [
+        "Q02",
+        "Q03"
+      ],
+      "status": "IMPLEMENTED_PARTIAL_VERIFIED_SLICES",
+      "receipts": [],
+      "verified_slices": [
+        {
+          "name": "Exact T/TDG and interference path-sum slice",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r4/NATIVE_PATH_COMPILER_ORACLE.json",
+          "scope": "A bounded exact amplitude engine with T,TDG and Clifford gates; stabilizer-rank, exact general measurement unimplemented",
+          "revision_scope": "R4.2 bounded slice"
+        },
+        {
+          "name": "AXIOM-native exact three-qubit CCZ/CCX with full source→packet→executor qualification",
+          "status": "VERIFIED_EXACT_BOUNDED",
+          "scope": "CCZ phase and Toffoli reversible oracle gate on a queried amplitude; n<=2048, H<=20, work <=35m; no general full state, measurement, hardware or new language claimed",
+          "receipt": "evidence/r4_3/THREE_QUBIT_NATIVE_ORACLE.json",
+          "cases": 1787
+        }
+      ],
+      "completion": "PARTIAL",
+      "latest_revision_status": "PARTIAL_VERIFIED_EXACT_BOUNDED"
+    },
+    {
+      "id": "Q07",
+      "title": "Tensor execution",
+      "depends_on": [
+        "Q01",
+        "Q02"
+      ],
+      "status": "PLANNED",
+      "receipts": []
+    },
+    {
+      "id": "Q08",
+      "title": "Observable execution",
+      "depends_on": [
+        "Q02",
+        "Q03"
+      ],
+      "status": "PLANNED",
+      "receipts": []
+    },
+    {
+      "id": "Q09",
+      "title": "Restricted special engines",
+      "depends_on": [
+        "Q01",
+        "Q02"
+      ],
+      "status": "IMPLEMENTED_PARTIAL_VERIFIED_SLICES",
+      "receipts": [],
+      "verified_slices": [
+        {
+          "name": "Sparse-target Feynman path-sum engine",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r4/EXACT_PATHS_NATIVE_ORACLE.json",
+          "scope": "Exact sampled basis amplitude with no full vector allocation; exponential in Hadamard count",
+          "revision_scope": "R4.2 bounded slice"
+        },
+        {
+          "name": "AXIOM-native exact three-qubit CCZ/CCX with full source→packet→executor qualification",
+          "status": "VERIFIED_EXACT_BOUNDED",
+          "scope": "CCZ phase and Toffoli reversible oracle gate on a queried amplitude; n<=2048, H<=20, work <=35m; no general full state, measurement, hardware or new language claimed",
+          "receipt": "evidence/r4_3/THREE_QUBIT_NATIVE_ORACLE.json",
+          "cases": 1787
+        },
+        {
+          "name": "ANF64 native 56q emitted gate packet validated and executed with exact bent Walsh reduction",
+          "status": "VERIFIED_EXACT_RESTRICTED_FAMILY",
+          "receipt": "evidence/r4_4/packet_full_verification.log",
+          "scope": "Native AXQP03 gate-stream validation and exact amplitude oracle for restricted even-N 4..56 hidden-shift family; independent native 4/6q PATH cross-execution and 10 checksum-correct negative cases. Not a general purpose 56q simulator."
+        }
+      ],
+      "completion": "PARTIAL",
+      "latest_revision_status": "PARTIAL_VERIFIED_EXACT_RESTRICTED_FAMILY"
+    },
+    {
+      "id": "Q10",
+      "title": "Certified dispatcher",
+      "depends_on": [
+        "Q03",
+        "Q06",
+        "Q07"
+      ],
+      "status": "PLANNED",
+      "receipts": []
+    },
+    {
+      "id": "Q11",
+      "title": "Verified transforms",
+      "depends_on": [
+        "Q02",
+        "Q06",
+        "Q10"
+      ],
+      "status": "PLANNED",
+      "receipts": []
+    },
+    {
+      "id": "Q12",
+      "title": "Native self-host and artifacts",
+      "depends_on": [
+        "Q02",
+        "Q10",
+        "Q11"
+      ],
+      "status": "IMPLEMENTED_PARTIAL_VERIFIED_SLICES",
+      "receipts": [],
+      "verified_slices": [
+        {
+          "name": "Stage-by-stage ANF64 compilation of new path compiler",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r4/FINAL_QUALIFICATION_RUN.log",
+          "scope": "G0–G3 emitted identical native images; complete new language self-hosting remains unimplemented",
+          "revision_scope": "R4.2 bounded slice"
+        }
+      ],
+      "completion": "PARTIAL",
+      "latest_revision_status": "PARTIAL_VERIFIED_EXACT_BOUNDED"
+    },
+    {
+      "id": "Q13",
+      "title": "Science and language integration",
+      "depends_on": [
+        "Q10",
+        "Q12"
+      ],
+      "status": "PLANNED",
+      "receipts": []
+    },
+    {
+      "id": "Q14",
+      "title": "Journals and entropy",
+      "depends_on": [
+        "Q10",
+        "Q12"
+      ],
+      "status": "PLANNED",
+      "receipts": []
+    },
+    {
+      "id": "Q15",
+      "title": "Adversarial/formal qualification",
+      "depends_on": [
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14"
+      ],
+      "status": "IMPLEMENTED_PARTIAL_VERIFIED_SLICES",
+      "receipts": [],
+      "verified_slices": [
+        {
+          "name": "Independent bounded quantum-state equivalence and fuzz",
+          "status": "VERIFIED_EXACT",
+          "receipt": "evidence/r4/FINAL_QUALIFICATION_RUN.log",
+          "scope": "Checksums, semantic validator, independently evolved amplitudes, and tableau measurements; full formal gate still open",
+          "revision_scope": "R4.2 bounded slice"
+        },
+        {
+          "name": "Three-qubit operand/semantic rejection qualification",
+          "status": "VERIFIED_EXACT_BOUNDED",
+          "scope": "8 native compiler source refusals and 23 native packet semantic refusals with correctly recomputed checksums; no formal proof of all packets",
+          "receipt": "evidence/r4_3/THREE_QUBIT_NATIVE_ORACLE.json"
+        }
+      ],
+      "completion": "PARTIAL",
+      "latest_revision_status": "PARTIAL_VERIFIED_EXACT_BOUNDED"
+    },
+    {
+      "id": "Q16",
+      "title": "Native product",
+      "depends_on": [
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15"
+      ],
+      "status": "PLANNED",
+      "receipts": []
+    },
+    {
+      "id": "Q17",
+      "title": "Release and publication",
+      "depends_on": [
+        "Q00",
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16"
+      ],
+      "status": "PLANNED",
+      "receipts": []
+    }
+  ],
+  "current_checkpoint": "R4.4.1: ANF64 native emitter -> real AXQP03 56q non-Clifford family gate stream -> native checked exact Walsh packet executor -> requested-basis AXHC certificate PASS; all P00-P19 and Q00-Q17 remain incomplete except recorded verified bounded slices. Original signed G11 untouched.",
+  "user_execution_selection_rule": "Explicit user-selected quantum executor. Clifford/stabilizer/tableau NEVER automatic/default. Broad non-Clifford path is primary.",
+  "milestone_scope_notice": "Verified bounded subfeatures are NOT full milestone completion. In particular 2048-qubit target amplitude does not imply unrestricted 2048-qubit full state/measurements.",
+  "r4_3_new_verified_capability": {
+    "scope": "AXQIR2 PATH CCZ/CCX native 3-qubit operations with exact cyclotomic basis-amplitude results; no full-state or general measurement claims",
+    "receipt": "evidence/r4_3/THREE_QUBIT_NATIVE_ORACLE.json",
+    "exact_independent_cases": 1787,
+    "invalid_sources": 8,
+    "bad_correct_checksum_packets": 23,
+    "full_historical_G11_verification": "INCOMPLETE_TIMEOUT",
+    "complete_roadmap_milestones": 0
+  },
+  "r4_4_1_new_verified_capability": {
+    "name": "Native 56-qubit bent hidden-shift gate packet execution (restricted exact symbolic family)",
+    "status": "VERIFIED_EXACT_RESTRICTED_FAMILY",
+    "scope": "Even 4..56 qubits; H, X, paired CZ, T/TDG and CCZ in canonical verified family; exact requested amplitude 0/1; native compiler, emitter and packet executor in ANF64 ELF; not generic 56q, cryptographic secrecy, nor arbitrary quantum-state measurement",
+    "receipt": "evidence/r4_4/packet_full_verification.log",
+    "independent_receipts": [
+      "evidence/r4_4/RECHECK_ORIGINAL_56Q.log",
+      "evidence/r4_4/RECHECK_R4_3.log"
+    ],
+    "native_width_sweep_cases": 27,
+    "labeled_packet_cases": 7,
+    "same_packet_exact_path_oracle_cases": 2,
+    "valid_checksum_semantic_rejections": 10,
+    "incompatible_dual_rejections": 1,
+    "source_build_identity": "new ANF64 emitter double-build byte-identical; prior older emitter binary differs from latest source and is preserved as historical",
+    "source_doc": "docs/r4_4/NATIVE_56Q_PACKET_EXECUTION_CONTRACT.md",
+    "restriction": "Requires user explicitly selecting this qualified symbolic family; never silently substitute for arbitrary programs or default to Clifford"
+  }
+}

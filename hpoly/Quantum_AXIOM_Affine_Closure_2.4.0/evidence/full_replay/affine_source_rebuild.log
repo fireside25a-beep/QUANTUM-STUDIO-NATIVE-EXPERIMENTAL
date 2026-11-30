@@ -1,0 +1,26 @@
+x86_64 freestanding native objects and linked ELF
+aarch64 freestanding native objects and linked ELF
+riscv64 freestanding native objects and linked ELF
+x86_64 freestanding native objects and linked ELF
+aarch64 freestanding native objects and linked ELF
+riscv64 freestanding native objects and linked ELF
+[
+  {
+    "target": "baseline",
+    "rebuilt_sha256": "12338703ba4a8eb6a042c971c6249d747b64e6536b94d54104cdf75d8184f1db",
+    "binary_byte_identical": false,
+    "all_six_outputs_identical": true
+  },
+  {
+    "target": "optimized",
+    "rebuilt_sha256": "6883107ab124408d5a1ab35e39a84b4bad566d997b0298c339a36eb837ba29d9",
+    "binary_byte_identical": false,
+    "all_six_outputs_identical": true
+  },
+  {
+    "target": "checker",
+    "rebuilt_sha256": "96243a7f320aff960e83afdbe3b81f764b1d9564e36a0eeaebe003ca3540fc29",
+    "binary_byte_identical": false,
+    "all_six_outputs_identical": true
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "foundation_zip": {
+    "name": "STUDIO_QUANTUM_AXIOM_R1_AXTM1_NATIVE_UPDATED_FULL_20261116.zip",
+    "bytes": 173046315,
+    "sha256": "976790c1c512f9c63b4db4be25716f0d2f78cea416dcc5627410b01c059eb666"
+  },
+  "original_vine_zip": {
+    "bytes": 722342,
+    "sha256": "a49ea9763d46bb7aa2da59cc8007a6d0903aecd04d89fe34198675c617412d9d"
+  },
+  "compiler_anf": {
+    "path": "Quantum-AXIOM-0.4/engine/native/selfhost/compiler.anf",
+    "sha256": "e455318210aea078e980e685fb9860455e5372be300b65733dd4adcce7046729"
+  },
+  "qfabric_native_runtime": {
+    "path": "qfabric/native/qfabric_runtime.anf",
+    "sha256": "4d9a2f3ad5a9c5268f33be5ec8177d83059f31e6f985afe6a85652f5ae5d5843",
+    "observed_linux_syscall_numbers": {
+      "mmap": 9,
+      "fork": 57,
+      "sched_yield": 24,
+      "wait4": 61,
+      "write": 1,
+      "exit": 60
+    }
+  },
+  "qfabric_native_elf": {
+    "path": "qfabric/release/native_qisa/teleport_cpu_feedforward_branch_00.x86_64",
+    "bytes": 18027,
+    "sha256": "f42da0af3cc8a2e6d8ed356a2319746ad7457d30133e9f34b5907460d2beafde",
+    "inspected_format": "ELF64 x86-64"
+  },
+  "new_boot_contract": {
+    "image_name": "VINE_HYPERTP_QFABRIC_NATIVE_CONTROL_READONLY.img",
+    "mode": "Legacy BIOS 16-bit / VGA / keyboard, compiled and static-tested, guest boot unrun"
+  }
+}

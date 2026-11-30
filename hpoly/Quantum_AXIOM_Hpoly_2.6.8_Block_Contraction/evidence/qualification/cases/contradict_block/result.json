@@ -1,0 +1,22 @@
+{
+  "name": "contradict_block",
+  "n": 3,
+  "m": 5,
+  "models": 0,
+  "free": 0,
+  "native_ns": 467572,
+  "cadical_ns": 1964150,
+  "cakelpr_ns": 2766911,
+  "reversible": 8,
+  "status": "UNSAT",
+  "route": "native_anf64_binary_projection",
+  "complete": true,
+  "backdoor": [
+    2
+  ],
+  "free_backdoor": 0,
+  "leaves": 1,
+  "projection_stages": 0,
+  "resolution_pairs": 0,
+  "witness": null
+}

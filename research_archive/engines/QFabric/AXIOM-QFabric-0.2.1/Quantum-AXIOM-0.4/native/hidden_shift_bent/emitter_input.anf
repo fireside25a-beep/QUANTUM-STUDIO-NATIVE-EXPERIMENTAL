@@ -1,0 +1,219 @@
+code
+label start
+addr 12 input
+imm 14 0
+label read_loop
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 14
+imm 2 4095
+sub 2 14
+syscall
+imm 3 -4
+cmp 0 3
+jz read_loop
+test 0 0
+jl refuse
+jz read_done
+add 14 0
+imm 3 4094
+cmp 14 3
+ja refuse
+jmp read_loop
+label read_done
+mov 13 12
+add 13 14
+call required_token
+# Exact AXHS tag, not a hash of arbitrary source tokens.
+addr 6 token
+load8 0 6
+imm 3 65
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 88
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 72
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 83
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+test 0 0
+jnz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jz mode_valid
+imm 3 2
+cmp 0 3
+jz mode_valid
+imm 3 3
+cmp 0 3
+jnz refuse
+label mode_valid
+addr 6 mode
+store 6 0
+call unsigned_number
+imm 3 4
+cmp 0 3
+jb refuse
+imm 3 56
+cmp 0 3
+ja refuse
+mov 8 0
+imm 3 1
+and 8 3
+test 8 8
+jnz refuse
+addr 6 width
+store 6 0
+call unsigned_number
+addr 6 secret
+store 6 0
+call unsigned_number
+addr 6 tmask
+store 6 0
+call unsigned_number
+addr 6 cczmask
+store 6 0
+# Default query is the shifted basis; mode 3 selects a different query.
+addr 6 secret
+load 0 6
+addr 7 query_target
+store 7 0
+addr 6 mode
+load 0 6
+imm 3 3
+cmp 0 3
+jnz read_dual_option
+call unsigned_number
+addr 6 query_target
+store 6 0
+label read_dual_option
+addr 6 mode
+load 0 6
+imm 3 2
+cmp 0 3
+jnz finish_input
+call unsigned_number
+addr 6 dual_tmask
+store 6 0
+call unsigned_number
+addr 6 dual_cczmask
+store 6 0
+call unsigned_number
+addr 6 dual_czmask
+store 6 0
+label finish_input
+call next_token
+test 0 0
+jnz refuse
+# Finite mask construction. N<=56 and M<=28 so all shifts are defined.
+addr 6 width
+load 8 6
+mov 9 8
+shr 9 1
+mov 0 8
+call mask_for_bits
+mov 10 0
+addr 6 secret
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+addr 6 query_target
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+mov 0 9
+call mask_for_bits
+mov 10 0
+addr 6 tmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+mov 0 9
+imm 3 2
+sub 0 3
+call mask_for_bits
+mov 10 0
+addr 6 cczmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+# Require that independently specified dual phase oracle obeys this
+# width contract. v1 constructs the algebraic dual from the primal.
+addr 6 mode
+load 0 6
+imm 3 2
+cmp 0 3
+jz check_dual_masks
+addr 6 tmask
+load 0 6
+addr 7 dual_tmask
+store 7 0
+addr 6 cczmask
+load 0 6
+addr 7 dual_cczmask
+store 7 0
+mov 0 9
+call mask_for_bits
+addr 7 dual_czmask
+store 7 0
+label check_dual_masks
+mov 0 9
+call mask_for_bits
+mov 10 0
+addr 6 dual_tmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+addr 6 dual_czmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+mov 0 9
+imm 3 2
+sub 0 3
+call mask_for_bits
+mov 10 0
+addr 6 dual_cczmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+# For non-Clifford 56q qualification both actual phase families are required.
+imm 3 56
+cmp 8 3
+jnz emit_program
+addr 6 tmask
+load 0 6
+test 0 0
+jz refuse
+addr 6 cczmask
+load 0 6
+test 0 0
+jz refuse
+label emit_program

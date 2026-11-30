@@ -1,0 +1,11 @@
+{
+  "n": 1,
+  "m": 1,
+  "t": 1,
+  "numerators": [
+    2,
+    -2
+  ],
+  "denominator_squared": 8,
+  "success": "1/2"
+}

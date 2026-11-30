@@ -1,0 +1,98 @@
+{
+  "workload": "H repeated on one qubit, exact amplitude to |0>",
+  "machine": "x86_64",
+  "result": "PASS",
+  "measurements": [
+    {
+      "H": 0,
+      "paths": 1,
+      "qubits": 1,
+      "matched_paths": 1,
+      "numerator": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "seconds": 0.0008
+    },
+    {
+      "H": 2,
+      "paths": 4,
+      "qubits": 1,
+      "matched_paths": 2,
+      "numerator": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "seconds": 0.0003
+    },
+    {
+      "H": 8,
+      "paths": 256,
+      "qubits": 1,
+      "matched_paths": 128,
+      "numerator": [
+        16,
+        0,
+        0,
+        0
+      ],
+      "seconds": 0.0002
+    },
+    {
+      "H": 12,
+      "paths": 4096,
+      "qubits": 1,
+      "matched_paths": 2048,
+      "numerator": [
+        64,
+        0,
+        0,
+        0
+      ],
+      "seconds": 0.0008
+    },
+    {
+      "H": 16,
+      "paths": 65536,
+      "qubits": 1,
+      "matched_paths": 32768,
+      "numerator": [
+        256,
+        0,
+        0,
+        0
+      ],
+      "seconds": 0.012
+    },
+    {
+      "H": 18,
+      "paths": 262144,
+      "qubits": 1,
+      "matched_paths": 131072,
+      "numerator": [
+        512,
+        0,
+        0,
+        0
+      ],
+      "seconds": 0.058
+    },
+    {
+      "H": 20,
+      "paths": 1048576,
+      "qubits": 1,
+      "matched_paths": 524288,
+      "numerator": [
+        1024,
+        0,
+        0,
+        0
+      ],
+      "seconds": 0.2344
+    }
+  ]
+}

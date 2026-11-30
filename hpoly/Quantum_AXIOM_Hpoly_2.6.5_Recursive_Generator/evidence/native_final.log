@@ -1,0 +1,1 @@
+{'cases': 170, 'sat': 106, 'unsat': 64, 'exhaustive_assignments': 13934, 'reversible_assignments': 13932, 'checked_native_replays': 177, 'total_visited_leaves': 350241, 'invalid': 7}

@@ -1,0 +1,32 @@
+{
+  "name": "mixed_order",
+  "n": 3,
+  "clauses": [
+    [
+      3,
+      -1,
+      -2
+    ],
+    [
+      3,
+      -1,
+      2
+    ],
+    [
+      3,
+      1,
+      -2
+    ],
+    [
+      3,
+      2,
+      1
+    ]
+  ],
+  "models": 4,
+  "tickets": 8,
+  "native_ns": 341310,
+  "cadical_ns": 1850573,
+  "cakelpr_ns": 0,
+  "encoded_bytes": 30
+}

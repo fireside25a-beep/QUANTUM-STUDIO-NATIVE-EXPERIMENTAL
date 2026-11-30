@@ -1,0 +1,7 @@
+{
+  "native_modes": 2,
+  "actual_measurements": 2560,
+  "refused_structural_mutations": 10,
+  "pixel_checks": 10,
+  "packet_negative": 5
+}

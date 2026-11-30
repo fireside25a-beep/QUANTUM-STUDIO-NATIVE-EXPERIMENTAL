@@ -1,0 +1,17 @@
+{
+  "source_sha256": "8fd2d03b48d75f2409c85b2964c7468925195028f22d411f2f626933bdc66f79",
+  "logical_taps": [
+    0,
+    2047,
+    79
+  ],
+  "observed_values": [
+    0,
+    0,
+    0
+  ],
+  "crc16": "PASS",
+  "image_unchanged_outside_capsule": true,
+  "BIOS_boot": "NOT_RUN",
+  "scope": "read-only receipt; no guest quantum calculation"
+}

@@ -1,0 +1,2 @@
+PASS decisionCircuit bit=0: actual constraints SAT, wrong output independently certified UNSAT
+PASS decisionCircuit bit=1: actual constraints SAT, wrong output independently certified UNSAT

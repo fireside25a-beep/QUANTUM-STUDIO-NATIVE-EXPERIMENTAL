@@ -1,0 +1,137 @@
+[
+  {
+    "path": "source/studio_integration.py",
+    "sha256": "70cb252e85f10e696a22762ad65abd527f2858f24c67478fbd31f35a41e7bb02",
+    "size": 6473
+  },
+  {
+    "path": "source/studio_hpoly.py",
+    "sha256": "8c68b55e3df2442e4468f020c6d3b4d63acd02b2dd96e0be87fa40543098d286",
+    "size": 14921
+  },
+  {
+    "path": "native/horn_solver.anf",
+    "sha256": "1ff583815e192385dbd5f1d96e55270a1637eb677fff5b0e7b017ee7bb164471",
+    "size": 3116
+  },
+  {
+    "path": "bin/horn_solver.x86_64",
+    "sha256": "86f82d5fbf1238513b1481c93512f5d3cb5b20d62b3678fae77d33a2d9e63026",
+    "size": 5356
+  },
+  {
+    "path": "bin/backdoor-anf64.x86_64",
+    "sha256": "3312534eef72ded8ef743b42aabe8f2e829ea6b2714f8091b2fac36742b484e5",
+    "size": 6710
+  },
+  {
+    "path": "bin/libqax_backdoor.so",
+    "sha256": "93a1282000b968c073f796ab1bc682aa5832bc2ed3278daa3f98b4560ebde295",
+    "size": 13224
+  },
+  {
+    "path": "studio_dependencies/affine/bin/anf-compiler",
+    "sha256": "a7abb2690dc7d1216443a89cbbe46696566ed68629959e4facb9db0d41fb7c9f",
+    "size": 13998
+  },
+  {
+    "path": "studio_dependencies/affine/bin/quantum-tableau-optin",
+    "sha256": "4b6145f783d3f7044e12b50e8032edfdbf3d92114e7077fba17acd7da7cdcfc0",
+    "size": 9005
+  },
+  {
+    "path": "studio_dependencies/affine/bin/cadical-2.1.2",
+    "sha256": "2a0137451efde370d67b88aec26f1e902870f095b1204b07049a103bc6bbd647",
+    "size": 1115504
+  },
+  {
+    "path": "studio_dependencies/affine/bin/cake_lpr",
+    "sha256": "688e465d65451c089fb6509785b4e929e8725d81e3cb1d689b3ec5c600f96ea9",
+    "size": 657328
+  },
+  {
+    "path": "studio_dependencies/r3/build/r3/axqirc.x86_64",
+    "sha256": "0474d471908ed94dcdce6a20266b7cef1bf6d61d1100e0ddda8a1811b8c29815",
+    "size": 10251
+  },
+  {
+    "path": "studio_dependencies/r3/engine/native/dense/bin/native_q_execute",
+    "sha256": "39866c5e780e8501dedd5469521b51c58fb06f2c7e34500f16a2ffabed97aee3",
+    "size": 24720
+  },
+  {
+    "path": "studio_dependencies/non_affine/bin/reversible64.x86_64",
+    "sha256": "9488a6b8dbf2cc630e6a2fc204706fb7c0d345e9bf160e8bdc08d78bbc5c020e",
+    "size": 4913
+  },
+  {
+    "path": "studio_dependencies/non_affine/bin/libqax_frontier.so",
+    "sha256": "0e5b6936852ba9d7dceb2c0eb25297db857ccf079083c83eb673e6016ba5dc24",
+    "size": 13992
+  },
+  {
+    "path": "studio_dependencies/non_affine/modules/native.py",
+    "sha256": "8d405372e003584603c16df761991b2b16621d86aacae447ae44c93872a89d5c",
+    "size": 3471
+  },
+  {
+    "path": "studio_dependencies/non_affine/modules/hybrid_affine.py",
+    "sha256": "214dd93cb2db66a52c42eb869afecc9d62de9e2af0e425987daa2515cf3f89c3",
+    "size": 4614
+  },
+  {
+    "path": "studio_dependencies/non_affine/modules/corpus.py",
+    "sha256": "07b97813f66764aaedabc5bb802a346770881aa46e51be1112343e8bc8eede71",
+    "size": 2793
+  },
+  {
+    "path": "studio_dependencies/non_affine/modules/negative_controls.py",
+    "sha256": "b9771c50e1069915d392d19a080223d614b776f0eee264b9a646bc1a52840bed",
+    "size": 2421
+  },
+  {
+    "path": "studio_dependencies/non_affine/modules/streaming_qualification.py",
+    "sha256": "dbdb4ee76a4c6450a98d720dd82914a9fae49a17210b1136517907eaff94527a",
+    "size": 910
+  },
+  {
+    "path": "studio_dependencies/non_affine/modules/build_misa.py",
+    "sha256": "1c7ce01eedf349a4a23d1c73b2030dff33df385d3b90fba079bcef5be9db1c7f",
+    "size": 2249
+  },
+  {
+    "path": "studio_dependencies/non_affine/modules/emit_formal.py",
+    "sha256": "8249874186c2a92c6ab1ddccc83b99b0be2d331737679a48c0815d07c0eee8d1",
+    "size": 3015
+  },
+  {
+    "path": "studio_dependencies/non_affine/modules/frontier.py",
+    "sha256": "7ffcc3064b15e92f754254b1c863ba0917451d1508bb02473d62db3eee23d2d4",
+    "size": 4992
+  },
+  {
+    "path": "studio_dependencies/non_affine/modules/study.py",
+    "sha256": "ef0b023296ff5d6c79400c71ff762613b37f4f7ac6d0897241b293adc4faeb90",
+    "size": 4595
+  },
+  {
+    "path": "studio_dependencies/non_affine/modules/build_figures.py",
+    "sha256": "2dede2717d0fb7b068d529ff290a9ec9dd849167d52363719c404ae858d79379",
+    "size": 3741
+  },
+  {
+    "path": "studio_dependencies/non_affine/modules/independent.py",
+    "sha256": "5c4e004f54c9b18c24e12b09d770de45b51e4303ed9439031c03195c750c6d8a",
+    "size": 2335
+  },
+  {
+    "path": "studio_dependencies/non_affine/modules/reversible.py",
+    "sha256": "8da554bd7ec7d24c6a970c0e78b45c4de8232d8fcaaa5777ebddeb39f8c6ef02",
+    "size": 5982
+  },
+  {
+    "path": "studio_dependencies/non_affine/modules/coherent_program.py",
+    "sha256": "e3d94139d470ad97fbb0a6db9a73adde216b1b8ef149d2ed77008316a3d51804",
+    "size": 5248
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "release": "Quantum AXIOM 0.4.0",
+  "source": "Quantum-AXIOM-0.4 canonical development tree based on R4.6.2 source",
+  "legacy_full_archives_excluded": true,
+  "included_native_families": [
+    "self-hosted ANF64 engine",
+    "AXQIR compiler and exact non-Clifford paths",
+    "general state measurement and feedback",
+    "56-qubit hidden-shift non-Clifford packet family",
+    "optional tableau",
+    "SpinLiquid circuits and plaquette measurements",
+    "Resonance period arithmetic and dual IQFT"
+  ],
+  "signed_engine_policy": "Do not write under engine/; original manifest and signature verify independently",
+  "historical_pinned_plans": "CONTROLLING_PLANS; retained as requirements references, not alternative engines"
+}

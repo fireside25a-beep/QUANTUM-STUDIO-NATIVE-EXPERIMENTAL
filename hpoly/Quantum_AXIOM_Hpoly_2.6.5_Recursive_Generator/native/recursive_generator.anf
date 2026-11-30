@@ -1,0 +1,672 @@
+# Quantum AXIOM recursive witness generator. QRGEN1 ABI.
+# Input: [magic,n,m] followed by signed triples (0 pads); n,m <= 2^32-1.
+# 1364346673 = baseline; 1364346674 = positive-unit-pruned mode.
+# Native selects all but first positive variable in each clause.
+# For each assignment to marked bits, build canonical Horn rules and run
+# the same forward-chaining kernel as horn_solver.anf. Binary counter
+# implements false-first depth-first leaf order. All state stays native.
+code
+label start
+addr 12 header
+imm 13 24
+call read_exact
+addr 12 header
+load 0 12
+imm 3 1364346673
+cmp 0 3
+jz mode_ready
+imm 3 1364346674
+cmp 0 3
+jnz fail
+addr 5 prune
+imm 3 1
+store 5 3
+label mode_ready
+imm 3 8
+add 12 3
+load 14 12
+imm 0 4294967295
+cmp 14 0
+ja fail
+add 12 3
+load 15 12
+cmp 15 0
+ja fail
+addr 12 n
+store 12 14
+addr 12 m
+store 12 15
+# mmap raw + four arrays indexed 0..n + (n+m) rule records
+mov 5 15
+imm 0 24
+mul 5 0
+addr 12 raw_bytes
+store 12 5
+mov 6 14
+inc 6
+shl 6 3
+addr 12 array_bytes
+store 12 6
+mov 9 6
+imm 0 4
+mul 9 0
+add 9 5
+mov 6 14
+add 6 15
+shl 6 5
+add 6 9
+imm 0 9
+imm 7 0
+imm 2 3
+imm 10 34
+imm 8 -1
+imm 9 0
+syscall
+imm 3 -4095
+cmp 0 3
+jae fail
+addr 12 raw
+store 12 0
+add 0 5
+addr 12 marks
+store 12 0
+addr 12 array_bytes
+load 3 12
+add 0 3
+addr 12 choices
+store 12 0
+add 0 3
+addr 12 values
+store 12 0
+add 0 3
+addr 12 forced
+store 12 0
+add 0 3
+addr 12 rules
+store 12 0
+addr 12 raw
+load 12 12
+addr 13 raw_bytes
+load 13 13
+call read_exact
+addr 12 eofbuf
+label eof_read
+imm 0 0
+imm 7 0
+mov 6 12
+imm 2 1
+syscall
+imm 3 -4
+cmp 0 3
+jz eof_read
+test 0 0
+jnz fail
+# Admission and automatic backdoor selection, all clauses validated first.
+addr 12 raw
+load 12 12
+addr 13 m
+load 13 13
+addr 15 n
+load 15 15
+addr 5 marks
+load 5 5
+label admit_clause
+test 13 13
+jz count_marks
+imm 14 3
+imm 8 0
+imm 9 0
+label admit_literal
+load 0 12
+imm 3 8
+add 12 3
+test 0 0
+jz admit_padding
+test 8 8
+jnz fail
+imm 3 0
+cmp 0 3
+jl admit_negative
+cmp 0 15
+ja fail
+test 9 9
+jz admit_first
+# Positive tail occurrence.
+shl 0 3
+add 0 5
+imm 3 1
+store 0 3
+jmp admit_next
+label admit_first
+imm 9 1
+jmp admit_next
+label admit_negative
+neg 0
+cmp 0 15
+ja fail
+jmp admit_next
+label admit_padding
+imm 8 1
+label admit_next
+dec 14
+jnz admit_literal
+dec 13
+jmp admit_clause
+label count_marks
+imm 0 0
+imm 12 1
+label count_loop
+cmp 12 15
+ja count_done
+mov 3 12
+shl 3 3
+add 3 5
+load 3 3
+add 0 3
+inc 12
+jmp count_loop
+label count_done
+addr 12 k
+store 12 0
+addr 12 free_k
+store 12 0
+addr 12 prune
+load 0 12
+test 0 0
+jz branch
+# Marked positive singleton clauses certify a bit is forced true.
+addr 12 raw
+load 12 12
+addr 13 m
+load 13 13
+addr 15 marks
+load 15 15
+addr 5 choices
+load 5 5
+addr 14 forced
+load 14 14
+label prune_scan
+test 13 13
+jz branch
+load 0 12
+imm 3 0
+cmp 0 3
+jle prune_next
+imm 3 8
+mov 8 12
+add 8 3
+load 9 8
+test 9 9
+jnz prune_next
+shl 0 3
+mov 8 0
+add 8 15
+load 8 8
+test 8 8
+jz prune_next
+mov 8 0
+add 8 14
+load 9 8
+test 9 9
+jnz prune_next
+imm 9 1
+store 8 9
+add 0 5
+store 0 9
+addr 8 free_k
+load 0 8
+dec 0
+store 8 0
+label prune_next
+imm 3 24
+add 12 3
+dec 13
+jmp prune_scan
+# Leaf attempt; reset assignment and residual rule count.
+label branch
+addr 12 attempts
+load 0 12
+inc 0
+jz fail
+store 12 0
+addr 12 values
+load 12 12
+imm 0 1
+store 12 0
+addr 13 n
+load 13 13
+imm 3 8
+add 12 3
+imm 0 0
+label clear_values
+test 13 13
+jz build_units
+store 12 0
+add 12 3
+dec 13
+jmp clear_values
+label build_units
+addr 12 rules
+load 12 12
+addr 14 n
+load 14 14
+addr 15 marks
+load 15 15
+addr 5 choices
+load 5 5
+imm 13 1
+imm 9 0
+# 12 next rule pointer; 9 number of rules.
+label unit_loop
+cmp 13 14
+ja build_clauses
+mov 0 13
+shl 0 3
+mov 8 0
+add 8 15
+load 8 8
+test 8 8
+jz unit_next
+add 0 5
+load 0 0
+test 0 0
+jz false_unit
+mov 0 13
+imm 8 0
+jmp unit_write
+label false_unit
+imm 0 0
+mov 8 13
+label unit_write
+store 12 0
+imm 3 8
+add 12 3
+store 12 8
+imm 8 0
+add 12 3
+store 12 8
+add 12 3
+store 12 8
+add 12 3
+inc 9
+label unit_next
+inc 13
+jmp unit_loop
+label build_clauses
+addr 0 next_rule
+store 0 12
+addr 0 nrules
+store 0 9
+addr 12 raw
+load 12 12
+addr 13 m
+load 13 13
+label build_clause
+test 13 13
+jz first_sweep
+addr 9 row
+imm 0 0
+store 9 0
+mov 8 9
+imm 3 8
+add 8 3
+store 8 0
+add 8 3
+store 8 0
+add 8 3
+store 8 0
+mov 8 9
+add 8 3
+imm 10 0
+imm 14 3
+label build_lit
+load 0 12
+imm 3 8
+add 12 3
+test 0 0
+jz build_lit_next
+imm 3 0
+cmp 0 3
+jl build_neg
+mov 3 0
+shl 3 3
+mov 6 3
+add 6 15
+load 6 6
+test 6 6
+jz build_head
+add 3 5
+load 3 3
+test 3 3
+jz build_lit_next
+imm 10 1
+jmp build_lit_next
+label build_head
+# Admission guarantees at most one unmarked positive occurrence.
+store 9 0
+jmp build_lit_next
+label build_neg
+neg 0
+store 8 0
+imm 3 8
+add 8 3
+label build_lit_next
+dec 14
+jnz build_lit
+test 10 10
+jnz build_clause_next
+addr 0 next_rule
+load 6 0
+imm 3 8
+imm 14 4
+label copy_row
+load 0 9
+store 6 0
+add 9 3
+add 6 3
+dec 14
+jnz copy_row
+addr 0 next_rule
+store 0 6
+addr 0 nrules
+load 6 0
+inc 6
+store 0 6
+label build_clause_next
+dec 13
+jmp build_clause
+# Original Horn sweep semantics, with 0 sentinel (constant true).
+label first_sweep
+addr 15 sweeps
+imm 0 0
+store 15 0
+addr 10 values
+load 10 10
+addr 11 n
+load 11 11
+label sweep
+addr 15 sweeps
+load 0 15
+inc 0
+store 15 0
+mov 1 11
+inc 1
+cmp 0 1
+ja fail
+addr 15 total_sweeps
+load 0 15
+inc 0
+jz fail
+store 15 0
+imm 14 0
+addr 15 rules
+load 12 15
+addr 15 nrules
+load 13 15
+label clause
+test 13 13
+jz sweep_end
+imm 3 8
+mov 9 12
+add 9 3
+imm 1 3
+label body
+load 6 9
+shl 6 3
+add 6 10
+load 0 6
+test 0 0
+jz next_clause
+add 9 3
+dec 1
+jnz body
+load 6 12
+test 6 6
+jz next_branch
+shl 6 3
+add 6 10
+load 0 6
+test 0 0
+jnz next_clause
+imm 0 1
+store 6 0
+imm 14 1
+label next_clause
+imm 3 32
+add 12 3
+dec 13
+jmp clause
+label sweep_end
+test 14 14
+jnz sweep
+# Verify original arbitrary 3-CNF directly before successful emission.
+addr 12 raw
+load 12 12
+addr 13 m
+load 13 13
+label verify_clause
+test 13 13
+jz sat
+imm 14 3
+imm 8 0
+label verify_lit
+load 0 12
+imm 3 8
+add 12 3
+test 0 0
+jz verify_next
+imm 3 0
+cmp 0 3
+jl verify_neg
+shl 0 3
+add 0 10
+load 0 0
+or 8 0
+jmp verify_next
+label verify_neg
+neg 0
+shl 0 3
+add 0 10
+load 0 0
+imm 3 1
+xor 0 3
+or 8 0
+label verify_next
+dec 14
+jnz verify_lit
+test 8 8
+jz fail
+dec 13
+jmp verify_clause
+label next_branch
+# Carry across marked bits only, greatest index varies fastest.
+addr 12 n
+load 12 12
+addr 15 marks
+load 15 15
+addr 5 choices
+load 5 5
+addr 14 forced
+load 14 14
+label carry
+test 12 12
+jz unsat
+mov 0 12
+shl 0 3
+mov 3 0
+add 3 15
+load 3 3
+test 3 3
+jz carry_next
+mov 3 0
+add 3 14
+load 3 3
+test 3 3
+jnz carry_next
+add 0 5
+load 3 0
+test 3 3
+jz carry_set
+imm 3 0
+store 0 3
+label carry_next
+dec 12
+jmp carry
+label carry_set
+imm 3 1
+store 0 3
+jmp branch
+label sat
+imm 0 1
+jmp output
+label unsat
+# Canonical empty witness represented by zero qwords.
+addr 12 values
+load 12 12
+addr 13 n
+load 13 13
+imm 3 8
+add 12 3
+imm 0 0
+label zero_result
+test 13 13
+jz output
+store 12 0
+add 12 3
+dec 13
+jmp zero_result
+label output
+addr 12 result
+store 12 0
+imm 3 8
+add 12 3
+addr 15 n
+load 0 15
+store 12 0
+add 12 3
+addr 15 k
+load 0 15
+store 12 0
+add 12 3
+addr 15 attempts
+load 0 15
+store 12 0
+add 12 3
+addr 15 total_sweeps
+load 0 15
+store 12 0
+addr 12 result
+imm 13 40
+call write_exact
+addr 12 marks
+load 12 12
+imm 3 8
+add 12 3
+addr 13 n
+load 13 13
+shl 13 3
+call write_exact
+addr 12 values
+load 12 12
+imm 3 8
+add 12 3
+addr 13 n
+load 13 13
+shl 13 3
+call write_exact
+addr 12 prune
+load 0 12
+test 0 0
+jz exit_success
+addr 12 free_k
+imm 13 8
+call write_exact
+label exit_success
+imm 0 60
+imm 7 0
+syscall
+label read_exact
+test 13 13
+jz read_done
+imm 0 0
+imm 7 0
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_exact
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jmp read_exact
+label read_done
+ret
+label write_exact
+test 13 13
+jz write_done
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_exact
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jmp write_exact
+label write_done
+ret
+label fail
+imm 0 60
+imm 7 65
+syscall
+bss
+label header
+space 24
+label result
+space 40
+label eofbuf
+space 8
+label n
+space 8
+label m
+space 8
+label k
+space 8
+label free_k
+space 8
+label prune
+space 8
+label raw_bytes
+space 8
+label array_bytes
+space 8
+label raw
+space 8
+label marks
+space 8
+label choices
+space 8
+label values
+space 8
+label forced
+space 8
+label rules
+space 8
+label next_rule
+space 8
+label nrules
+space 8
+label row
+space 32
+label attempts
+space 8
+label sweeps
+space 8
+label total_sweeps
+space 8

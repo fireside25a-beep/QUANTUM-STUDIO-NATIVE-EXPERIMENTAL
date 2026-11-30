@@ -1,0 +1,179 @@
+{
+  "status": "PASS",
+  "architecture": "ANF64-native independent gate-based and FFT IQFT paths; no C/Rust quantum runtime",
+  "tested_widths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    16,
+    20
+  ],
+  "native_crosschecks": [
+    {
+      "n": 1,
+      "native_full_state_max_difference_q30_units": 0,
+      "analytic_sample_max_error": 5.5764282087596024e-12,
+      "circuit_wall_s": 0.0004743919998873025,
+      "fft_wall_s": 0.0003297580005892087,
+      "input_sha256": "7a477dc86cc4adee524aca7659513e9c65fcdad6e28d26fc9dc7d88b41213dbc"
+    },
+    {
+      "n": 2,
+      "native_full_state_max_difference_q30_units": 0,
+      "analytic_sample_max_error": 1.4760781646614376e-09,
+      "circuit_wall_s": 0.00033213200003956445,
+      "fft_wall_s": 0.00025674000062281266,
+      "input_sha256": "c91062ae3531e6be5ba8ab05293318d0f7a9604be44a9a183b00359ac049a27a"
+    },
+    {
+      "n": 3,
+      "native_full_state_max_difference_q30_units": 1,
+      "analytic_sample_max_error": 2.003209942881851e-09,
+      "circuit_wall_s": 0.0002173610009776894,
+      "fft_wall_s": 0.0003005239996127784,
+      "input_sha256": "f2abf3435d10b9f6eaa273c035759d415d40e202b4ebb505dd9e4e50f6b1d389"
+    },
+    {
+      "n": 4,
+      "native_full_state_max_difference_q30_units": 1,
+      "analytic_sample_max_error": 2.1425470920039773e-09,
+      "circuit_wall_s": 0.00032214699967880733,
+      "fft_wall_s": 0.0002442209988657851,
+      "input_sha256": "f4170b49f1e78b029c00741c2a43ff970b7fe5ec5544c468abe1f9e50e6d4d0d"
+    },
+    {
+      "n": 5,
+      "native_full_state_max_difference_q30_units": 2,
+      "analytic_sample_max_error": 3.0196519784996736e-09,
+      "circuit_wall_s": 0.00021031100004620384,
+      "fft_wall_s": 0.00019316600082674995,
+      "input_sha256": "c64feade2dc3b65e924391149f1382a86fd3b35147abf86a84206d5ed1b9ffb1"
+    },
+    {
+      "n": 6,
+      "native_full_state_max_difference_q30_units": 4,
+      "analytic_sample_max_error": 3.4814200599724917e-09,
+      "circuit_wall_s": 0.0002005970000027446,
+      "fft_wall_s": 0.00040294700011145324,
+      "input_sha256": "1731199e0aeb56e2a340744d1e1e7627c9cec1b3fefc6c31f415fa3a8c33d491"
+    },
+    {
+      "n": 7,
+      "native_full_state_max_difference_q30_units": 4,
+      "analytic_sample_max_error": 4.331318938567288e-09,
+      "circuit_wall_s": 0.0003241699996578973,
+      "fft_wall_s": 0.00032980799915094394,
+      "input_sha256": "e62808a9fbbade172993e0fe5e9408be9f07797b27b4d9a3262ebc1eac896f11"
+    },
+    {
+      "n": 8,
+      "native_full_state_max_difference_q30_units": 4,
+      "analytic_sample_max_error": 3.605270988236601e-09,
+      "circuit_wall_s": 0.00044241399882594123,
+      "fft_wall_s": 0.00041197000064130407,
+      "input_sha256": "54e7d135618c265cade41803fe451a314602b21010839ab53a4a86ed6a13f2da"
+    },
+    {
+      "n": 9,
+      "native_full_state_max_difference_q30_units": 5,
+      "analytic_sample_max_error": 4.780017058808434e-09,
+      "circuit_wall_s": 0.0005008009993616724,
+      "fft_wall_s": 0.00035447400114207994,
+      "input_sha256": "955cd16006abee82687047b58d2e1a6faafcbb25e8e5335c54fac3a136471791"
+    },
+    {
+      "n": 10,
+      "native_full_state_max_difference_q30_units": 5,
+      "analytic_sample_max_error": 3.946951614936397e-09,
+      "circuit_wall_s": 0.0003693269991345005,
+      "fft_wall_s": 0.00041842900100164115,
+      "input_sha256": "b0dc01c4f8a4b967e266cdc82cdd7178ef84a067da928f11f473b474d9625e7e"
+    },
+    {
+      "n": 12,
+      "native_full_state_max_difference_q30_units": 5,
+      "analytic_sample_max_error": 4.046524395898545e-09,
+      "circuit_wall_s": 0.0010364040008425945,
+      "fft_wall_s": 0.0008211749991460238,
+      "input_sha256": "0863aa274c522083bac1154a54e9d5e609a252a5c87ae8af1ab81a815a4ea5ed"
+    },
+    {
+      "n": 16,
+      "native_full_state_max_difference_q30_units": 6,
+      "analytic_sample_max_error": 3.745273398082891e-09,
+      "circuit_wall_s": 0.016644561001157854,
+      "fft_wall_s": 0.01353149399983522,
+      "input_sha256": "f2319c2a05be10b5e7cc7c520574c55f6ab8235595c054c9d9b5bc457cd21050"
+    },
+    {
+      "n": 20,
+      "native_full_state_max_difference_q30_units": 7,
+      "analytic_sample_max_error": 3.9089613515252695e-09,
+      "circuit_wall_s": 0.5530466820000584,
+      "fft_wall_s": 0.3537021949996415,
+      "input_sha256": "fef7df81e089012fe9c53c09654bb5fdb974d5d7f7356cfa2a291932ef782b16"
+    }
+  ],
+  "max_q30_difference": 7,
+  "emitter_to_fft_cases": [
+    {
+      "width": 1,
+      "mode": 1,
+      "param": 0,
+      "output_hash": 2749548474034645934
+    },
+    {
+      "width": 2,
+      "mode": 1,
+      "param": 2,
+      "output_hash": 5904619410726747880
+    },
+    {
+      "width": 4,
+      "mode": 2,
+      "param": 4,
+      "output_hash": 12265741402937352492
+    },
+    {
+      "width": 8,
+      "mode": 3,
+      "param": 29,
+      "output_hash": 7004661762926234339
+    },
+    {
+      "width": 12,
+      "mode": 1,
+      "param": 125,
+      "output_hash": 15005382804894283149
+    },
+    {
+      "width": 16,
+      "mode": 2,
+      "param": 32,
+      "output_hash": 5963585473692001836
+    },
+    {
+      "width": 20,
+      "mode": 3,
+      "param": 8192,
+      "output_hash": 8921377534374637666
+    }
+  ],
+  "negative_packet_cases": [
+    "truncated",
+    "wrong_checksum",
+    "wrong_magic",
+    "trailing"
+  ],
+  "20q_input_file": "QUALIFICATION/R4_6_2_20Q_GENERAL_INPUT.axib",
+  "20q_native_gate_output_file": "QUALIFICATION/R4_6_2_20Q_GATE_IQFT_OUTPUT.axio",
+  "20q_native_fft_output_file": "QUALIFICATION/R4_6_2_20Q_FFT_IQFT_OUTPUT.axiqo"
+}

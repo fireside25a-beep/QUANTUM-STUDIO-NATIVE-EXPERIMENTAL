@@ -1,0 +1,6 @@
+QVU_MEASURE step=0 qubit=0 cbit=0 draw=0 outcome=0 source=replay
+QVU_STEP step=0 op=11 q0=0 q1=0 c0=0 hash=93eac590ad90c8e5 classical=0
+QVU_MEASURE step=1 qubit=1 cbit=1 draw=0 outcome=0 source=replay
+QVU_STEP step=1 op=11 q0=1 q1=0 c0=1 hash=93eac590ad90c8e5 classical=0
+QVU_FINAL qubits=2 cbits=2 operations=2 classical=0 norm=1152921504606846976 seedtag=0000000000000000
+QVU_AMP index=0 re=1073741824 im=0

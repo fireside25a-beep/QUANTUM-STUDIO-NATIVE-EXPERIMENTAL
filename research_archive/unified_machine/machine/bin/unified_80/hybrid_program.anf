@@ -1,0 +1,295 @@
+label cpu_program
+rdtsc
+imm 3 4294967295
+and 0 3
+shl 2 32
+or 0 2
+addr 6 cpu_tsc_start
+store 6 0
+qfabric
+qh Q0
+qh Q1
+qx Q1
+qt Q0
+qt Q1
+qcx Q0 Q1
+qtdg Q1
+qcx Q0 Q1
+qx Q1
+qx Q0
+qtdg Q0
+qx Q0
+qh Q0
+qtdg Q0
+qtdg Q0
+qh Q0
+qh Q1
+qt Q1
+qt Q1
+qh Q1
+qh Q4
+qmeas C0 Q4
+imm 8 26
+imm 9 0
+imm 10 0
+imm 11 0
+call qsubmit
+addr 6 unified_parent_profile
+imm 0 2
+store 6 0
+addr 6 qubits_requested
+imm 0 80
+store 6 0
+qif1 C0 qx Q0
+qcx Q0 Q1
+qcx Q1 Q2
+qcx Q2 Q3
+qcx Q3 Q4
+qcx Q4 Q5
+qcx Q5 Q6
+qcx Q6 Q7
+qcx Q7 Q8
+qcx Q8 Q9
+qcx Q9 Q10
+qcx Q10 Q11
+qcx Q11 Q12
+qcx Q12 Q13
+qcx Q13 Q14
+qcx Q14 Q15
+qcx Q15 Q16
+qcx Q16 Q17
+qcx Q17 Q18
+qcx Q18 Q19
+qcx Q19 Q20
+qcx Q20 Q21
+qcx Q21 Q22
+qcx Q22 Q23
+qcx Q23 Q24
+qcx Q24 Q25
+qcx Q25 Q26
+qcx Q26 Q27
+qcx Q27 Q28
+qcx Q28 Q29
+qcx Q29 Q30
+qcx Q30 Q31
+qcx Q31 Q32
+qcx Q32 Q33
+qcx Q33 Q34
+qcx Q34 Q35
+qcx Q35 Q36
+qcx Q36 Q37
+qcx Q37 Q38
+qcx Q38 Q39
+qcx Q39 Q40
+qcx Q40 Q41
+qcx Q41 Q42
+qcx Q42 Q43
+qcx Q43 Q44
+qcx Q44 Q45
+qcx Q45 Q46
+qcx Q46 Q47
+qcx Q47 Q48
+qcx Q48 Q49
+qcx Q49 Q50
+qcx Q50 Q51
+qcx Q51 Q52
+qcx Q52 Q53
+qcx Q53 Q54
+qcx Q54 Q55
+qcx Q55 Q56
+qcx Q56 Q57
+qcx Q57 Q58
+qcx Q58 Q59
+qcx Q59 Q60
+qcx Q60 Q61
+qcx Q61 Q62
+qcx Q62 Q63
+qcx Q63 Q64
+qcx Q64 Q65
+qcx Q65 Q66
+qcx Q66 Q67
+qcx Q67 Q68
+qcx Q68 Q69
+qcx Q69 Q70
+qcx Q70 Q71
+qcx Q71 Q72
+qcx Q72 Q73
+qcx Q73 Q74
+qcx Q74 Q75
+qcx Q75 Q76
+qcx Q76 Q77
+qcx Q77 Q78
+qcx Q78 Q79
+qmeas C1 Q79
+qcx Q78 Q79
+qcx Q77 Q78
+qcx Q76 Q77
+qcx Q75 Q76
+qcx Q74 Q75
+qcx Q73 Q74
+qcx Q72 Q73
+qcx Q71 Q72
+qcx Q70 Q71
+qcx Q69 Q70
+qcx Q68 Q69
+qcx Q67 Q68
+qcx Q66 Q67
+qcx Q65 Q66
+qcx Q64 Q65
+qcx Q63 Q64
+qcx Q62 Q63
+qcx Q61 Q62
+qcx Q60 Q61
+qcx Q59 Q60
+qcx Q58 Q59
+qcx Q57 Q58
+qcx Q56 Q57
+qcx Q55 Q56
+qcx Q54 Q55
+qcx Q53 Q54
+qcx Q52 Q53
+qcx Q51 Q52
+qcx Q50 Q51
+qcx Q49 Q50
+qcx Q48 Q49
+qcx Q47 Q48
+qcx Q46 Q47
+qcx Q45 Q46
+qcx Q44 Q45
+qcx Q43 Q44
+qcx Q42 Q43
+qcx Q41 Q42
+qcx Q40 Q41
+qcx Q39 Q40
+qcx Q38 Q39
+qcx Q37 Q38
+qcx Q36 Q37
+qcx Q35 Q36
+qcx Q34 Q35
+qcx Q33 Q34
+qcx Q32 Q33
+qcx Q31 Q32
+qcx Q30 Q31
+qcx Q29 Q30
+qcx Q28 Q29
+qcx Q27 Q28
+qcx Q26 Q27
+qcx Q25 Q26
+qcx Q24 Q25
+qcx Q23 Q24
+qcx Q22 Q23
+qcx Q21 Q22
+qcx Q20 Q21
+qcx Q19 Q20
+qcx Q18 Q19
+qcx Q17 Q18
+qcx Q16 Q17
+qcx Q15 Q16
+qcx Q14 Q15
+qcx Q13 Q14
+qcx Q12 Q13
+qcx Q11 Q12
+qcx Q10 Q11
+qcx Q9 Q10
+qcx Q8 Q9
+qcx Q7 Q8
+qcx Q6 Q7
+qcx Q5 Q6
+qcx Q4 Q5
+qcx Q3 Q4
+qcx Q2 Q3
+qcx Q1 Q2
+qcx Q0 Q1
+qif1 C0 qx Q0
+qmeas0 C5 Q0
+qmeas0 C6 Q79
+qh Q0
+qcx Q0 Q1
+qcx Q1 Q2
+qcx Q2 Q3
+qcx Q3 Q4
+qcx Q4 Q5
+qcx Q5 Q6
+qcx Q6 Q7
+qcx Q7 Q8
+qcx Q8 Q9
+qcx Q9 Q10
+qcx Q10 Q11
+qcx Q11 Q12
+qcx Q12 Q13
+qcx Q13 Q14
+qcx Q14 Q15
+qcx Q15 Q16
+qcx Q16 Q17
+qcx Q17 Q18
+qcx Q18 Q19
+qcx Q19 Q20
+qcx Q20 Q21
+qcx Q21 Q22
+qcx Q22 Q23
+qcx Q23 Q24
+qcx Q24 Q25
+qcx Q25 Q26
+qcx Q26 Q27
+qcx Q27 Q28
+qcx Q28 Q29
+qcx Q29 Q30
+qcx Q30 Q31
+qcx Q31 Q32
+qcx Q32 Q33
+qcx Q33 Q34
+qcx Q34 Q35
+qcx Q35 Q36
+qcx Q36 Q37
+qcx Q37 Q38
+qcx Q38 Q39
+qcx Q39 Q40
+qcx Q40 Q41
+qcx Q41 Q42
+qcx Q42 Q43
+qcx Q43 Q44
+qcx Q44 Q45
+qcx Q45 Q46
+qcx Q46 Q47
+qcx Q47 Q48
+qcx Q48 Q49
+qcx Q49 Q50
+qcx Q50 Q51
+qcx Q51 Q52
+qcx Q52 Q53
+qcx Q53 Q54
+qcx Q54 Q55
+qcx Q55 Q56
+qcx Q56 Q57
+qcx Q57 Q58
+qcx Q58 Q59
+qcx Q59 Q60
+qcx Q60 Q61
+qcx Q61 Q62
+qcx Q62 Q63
+qcx Q63 Q64
+qcx Q64 Q65
+qcx Q65 Q66
+qcx Q66 Q67
+qcx Q67 Q68
+qcx Q68 Q69
+qcx Q69 Q70
+qcx Q70 Q71
+qcx Q71 Q72
+qcx Q72 Q73
+qcx Q73 Q74
+qcx Q74 Q75
+qcx Q75 Q76
+qcx Q76 Q77
+qcx Q77 Q78
+qcx Q78 Q79
+qmeas C2 Q0
+qmeas C3 Q79
+qmeas C4 Q79
+qif1 C2 qx Q0
+qmeas0 C7 Q0
+jmp finish_cpu
+label configured_width
+dq 5
+label configured_profile
+dq 0

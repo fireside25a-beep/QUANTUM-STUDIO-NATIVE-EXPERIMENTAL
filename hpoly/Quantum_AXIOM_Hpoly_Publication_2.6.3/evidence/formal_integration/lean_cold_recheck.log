@@ -1,0 +1,890 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+COMPILE HpolySemantics
+'AXIOM.Hpoly.partition_count' depends on axioms: [propext]
+'AXIOM.Hpoly.validation_sound' depends on axioms: [propext]
+'AXIOM.Hpoly.branch_witness' depends on axioms: [propext]
+'AXIOM.Hpoly.count_positive' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.complementary_counts' depends on axioms: [propext]
+'AXIOM.Hpoly.bernoulli_nat' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.half_failure' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.quarter_failure' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.parameter_count' depends on axioms: [propext]
+COMPILE Amplification
+'AXIOM.Hpoly.failure_product' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.independent_amplification' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.amplified_success' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.all_reject_no_false_positive' depends on axioms: [propext]
+COMPILE ThreeCNF
+'AXIOM.Hpoly.formula_semantics' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.amplified_cnf' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.cnf_unsat_amplification' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.list_lookup_work_bound' depends on axioms: [propext, Quot.sound]
+COMPILE Complexity
+'AXIOM.Hpoly.repeated_circuit_resource_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Hpoly_implies_verified_decision' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Hpoly_protocol_with_resource_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BQP_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.NP_implies_coNP_containment' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE HornClosure
+HornClosure.lean:129:50: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+HornClosure.lean:222:23: warning: try 'simp at hk' instead of 'simpa using hk'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+HornClosure.lean:242:17: warning: try 'simp at h' instead of 'simpa using h'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'AXIOM.Hpoly.Horn.sweep_preserves_model' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.fixed_sweep_model' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.measure_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.Horn.solver_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.Horn.horn_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE HornCNF
+'AXIOM.Hpoly.Horn.horn_clause_equivalence' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.horn_formula_equivalence' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.horn_3cnf_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE Reversible
+'AXIOM.Hpoly.Reversible.act_involutive' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Reversible.exact_inverse' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Reversible.mark_involutive' depends on axioms: [propext]
+'AXIOM.Hpoly.Reversible.mark_sound' depends on axioms: [propext, Quot.sound]
+COMPILE AdditionalBounds
+AdditionalBounds.lean:30:37: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'AXIOM.Hpoly.satisfiable_iff_verified' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.verifier_work_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.independent_union_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.unique_model_uniform_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.horn_sweep_budget' depends on axioms: [propext, Quot.sound]
+COMPILE BasisPreparation
+BasisPreparation.lean:144:51: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'AXIOM.Hpoly.x_program_delta' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.delta_circuit_tickets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.basis_prepare_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE HornGenerator
+'AXIOM.Hpoly.basis_gate_bound' depends on axioms: [propext]
+'AXIOM.Hpoly.basis_circuit_valid' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.basis_circuit_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.horn_generator_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.verified_protocol_two_thirds' depends on axioms: [propext, Quot.sound]
+COMPILE ProtocolResource
+'AXIOM.Hpoly.polynomial_plus_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.verifier_total_work' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.full_protocol_resource_bound' depends on axioms: [propext, Quot.sound]
+COMPILE Normalization
+'AXIOM.Hpoly.same_literal_set' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.tautological_clause' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.same_clause_set' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.delete_tautologies' depends on axioms: [propext, Quot.sound]
+COMPILE NativeAudit
+'AXIOM.Hpoly.Audit.truth_000_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_001_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_002_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_003_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_004_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_005_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_006_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_007_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_008_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_009_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_010_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_011_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_012_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_013_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_014_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_015_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_016_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_017_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_018_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_019_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_020_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_021_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_022_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_023_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_023_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_024_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_025_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_026_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_027_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_028_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_029_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_030_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_031_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_031_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_032_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_033_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_034_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_035_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_036_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_037_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_038_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_039_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_040_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_041_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_042_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_043_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_044_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_045_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_046_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_047_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_048_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_049_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_050_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_051_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_052_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_053_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_054_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_055_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_055_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_056_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_057_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_058_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_059_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_060_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_061_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_062_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_063_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_063_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_064_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_065_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_066_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_067_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_068_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_069_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_070_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_071_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_072_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_073_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_074_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_075_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_076_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_077_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_078_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_079_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_080_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_081_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_082_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_083_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_084_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_085_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_086_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_087_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_087_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_088_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_089_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_090_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_091_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_092_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_093_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_094_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_095_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_095_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_096_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_097_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_098_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_099_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_100_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_101_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_102_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_103_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_104_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_105_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_106_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_107_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_108_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_109_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_110_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_111_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_112_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_113_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_114_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_115_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_116_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_117_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_118_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_119_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_119_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_120_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_121_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_122_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_123_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_124_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_125_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_126_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_127_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_127_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_128_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_129_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_130_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_131_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_132_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_133_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_134_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_135_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_136_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_137_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_138_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_139_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_140_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_141_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_142_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_143_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_144_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_145_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_146_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_147_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_148_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_149_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_150_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_151_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_151_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_152_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_153_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_154_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_155_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_156_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_157_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_158_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_159_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_159_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_160_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_161_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_162_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_163_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_164_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_165_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_166_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_167_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_168_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_169_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_170_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_171_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_172_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_173_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_174_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_175_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_176_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_177_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_178_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_179_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_180_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_181_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_182_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_183_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_183_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_184_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_185_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_186_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_187_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_188_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_189_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_190_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_191_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_191_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_192_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_193_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_194_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_195_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_196_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_197_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_198_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_199_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_200_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_201_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_202_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_203_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_204_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_205_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_206_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_207_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_208_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_209_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_210_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_211_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_212_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_213_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_214_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_215_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_215_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_216_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_217_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_218_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_219_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_220_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_221_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_222_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_223_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_223_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_224_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_225_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_226_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_227_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_228_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_229_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_230_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_231_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_232_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_233_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_234_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_235_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_236_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_237_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_238_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_239_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_240_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_241_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_242_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_243_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_244_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_245_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_246_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_247_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_247_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_248_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_249_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_250_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_251_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_252_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_253_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_254_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_255_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_255_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_00_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_01_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_02_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_03_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_04_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_05_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_06_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_07_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_08_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_09_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_10_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_11_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_12_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_13_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_14_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_15_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_16_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_17_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_18_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_19_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_20_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_21_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_22_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_23_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_24_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_25_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_26_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_27_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_28_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_29_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_30_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_31_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_32_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_33_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_34_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_35_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_36_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_37_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_38_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_39_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_40_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_41_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_42_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_43_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_44_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_45_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_46_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_47_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_48_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_49_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_50_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_51_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_52_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_53_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_54_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_55_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_56_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_57_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_58_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_59_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_60_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_61_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_62_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_63_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.empty_zero_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.contradiction_zero_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.or3_normalized' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.or3_checked_mask' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.or3_marked_mass' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.unique3_normalized' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.unique3_checked_mask' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.unique3_marked_mass' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.unsat2_normalized' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.unsat2_checked_mask' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.unsat2_marked_mass' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.mixed_normalized' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.mixed_checked_mask' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.mixed_marked_mass' depends on axioms: [propext]
+'AXIOM.Hpoly.encoding_clause_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.verifier_work_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.valid_assignment_encoded' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.satisfiable_iff_verified' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.power_difference_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.independent_union_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.unique_model_uniform_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.horn_sweep_budget' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.count_append' depends on axioms: [propext]
+'AXIOM.Hpoly.count_map' depends on axioms: [propext]
+'AXIOM.Hpoly.count_true' depends on axioms: [propext]
+'AXIOM.Hpoly.count_false' depends on axioms: [propext]
+'AXIOM.Hpoly.count_flatMap_mult' depends on axioms: [propext]
+'AXIOM.Hpoly.trials_length' depends on axioms: [propext]
+'AXIOM.Hpoly.failAll_eq_not_accept' does not depend on any axioms
+'AXIOM.Hpoly.failure_product' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.acceptance_partition' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.scaled_complement' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.quarter_failure_general' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.independent_amplification' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.amplified_success' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.all_reject_no_false_positive' depends on axioms: [propext]
+'AXIOM.Hpoly.toggle_twice' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.toggle_eq_iff' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.x_delta' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.x_program_delta' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.toggle_bit' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.foldX_disjoint' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.foldX_bits' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.foldX_width' depends on axioms: [propext]
+'AXIOM.Hpoly.no_ticket_if_absent' depends on axioms: [propext]
+'AXIOM.Hpoly.one_ticket_if_present' depends on axioms: [propext]
+'AXIOM.Hpoly.delta_circuit_tickets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.filter_nodup' depends on axioms: [propext]
+'AXIOM.Hpoly.basis_prepare_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.polynomial_positive' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.polynomial_mul' depends on axioms: [propext]
+'AXIOM.Hpoly.polynomial_twice' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.normalized_nonempty' depends on axioms: [propext]
+'AXIOM.Hpoly.acceptBit_complement' does not depend on any axioms
+'AXIOM.Hpoly.BQP_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.Hpoly_implies_verified_decision' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.repeated_circuit_resource_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Hpoly_protocol_with_resource_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.NP_implies_coNP_containment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.Horn.negative_literals' does not depend on any axioms
+'AXIOM.Hpoly.Horn.horn_clause_equivalence' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.horn_formula_equivalence' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.horn_3cnf_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.Horn.below_refl' does not depend on any axioms
+'AXIOM.Hpoly.Horn.below_trans' does not depend on any axioms
+'AXIOM.Hpoly.Horn.below_antisymm' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.fires_mono' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.apply_grows' depends on axioms: [propext]
+'AXIOM.Hpoly.Horn.apply_preserves_model' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.sweep_grows' depends on axioms: [propext]
+'AXIOM.Hpoly.Horn.sweep_preserves_model' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.apply_fixed_satisfied' depends on axioms: [propext]
+'AXIOM.Hpoly.Horn.fixed_sweep_model' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.refusal_sound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.mem_finRange' depends on axioms: [propext]
+'AXIOM.Hpoly.Horn.measure_le_width' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.count_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.Horn.measure_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.Horn.equalAssignment_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.solver_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.Horn.horn_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.basis_gate_bound' depends on axioms: [propext]
+'AXIOM.Hpoly.basis_readout_width' depends on axioms: [propext]
+'AXIOM.Hpoly.basis_circuit_size' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.basis_circuit_valid' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.x_h_count_zero' depends on axioms: [propext]
+'AXIOM.Hpoly.basis_circuit_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.horn_generator_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.verified_protocol_two_thirds' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.partition_count' depends on axioms: [propext]
+'AXIOM.Hpoly.validation_sound' depends on axioms: [propext]
+'AXIOM.Hpoly.branch_witness' depends on axioms: [propext]
+'AXIOM.Hpoly.count_positive' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.complementary_counts' depends on axioms: [propext]
+'AXIOM.Hpoly.bernoulli_nat' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.half_failure' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.quarter_failure' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.parameter_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_000_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_001_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_002_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_003_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_004_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_005_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_006_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_007_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_008_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_009_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_010_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_011_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_012_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_013_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_014_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_015_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_016_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_017_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_018_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_019_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_020_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_021_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_022_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_023_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_023_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_024_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_025_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_026_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_027_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_028_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_029_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_030_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_031_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_031_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_032_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_033_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_034_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_035_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_036_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_037_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_038_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_039_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_040_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_041_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_042_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_043_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_044_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_045_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_046_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_047_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_048_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_049_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_050_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_051_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_052_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_053_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_054_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_055_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_055_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_056_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_057_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_058_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_059_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_060_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_061_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_062_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_063_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_063_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_064_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_065_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_066_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_067_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_068_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_069_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_070_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_071_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_072_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_073_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_074_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_075_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_076_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_077_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_078_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_079_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_080_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_081_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_082_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_083_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_084_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_085_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_086_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_087_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_087_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_088_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_089_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_090_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_091_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_092_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_093_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_094_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_095_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_095_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_096_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_097_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_098_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_099_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_100_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_101_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_102_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_103_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_104_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_105_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_106_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_107_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_108_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_109_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_110_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_111_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_112_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_113_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_114_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_115_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_116_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_117_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_118_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_119_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_119_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_120_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_121_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_122_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_123_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_124_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_125_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_126_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_127_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_127_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_128_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_129_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_130_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_131_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_132_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_133_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_134_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_135_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_136_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_137_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_138_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_139_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_140_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_141_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_142_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_143_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_144_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_145_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_146_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_147_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_148_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_149_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_150_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_151_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_151_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_152_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_153_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_154_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_155_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_156_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_157_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_158_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_159_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_159_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_160_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_161_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_162_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_163_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_164_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_165_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_166_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_167_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_168_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_169_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_170_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_171_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_172_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_173_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_174_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_175_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_176_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_177_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_178_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_179_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_180_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_181_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_182_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_183_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_183_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_184_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_185_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_186_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_187_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_188_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_189_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_190_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_191_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_191_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_192_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_193_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_194_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_195_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_196_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_197_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_198_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_199_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_200_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_201_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_202_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_203_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_204_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_205_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_206_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_207_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_208_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_209_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_210_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_211_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_212_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_213_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_214_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_215_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_215_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_216_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_217_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_218_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_219_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_220_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_221_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_222_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_223_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_223_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_224_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_225_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_226_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_227_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_228_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_229_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_230_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_231_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_232_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_233_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_234_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_235_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_236_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_237_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_238_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_239_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_240_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_241_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_242_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_243_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_244_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_245_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_246_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_247_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_247_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.truth_248_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_249_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_250_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_251_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_252_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_253_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_254_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_255_count' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.truth_255_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_00_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_01_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_02_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_03_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_04_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_05_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_06_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_07_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_08_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_09_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_10_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_11_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_12_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_13_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_14_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_15_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_16_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_17_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_18_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_19_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_20_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_21_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_22_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_23_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_24_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_25_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_26_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_27_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_28_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_29_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_30_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_31_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_32_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_33_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_34_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_35_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_36_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_37_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_38_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_39_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_40_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_41_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_42_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_43_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_44_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_45_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_46_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_47_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_48_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_49_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_50_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_51_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_52_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_53_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_54_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_55_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_56_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_57_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_58_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_59_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_60_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_61_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_62_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.horn_rand_63_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.empty_zero_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.contradiction_zero_horn' does not depend on any axioms
+'AXIOM.Hpoly.Audit.or3_normalized' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.or3_checked_mask' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.or3_marked_mass' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.unique3_normalized' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.unique3_checked_mask' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.unique3_marked_mass' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.unsat2_normalized' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.unsat2_checked_mask' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.unsat2_marked_mass' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.mixed_normalized' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.mixed_checked_mask' depends on axioms: [propext]
+'AXIOM.Hpoly.Audit.mixed_marked_mass' depends on axioms: [propext]
+'AXIOM.Hpoly.same_literal_set' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.tautological_clause' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.same_clause_set' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.delete_tautologies' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.polynomial_plus_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.verifier_total_work' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.full_protocol_resource_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Reversible.other_wire_unchanged' depends on axioms: [propext]
+'AXIOM.Hpoly.Reversible.enabled_invariant' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Reversible.act_involutive' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Reversible.exec_append' depends on axioms: [propext]
+'AXIOM.Hpoly.Reversible.exact_inverse' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Reversible.mark_involutive' depends on axioms: [propext]
+'AXIOM.Hpoly.Reversible.mark_sound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Reversible.mark_unsat' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.literal_semantics' depends on axioms: [propext]
+'AXIOM.Hpoly.clause_semantics' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.formula_semantics' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.verifyBits_sound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.reject_unsat' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.length_refusal' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.amplified_cnf' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.cnf_unsat_amplification' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.literal_count_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.list_lookup_work_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.unary_length' depends on axioms: [propext]
+'AXIOM.Hpoly.encoding_width_bound' depends on axioms: [propext, Quot.sound]
+PASS all theorem declarations

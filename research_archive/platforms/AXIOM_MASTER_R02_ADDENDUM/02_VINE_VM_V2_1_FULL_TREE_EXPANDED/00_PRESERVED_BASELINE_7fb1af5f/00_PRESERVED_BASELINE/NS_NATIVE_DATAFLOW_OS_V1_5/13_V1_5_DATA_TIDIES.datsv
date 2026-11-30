@@ -1,0 +1,13 @@
+# DATS-M1 v1.5 deterministic data-tidy vectors
+version = DATS-M1-FRAMEWORK-1.5
+encoding = UTF-8
+line_endings = LF
+ordering = case_id,world,lattice
+duplicate_case_lattice = reject
+missing_rail = reject
+implicit_neutral = reject
+state_rails = negative,neutral,positive
+relation_rails = negative,neutral,positive
+witness_rails = confirmed,incomplete,conflicting,unresolved
+exact_one = count == 1
+invalid_three_rail = 111 -> unresolved

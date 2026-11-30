@@ -1,0 +1,6 @@
+{"n": 30, "m": 80, "verdict": "UNSAT", "proof_items": 20, "independent_verification": "PASS", "cnf_sha256": "54ece1d100a790cd6d16f2e0af197c893c9ee4be5d685b6f6a099db6ebdec7ce"}
+{"n": 75, "m": 200, "verdict": "UNSAT", "proof_items": 50, "independent_verification": "PASS", "cnf_sha256": "6262c86d53a464bb220b3ae467f5a4a1fccbb3bda326c481caa54c52ca9f868b"}
+{"n": 150, "m": 400, "verdict": "UNSAT", "proof_items": 100, "independent_verification": "PASS", "cnf_sha256": "39ec26ba012a07f6ebb5281386b1b811b17e76139b08f5ae543a81386b54c3bc"}
+{"n": 300, "m": 800, "verdict": "UNSAT", "proof_items": 200, "independent_verification": "PASS", "cnf_sha256": "2f0497c1ea06d516578863716da2446d140e86cb82b7a705f52679e13b3a8a81"}
+{"n": 750, "m": 2000, "verdict": "UNSAT", "proof_items": 500, "independent_verification": "PASS", "cnf_sha256": "53e7c8a4d171aafbb3e70ccf1013697163a4195cac9ee93910814d794de82acd"}
+{"n": 2046, "m": 5456, "verdict": "UNSAT", "proof_items": 1364, "independent_verification": "PASS", "cnf_sha256": "1f95b6a03c6250b1c47d05383ef8de5e9aab9d1b092f58698573b779007b5752"}

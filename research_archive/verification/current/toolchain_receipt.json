@@ -1,0 +1,90 @@
+{
+  "toolchain": [
+    {
+      "tool": "Lean 4.19.0",
+      "executable": "lean",
+      "bytes": 8880,
+      "sha256": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+      "status": "PASS",
+      "scope": "55 audited declarations at trust zero"
+    },
+    {
+      "tool": "CaDiCaL 2.1.2",
+      "executable": "cadical",
+      "bytes": 1115504,
+      "sha256": "2a0137451efde370d67b88aec26f1e902870f095b1204b07049a103bc6bbd647",
+      "status": "PASS",
+      "scope": "36 distinct formula verdicts and model/trace generation"
+    },
+    {
+      "tool": "CakeLPR",
+      "executable": "cake_lpr",
+      "bytes": 657328,
+      "sha256": "688e465d65451c089fb6509785b4e929e8725d81e3cb1d689b3ec5c600f96ea9",
+      "status": "PASS",
+      "scope": "5 fresh and 5 archived UNSAT proof traces; negative control rejected"
+    },
+    {
+      "tool": "LeanChecker 4.36",
+      "executable": "leanchecker",
+      "bytes": 59208,
+      "sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "status": "BLOCKED",
+      "scope": "Incomplete private standard-library object files"
+    },
+    {
+      "tool": "LeanChecker Paranoid 4.36",
+      "executable": "leanchecker-paranoid",
+      "bytes": 9727784,
+      "sha256": "cd9a6ddb5fbf8f649c789dc905236e1ddee9fb32a323c141a4e63478f72e47b6",
+      "status": "BLOCKED",
+      "scope": "Incomplete private standard-library object files"
+    },
+    {
+      "tool": "Lean export",
+      "executable": "leanexport",
+      "bytes": 658144,
+      "sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "status": "NOT_QUALIFIED",
+      "scope": "Compatible complete export unavailable"
+    },
+    {
+      "tool": "Lean4Lean",
+      "executable": "lean4lean",
+      "bytes": 36897680,
+      "sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97",
+      "status": "NOT_QUALIFIED",
+      "scope": "Compatible export unavailable"
+    },
+    {
+      "tool": "Nanoda",
+      "executable": "nanoda_bin",
+      "bytes": 1299760,
+      "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+      "status": "NOT_QUALIFIED",
+      "scope": "Compatible export unavailable"
+    },
+    {
+      "tool": "Con-Ron",
+      "executable": "con-ron",
+      "bytes": 3649920,
+      "sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "status": "NOT_QUALIFIED",
+      "scope": "Compatible export unavailable"
+    },
+    {
+      "tool": "Con-Leche",
+      "executable": "con-leche",
+      "bytes": 18506216,
+      "sha256": "a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193",
+      "status": "NOT_QUALIFIED",
+      "scope": "Compatible export unavailable"
+    }
+  ],
+  "policy": "External checker distributions are not bundled as new project source. Actual invocation and diagnostic receipts are retained.",
+  "hdl": {
+    "conventional_simulation": "NOT_RUN",
+    "two_state_AST_evaluation": "PASS"
+  },
+  "guest_boot": "NOT_RUN"
+}

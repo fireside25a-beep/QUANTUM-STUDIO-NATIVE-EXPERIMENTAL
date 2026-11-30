@@ -1,0 +1,111 @@
+{
+  "zip_crc_all_pass": true,
+  "rounds": 12,
+  "included_evidence_files": 407,
+  "skipped_source_count": 44,
+  "skipped_source_extensions": {
+    ".axqir": 41,
+    ".py": 3
+  },
+  "json_parsing": [
+    {
+      "file": "MANIFEST_ALL_FILES.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R01_3SAT_NATIVE_ORACLE/RESULTS_JSON/RESULT.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R03_TWO_PHASE_CLAUSES/RESULTS_JSON/RESULT.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R04_PARITY_COUNTEREXAMPLE/RESULTS_JSON/RESULT.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R05_DISJOINT_VIOLATIONS/RESULTS_JSON/RESULT.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R06_PHASE_MULTIPLICITY/RESULTS_JSON/RESULT.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R07_OVERLAP_CORRECTION/RESULTS_JSON/RESULT.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R08_HADAMARD_INTERFERENCE/RESULTS_JSON/RESULT.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R09_SEPARABLE_3SAT_INTERFERENCE/RESULTS_JSON/RESULT.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R10_Q30_NORMALIZATION/RESULTS_JSON/RESULT.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R11_Q30_SCALING/RESULTS_JSON/RESULT.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R11_Q30_SCALING/RESULTS_JSON/logs/n12.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R11_Q30_SCALING/RESULTS_JSON/logs/n15.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R11_Q30_SCALING/RESULTS_JSON/logs/n18.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R11_Q30_SCALING/RESULTS_JSON/logs/n3.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R11_Q30_SCALING/RESULTS_JSON/logs/n6.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R11_Q30_SCALING/RESULTS_JSON/logs/n9.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R12_OVERLAP_CIRCUIT_COMPARISON/RESULTS_JSON/logs/INDEPENDENT_VERIFY.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R12_OVERLAP_CIRCUIT_COMPARISON/RESULTS_JSON/logs/PAIRWISE_COMPARISON.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R12_OVERLAP_CIRCUIT_COMPARISON/RESULTS_JSON/logs/RESULT.json",
+      "valid": true
+    },
+    {
+      "file": "RUNS/R13_COLLISION_READOUT/RESULTS_JSON/logs/R13_RESULT.json",
+      "valid": true
+    }
+  ],
+  "all_json_parse": true,
+  "new_native_smoke_test": {
+    "test_date_utc": "2026-11-24T12:23:59.211720+00:00",
+    "classification": "new execution after repackaging, NOT historical archived evidence",
+    "binary": "RUNS/R13_COLLISION_READOUT/BINARIES/bin/native_q_execute",
+    "binary_sha256": "39866c5e780e8501dedd5469521b51c58fb06f2c7e34500f16a2ffabed97aee3",
+    "input": "RUNS/R13_COLLISION_READOUT/BINARIES/circuits/n3_g1_reduced_CZ.qvb",
+    "qvb_sha256": "91c1a8b63379f91db796745d62800f782d7a620efc0e220df2f59c8d6684a4a0",
+    "command": "RUNS/R13_COLLISION_READOUT/BINARIES/bin/native_q_execute RUNS/R13_COLLISION_READOUT/BINARIES/circuits/n3_g1_reduced_CZ.qvb",
+    "exit_code": 0,
+    "amplitude_rows": 4,
+    "pass": true,
+    "log": "RUNS/R13_COLLISION_READOUT/TESTS/REPACKAGING_SMOKE_NATIVE_n3.log",
+    "log_sha256": "c6ad80f27ab7d5c49512e5bfea5866782bad0bc2ccc1009c716e585013484203"
+  }
+}

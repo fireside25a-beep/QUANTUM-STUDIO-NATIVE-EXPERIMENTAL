@@ -1,0 +1,16 @@
+{
+  "compiler_sha256": "b4a95db093773eabe43d3310ad45441556fb8a5b1f8bdac640e7b37a9acce7f6",
+  "duration_seconds": 1.848,
+  "executor_sha256": "bdf15a28ca79f97a5f944863e226d1c92e5573782461a05a6abca6e45a9c47ce",
+  "gates": [
+    "CCZ",
+    "CCX"
+  ],
+  "invalid_sources_refused": 8,
+  "mode": "native ANF64 path compiler+executor; test-only Python verifier",
+  "oracle": "independent exact full-state polynomial dictionary",
+  "semantic_invalid_correct_checksum_packets_refused": 23,
+  "source_to_native_to_exact_oracle_cases": 1787,
+  "status": "PASS",
+  "tested_max_width": 2048
+}

@@ -1,0 +1,22 @@
+{
+  "name": "mixed_order",
+  "n": 3,
+  "m": 4,
+  "models": 4,
+  "free": 1,
+  "native_ns": 363972,
+  "cadical_ns": 1758000,
+  "cakelpr_ns": 0,
+  "reversible": 8,
+  "status": "SAT",
+  "route": "native_anf64_binary_projection",
+  "complete": true,
+  "backdoor": [
+    2
+  ],
+  "free_backdoor": 1,
+  "leaves": 2,
+  "projection_stages": 5,
+  "resolution_pairs": 3,
+  "witness": "0x4"
+}

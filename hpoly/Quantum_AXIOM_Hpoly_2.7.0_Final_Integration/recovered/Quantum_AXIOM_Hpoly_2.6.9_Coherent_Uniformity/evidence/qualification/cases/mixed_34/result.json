@@ -1,0 +1,21 @@
+{
+  "name": "mixed_34",
+  "n": 3,
+  "clauses": [
+    [
+      1,
+      -2,
+      3
+    ],
+    [
+      -2,
+      -3
+    ]
+  ],
+  "models": 5,
+  "tickets": 8,
+  "native_ns": 576097,
+  "cadical_ns": 1750692,
+  "cakelpr_ns": 0,
+  "encoded_bytes": 30
+}

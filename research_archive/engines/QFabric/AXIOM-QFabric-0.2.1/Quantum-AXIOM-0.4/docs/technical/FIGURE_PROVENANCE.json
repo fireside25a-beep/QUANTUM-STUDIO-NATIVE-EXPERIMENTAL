@@ -1,0 +1,33 @@
+{
+  "status": "SOURCE_BOUND",
+  "figure_builder": "tooling/build_technical_figures.py",
+  "source_sha256": {
+    "engine/native/selfhost/compiler.anf": "e455318210aea078e980e685fb9860455e5372be300b65733dd4adcce7046729",
+    "engine/native/selfhost/build_selfhost.py": "db3cfd93fff9b2bb95ba7255838d0cabd59df9cc4e1d58acd504f26dac31cdba",
+    "engine/native/seed/native_seed_emitter.S": "453c5be63312dda9f3c8cb42063c7a14bdef8751c39aeb4a3bfcca91c04da0c7",
+    "engine/native/machine/quantum_machine.anf": "21afba23581becef6a1ee6a1bb6ade23dd4e92e92c6094d2ad49ceeb77d44ba8",
+    "engine/native/machine/quantum_core.anf": "c77ba256cc18c8573107312f0926b2da1c4b51adc066268aa0366b72882f703d",
+    "engine/native/machine/reverse_history.anf": "1cdd5d848d06eb868a7ad0a84f94624b0da296c3c170e39a3a05c283df3c0f80",
+    "engine/docs/MACHINE_ABI.md": "dffb89cde0d3ab50cb358e95315dcf683e87fc07a3d7c890af4da146b617f573"
+  },
+  "evidence_sha256": {
+    "native_machine_acceptance.json": "de0e13d2e320be0342ccff5999cae07b92ad6481216fcc8a058a741a5bc77b50",
+    "native_self_hosting.json": "d9cc7a5748da9afbac9be787f98ac532b7684aa95482c7bda7a60aac0043b6f8",
+    "VERIFICATION_SUMMARY.json": "f1e8cd0176a62bd4d5d10e5e3189c0c4a0ed52dcba94fc43768f0340ad274e98"
+  },
+  "facts": {
+    "compiler_generations": 3,
+    "maximum_guest_depth": 16,
+    "virtual_stabilizer_qubits": 32,
+    "seed_history_generations": 12,
+    "native_machine_programs": 51,
+    "canonical_comparisons": 728
+  },
+  "figures": [
+    "01_source_machine_isometric.svg",
+    "02_guest_frames_isometric.svg",
+    "03_seed_history_braid.svg",
+    "04_acceptance_evidence.svg"
+  ],
+  "model": "model/axiom_architecture.gltf"
+}

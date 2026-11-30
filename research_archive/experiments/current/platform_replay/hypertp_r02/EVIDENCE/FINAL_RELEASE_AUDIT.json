@@ -1,0 +1,24 @@
+{
+  "static_control_tests": 42,
+  "native_regression_tests": 31,
+  "independent_crc": true,
+  "boot_asm_interrupts": [
+    "13",
+    "10"
+  ],
+  "stage_asm_interrupts": [
+    "10",
+    "10",
+    "16",
+    "16",
+    "10",
+    "10"
+  ],
+  "original_studio_unchanged": true,
+  "original_vine_unchanged": true,
+  "qemu_boot": "NOT_RUN",
+  "physical_hardware": "NOT_RUN",
+  "qfabric_bare_metal": "NOT_IMPLEMENTED",
+  "full_vine_vm_parity": "NOT_IMPLEMENTED",
+  "scope": "read-only QJournal capsule and native HyperTP monitor, not full freestanding QFabric"
+}

@@ -1,0 +1,15 @@
+GATE 22 PASS deterministic placement validity
+GATE 23 PASS separate diversification seed changes placement
+GATE 32 PASS deterministic event replay
+GATE 51 PASS diversified placements preserve logical result
+GATE 52 PASS deterministic persistence byte identity
+GATE 54 PASS deterministic frame identity
+GATE 75 PASS snapshot restores historical graph identity
+OPTIMIZED_REPEAT_BUILD_IDENTITY=PASS
+DETERMINISTIC_RUNTIME_STATE=PASS
+DETERMINISTIC_NATIVE_STORAGE=PASS
+DETERMINISTIC_FORWARD_FRAME=PASS
+SIGNED_PACKAGE_BYTE_IDENTITY=NOT_EXPECTED_EPHEMERAL_ED25519_KEY
+STATE_SHA256=281d3c2a07c8fa1c516cb8d4297c4dc066062109395cb5b3f62324aba2d90001
+STORAGE_SHA256=28545713c8d02f76f3048c5b6837e85bb4f20a25b8df451c15a14823d8e92404
+FRAME_SHA256=261b75b3ac3edfcb10f1d4bce34e47d22ab9c45932f1fc353f349347cc98ad52

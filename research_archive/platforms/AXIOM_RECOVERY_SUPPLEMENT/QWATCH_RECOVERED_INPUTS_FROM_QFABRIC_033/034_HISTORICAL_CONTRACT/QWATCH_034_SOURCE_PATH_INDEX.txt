@@ -1,0 +1,15 @@
+AXIOM QFabric 0.3.4 — Exact source path index
+qfabric/native/watch/qwatch_chain.anf
+qfabric/native/journal/qjournal_seal.anf
+qfabric/native/journal/qjournal_replay.anf
+qfabric/native/journal/qstudio_trace_inspector.anf
+qfabric/bin/anf-qfabric.x86_64
+Quantum-AXIOM-0.4/engine/native/selfhost/anf_stage3.x86_64
+qfabric/qjournal/qualification/*.qj
+qfabric/VERIFY_QWATCH_NATIVE.sh
+qfabric/qwatch/verify_qwatch_reference.py
+CONTINUATION_CONTROL/0_3_4_ACCEPTANCE/QWATCH_034_NATIVE_AND_INDEPENDENT.log
+CONTINUATION_CONTROL/0_3_4_ACCEPTANCE/FROZEN_033_RESTORE_AUDIT.json
+CONTINUATION_CONTROL/0_3_4_ACCEPTANCE/INHERITED_033_FRESH_RDSEED_SHA256.json
+CONTINUATION_CONTROL/QFABRIC_M1_M7_GATE_LEDGER_0_3_4.json
+CONTINUATION_CONTROL/R2_R3_38_GATE_LEDGER_0_3_4.json

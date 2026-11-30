@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this research or its evidence, please cite the research release."
+title: "Unified Quantum AXIOM: Exact Clause Schedules, Wide Stabilizer Witnesses, and Native Measurement-Driven Composition"
+type: software
+authors:
+  - family-names: Moraru
+    given-names: Alexandru
+version: 2.1.0
+date-released: 2026-11-30
+abstract: "Open research on exact clause schedules, a restricted constructive theorem, native measurement-driven integration, and independently checked evidence. The general uniform polynomial-depth problem remains open."
+keywords:
+  - quantum circuits
+  - satisfiability
+  - native computation
+  - formal verification
+  - complexity theory

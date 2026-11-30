@@ -1,0 +1,96 @@
+self emitter PASS
+example bell_pair
+example coherent_ring
+example cross_register
+example error_syndrome_unitary
+example ghz_32
+example phase_echo
+example phase_inverse
+randomized 0
+randomized 5
+randomized 10
+randomized 15
+randomized 20
+randomized 25
+randomized 30
+randomized done
+start fault injections
+{
+  "status": "PASS",
+  "suite": "native code generation + independent symplectic oracle + physical CPU execution",
+  "platform": "Linux x86_64",
+  "examples": {
+    "bell_pair": {
+      "native_compilation": true,
+      "gates": 2,
+      "input_sha256": "2ec4574edcadc590d2fe5d293ecd6cf3fbb7c078f10ec859259176092aa86f03",
+      "generation1_sha256": "f343df7dc9d54650690f009e66b55ceae645a4d7e4324ab770dd07c1cdd35ef7",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    },
+    "coherent_ring": {
+      "native_compilation": true,
+      "gates": 8,
+      "input_sha256": "05781e4372262448edba45d262502e0eaeef81e4520939aa42db3e06d3ffb8f4",
+      "generation1_sha256": "287a5078d75d6f4f0a32d26fea7c8c423ade79426cd2685a5e91c110120a1dae",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    },
+    "cross_register": {
+      "native_compilation": true,
+      "gates": 7,
+      "input_sha256": "1496e967ebdd0bc51b100972f72d4c6333fb64fb69244813d9a8a6d128026daa",
+      "generation1_sha256": "a2cae4d4b149018cd4f52616d1153825a2b909dd5c741d805d1f3274c5c3615b",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    },
+    "error_syndrome_unitary": {
+      "native_compilation": true,
+      "gates": 5,
+      "input_sha256": "43e48147a979a92b072c4b2fa88cfab7aceed23fdea1f84c7e54af623c4033dd",
+      "generation1_sha256": "9402be0405f22feb852e8c68f0265f3f163c16e0bac0e8a4bdcbec98f55636f8",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    },
+    "ghz_32": {
+      "native_compilation": true,
+      "gates": 32,
+      "input_sha256": "66d86ed762f8220454fb23ab427fa300a9c5c10b0b1d85b77b5d2a112136b1ed",
+      "generation1_sha256": "2e5a3fe1498f0b48d84490e85f40963d4383fcd9fd382909d5be48bf05ad151a",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    },
+    "phase_echo": {
+      "native_compilation": true,
+      "gates": 6,
+      "input_sha256": "bc4cff9edac583ccf252375ff41212a812b5ad13db43df26e6ec0fd64a2c87af",
+      "generation1_sha256": "194453823b4b803abc8a0e731de83236c059d69d80b21efe9c358b3b86a4aa93",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    },
+    "phase_inverse": {
+      "native_compilation": true,
+      "gates": 6,
+      "input_sha256": "e1ec5b69e01be4756fe1c601eb775538fa268abd0c15697e19d5ec785dd4f4d0",
+      "generation1_sha256": "44bcd0e0512b07aeba1e967113b7945453ca60a1bfad7b48d497513ee21080bd",
+      "complete_tableau_oracle": true,
+      "symplectic_pair_invariants": true,
+      "emitter_roundtrip": true
+    }
+  },
+  "failures": [],
+  "native_emitter_self_compilation": true,
+  "randomized_programs": 35,
+  "reversal_proofs": 6,
+  "single_replica_injections": 30,
+  "double_replica_refusals": 5,
+  "parser_refusals": 8,
+  "hostile_syscall_killed": true,
+  "elapsed_seconds": 34.941
+}

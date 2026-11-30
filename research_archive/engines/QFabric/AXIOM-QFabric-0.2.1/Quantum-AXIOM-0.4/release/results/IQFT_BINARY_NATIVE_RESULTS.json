@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "source": "AXIOM ANF64 executable, no foreign language runtime",
+  "protocol": "AXIBIN1 to AXIOUT1",
+  "small_independent_DFT_oracle_cases": 62,
+  "wide_20q_sparse_analytic_cases": 3,
+  "negative_cases": [
+    "empty",
+    "short_header",
+    "short_vector",
+    "trailing",
+    "bad_magic",
+    "bad_version",
+    "bad_width_zero",
+    "bad_width_21",
+    "invalid_hash",
+    "not_normalized_zero",
+    "not_normalized_double",
+    "over_limit"
+  ],
+  "max_small_complex_error": 4.0193446640944734e-08,
+  "max_wide_complex_error": 4.687514976558661e-09,
+  "wide_runs": [
+    {
+      "width": 20,
+      "max_complex_error": 1.862645149230957e-09,
+      "elapsed_s": 3.24130518200036,
+      "output_fnv": 9517746318880154405,
+      "norm": 0.9999961853063724
+    },
+    {
+      "width": 20,
+      "max_complex_error": 2.9329954130419382e-09,
+      "elapsed_s": 3.2825676709999243,
+      "output_fnv": 11682483747570156053,
+      "norm": 0.9999999954901506
+    },
+    {
+      "width": 20,
+      "max_complex_error": 4.687514976558661e-09,
+      "elapsed_s": 3.233583446999546,
+      "output_fnv": 9583801988904279953,
+      "norm": 0.9999998699164335
+    }
+  ],
+  "observed_widths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    20
+  ],
+  "native_source_path": "native/apps/resonance/fine_iqft/iqft_binary_main.anf",
+  "canonical_executable_sha256": "0c74e29037e314678548181b098b60827cf41cc1ed374bee41691d0837e32799",
+  "native_runtime": "Linux x86-64 ELF, ANF64 generated, syscalls+mmap, Q30",
+  "qualification_limit": "Finite Q30 phase accuracy; a general 20-qubit dense transform is not proof of quantum advantage."
+}

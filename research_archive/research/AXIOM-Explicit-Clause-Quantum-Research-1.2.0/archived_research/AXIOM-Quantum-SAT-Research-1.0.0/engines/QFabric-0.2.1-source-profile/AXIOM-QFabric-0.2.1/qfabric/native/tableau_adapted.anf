@@ -1,0 +1,746 @@
+# Generated once from native/optin_tableau_v2/01_entry.anf, 02_tableau.anf, 03_storage.anf.
+# All labels scoped; actual original tableau gate and measurement code reused.
+code
+label qtb_init
+# mmap a dynamically sized packed 2n+1 row tb_tableau.
+addr 6 tb_nqubits
+load 0 6
+imm 3 63
+add 0 3
+shr 0 6
+addr 6 tb_nwords
+store 6 0
+mov 1 0
+shl 1 3
+addr 6 tb_zbytes
+store 6 1
+shl 1 1
+imm 3 8
+add 1 3
+addr 6 tb_stride
+store 6 1
+addr 6 tb_nqubits
+load 2 6
+shl 2 1
+inc 2
+mul 1 2
+addr 6 tb_alloc_bytes
+store 6 1
+imm 0 9
+imm 7 0
+mov 6 1
+imm 2 3
+imm 10 34
+imm 8 -1
+imm 9 0
+syscall
+imm 3 -4095
+cmp 0 3
+jae reject
+addr 6 tb_tableau
+store 6 0
+# Fill tb_masks: [1<<0, 1<<1, ..., 1<<63].
+addr 6 tb_masks
+imm 0 1
+imm 1 64
+imm 3 8
+label tb_fill_masks
+store 6 0
+shl 0 1
+add 6 3
+dec 1
+jnz tb_fill_masks
+# Initialize destabilizer X_i, stabilizer Z_i: logical |0...0>.
+imm 8 0
+label tb_initialize_next
+addr 6 tb_nqubits
+load 3 6
+cmp 8 3
+jae tb_initialize_done
+mov 9 8
+call tb_mask_for_a
+mov 0 8
+call tb_row_address
+addr 1 tb_off_a
+load 1 1
+add 6 1
+addr 1 tb_mask_a
+load 1 1
+store 6 1
+mov 0 8
+addr 1 tb_nqubits
+load 1 1
+add 0 1
+call tb_row_address
+addr 1 tb_zbytes
+load 1 1
+add 6 1
+addr 1 tb_off_a
+load 1 1
+add 6 1
+addr 1 tb_mask_a
+load 1 1
+store 6 1
+inc 8
+jmp tb_initialize_next
+label tb_initialize_done
+jmp worker_loop
+
+label tb_mask_for_a
+mov 0 9
+shr 0 6
+shl 0 3
+addr 6 tb_off_a
+store 6 0
+mov 0 9
+imm 3 63
+and 0 3
+shl 0 3
+addr 6 tb_masks
+add 6 0
+load 0 6
+addr 6 tb_mask_a
+store 6 0
+ret
+# tb_mask_for_b: tb_input R10=q, does not clobber R8..R15.
+label tb_mask_for_b
+mov 0 10
+shr 0 6
+shl 0 3
+addr 6 tb_off_b
+store 6 0
+mov 0 10
+imm 3 63
+and 0 3
+shl 0 3
+addr 6 tb_masks
+add 6 0
+load 0 6
+addr 6 tb_mask_b
+store 6 0
+ret
+# tb_row_address: R0=row index => R6=tb_tableau[row]; clobber R0/R1/R6.
+label tb_row_address
+addr 6 tb_tableau
+load 6 6
+addr 1 tb_stride
+load 1 1
+mul 0 1
+add 6 0
+ret
+# tb_test_xrow: R0=row index => R0 = (nonzero iff X bit of tb_arg_a)
+label tb_test_xrow
+call tb_row_address
+addr 1 tb_off_a
+load 1 1
+add 6 1
+load 0 6
+addr 1 tb_mask_a
+load 1 1
+and 0 1
+ret
+# hash FNV-1a: R6 pointer, R1 length => R0 hash.
+label tb_fnv_bytes
+imm 0 14695981039346656037
+test 1 1
+jz tb_fnv_end
+imm 3 1099511628211
+label tb_fnv_loop
+load8 2 6
+xor 0 2
+mul 0 3
+inc 6
+dec 1
+jnz tb_fnv_loop
+label tb_fnv_end
+ret
+
+# Aaronson-Gottesman exact two-bank symplectic tb_tableau.
+# Rows store [X packed words][Z packed words][Hermitian sign bit].
+# Operators limited to H,S,Sdg,CX,X,Y,Z and Z measurement.
+label tb_gate_apply
+addr 6 tb_current_gate
+store 6 8
+imm 8 0
+label tb_gate_row_next
+addr 6 tb_nqubits
+load 3 6
+shl 3 1
+cmp 8 3
+jae tb_gate_complete
+addr 6 tb_current_gate
+load 3 6
+imm 2 4
+cmp 3 2
+jz tb_gate_row_cx
+call tb_apply_one_row
+jmp tb_gate_row_complete
+label tb_gate_row_cx
+call tb_apply_cx_row
+label tb_gate_row_complete
+inc 8
+jmp tb_gate_row_next
+label tb_gate_complete
+ret
+label tb_apply_one_row
+mov 0 8
+call tb_row_address
+mov 9 6
+addr 3 tb_off_a
+load 3 3
+add 9 3
+mov 10 9
+addr 3 tb_zbytes
+load 3 3
+add 10 3
+mov 7 6
+shl 3 1
+add 7 3
+addr 3 tb_mask_a
+load 11 3
+load 0 9
+load 1 10
+load 2 7
+addr 6 tb_current_gate
+load 3 6
+imm 6 1
+cmp 3 6
+jz tb_apply_h
+imm 6 2
+cmp 3 6
+jz tb_apply_s
+imm 6 3
+cmp 3 6
+jz tb_apply_sdg
+imm 6 5
+cmp 3 6
+jz tb_apply_x
+imm 6 6
+cmp 3 6
+jz tb_apply_y
+imm 6 7
+cmp 3 6
+jz tb_apply_z
+jmp reject
+label tb_apply_h
+mov 3 0
+and 3 1
+and 3 11
+test 3 3
+jz tb_h_skip_sign
+imm 6 1
+xor 2 6
+label tb_h_skip_sign
+mov 3 0
+xor 3 1
+and 3 11
+xor 0 3
+xor 1 3
+jmp tb_save_one_row
+label tb_apply_s
+mov 3 0
+and 3 1
+and 3 11
+test 3 3
+jz tb_s_skip_sign
+imm 6 1
+xor 2 6
+label tb_s_skip_sign
+mov 3 0
+and 3 11
+xor 1 3
+jmp tb_save_one_row
+label tb_apply_sdg
+mov 3 1
+not 3
+and 3 0
+and 3 11
+test 3 3
+jz tb_sdg_skip_sign
+imm 6 1
+xor 2 6
+label tb_sdg_skip_sign
+mov 3 0
+and 3 11
+xor 1 3
+jmp tb_save_one_row
+label tb_apply_x
+mov 3 1
+jmp tb_apply_pauli_phase
+label tb_apply_y
+mov 3 0
+xor 3 1
+jmp tb_apply_pauli_phase
+label tb_apply_z
+mov 3 0
+label tb_apply_pauli_phase
+and 3 11
+test 3 3
+jz tb_save_one_row
+imm 6 1
+xor 2 6
+label tb_save_one_row
+store 9 0
+store 10 1
+store 7 2
+ret
+label tb_apply_cx_row
+push 12
+push 13
+mov 0 8
+call tb_row_address
+mov 9 6
+addr 3 tb_off_a
+load 3 3
+add 9 3
+mov 10 9
+addr 3 tb_zbytes
+load 3 3
+add 10 3
+mov 11 6
+addr 3 tb_off_b
+load 3 3
+add 11 3
+mov 5 11
+addr 3 tb_zbytes
+load 3 3
+add 5 3
+mov 7 6
+shl 3 1
+add 7 3
+# Four relevant Pauli bits XA,ZA,XB,ZB as booleans.
+load 0 9
+addr 6 tb_mask_a
+load 6 6
+and 0 6
+test 0 0
+jz tb_cx_xa_zero
+imm 0 1
+label tb_cx_xa_zero
+load 1 10
+and 1 6
+test 1 1
+jz tb_cx_za_zero
+imm 1 1
+label tb_cx_za_zero
+load 2 11
+addr 6 tb_mask_b
+load 6 6
+and 2 6
+test 2 2
+jz tb_cx_xb_zero
+imm 2 1
+label tb_cx_xb_zero
+load 3 5
+and 3 6
+test 3 3
+jz tb_cx_zb_zero
+imm 3 1
+label tb_cx_zb_zero
+# r ^= x_a & z_b & (x_b XOR z_a XOR 1)
+mov 12 2
+xor 12 1
+imm 13 1
+xor 12 13
+and 12 0
+and 12 3
+load 6 7
+xor 6 12
+store 7 6
+# x_b ^= x_a; z_a ^= z_b
+imm 13 0
+cmp 0 13
+jz tb_cx_skip_xb
+load 6 11
+addr 13 tb_mask_b
+load 13 13
+xor 6 13
+store 11 6
+label tb_cx_skip_xb
+imm 13 0
+cmp 3 13
+jz tb_cx_skip_za
+load 6 10
+addr 13 tb_mask_a
+load 13 13
+xor 6 13
+store 10 6
+label tb_cx_skip_za
+pop 13
+pop 12
+ret
+# Popcount 64 SWAR, R0 in/out, only clobbers R1,R2,R3.
+label tb_popcount64
+mov 1 0
+shr 1 1
+imm 2 6148914691236517205
+and 1 2
+sub 0 1
+imm 2 3689348814741910323
+mov 1 0
+and 1 2
+mov 3 0
+shr 3 2
+and 3 2
+add 1 3
+mov 0 1
+mov 1 0
+shr 1 4
+add 0 1
+imm 2 1085102592571150095
+and 0 2
+imm 2 72340172838076673
+mul 0 2
+shr 0 56
+ret
+# tb_row_multiply: dest <- dest * source, preserving Hermitian phases.
+# Exact delta = |Xd&Zd|+|Xs&Zs|-|Xxor&Zxor|+2|Zd&Xs| (mod 4).
+# Input R0 dest row, R1 source row; all R8..R15 restored.
+label tb_row_multiply
+push 8
+push 9
+push 10
+push 11
+push 12
+push 13
+push 14
+push 15
+mov 8 0
+addr 6 tb_rowmul_dest
+store 6 8
+mov 9 1
+mov 0 8
+call tb_row_address
+mov 13 6
+mov 0 9
+call tb_row_address
+mov 14 6
+addr 6 tb_nwords
+load 15 6
+imm 8 0
+imm 9 0
+label tb_rowmul_word
+mov 6 8
+shl 6 3
+add 6 13
+load 10 6
+addr 3 tb_zbytes
+load 3 3
+mov 7 6
+add 7 3
+load 11 7
+mov 6 8
+shl 6 3
+add 6 14
+load 12 6
+mov 7 6
+add 7 3
+load 5 7
+mov 0 10
+and 0 11
+call tb_popcount64
+add 9 0
+mov 0 12
+and 0 5
+call tb_popcount64
+add 9 0
+mov 0 10
+xor 0 12
+mov 1 11
+xor 1 5
+and 0 1
+call tb_popcount64
+sub 9 0
+mov 0 11
+and 0 12
+call tb_popcount64
+shl 0 1
+add 9 0
+mov 6 8
+shl 6 3
+add 6 13
+mov 0 10
+xor 0 12
+store 6 0
+addr 3 tb_zbytes
+load 3 3
+add 6 3
+mov 0 11
+xor 0 5
+store 6 0
+inc 8
+cmp 8 15
+jb tb_rowmul_word
+# Stabilizer rows MUST commute and retain Hermitian +/- phase.
+# A destabilizer can anticommute with the tb_pivot; the product then has
+# an odd i-phase. Canonically hermitianize only that destabilizer row;
+# its sign convention is auxiliary, never a physical stabilizer sign.
+imm 3 1
+mov 0 9
+and 0 3
+test 0 0
+jz tb_rowmul_phase_valid
+addr 6 tb_rowmul_dest
+load 0 6
+addr 6 tb_nqubits
+load 3 6
+cmp 0 3
+jae reject
+label tb_rowmul_phase_valid
+shr 9 1
+imm 3 1
+and 9 3
+addr 1 tb_zbytes
+load 1 1
+shl 1 1
+mov 6 13
+add 6 1
+mov 7 14
+add 7 1
+load 0 6
+load 2 7
+xor 0 2
+xor 0 9
+store 6 0
+pop 15
+pop 14
+pop 13
+pop 12
+pop 11
+pop 10
+pop 9
+pop 8
+ret
+# tb_copy_row(dest, src) and tb_zero_row(dest) preserve loop registers.
+label tb_copy_row
+push 8
+push 9
+push 10
+push 11
+mov 8 0
+mov 9 1
+mov 0 8
+call tb_row_address
+mov 10 6
+mov 0 9
+call tb_row_address
+mov 11 6
+addr 6 tb_stride
+load 1 6
+shr 1 3
+label tb_copy_word
+load 0 11
+store 10 0
+imm 3 8
+add 10 3
+add 11 3
+dec 1
+jnz tb_copy_word
+pop 11
+pop 10
+pop 9
+pop 8
+ret
+label tb_zero_row
+push 8
+mov 8 0
+call tb_row_address
+addr 7 tb_stride
+load 1 7
+shr 1 3
+imm 0 0
+imm 3 8
+label tb_zero_word
+store 6 0
+add 6 3
+dec 1
+jnz tb_zero_word
+pop 8
+ret
+# MZ: if any stabilizer anticommutes -> probability 1/2, supplied bit.
+# Else multiply commuting stabilizer witnesses -> exact deterministic sign.
+label tb_measure_z
+addr 6 tb_nqubits
+load 8 6
+mov 9 8
+shl 9 1
+label tb_find_pivot
+cmp 8 9
+jae tb_deterministic_measure
+mov 0 8
+call tb_test_xrow
+test 0 0
+jnz tb_random_measure
+inc 8
+jmp tb_find_pivot
+label tb_random_measure
+addr 6 tb_pivot
+store 6 8
+# Eliminate other rows BEFORE copying tb_pivot into its destabilizer.
+# Copying first would cancel the new destabilizer itself and break
+# Bell/GHZ measurement correlations (actual reproduced defect).
+imm 8 0
+label tb_eliminate_x
+addr 6 tb_nqubits
+load 3 6
+shl 3 1
+cmp 8 3
+jae tb_pivot_clear
+addr 6 tb_pivot
+load 9 6
+cmp 8 9
+jz tb_eliminated
+mov 0 8
+call tb_test_xrow
+test 0 0
+jz tb_eliminated
+mov 0 8
+mov 1 9
+call tb_row_multiply
+label tb_eliminated
+inc 8
+jmp tb_eliminate_x
+label tb_pivot_clear
+addr 6 tb_pivot
+load 1 6
+mov 0 1
+addr 6 tb_nqubits
+load 3 6
+sub 0 3
+call tb_copy_row
+addr 6 tb_pivot
+load 0 6
+call tb_zero_row
+addr 6 tb_pivot
+load 0 6
+call tb_row_address
+addr 1 tb_zbytes
+load 1 1
+mov 7 6
+add 7 1
+addr 1 tb_off_a
+load 1 1
+add 7 1
+addr 1 tb_mask_a
+load 1 1
+store 7 1
+addr 1 tb_zbytes
+load 1 1
+shl 1 1
+add 6 1
+addr 1 tb_supplied_coin
+load 0 1
+store 6 0
+imm 1 2
+call tb_record_event
+ret
+label tb_deterministic_measure
+addr 6 tb_nqubits
+load 0 6
+shl 0 1
+call tb_zero_row
+imm 8 0
+label tb_deterministic_rows
+addr 6 tb_nqubits
+load 9 6
+cmp 8 9
+jae tb_deterministic_finish
+mov 0 8
+call tb_test_xrow
+test 0 0
+jz tb_deterministic_next
+mov 0 9
+shl 0 1
+mov 1 8
+add 1 9
+call tb_row_multiply
+label tb_deterministic_next
+inc 8
+jmp tb_deterministic_rows
+label tb_deterministic_finish
+addr 6 tb_nqubits
+load 0 6
+shl 0 1
+call tb_row_address
+addr 1 tb_zbytes
+load 1 1
+shl 1 1
+add 6 1
+load 0 6
+imm 1 1
+call tb_record_event
+ret
+# One evidence record, 32 bytes: instruction_id, qubit, outcome, denominator.
+label tb_record_event
+mov 10 0
+mov 11 1
+addr 6 tb_event_count
+load 3 6
+mov 2 3
+shl 2 5
+addr 7 tb_events
+add 7 2
+store 7 12
+imm 2 8
+add 7 2
+addr 6 tb_arg_a
+load 0 6
+store 7 0
+add 7 2
+store 7 10
+add 7 2
+store 7 11
+inc 3
+addr 6 tb_event_count
+store 6 3
+ret
+
+bss
+label tb_input
+space 524353
+label tb_output
+space 64
+label tb_events
+space 524288
+label tb_masks
+space 512
+label tb_nqubits
+space 8
+label tb_op_count
+space 8
+label tb_nwords
+space 8
+label tb_zbytes
+space 8
+label tb_stride
+space 8
+label tb_alloc_bytes
+space 8
+label tb_tableau
+space 8
+label tb_tableau_bytes
+space 8
+label tb_output_digest
+space 8
+label tb_event_count
+space 8
+label tb_arg_a
+space 8
+label tb_supplied_coin
+space 8
+label tb_off_a
+space 8
+label tb_mask_a
+space 8
+label tb_off_b
+space 8
+label tb_mask_b
+space 8
+label tb_current_gate
+space 8
+label tb_pivot
+space 8
+label tb_rowloop
+space 8
+label tb_rowmul_dest
+space 8

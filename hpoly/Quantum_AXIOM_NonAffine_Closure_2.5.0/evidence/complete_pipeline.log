@@ -1,0 +1,31 @@
+asm PASS
+ld PASS
+native source rebuild PASS
+study PASS
+coherent PASS
+hybrid PASS
+negative PASS
+emit_formal PASS
+NonAffineSemantics PASS
+FiniteCertificates PASS
+SemanticAudit PASS
+FiniteAudit PASS
+{
+  "all_pass": true,
+  "canonical_files_compared": 2415,
+  "byte_identical": true,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "stage_wall_ns": {
+    "asm": 3743013,
+    "ld": 3548102,
+    "study": 12336124046,
+    "coherent": 1143614309,
+    "hybrid": 202289430,
+    "negative": 87581565,
+    "emit_formal": 177138421,
+    "NonAffineSemantics": 3386029481,
+    "FiniteCertificates": 172761742324,
+    "SemanticAudit": 1929341797,
+    "FiniteAudit": 2408465581
+  }
+}

@@ -1,0 +1,2 @@
+/workspace/scratch/48e9cc21f825/Quantum_AXIOM_Hpoly_2.6.1_RECONSTRUCTED/source/render_study.py:31: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  ax.boxplot(x,labels=labs,patch_artist=True,boxprops={'facecolor':'#d7e5f0','edgecolor':'#264a66'},medianprops={'color':'#b64e30','linewidth':2});ax.set_ylabel('Elapsed time (ms)');ax.grid(axis='y',alpha=.22);fig.tight_layout();fig.savefig(R/'docs/reducer_timings.png',dpi=180);plt.close(fig)

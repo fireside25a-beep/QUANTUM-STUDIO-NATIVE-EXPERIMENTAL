@@ -1,0 +1,1437 @@
+# Native AXQIR compatibility compiler, implemented in ANF64.
+# stdin semantic IR; stdout complete G11 machine seed or dense QVU1 packet.
+# No output until parsing and semantic admission complete.
+code
+label start
+addr 12 input
+imm 14 0
+label read_loop
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 14
+imm 2 131073
+sub 2 14
+syscall
+imm 3 -4
+cmp 0 3
+jz read_loop
+test 0 0
+jl refuse
+jz read_done
+add 14 0
+imm 3 131072
+cmp 14 3
+ja refuse
+jmp read_loop
+label read_done
+mov 13 12
+add 13 14
+call required_token
+call lookup
+imm 3 100
+cmp 0 3
+jnz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jnz refuse
+call required_token
+call lookup
+imm 3 101
+cmp 0 3
+jz header_machine
+imm 3 104
+cmp 0 3
+jz header_tableau
+imm 3 102
+cmp 0 3
+jnz refuse
+imm 0 2
+jmp header_target
+label header_tableau
+imm 0 3
+jmp header_target
+label header_machine
+imm 0 1
+label header_target
+addr 6 target
+store 6 0
+call unsigned_number
+addr 6 width
+store 6 0
+call unsigned_number
+addr 6 aux
+store 6 0
+call unsigned_number
+addr 6 seedtag
+store 6 0
+addr 3 target
+load 0 3
+imm 3 1
+cmp 0 3
+jz machine_header
+imm 3 3
+cmp 0 3
+jz tableau_header
+addr 3 width
+load 0 3
+test 0 0
+jz refuse
+imm 3 20
+cmp 0 3
+ja refuse
+addr 3 aux
+load 0 3
+test 0 0
+jz refuse
+imm 3 32
+cmp 0 3
+ja refuse
+jmp parse_start
+label tableau_header
+addr 3 width
+load 0 3
+test 0 0
+jz refuse
+imm 3 16384
+cmp 0 3
+ja refuse
+addr 3 aux
+load 0 3
+test 0 0
+jz refuse
+imm 3 16384
+cmp 0 3
+ja refuse
+jmp parse_start
+label machine_header
+addr 3 width
+load 0 3
+imm 3 32
+cmp 0 3
+jnz refuse
+addr 3 aux
+load 0 3
+test 0 0
+jz refuse
+imm 3 1024
+cmp 0 3
+ja refuse
+addr 3 seedtag
+load 0 3
+test 0 0
+jnz refuse
+label parse_start
+imm 14 0
+label parse_record
+call required_token
+call lookup
+imm 3 103
+cmp 0 3
+jz parse_end
+imm 3 255
+cmp 0 3
+jz refuse
+mov 8 0
+imm 3 4096
+cmp 14 3
+jae refuse
+call unsigned_number
+mov 9 0
+call unsigned_number
+mov 10 0
+call signed_number
+mov 11 0
+addr 15 records
+mov 0 14
+shl 0 5
+add 15 0
+store 15 8
+imm 3 8
+add 15 3
+store 15 9
+add 15 3
+store 15 10
+add 15 3
+store 15 11
+inc 14
+jmp parse_record
+label parse_end
+test 14 14
+jz refuse
+addr 6 count
+store 6 14
+call next_token
+test 0 0
+jnz refuse
+addr 3 target
+load 0 3
+imm 3 1
+cmp 0 3
+jz machine_count
+jmp validate_start
+label machine_count
+imm 3 1024
+cmp 14 3
+ja refuse
+label validate_start
+imm 14 0
+addr 15 records
+label validate_loop
+load 8 15
+mov 6 15
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+add 6 3
+load 11 6
+addr 3 target
+load 0 3
+imm 3 1
+cmp 0 3
+jz validate_machine
+imm 3 3
+cmp 0 3
+jz validate_tableau
+jmp validate_dense
+label admitted
+inc 14
+imm 3 32
+add 15 3
+addr 3 count
+load 0 3
+cmp 14 0
+jb validate_loop
+addr 3 target
+load 0 3
+imm 3 1
+cmp 0 3
+jz lower_machine
+imm 3 3
+cmp 0 3
+jz lower_tableau
+jmp lower_dense
+# Tokenization and checked integers. R12/R13 cursor/end remain bounded.
+label required_token
+call next_token
+test 0 0
+jz refuse
+ret
+label next_token
+imm 1 0
+addr 7 token
+label skip_space
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 9
+cmp 0 3
+jz skip_one
+imm 3 10
+cmp 0 3
+jz skip_one
+imm 3 13
+cmp 0 3
+jz skip_one
+imm 3 32
+cmp 0 3
+jz skip_one
+imm 3 35
+cmp 0 3
+jz skip_comment
+jmp token_loop
+label skip_one
+inc 12
+jmp skip_space
+label skip_comment
+inc 12
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 10
+cmp 0 3
+jz skip_one
+jmp skip_comment
+label token_loop
+cmp 12 13
+jae token_end
+load8 0 12
+imm 3 9
+cmp 0 3
+jz token_end
+imm 3 10
+cmp 0 3
+jz token_end
+imm 3 13
+cmp 0 3
+jz token_end
+imm 3 32
+cmp 0 3
+jz token_end
+imm 3 33
+cmp 0 3
+jb refuse
+imm 3 126
+cmp 0 3
+ja refuse
+imm 3 63
+cmp 1 3
+jae refuse
+store8 7 0
+inc 7
+inc 1
+inc 12
+jmp token_loop
+label token_end
+imm 0 0
+store8 7 0
+mov 0 1
+ret
+label token_empty
+imm 0 0
+store8 7 0
+ret
+# Exact keyword comparison, never a collision-prone hash dispatch.
+label lookup
+addr 7 names
+label lookup_entry
+load8 0 7
+test 0 0
+jz refuse
+addr 6 token
+mov 2 7
+label compare_name
+load8 0 6
+load8 1 2
+cmp 0 1
+jnz lookup_next
+test 0 0
+jz lookup_match
+inc 6
+inc 2
+jmp compare_name
+label lookup_next
+imm 3 40
+add 7 3
+jmp lookup_entry
+label lookup_match
+imm 3 16
+add 7 3
+addr 6 target
+load 0 6
+imm 3 3
+cmp 0 3
+jz lookup_tableau
+imm 3 2
+cmp 0 3
+jnz lookup_value
+imm 3 8
+add 7 3
+jmp lookup_value
+label lookup_tableau
+imm 3 16
+add 7 3
+label lookup_value
+load 0 7
+ret
+label unsigned_number
+call required_token
+addr 6 token
+load8 0 6
+imm 3 45
+cmp 0 3
+jz refuse
+imm 7 0
+jmp digits_begin
+label signed_number
+call required_token
+addr 6 token
+imm 7 2
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz digits_begin
+imm 7 1
+inc 6
+label digits_begin
+imm 0 0
+load8 1 6
+test 1 1
+jz refuse
+label digit_loop
+load8 1 6
+test 1 1
+jz number_done
+imm 3 48
+cmp 1 3
+jb refuse
+sub 1 3
+imm 3 9
+cmp 1 3
+ja refuse
+imm 3 1844674407370955161
+cmp 0 3
+ja refuse
+jb digit_accumulate
+imm 3 5
+cmp 1 3
+ja refuse
+label digit_accumulate
+imm 3 10
+mul 0 3
+add 0 1
+inc 6
+jmp digit_loop
+label number_done
+test 7 7
+jz number_return
+imm 3 2
+cmp 7 3
+jz signed_positive
+imm 3 65535
+cmp 0 3
+ja refuse
+neg 0
+jmp number_return
+label signed_positive
+imm 3 9223372036854775807
+cmp 0 3
+ja refuse
+label number_return
+ret
+label refuse
+imm 0 1
+imm 7 2
+addr 6 error_text
+imm 2 29
+syscall
+imm 0 60
+imm 7 65
+syscall
+label write_output
+# R6 bytes, R2 length. Retry short writes and EINTR.
+mov 12 6
+mov 13 2
+label write_loop
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_loop
+test 0 0
+jle refuse
+add 12 0
+sub 13 0
+jnz write_loop
+imm 0 60
+imm 7 0
+syscall
+# FNV1a64 over R6/R2, result R0. Artifact identity, not authentication.
+label hash_bytes
+imm 0 14695981039346656037
+imm 3 1099511628211
+label hash_loop
+test 2 2
+jz hash_done
+load8 1 6
+xor 0 1
+mul 0 3
+inc 6
+dec 2
+jmp hash_loop
+label hash_done
+ret
+label validate_machine
+imm 3 0
+cmp 8 3
+jz zero_operands
+imm 3 8
+cmp 8 3
+jz zero_operands
+imm 3 17
+cmp 8 3
+jz zero_operands
+imm 3 16
+cmp 8 3
+jz machine_call
+imm 3 9
+cmp 8 3
+ja refuse
+imm 3 31
+cmp 9 3
+ja refuse
+test 11 11
+jnz refuse
+imm 3 4
+cmp 8 3
+jz machine_cx
+test 10 10
+jnz refuse
+jmp admitted
+label machine_cx
+imm 3 31
+cmp 10 3
+ja refuse
+cmp 9 10
+jz refuse
+jmp admitted
+label machine_call
+test 9 9
+jz refuse
+imm 3 255
+cmp 9 3
+ja refuse
+test 11 11
+jz refuse
+addr 3 count
+load 0 3
+cmp 10 0
+jae refuse
+mov 1 10
+add 1 11
+jb refuse
+cmp 1 0
+ja refuse
+jmp admitted
+label validate_dense
+imm 3 16
+cmp 8 3
+jz zero_operands
+imm 3 1
+cmp 8 3
+jb refuse
+imm 3 15
+cmp 8 3
+ja refuse
+addr 3 width
+load 0 3
+cmp 9 0
+jae refuse
+imm 3 9
+cmp 8 3
+jz dense_two
+imm 3 10
+cmp 8 3
+jz dense_two
+imm 3 11
+cmp 8 3
+jz dense_measure
+imm 3 13
+cmp 8 3
+jz dense_if
+imm 3 14
+cmp 8 3
+jz dense_if
+imm 3 15
+cmp 8 3
+jz dense_rz
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+jmp admitted
+label dense_two
+test 11 11
+jnz refuse
+addr 3 width
+load 0 3
+cmp 10 0
+jae refuse
+cmp 9 10
+jz refuse
+jmp admitted
+label dense_measure
+test 11 11
+jnz refuse
+jmp dense_cbit
+label dense_if
+imm 3 1
+cmp 11 3
+jb refuse
+imm 3 8
+cmp 11 3
+ja refuse
+label dense_cbit
+addr 3 aux
+load 0 3
+cmp 10 0
+jae refuse
+jmp admitted
+label dense_rz
+test 10 10
+jnz refuse
+imm 3 -65535
+cmp 11 3
+jl refuse
+imm 3 65535
+cmp 11 3
+jg refuse
+jmp admitted
+label zero_operands
+test 9 9
+jnz refuse
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+jmp admitted
+label lower_machine
+addr 7 output
+imm 0 13846482089236545
+store 7 0
+imm 3 8
+add 7 3
+imm 0 1
+store 7 0
+add 7 3
+imm 0 32
+store 7 0
+add 7 3
+addr 3 count
+load 0 3
+store 7 0
+imm 3 8
+add 7 3
+addr 3 aux
+load 0 3
+store 7 0
+# Canonical |0> tableau, destabilizer X_i then stabilizer Z_i.
+addr 7 output
+imm 3 1088
+add 7 3
+imm 1 1
+imm 2 32
+label initial_rows
+store 7 1
+mov 6 7
+imm 3 776
+add 6 3
+store 6 1
+shl 1 1
+imm 3 24
+add 7 3
+dec 2
+jnz initial_rows
+addr 6 records
+addr 7 output
+imm 3 4160
+add 7 3
+addr 3 count
+load 2 3
+shl 2 5
+label copy_records
+load8 0 6
+store8 7 0
+inc 6
+inc 7
+dec 2
+jnz copy_records
+addr 6 output
+imm 3 64
+add 6 3
+addr 3 count
+load 2 3
+shl 2 5
+imm 3 4096
+add 2 3
+call hash_bytes
+addr 7 output
+imm 3 40
+add 7 3
+store 7 0
+addr 3 count
+load 2 3
+shl 2 5
+imm 3 4160
+add 2 3
+addr 6 output
+jmp write_output
+label lower_dense
+addr 7 output
+imm 0 827676241
+store 7 0
+imm 3 4
+add 7 3
+imm 0 1
+store 7 0
+add 7 3
+addr 3 width
+load 0 3
+store 7 0
+imm 3 4
+add 7 3
+addr 3 aux
+load 0 3
+store 7 0
+imm 3 4
+add 7 3
+addr 3 count
+load 0 3
+store 7 0
+imm 3 4
+add 7 3
+imm 0 1
+store 7 0
+imm 3 4
+add 7 3
+addr 3 seedtag
+load 0 3
+store 7 0
+addr 15 records
+addr 7 output
+imm 3 48
+add 7 3
+imm 14 0
+label dense_emit_loop
+load 8 15
+mov 6 15
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+add 6 3
+load 11 6
+store8 7 8
+inc 7
+store8 7 9
+inc 7
+imm 3 9
+cmp 8 3
+jz emit_pair
+imm 3 10
+cmp 8 3
+jz emit_pair
+inc 7
+imm 3 11
+cmp 8 3
+jz emit_cbit
+imm 3 13
+cmp 8 3
+jz emit_cbit
+imm 3 14
+cmp 8 3
+jz emit_cbit
+jmp emit_tail
+label emit_pair
+store8 7 10
+inc 7
+jmp emit_tail
+label emit_cbit
+store8 7 10
+label emit_tail
+inc 7
+store 7 11
+imm 3 4
+add 7 3
+imm 0 0
+store 7 0
+imm 3 8
+add 7 3
+imm 3 32
+add 15 3
+inc 14
+addr 3 count
+load 0 3
+cmp 14 0
+jb dense_emit_loop
+addr 6 output
+imm 3 48
+add 6 3
+addr 3 count
+load 2 3
+shl 2 4
+call hash_bytes
+addr 7 output
+imm 3 32
+add 7 3
+store 7 0
+addr 3 count
+load 2 3
+shl 2 4
+imm 3 48
+add 2 3
+addr 6 output
+jmp write_output
+# QTB1 variable-width exact stabilizer packet. Independent of G11 formats.
+label validate_tableau
+imm 3 12
+cmp 8 3
+jz zero_operands
+addr 3 width
+load 0 3
+cmp 9 0
+jae refuse
+imm 3 4
+cmp 8 3
+jz tableau_pair
+imm 3 10
+cmp 8 3
+jz tableau_measure
+imm 3 11
+cmp 8 3
+jz tableau_reset
+imm 3 13
+cmp 8 3
+jz tableau_if
+imm 3 14
+cmp 8 3
+jz tableau_if
+imm 3 1
+cmp 8 3
+jb refuse
+imm 3 7
+cmp 8 3
+ja refuse
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+jmp admitted
+label tableau_pair
+test 11 11
+jnz refuse
+cmp 10 0
+jae refuse
+cmp 9 10
+jz refuse
+jmp admitted
+label tableau_measure
+addr 3 aux
+load 0 3
+cmp 10 0
+jae refuse
+jmp tableau_draw
+label tableau_reset
+test 10 10
+jnz refuse
+label tableau_draw
+imm 3 2
+cmp 11 3
+ja refuse
+jmp admitted
+label tableau_if
+addr 3 aux
+load 0 3
+cmp 10 0
+jae refuse
+imm 3 1
+cmp 11 3
+jb refuse
+imm 3 7
+cmp 11 3
+ja refuse
+imm 3 4
+cmp 11 3
+jz refuse
+jmp admitted
+label lower_tableau
+addr 7 output
+imm 0 13845335299414081
+store 7 0
+imm 3 8
+add 7 3
+imm 0 1
+store 7 0
+add 7 3
+addr 6 width
+load 0 6
+store 7 0
+imm 3 8
+add 7 3
+addr 6 aux
+load 0 6
+store 7 0
+imm 3 8
+add 7 3
+addr 6 count
+load 0 6
+store 7 0
+imm 3 8
+add 7 3
+addr 6 seedtag
+load 0 6
+store 7 0
+addr 6 records
+addr 7 output
+imm 3 64
+add 7 3
+addr 3 count
+load 2 3
+shl 2 5
+label copy_tableau_records
+load8 0 6
+store8 7 0
+inc 6
+inc 7
+dec 2
+jnz copy_tableau_records
+addr 6 output
+imm 3 64
+add 6 3
+addr 3 count
+load 2 3
+shl 2 5
+call hash_bytes
+addr 7 output
+imm 3 56
+add 7 3
+store 7 0
+addr 3 count
+load 2 3
+shl 2 5
+imm 3 64
+add 2 3
+addr 6 output
+jmp write_output
+label error_text
+db 65
+db 88
+db 81
+db 73
+db 82
+db 58
+db 32
+db 114
+db 101
+db 102
+db 117
+db 115
+db 101
+db 100
+db 32
+db 105
+db 110
+db 118
+db 97
+db 108
+db 105
+db 100
+db 32
+db 105
+db 110
+db 112
+db 117
+db 116
+db 10
+label names
+db 84
+db 65
+db 66
+db 76
+db 69
+db 65
+db 85
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 104
+dq 104
+dq 104
+db 65
+db 88
+db 81
+db 73
+db 82
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 100
+dq 100
+dq 100
+db 77
+db 65
+db 67
+db 72
+db 73
+db 78
+db 69
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 101
+dq 101
+dq 101
+db 68
+db 69
+db 78
+db 83
+db 69
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 102
+dq 102
+dq 102
+db 69
+db 78
+db 68
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 103
+dq 103
+dq 103
+db 72
+db 65
+db 76
+db 84
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 0
+dq 255
+dq 255
+db 72
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 1
+dq 1
+dq 1
+db 83
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 2
+dq 5
+dq 2
+db 83
+db 68
+db 71
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 3
+dq 6
+dq 3
+db 67
+db 88
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 4
+dq 9
+dq 4
+db 88
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 5
+dq 2
+dq 5
+db 89
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 6
+dq 3
+dq 6
+db 90
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 7
+dq 4
+dq 7
+db 69
+db 78
+db 84
+db 82
+db 79
+db 80
+db 89
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 8
+dq 255
+dq 255
+db 69
+db 80
+db 72
+db 65
+db 83
+db 69
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 9
+dq 255
+dq 255
+db 67
+db 65
+db 76
+db 76
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 16
+dq 255
+dq 255
+db 82
+db 69
+db 84
+db 85
+db 82
+db 78
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 17
+dq 255
+dq 255
+db 84
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 255
+dq 7
+dq 255
+db 84
+db 68
+db 71
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 255
+dq 8
+dq 255
+db 67
+db 90
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 255
+dq 10
+dq 255
+db 77
+db 69
+db 65
+db 83
+db 85
+db 82
+db 69
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 255
+dq 11
+dq 10
+db 82
+db 69
+db 83
+db 69
+db 84
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 255
+dq 12
+dq 11
+db 73
+db 70
+db 49
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 255
+dq 13
+dq 13
+db 73
+db 70
+db 48
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 255
+dq 14
+dq 14
+db 82
+db 90
+db 56
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 255
+dq 15
+dq 255
+db 66
+db 65
+db 82
+db 82
+db 73
+db 69
+db 82
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 255
+dq 16
+dq 12
+db 0
+bss
+label target
+space 8
+label width
+space 8
+label aux
+space 8
+label seedtag
+space 8
+label count
+space 8
+label token
+space 64
+label input
+space 131073
+label records
+space 131072
+label output
+space 135232

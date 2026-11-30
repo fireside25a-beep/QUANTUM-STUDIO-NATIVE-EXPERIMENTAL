@@ -1,0 +1,459 @@
+# ANF64 self-hosted native source-to-AXQP03 compiler: bounded exact path query.
+# Minimal AXQPATH syntax, not a claim to the future full AXIOM language.
+# Native stdin: AXQPATH 3 N, TARGET q, quantum gate lines, END.
+# Native stdout: complete checked AXQP03 packet or no output on refusal.
+code
+label start
+addr 12 input
+imm 13 0
+label input_read
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 131073
+sub 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz input_read
+test 0 0
+jl reject
+jz input_complete
+add 13 0
+imm 3 131072
+cmp 13 3
+ja reject
+jmp input_read
+label input_complete
+addr 12 input
+add 13 12
+call required_token
+addr 6 token
+load 0 6
+imm 3 20358837820282945
+cmp 0 3
+jnz reject
+call read_number
+imm 3 3
+cmp 0 3
+jnz reject
+call read_number
+test 0 0
+jz reject
+imm 3 2048
+cmp 0 3
+ja reject
+addr 6 nqubits
+store 6 0
+imm 3 63
+add 0 3
+shr 0 6
+addr 6 nwords
+store 6 0
+# Build 64 valid 64-bit masks, no undefined variable shift.
+addr 6 masks
+imm 0 1
+imm 3 8
+imm 1 64
+label mask_init
+store 6 0
+shl 0 1
+add 6 3
+dec 1
+jnz mask_init
+label instruction_loop
+call required_token
+addr 6 token
+load 0 6
+imm 3 4476485
+cmp 0 3
+jz finish_program
+imm 3 92656526049620
+cmp 0 3
+jz parse_target
+imm 8 0
+imm 3 72
+cmp 0 3
+jnz name_s
+imm 8 1
+jmp parse_one
+label name_s
+imm 3 83
+cmp 0 3
+jnz name_sdg
+imm 8 2
+jmp parse_one
+label name_sdg
+imm 3 4670547
+cmp 0 3
+jnz name_x
+imm 8 3
+jmp parse_one
+label name_x
+imm 3 88
+cmp 0 3
+jnz name_y
+imm 8 5
+jmp parse_one
+label name_y
+imm 3 89
+cmp 0 3
+jnz name_z
+imm 8 6
+jmp parse_one
+label name_z
+imm 3 90
+cmp 0 3
+jnz name_t
+imm 8 7
+jmp parse_one
+label name_t
+imm 3 84
+cmp 0 3
+jnz name_tdg
+imm 8 8
+jmp parse_one
+label name_tdg
+imm 3 4670548
+cmp 0 3
+jnz name_cx
+imm 8 9
+jmp parse_one
+label name_cx
+imm 3 22595
+cmp 0 3
+jnz name_cz
+imm 8 4
+jmp parse_two
+label name_cz
+imm 3 23107
+cmp 0 3
+jnz name_swap
+imm 8 10
+jmp parse_two
+label name_swap
+imm 3 1346459475
+cmp 0 3
+jnz reject
+imm 8 11
+jmp parse_two
+label parse_target
+call read_number
+call validate_q
+# TARGET sets the corresponding bit in the requested basis projection.
+mov 9 0
+call target_bit_set
+jmp instruction_loop
+label parse_one
+call read_number
+call validate_q
+mov 9 0
+imm 10 0
+imm 3 1
+cmp 8 3
+jnz store_operation
+addr 6 hcount
+load 0 6
+inc 0
+imm 3 20
+cmp 0 3
+ja reject
+store 6 0
+jmp store_operation
+label parse_two
+call read_number
+call validate_q
+mov 9 0
+call read_number
+call validate_q
+cmp 0 9
+jz reject
+mov 10 0
+label store_operation
+addr 6 op_count
+load 0 6
+imm 3 4096
+cmp 0 3
+jae reject
+mov 1 0
+shl 1 5
+addr 6 packet
+imm 3 64
+add 6 3
+add 6 1
+store 6 8
+imm 3 8
+add 6 3
+store 6 9
+add 6 3
+store 6 10
+add 6 3
+imm 0 0
+store 6 0
+addr 6 op_count
+load 0 6
+inc 0
+store 6 0
+jmp instruction_loop
+label finish_program
+# Refuse tokens following END, before publishing any bytes.
+call next_token
+test 0 0
+jnz reject
+# Worst-case exact paths*operations <=35,000,000 work units.
+imm 1 1
+addr 6 hcount
+load 0 6
+label count_paths
+test 0 0
+jz paths_ready
+shl 1 1
+dec 0
+jmp count_paths
+label paths_ready
+addr 6 op_count
+load 2 6
+inc 2
+mul 2 1
+imm 3 35000000
+cmp 2 3
+ja reject
+# Payload target is packed ceil(nqubits/64) words after operations.
+addr 6 packet
+imm 3 64
+add 6 3
+addr 7 op_count
+load 0 7
+shl 0 5
+add 6 0
+addr 7 target
+addr 3 nwords
+load 1 3
+imm 3 8
+label copy_target
+load 0 7
+store 6 0
+add 6 3
+add 7 3
+dec 1
+jnz copy_target
+# Exactly calculated total record size.
+addr 7 op_count
+load 2 7
+shl 2 5
+addr 7 nwords
+load 0 7
+shl 0 3
+add 2 0
+imm 3 64
+add 2 3
+addr 7 total_bytes
+store 7 2
+# Canonical ABI-v3 header.
+addr 6 packet
+imm 0 56282598955073
+store 6 0
+imm 3 8
+add 6 3
+imm 0 3
+store 6 0
+add 6 3
+addr 7 nqubits
+load 0 7
+store 6 0
+add 6 3
+addr 7 op_count
+load 0 7
+store 6 0
+add 6 3
+addr 7 total_bytes
+load 0 7
+store 6 0
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+# checksum only payload bytes, excluding header
+addr 6 packet
+imm 3 64
+add 6 3
+addr 7 total_bytes
+load 1 7
+sub 1 3
+call fnv_bytes
+addr 6 packet
+imm 3 48
+add 6 3
+store 6 0
+add 6 3
+imm 0 0
+store 6 0
+addr 6 packet
+addr 7 total_bytes
+load 2 7
+call write_all
+imm 0 60
+imm 7 0
+syscall
+# Validated decimal fields <= 1,000,000 (all real fields <= 2048).
+label read_number
+call required_token
+addr 6 token
+imm 0 0
+label number_loop
+load8 1 6
+test 1 1
+jz number_done
+imm 3 48
+cmp 1 3
+jb reject
+imm 3 57
+cmp 1 3
+ja reject
+imm 3 48
+sub 1 3
+imm 3 10
+mul 0 3
+add 0 1
+imm 3 1000000
+cmp 0 3
+ja reject
+inc 6
+jmp number_loop
+label number_done
+ret
+label validate_q
+addr 6 nqubits
+load 3 6
+cmp 0 3
+jae reject
+ret
+# mask lookup; R9 index, R0,R1,R2,R3,R6,R7 clobbered.
+label target_bit_set
+mov 0 9
+shr 0 6
+shl 0 3
+addr 7 target
+add 7 0
+mov 0 9
+imm 3 63
+and 0 3
+shl 0 3
+addr 6 masks
+add 6 0
+load 0 6
+load 1 7
+or 1 0
+store 7 1
+ret
+# Token source [R12,R13), whitespace + # comments; max token 63.
+label required_token
+call next_token
+test 0 0
+jz reject
+ret
+label next_token
+addr 7 token
+imm 0 0
+store 7 0
+imm 1 0
+label skip_ws
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 32
+cmp 0 3
+jz ws_one
+imm 3 9
+cmp 0 3
+jz ws_one
+imm 3 10
+cmp 0 3
+jz ws_one
+imm 3 13
+cmp 0 3
+jz ws_one
+imm 3 35
+cmp 0 3
+jz ws_comment
+jmp token_chars
+label ws_comment
+inc 12
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 10
+cmp 0 3
+jz ws_one
+jmp ws_comment
+label ws_one
+inc 12
+jmp skip_ws
+label token_chars
+cmp 12 13
+jae token_done
+load8 0 12
+imm 3 32
+cmp 0 3
+jz token_done
+imm 3 9
+cmp 0 3
+jz token_done
+imm 3 10
+cmp 0 3
+jz token_done
+imm 3 13
+cmp 0 3
+jz token_done
+imm 3 33
+cmp 0 3
+jb reject
+imm 3 126
+cmp 0 3
+ja reject
+imm 3 63
+cmp 1 3
+jae reject
+store8 7 0
+inc 7
+inc 12
+inc 1
+jmp token_chars
+label token_done
+imm 0 0
+store8 7 0
+mov 0 1
+ret
+label token_empty
+imm 0 0
+ret
+label fnv_bytes
+imm 0 14695981039346656037
+test 1 1
+jz hash_done
+imm 3 1099511628211
+label hash_loop
+load8 2 6
+xor 0 2
+mul 0 3
+inc 6
+dec 1
+jnz hash_loop
+label hash_done
+ret
+label write_all
+imm 0 1
+imm 7 1
+syscall
+test 0 0
+jle reject
+add 6 0
+sub 2 0
+test 2 2
+jnz write_all
+ret
+label reject
+imm 0 60
+imm 7 65
+syscall

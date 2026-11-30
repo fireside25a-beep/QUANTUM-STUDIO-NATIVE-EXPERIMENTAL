@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research framework, cite the exact version, theorem or evidence artifact."
+title: "Quantum AXIOM: The Hpoly Research Framework"
+authors:
+  - family-names: Moraru
+    given-names: Alexandru
+version: "2.7.4"
+date-released: 2026-11-30
+type: software
+abstract: "Uniform quantum witness generation, native oracle compilation, exact recursive decision and formal verification. The Hpoly complexity implication is conditional on the stated uniform-generator and model-translation premises; the established inclusion P subseteq BQP has a separate constructive formalization."

@@ -1,0 +1,25 @@
+{
+  "name": "random_022",
+  "n": 7,
+  "m": 9,
+  "models": 0,
+  "free": 4,
+  "native_ns": 359855,
+  "cadical_ns": 1875185,
+  "cakelpr_ns": 1743198,
+  "reversible": 128,
+  "status": "UNSAT",
+  "route": "native_anf64_binary_projection",
+  "complete": true,
+  "backdoor": [
+    0,
+    3,
+    5,
+    6
+  ],
+  "free_backdoor": 4,
+  "leaves": 16,
+  "projection_stages": 60,
+  "resolution_pairs": 12,
+  "witness": null
+}

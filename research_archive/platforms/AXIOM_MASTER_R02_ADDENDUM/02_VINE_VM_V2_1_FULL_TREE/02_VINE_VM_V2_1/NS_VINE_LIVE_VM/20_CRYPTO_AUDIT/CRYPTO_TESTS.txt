@@ -1,0 +1,19 @@
+GATE 03 PASS cryptographic graph identity
+GATE 04 PASS Merkle canonical package identity and tamper sensitivity
+GATE 05 PASS publisher signature verification
+GATE 06 PASS trusted publisher package acceptance
+GATE 24 PASS signed placement artifact verification
+GATE 25 PASS placement artifact tamper rejection
+GATE 35 PASS native storage payload tamper rejection
+GATE 42 PASS signed package save/load verification
+GATE 43 PASS signed package trailing-data rejection
+GATE 44 PASS signed package tamper rejection
+GATE 53 PASS whole VM state digest tamper rejection
+GATE 64 PASS deterministic Merkle root
+GATE 65 PASS signature algorithm agility fail-closed
+GATE 66 PASS trusted publisher policy
+GATE 67 PASS package rollback protection
+GATE 68 PASS key revocation enforcement
+GATE 69 PASS signed per-device placement artifact
+GATE 70 PASS placement artifact seed commitment tamper rejection
+GATE 73 PASS trusted signed package live loading

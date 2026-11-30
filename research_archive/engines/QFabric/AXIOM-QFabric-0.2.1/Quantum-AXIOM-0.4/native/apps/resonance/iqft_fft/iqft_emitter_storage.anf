@@ -1,0 +1,37 @@
+bss
+label input
+space 256
+label token
+space 64
+label packet_header
+space 64
+label nq
+space 8
+label mode
+space 8
+label param
+space 8
+label output_flag
+space 8
+label dimension
+space 8
+code
+label error_text
+db 65
+db 88
+db 73
+db 81
+db 70
+db 84
+db 48
+db 54
+db 32
+db 82
+db 69
+db 70
+db 85
+db 83
+db 69
+db 68
+db 10
+db 0

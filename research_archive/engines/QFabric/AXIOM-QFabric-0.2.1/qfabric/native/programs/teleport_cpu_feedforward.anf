@@ -1,0 +1,96 @@
+# AXIOM QFabric — native CPU-controlled quantum teleportation.
+# Reusable ANF64-Q CPU program, not fixed inside vQPU runtime.
+# The CPU explicitly submits gate micro-ops to the shared mmap command ring.
+# qsubmit acknowledges completion; C0/C1 are read from the shared word +32.
+# This exactly follows requested preparation T(Q0); H(Q0), which prepares |+>.
+label cpu_program
+rdtsc
+imm 3 4294967295
+and 0 3
+shl 2 32
+or 0 2
+addr 6 cpu_tsc_start
+store 6 0
+qfabric
+# Bell-pair preparation H(Q1), CX(Q1,Q2).
+imm 8 1
+imm 9 1
+imm 10 0
+imm 11 0
+call qsubmit
+imm 8 4
+imm 9 1
+imm 10 2
+imm 11 0
+call qsubmit
+# Requested input preparation: T(Q0) then H(Q0).
+imm 8 2
+imm 9 0
+imm 10 0
+imm 11 0
+call qsubmit
+imm 8 1
+imm 9 0
+imm 10 0
+imm 11 0
+call qsubmit
+# Bell measurement interaction: CX(Q0,Q1); H(Q0).
+imm 8 4
+imm 9 0
+imm 10 1
+imm 11 0
+call qsubmit
+imm 8 1
+imm 9 0
+imm 10 0
+imm 11 0
+call qsubmit
+# MEASURE Q0 -> C0, Q1 -> C1, RDSEED fresh selectors = 2.
+imm 8 8
+imm 9 0
+imm 10 0
+imm 11 2
+call qsubmit
+imm 8 8
+imm 9 1
+imm 10 1
+imm 11 2
+call qsubmit
+# CPU reads actual completed measurement bits from shared mmap +32.
+# X on Q2 iff C1 = 1 (bit 1).
+addr 6 shared_ptr
+load 6 6
+imm 3 32
+add 6 3
+load 0 6
+imm 3 2
+and 0 3
+test 0 0
+jz teleport_skip_x
+imm 8 5
+imm 9 2
+imm 10 0
+imm 11 0
+call qsubmit
+label teleport_skip_x
+# CPU re-reads shared memory: Z on Q2 iff C0 = 1 (bit 0).
+addr 6 shared_ptr
+load 6 6
+imm 3 32
+add 6 3
+load 0 6
+imm 3 1
+and 0 3
+test 0 0
+jz teleport_skip_z
+imm 8 6
+imm 9 2
+imm 10 0
+imm 11 0
+call qsubmit
+label teleport_skip_z
+jmp finish_cpu
+label configured_width
+dq 3
+label configured_profile
+dq 0

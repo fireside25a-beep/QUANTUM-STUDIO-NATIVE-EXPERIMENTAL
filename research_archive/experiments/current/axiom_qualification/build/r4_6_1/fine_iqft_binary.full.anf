@@ -1,0 +1,1042 @@
+# Quantum AXIOM ANF64 binary-input general-state inverse QFT.
+# AXIBIN1 (32B header): magic 0x00314e4942495841, version=1,
+# n=1..20, FNV1a64 over exactly 16*(2^n) raw signed Q30 complex bytes.
+# Output AXIOUT1 (48B header): magic, version, n, input_hash,
+# output_hash, output_Q60_squared_norm; followed by all final amplitudes.
+# Input must be normalized. Every IQFT gate acts on the supplied state,
+# not on a canned Fourier state. Supports arbitrary entangled inputs.
+code
+label start
+addr 12 binary_header
+imm 13 32
+label read_header_loop
+imm 0 0
+imm 7 0
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_header_loop
+test 0 0
+jle refuse
+add 12 0
+sub 13 0
+jnz read_header_loop
+addr 6 binary_header
+load 0 6
+imm 3 13878350410504257
+cmp 0 3
+jnz refuse
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz refuse
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 20
+cmp 0 3
+ja refuse
+addr 7 width
+store 7 0
+mov 8 0
+imm 0 1
+label binary_width_loop
+shl 0 1
+dec 8
+jnz binary_width_loop
+addr 6 nstates
+store 6 0
+shl 0 4
+addr 6 payload_bytes
+store 6 0
+# Allocate exactly N*16 bytes via native Linux mmap.
+imm 0 9
+imm 7 0
+addr 6 payload_bytes
+load 6 6
+imm 2 3
+imm 10 34
+imm 8 -1
+imm 9 0
+syscall
+test 0 0
+jl refuse
+addr 6 state_ptr
+store 6 0
+mov 12 0
+addr 6 payload_bytes
+load 13 6
+label read_payload_loop
+imm 0 0
+imm 7 0
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_payload_loop
+test 0 0
+jle refuse
+add 12 0
+sub 13 0
+jnz read_payload_loop
+# Reject trailing bytes (including a second record).
+imm 0 0
+imm 7 0
+addr 6 trailer
+imm 2 1
+syscall
+imm 3 -4
+cmp 0 3
+jz read_tail_again
+test 0 0
+jnz refuse
+jmp tail_done
+label read_tail_again
+imm 0 0
+imm 7 0
+addr 6 trailer
+imm 2 1
+syscall
+test 0 0
+jnz refuse
+label tail_done
+# Verify checksum of the ACTUAL input vector.
+addr 6 state_ptr
+load 6 6
+addr 7 payload_bytes
+load 2 7
+call hash_bytes
+addr 6 binary_header
+imm 3 24
+add 6 3
+load 8 6
+cmp 0 8
+jnz refuse
+addr 6 input_hash
+store 6 0
+# Input normalization, bounds and overflow protection.
+addr 6 nstates
+load 13 6
+imm 12 0
+imm 15 0
+imm 14 1073741824
+label verify_norm_loop
+cmp 12 13
+jae norm_verified
+addr 6 state_ptr
+load 6 6
+mov 7 12
+shl 7 4
+add 6 7
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+cmp 8 14
+jg refuse
+cmp 9 14
+jg refuse
+mov 3 14
+neg 3
+cmp 8 3
+jl refuse
+cmp 9 3
+jl refuse
+mov 0 8
+mul 0 8
+mov 1 9
+mul 1 9
+add 0 1
+cmp 0 1
+jb refuse
+mov 1 15
+add 1 0
+cmp 1 15
+jb refuse
+mov 15 1
+inc 12
+jmp verify_norm_loop
+label norm_verified
+# Q60 unity, tolerance 1/1024 for Q30-quantized state input.
+imm 3 1151795604700000000
+cmp 15 3
+jb refuse
+imm 3 1154047404510000000
+cmp 15 3
+ja refuse
+addr 6 input_norm
+store 6 15
+# An explicit SWAP network followed by the standard IQFT gate sequence.
+imm 0 0
+addr 6 current_q
+store 6 0
+label binary_reverse_loop
+addr 6 width
+load 8 6
+shr 8 1
+addr 6 current_q
+load 0 6
+cmp 0 8
+jae binary_reverse_done
+addr 6 swap_q0
+store 6 0
+addr 6 width
+load 8 6
+dec 8
+sub 8 0
+addr 6 swap_q1
+store 6 8
+call apply_swap
+addr 6 current_q
+load 0 6
+inc 0
+store 6 0
+jmp binary_reverse_loop
+label binary_reverse_done
+imm 0 0
+addr 6 current_q
+store 6 0
+label binary_iqft_outer
+call apply_h
+addr 6 current_q
+load 0 6
+inc 0
+addr 6 cp_q1
+store 6 0
+label binary_iqft_cp_loop
+addr 6 cp_q1
+load 0 6
+addr 6 width
+load 3 6
+cmp 0 3
+jae binary_iqft_cp_done
+addr 6 current_q
+load 0 6
+addr 6 cp_q0
+store 6 0
+addr 6 cp_q1
+load 8 6
+sub 8 0
+addr 6 cangle
+store 6 8
+call apply_controlled_phase
+addr 6 cp_q1
+load 0 6
+inc 0
+store 6 0
+jmp binary_iqft_cp_loop
+label binary_iqft_cp_done
+addr 6 current_q
+load 0 6
+inc 0
+store 6 0
+addr 6 width
+load 3 6
+cmp 0 3
+jb binary_iqft_outer
+# Scan *all* resulting states and hash all output bytes.
+addr 6 nstates
+load 13 6
+imm 12 0
+imm 15 0
+label binary_output_norm_loop
+cmp 12 13
+jae binary_output_norm_done
+addr 6 state_ptr
+load 6 6
+mov 7 12
+shl 7 4
+add 6 7
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+mov 0 8
+mul 0 8
+mov 1 9
+mul 1 9
+add 0 1
+mov 1 15
+add 1 0
+cmp 1 15
+jb refuse
+mov 15 1
+inc 12
+jmp binary_output_norm_loop
+label binary_output_norm_done
+addr 6 state_ptr
+load 6 6
+addr 7 payload_bytes
+load 2 7
+call hash_bytes
+addr 6 output_hash
+store 6 0
+addr 6 binary_output
+imm 0 13884999237982273
+store 6 0
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+addr 7 width
+load 0 7
+store 6 0
+add 6 3
+addr 7 input_hash
+load 0 7
+store 6 0
+add 6 3
+addr 7 output_hash
+load 0 7
+store 6 0
+add 6 3
+store 6 15
+addr 12 binary_output
+imm 13 48
+call binary_write_exact
+addr 6 state_ptr
+load 12 6
+addr 6 payload_bytes
+load 13 6
+call binary_write_exact
+imm 0 60
+imm 7 0
+syscall
+label binary_write_exact
+label binary_write_loop
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz binary_write_loop
+test 0 0
+jle refuse
+add 12 0
+sub 13 0
+jnz binary_write_loop
+ret
+# Table-assembled positive e^(+i*2*pi*y*2^j/2^n) preparation phases.
+# Remainder-free dyadic roots, normalized Q30 constants, no external math.
+label make_input_phase
+addr 6 phase_c
+imm 0 1073741824
+store 6 0
+addr 6 phase_s
+imm 0 0
+store 6 0
+addr 6 width
+load 0 6
+addr 6 current_q
+load 3 6
+sub 0 3
+addr 6 bits_left
+store 6 0
+imm 0 1
+addr 6 bit_mask
+store 6 0
+imm 0 0
+addr 6 bit_index
+store 6 0
+label root_bit_loop
+addr 6 bit_index
+load 0 6
+addr 6 bits_left
+load 3 6
+cmp 0 3
+jae roots_done
+addr 6 requested
+load 1 6
+addr 6 bit_mask
+load 3 6
+and 1 3
+test 1 1
+jz root_skip
+addr 6 bits_left
+load 8 6
+dec 8
+sub 8 0
+shl 8 3
+addr 6 roots_cos
+add 6 8
+load 10 6
+addr 6 roots_sin
+add 6 8
+load 11 6
+addr 6 phase_c
+load 8 6
+addr 6 phase_s
+load 9 6
+mov 0 8
+mul 0 10
+mov 1 9
+mul 1 11
+sub 0 1
+sar 0 30
+addr 6 temp_c
+store 6 0
+mov 0 8
+mul 0 11
+mov 1 9
+mul 1 10
+add 0 1
+sar 0 30
+addr 6 phase_s
+store 6 0
+addr 6 temp_c
+load 0 6
+addr 6 phase_c
+store 6 0
+label root_skip
+addr 6 bit_mask
+load 0 6
+shl 0 1
+store 6 0
+addr 6 bit_index
+load 0 6
+inc 0
+store 6 0
+jmp root_bit_loop
+label roots_done
+ret
+# Multiplication: (r+i*j)(cos+i*sin), all scaled Q30.
+# Parameters: R8=r, R9=imag, R10=cos, R11=sin -> R0=real,R1=imag.
+label complex_multiply
+mov 0 8
+mul 0 10
+mov 1 9
+mul 1 11
+sub 0 1
+sar 0 30
+addr 6 temp_real
+store 6 0
+mov 0 8
+mul 0 11
+mov 1 9
+mul 1 10
+add 0 1
+sar 0 30
+mov 1 0
+addr 6 temp_real
+load 0 6
+ret
+# In-place native complex-amplitude gate kernels; 16B per basis amplitude.
+# Gate calls consume actual state and operate on 1..20 qubits.
+label apply_h
+addr 6 current_q
+load 0 6
+imm 14 1
+# variable shifts generated by a real loop (ANF64 shift count is immediate).
+label h_mask_next
+test 0 0
+jz h_mask_done
+shl 14 1
+dec 0
+jmp h_mask_next
+label h_mask_done
+addr 6 nstates
+load 13 6
+imm 12 0
+label h_index
+cmp 12 13
+jae h_done
+mov 0 12
+and 0 14
+test 0 0
+jnz h_skip
+addr 6 state_ptr
+load 6 6
+mov 7 12
+shl 7 4
+add 6 7
+mov 7 12
+or 7 14
+shl 7 4
+addr 2 state_ptr
+load 2 2
+add 2 7
+load 8 6
+load 10 2
+imm 3 8
+add 6 3
+add 2 3
+load 9 6
+load 11 2
+imm 3 759250125
+mov 0 8
+add 0 10
+mul 0 3
+sar 0 30
+mov 1 8
+sub 1 10
+mul 1 3
+sar 1 30
+imm 7 8
+sub 6 7
+sub 2 7
+store 6 0
+store 2 1
+mov 0 9
+add 0 11
+mul 0 3
+sar 0 30
+mov 1 9
+sub 1 11
+mul 1 3
+sar 1 30
+add 6 7
+add 2 7
+store 6 0
+store 2 1
+label h_skip
+inc 12
+jmp h_index
+label h_done
+ret
+
+label apply_one_phase
+addr 6 current_q
+load 0 6
+imm 14 1
+label one_mask_next
+test 0 0
+jz one_mask_done
+shl 14 1
+dec 0
+jmp one_mask_next
+label one_mask_done
+addr 6 nstates
+load 13 6
+imm 12 0
+label one_index
+cmp 12 13
+jae one_done
+mov 0 12
+and 0 14
+test 0 0
+jz one_skip
+addr 6 state_ptr
+load 6 6
+mov 7 12
+shl 7 4
+add 6 7
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+addr 6 phase_c
+load 10 6
+addr 6 phase_s
+load 11 6
+call complex_multiply
+addr 6 state_ptr
+load 6 6
+mov 7 12
+shl 7 4
+add 6 7
+store 6 0
+imm 3 8
+add 6 3
+store 6 1
+label one_skip
+inc 12
+jmp one_index
+label one_done
+ret
+
+label apply_swap
+addr 6 swap_q0
+load 0 6
+imm 14 1
+label swap_mask0_next
+test 0 0
+jz swap_mask0_done
+shl 14 1
+dec 0
+jmp swap_mask0_next
+label swap_mask0_done
+addr 6 swap_q1
+load 0 6
+imm 15 1
+label swap_mask1_next
+test 0 0
+jz swap_mask1_done
+shl 15 1
+dec 0
+jmp swap_mask1_next
+label swap_mask1_done
+addr 6 nstates
+load 13 6
+imm 12 0
+label swap_index
+cmp 12 13
+jae swap_done
+mov 0 12
+and 0 14
+test 0 0
+jnz swap_skip
+mov 0 12
+and 0 15
+test 0 0
+jz swap_skip
+addr 6 state_ptr
+load 6 6
+mov 7 12
+shl 7 4
+add 6 7
+mov 7 12
+xor 7 14
+xor 7 15
+shl 7 4
+addr 2 state_ptr
+load 2 2
+add 2 7
+load 8 6
+load 9 2
+store 6 9
+store 2 8
+imm 3 8
+add 6 3
+add 2 3
+load 8 6
+load 9 2
+store 6 9
+store 2 8
+label swap_skip
+inc 12
+jmp swap_index
+label swap_done
+ret
+
+label apply_controlled_phase
+# cangle = 1..19; roots_cos + roots_sin are positive-angle table.
+addr 6 cangle
+load 0 6
+shl 0 3
+addr 6 roots_cos
+add 6 0
+load 10 6
+addr 6 coeff_c
+store 6 10
+addr 6 cangle
+load 0 6
+shl 0 3
+addr 6 roots_sin
+add 6 0
+load 11 6
+neg 11
+addr 6 coeff_s
+store 6 11
+addr 6 cp_q0
+load 0 6
+imm 14 1
+label cp_mask0_next
+test 0 0
+jz cp_mask0_done
+shl 14 1
+dec 0
+jmp cp_mask0_next
+label cp_mask0_done
+addr 6 cp_q1
+load 0 6
+imm 15 1
+label cp_mask1_next
+test 0 0
+jz cp_mask1_done
+shl 15 1
+dec 0
+jmp cp_mask1_next
+label cp_mask1_done
+or 14 15
+addr 6 nstates
+load 13 6
+imm 12 0
+label cp_index
+cmp 12 13
+jae cp_done
+mov 0 12
+and 0 14
+cmp 0 14
+jnz cp_skip
+addr 6 state_ptr
+load 6 6
+mov 7 12
+shl 7 4
+add 6 7
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+addr 6 coeff_c
+load 10 6
+addr 6 coeff_s
+load 11 6
+call complex_multiply
+addr 6 state_ptr
+load 6 6
+mov 7 12
+shl 7 4
+add 6 7
+store 6 0
+imm 3 8
+add 6 3
+store 6 1
+label cp_skip
+inc 12
+jmp cp_index
+label cp_done
+ret
+# Tokenization and checked integers. R12/R13 cursor/end remain bounded.
+label required_token
+call next_token
+test 0 0
+jz refuse
+ret
+label next_token
+imm 1 0
+addr 7 token
+label skip_space
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 9
+cmp 0 3
+jz skip_one
+imm 3 10
+cmp 0 3
+jz skip_one
+imm 3 13
+cmp 0 3
+jz skip_one
+imm 3 32
+cmp 0 3
+jz skip_one
+imm 3 35
+cmp 0 3
+jz skip_comment
+jmp token_loop
+label skip_one
+inc 12
+jmp skip_space
+label skip_comment
+inc 12
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 10
+cmp 0 3
+jz skip_one
+jmp skip_comment
+label token_loop
+cmp 12 13
+jae token_end
+load8 0 12
+imm 3 9
+cmp 0 3
+jz token_end
+imm 3 10
+cmp 0 3
+jz token_end
+imm 3 13
+cmp 0 3
+jz token_end
+imm 3 32
+cmp 0 3
+jz token_end
+imm 3 33
+cmp 0 3
+jb refuse
+imm 3 126
+cmp 0 3
+ja refuse
+imm 3 63
+cmp 1 3
+jae refuse
+store8 7 0
+inc 7
+inc 1
+inc 12
+jmp token_loop
+label token_end
+imm 0 0
+store8 7 0
+mov 0 1
+ret
+label token_empty
+imm 0 0
+store8 7 0
+ret
+# Exact keyword comparison, never a collision-prone hash dispatch.
+label unsigned_number
+call required_token
+addr 6 token
+load8 0 6
+imm 3 45
+cmp 0 3
+jz refuse
+imm 7 0
+jmp digits_begin
+label signed_number
+call required_token
+addr 6 token
+imm 7 2
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz digits_begin
+imm 7 1
+inc 6
+label digits_begin
+imm 0 0
+load8 1 6
+test 1 1
+jz refuse
+label digit_loop
+load8 1 6
+test 1 1
+jz number_done
+imm 3 48
+cmp 1 3
+jb refuse
+sub 1 3
+imm 3 9
+cmp 1 3
+ja refuse
+imm 3 1844674407370955161
+cmp 0 3
+ja refuse
+jb digit_accumulate
+imm 3 5
+cmp 1 3
+ja refuse
+label digit_accumulate
+imm 3 10
+mul 0 3
+add 0 1
+inc 6
+jmp digit_loop
+label number_done
+test 7 7
+jz number_return
+imm 3 2
+cmp 7 3
+jz signed_positive
+imm 3 65535
+cmp 0 3
+ja refuse
+neg 0
+jmp number_return
+label signed_positive
+imm 3 9223372036854775807
+cmp 0 3
+ja refuse
+label number_return
+ret
+label refuse
+imm 0 1
+imm 7 2
+addr 6 error_text
+imm 2 29
+syscall
+imm 0 60
+imm 7 65
+syscall
+label write_output
+# R6 bytes, R2 length. Retry short writes and EINTR.
+mov 12 6
+mov 13 2
+label write_loop
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_loop
+test 0 0
+jle refuse
+add 12 0
+sub 13 0
+jnz write_loop
+imm 0 60
+imm 7 0
+syscall
+# FNV1a64 over R6/R2, result R0. Artifact identity, not authentication.
+label hash_bytes
+imm 0 14695981039346656037
+imm 3 1099511628211
+label hash_loop
+test 2 2
+jz hash_done
+load8 1 6
+xor 0 1
+mul 0 3
+inc 6
+dec 2
+jmp hash_loop
+label hash_done
+ret
+# Q30 roots e^(i*pi/2^k), k=0..19; independent Python math is
+# only used to establish compile-time numeric constants, never at runtime.
+# The runtime IQFT operates on state arrays in this ANF64 executable.
+label roots_cos
+dq -1073741824
+dq 0
+dq 759250125
+dq 992008094
+dq 1053110176
+dq 1068571464
+dq 1072448455
+dq 1073418433
+dq 1073660973
+dq 1073721611
+dq 1073736771
+dq 1073740561
+dq 1073741508
+dq 1073741745
+dq 1073741804
+dq 1073741819
+dq 1073741823
+dq 1073741824
+dq 1073741824
+dq 1073741824
+label roots_sin
+dq 0
+dq 1073741824
+dq 759250125
+dq 410903207
+dq 209476638
+dq 105245103
+dq 52686014
+dq 26350943
+dq 13176464
+dq 6588356
+dq 3294193
+dq 1647099
+dq 823550
+dq 411775
+dq 205887
+dq 102944
+dq 51472
+dq 25736
+dq 12868
+dq 6434
+label error_text
+db 65
+db 88
+db 73
+db 81
+db 70
+db 84
+db 58
+db 32
+db 114
+db 101
+db 102
+db 117
+db 115
+db 101
+db 100
+db 32
+db 105
+db 110
+db 118
+db 97
+db 108
+db 105
+db 100
+db 32
+db 105
+db 110
+db 112
+db 117
+db 116
+db 10
+bss
+label input
+space 256
+label token
+space 64
+label width
+space 8
+label want_state
+space 8
+label nstates
+space 8
+label requested
+space 8
+label current_q
+space 8
+label prep_count
+space 8
+label h_iqft
+space 8
+label cp_count
+space 8
+label swap_count
+space 8
+label cp_q0
+space 8
+label cp_q1
+space 8
+label swap_q0
+space 8
+label swap_q1
+space 8
+label cangle
+space 8
+label bits_left
+space 8
+label bit_mask
+space 8
+label bit_index
+space 8
+label phase_c
+space 8
+label phase_s
+space 8
+label coeff_c
+space 8
+label coeff_s
+space 8
+label temp_c
+space 8
+label temp_real
+space 8
+label total_sq
+space 8
+label winner_real
+space 8
+label winner_imag
+space 8
+label record
+space 120
+label state_ptr
+space 8
+bss
+label binary_header
+space 32
+label binary_output
+space 48
+label trailer
+space 8
+label payload_bytes
+space 8
+label input_hash
+space 8
+label input_norm
+space 8
+label output_hash
+space 8

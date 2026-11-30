@@ -1,0 +1,18 @@
+'AXIOM.LocalSchedules.evalClauseRepeated' depends on axioms: [propext]
+'AXIOM.LocalSchedules.evalClauseTautology' depends on axioms: [propext]
+'AXIOM.LocalSchedules.evalFormulaAppend' depends on axioms: [propext]
+'AXIOM.LocalSchedules.clauseSatisfiedOfMember' depends on axioms: [propext, Quot.sound]
+'AXIOM.LocalSchedules.dedupInsertionPreservesFormula' depends on axioms: [propext, Quot.sound]
+'AXIOM.LocalSchedules.dedupPreservesFormula' depends on axioms: [propext, Quot.sound]
+'AXIOM.LocalSchedules.twoControlPhasePolynomial' depends on axioms: [propext, Quot.sound]
+'AXIOM.LocalSchedules.threeControlPhasePolynomial' depends on axioms: [propext]
+'AXIOM.LocalSchedules.bothWorkBitsClean' does not depend on any axioms
+'AXIOM.LocalSchedules.chainUnique' does not depend on any axioms
+'AXIOM.LocalSchedules.inactiveAntecedentPhaseBlind' does not depend on any axioms
+'AXIOM.LocalSchedules.chainSATIffNoViolation' does not depend on any axioms
+'AXIOM.LocalSchedules.forcedTrueNumerators' does not depend on any axioms
+'AXIOM.LocalSchedules.forcedFalseNumerators' does not depend on any axioms
+'AXIOM.LocalSchedules.forcedNumeratorNorm' does not depend on any axioms
+'AXIOM.LocalSchedules.cauchyThreeIdentity' depends on axioms: [propext, Quot.sound]
+'AXIOM.LocalSchedules.squareNonnegative' depends on axioms: [propext]
+'AXIOM.LocalSchedules.cauchyThree' depends on axioms: [propext, Quot.sound]

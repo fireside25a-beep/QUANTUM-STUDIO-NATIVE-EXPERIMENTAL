@@ -1,0 +1,9 @@
+'AXIOM.Hpoly.ClassicalInQuantum.equality_iff_reverse_inclusion' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.ClassicalInQuantum.strict_inclusion_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.ClassicalInQuantum.unconditional_inclusion_and_route_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.ClassicalInQuantum.decision_tickets' depends on axioms: [propext]
+'AXIOM.Hpoly.ClassicalInQuantum.emit_packet' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.ClassicalInQuantum.compile_run' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.ClassicalInQuantum.P_subset_BQP' depends on axioms: [propext, Quot.sound]

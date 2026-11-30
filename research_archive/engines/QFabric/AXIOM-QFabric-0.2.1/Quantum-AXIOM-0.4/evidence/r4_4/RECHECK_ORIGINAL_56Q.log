@@ -1,0 +1,7 @@
+PASS: native 56q family-qualified symbolic certificate
+PASS: native negative-input cases
+PASS: n=4 secret=5 native symbolic versus native exact PATH
+PASS: n=4 secret=9 native symbolic versus native exact PATH
+PASS: n=6 secret=43 native symbolic versus native exact PATH
+PASS: n=6 secret=7 native symbolic versus native exact PATH
+PASS: R4.4 qualified 56q symbolic lane / bounded independent native oracle

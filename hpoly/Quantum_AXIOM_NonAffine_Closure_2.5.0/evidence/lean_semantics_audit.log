@@ -1,0 +1,16 @@
+'QuantumAXIOM.NonAffine.bool_xor_twice' does not depend on any axioms
+'QuantumAXIOM.NonAffine.unchanged_control' depends on axioms: [propext]
+'QuantumAXIOM.NonAffine.toggle_involution' depends on axioms: [propext, Quot.sound]
+'QuantumAXIOM.NonAffine.cnot_involution' depends on axioms: [propext, Quot.sound]
+'QuantumAXIOM.NonAffine.toffoli_involution' depends on axioms: [propext, Quot.sound]
+'QuantumAXIOM.NonAffine.execute_append' depends on axioms: [propext]
+'QuantumAXIOM.NonAffine.execute_reverse' depends on axioms: [propext]
+'QuantumAXIOM.NonAffine.count_exact' depends on axioms: [propext]
+'QuantumAXIOM.NonAffine.count_zero_iff_empty' depends on axioms: [propext]
+'QuantumAXIOM.NonAffine.path_telescopes' depends on axioms: [propext, Quot.sound]
+'QuantumAXIOM.NonAffine.clause_complement' does not depend on any axioms
+'QuantumAXIOM.NonAffine.flags_zero_iff' depends on axioms: [propext]
+'QuantumAXIOM.NonAffine.clean_oracle' does not depend on any axioms
+'QuantumAXIOM.NonAffine.lookup_involution' depends on axioms: [propext, Quot.sound]
+'QuantumAXIOM.NonAffine.clause_split' depends on axioms: [propext]
+'QuantumAXIOM.NonAffine.residual_exact' depends on axioms: [propext]

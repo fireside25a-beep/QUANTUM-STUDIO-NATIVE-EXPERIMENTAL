@@ -1,0 +1,87 @@
+{
+  "engine": "ANF64 20-qubit Q30 dense inverse QFT",
+  "source_to_compiled_binary": "native",
+  "small_full_state_cases": 105,
+  "large_index_cases": 64,
+  "20q_period_cases": [
+    {
+      "r": 4,
+      "measured_index": 262144,
+      "period_candidate": 4,
+      "CF_numerator": 1,
+      "CF_denominator": 4
+    },
+    {
+      "r": 8,
+      "measured_index": 131072,
+      "period_candidate": 8,
+      "CF_numerator": 1,
+      "CF_denominator": 8
+    },
+    {
+      "r": 16,
+      "measured_index": 65536,
+      "period_candidate": 16,
+      "CF_numerator": 1,
+      "CF_denominator": 16
+    },
+    {
+      "r": 32,
+      "measured_index": 32768,
+      "period_candidate": 32,
+      "CF_numerator": 1,
+      "CF_denominator": 32
+    },
+    {
+      "r": 64,
+      "measured_index": 16384,
+      "period_candidate": 64,
+      "CF_numerator": 1,
+      "CF_denominator": 64
+    },
+    {
+      "r": 128,
+      "measured_index": 8192,
+      "period_candidate": 128,
+      "CF_numerator": 1,
+      "CF_denominator": 128
+    },
+    {
+      "r": 256,
+      "measured_index": 4096,
+      "period_candidate": 256,
+      "CF_numerator": 1,
+      "CF_denominator": 256
+    }
+  ],
+  "negative_inputs": 11,
+  "negative_bridge_packets": 16,
+  "max_q30_amplitude_error_units": 355,
+  "worst_wide_peak_probability_error": 1.0864764756646217e-05,
+  "wide_median_elapsed_s": 0.037259683000229415,
+  "tested_widths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "precision_contract": "Q30 signed fixed point, measured error; NOT mathematically exact phase, no cryptographic period proof",
+  "arbitrary_state_input": false,
+  "native_binary_bridge_to_CF": true
+}

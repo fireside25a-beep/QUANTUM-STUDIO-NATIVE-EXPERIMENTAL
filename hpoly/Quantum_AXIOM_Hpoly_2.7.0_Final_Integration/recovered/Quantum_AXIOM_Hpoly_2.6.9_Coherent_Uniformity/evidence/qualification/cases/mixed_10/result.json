@@ -1,0 +1,22 @@
+{
+  "name": "mixed_10",
+  "n": 3,
+  "clauses": [
+    [
+      1,
+      -2,
+      3
+    ],
+    [
+      -1,
+      -2,
+      3
+    ]
+  ],
+  "models": 6,
+  "tickets": 8,
+  "native_ns": 561680,
+  "cadical_ns": 1861765,
+  "cakelpr_ns": 0,
+  "encoded_bytes": 30
+}

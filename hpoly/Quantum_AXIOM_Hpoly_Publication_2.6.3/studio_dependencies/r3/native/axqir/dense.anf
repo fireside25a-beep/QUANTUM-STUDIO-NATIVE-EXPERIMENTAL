@@ -1,0 +1,107 @@
+label lower_dense
+addr 7 output
+imm 0 827676241
+store 7 0
+imm 3 4
+add 7 3
+imm 0 1
+store 7 0
+add 7 3
+addr 3 width
+load 0 3
+store 7 0
+imm 3 4
+add 7 3
+addr 3 aux
+load 0 3
+store 7 0
+imm 3 4
+add 7 3
+addr 3 count
+load 0 3
+store 7 0
+imm 3 4
+add 7 3
+imm 0 1
+store 7 0
+imm 3 4
+add 7 3
+addr 3 seedtag
+load 0 3
+store 7 0
+addr 15 records
+addr 7 output
+imm 3 48
+add 7 3
+imm 14 0
+label dense_emit_loop
+load 8 15
+mov 6 15
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+add 6 3
+load 11 6
+store8 7 8
+inc 7
+store8 7 9
+inc 7
+imm 3 9
+cmp 8 3
+jz emit_pair
+imm 3 10
+cmp 8 3
+jz emit_pair
+inc 7
+imm 3 11
+cmp 8 3
+jz emit_cbit
+imm 3 13
+cmp 8 3
+jz emit_cbit
+imm 3 14
+cmp 8 3
+jz emit_cbit
+jmp emit_tail
+label emit_pair
+store8 7 10
+inc 7
+jmp emit_tail
+label emit_cbit
+store8 7 10
+label emit_tail
+inc 7
+store 7 11
+imm 3 4
+add 7 3
+imm 0 0
+store 7 0
+imm 3 8
+add 7 3
+imm 3 32
+add 15 3
+inc 14
+addr 3 count
+load 0 3
+cmp 14 0
+jb dense_emit_loop
+addr 6 output
+imm 3 48
+add 6 3
+addr 3 count
+load 2 3
+shl 2 4
+call hash_bytes
+addr 7 output
+imm 3 32
+add 7 3
+store 7 0
+addr 3 count
+load 2 3
+shl 2 4
+imm 3 48
+add 2 3
+addr 6 output
+jmp write_output

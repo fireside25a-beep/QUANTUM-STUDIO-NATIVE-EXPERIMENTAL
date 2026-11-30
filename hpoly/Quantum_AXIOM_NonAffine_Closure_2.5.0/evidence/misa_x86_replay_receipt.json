@@ -1,0 +1,7 @@
+{
+  "all_pass": true,
+  "canonical_files_compared": 2406,
+  "exact_bytes": true,
+  "case_count": 299,
+  "arm_riscv": "compiled only, not hardware qualified"
+}

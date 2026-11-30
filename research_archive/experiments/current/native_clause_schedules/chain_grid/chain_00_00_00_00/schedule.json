@@ -1,0 +1,25 @@
+{
+  "n": 2,
+  "canonical_clauses": [
+    [
+      -1,
+      2
+    ],
+    [
+      1
+    ]
+  ],
+  "layers": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  ],
+  "phase_alphabet": "even clause index; arbitrary mixer index"
+}

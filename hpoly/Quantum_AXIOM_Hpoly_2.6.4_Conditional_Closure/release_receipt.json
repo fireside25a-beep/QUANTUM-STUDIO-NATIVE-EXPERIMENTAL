@@ -1,0 +1,14 @@
+{
+  "version": "2.6.4",
+  "base": "2.6.3",
+  "new_named_lean_theorems": 30,
+  "lean_compiled_modules": 16,
+  "lean_trust_zero_pass": true,
+  "all_lean_objects_byte_identical": true,
+  "original_model_translation_premises_proved": false,
+  "unrestricted_hpoly_proved": false,
+  "native_networks": 102,
+  "native_reversible_assignments": 10766,
+  "raw_replay_identical": 2033,
+  "replay_timing_only": 10
+}

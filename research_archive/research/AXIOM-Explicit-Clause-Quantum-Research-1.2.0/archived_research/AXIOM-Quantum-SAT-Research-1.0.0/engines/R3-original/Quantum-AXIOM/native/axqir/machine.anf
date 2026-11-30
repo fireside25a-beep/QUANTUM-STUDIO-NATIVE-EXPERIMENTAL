@@ -1,0 +1,205 @@
+label validate_machine
+imm 3 0
+cmp 8 3
+jz zero_operands
+imm 3 8
+cmp 8 3
+jz zero_operands
+imm 3 17
+cmp 8 3
+jz zero_operands
+imm 3 16
+cmp 8 3
+jz machine_call
+imm 3 9
+cmp 8 3
+ja refuse
+imm 3 31
+cmp 9 3
+ja refuse
+test 11 11
+jnz refuse
+imm 3 4
+cmp 8 3
+jz machine_cx
+test 10 10
+jnz refuse
+jmp admitted
+label machine_cx
+imm 3 31
+cmp 10 3
+ja refuse
+cmp 9 10
+jz refuse
+jmp admitted
+label machine_call
+test 9 9
+jz refuse
+imm 3 255
+cmp 9 3
+ja refuse
+test 11 11
+jz refuse
+addr 3 count
+load 0 3
+cmp 10 0
+jae refuse
+mov 1 10
+add 1 11
+jb refuse
+cmp 1 0
+ja refuse
+jmp admitted
+label validate_dense
+imm 3 16
+cmp 8 3
+jz zero_operands
+imm 3 1
+cmp 8 3
+jb refuse
+imm 3 15
+cmp 8 3
+ja refuse
+addr 3 width
+load 0 3
+cmp 9 0
+jae refuse
+imm 3 9
+cmp 8 3
+jz dense_two
+imm 3 10
+cmp 8 3
+jz dense_two
+imm 3 11
+cmp 8 3
+jz dense_measure
+imm 3 13
+cmp 8 3
+jz dense_if
+imm 3 14
+cmp 8 3
+jz dense_if
+imm 3 15
+cmp 8 3
+jz dense_rz
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+jmp admitted
+label dense_two
+test 11 11
+jnz refuse
+addr 3 width
+load 0 3
+cmp 10 0
+jae refuse
+cmp 9 10
+jz refuse
+jmp admitted
+label dense_measure
+test 11 11
+jnz refuse
+jmp dense_cbit
+label dense_if
+imm 3 1
+cmp 11 3
+jb refuse
+imm 3 8
+cmp 11 3
+ja refuse
+label dense_cbit
+addr 3 aux
+load 0 3
+cmp 10 0
+jae refuse
+jmp admitted
+label dense_rz
+test 10 10
+jnz refuse
+imm 3 -65535
+cmp 11 3
+jl refuse
+imm 3 65535
+cmp 11 3
+jg refuse
+jmp admitted
+label zero_operands
+test 9 9
+jnz refuse
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+jmp admitted
+label lower_machine
+addr 7 output
+imm 0 13846482089236545
+store 7 0
+imm 3 8
+add 7 3
+imm 0 1
+store 7 0
+add 7 3
+imm 0 32
+store 7 0
+add 7 3
+addr 3 count
+load 0 3
+store 7 0
+imm 3 8
+add 7 3
+addr 3 aux
+load 0 3
+store 7 0
+# Canonical |0> tableau, destabilizer X_i then stabilizer Z_i.
+addr 7 output
+imm 3 1088
+add 7 3
+imm 1 1
+imm 2 32
+label initial_rows
+store 7 1
+mov 6 7
+imm 3 776
+add 6 3
+store 6 1
+shl 1 1
+imm 3 24
+add 7 3
+dec 2
+jnz initial_rows
+addr 6 records
+addr 7 output
+imm 3 4160
+add 7 3
+addr 3 count
+load 2 3
+shl 2 5
+label copy_records
+load8 0 6
+store8 7 0
+inc 6
+inc 7
+dec 2
+jnz copy_records
+addr 6 output
+imm 3 64
+add 6 3
+addr 3 count
+load 2 3
+shl 2 5
+imm 3 4096
+add 2 3
+call hash_bytes
+addr 7 output
+imm 3 40
+add 7 3
+store 7 0
+addr 3 count
+load 2 3
+shl 2 5
+imm 3 4160
+add 2 3
+addr 6 output
+jmp write_output

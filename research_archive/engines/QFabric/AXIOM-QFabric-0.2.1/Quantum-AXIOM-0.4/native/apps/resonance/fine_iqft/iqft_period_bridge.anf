@@ -1,0 +1,187 @@
+# Native ANF64 binary IQ20 -> AXRS05 period-candidate bridge.
+# Accept only freshly delivered 120-byte IQFT record and validate every
+# essential field, state-norm and hash. No C/Python bridge or hardcoded r.
+code
+label start
+imm 12 0
+label bridge_read
+imm 0 0
+imm 7 0
+addr 6 input
+add 6 12
+imm 2 121
+sub 2 12
+syscall
+imm 3 -4
+cmp 0 3
+jz bridge_read
+test 0 0
+jl refuse
+jz bridge_read_done
+add 12 0
+imm 3 121
+cmp 12 3
+jb bridge_read
+label bridge_read_done
+imm 3 120
+cmp 12 3
+jnz refuse
+addr 6 input
+load 0 6
+imm 3 55270669003849
+cmp 0 3
+jnz refuse
+addr 6 input
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz refuse
+addr 6 input
+imm 3 16
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 20
+cmp 0 3
+ja refuse
+addr 6 width
+store 6 0
+mov 8 0
+imm 0 1
+label qloop
+shl 0 1
+dec 8
+jnz qloop
+addr 6 Q
+store 6 0
+addr 6 input
+imm 3 24
+add 6 3
+load 0 6
+addr 7 Q
+load 1 7
+cmp 0 1
+jae refuse
+addr 6 requested
+store 6 0
+addr 6 input
+imm 3 32
+add 6 3
+load 0 6
+addr 6 requested
+load 3 6
+cmp 0 3
+jnz refuse
+addr 6 phase_y
+store 6 0
+# gate count checks: n Hadamards, n initial prep-phase gates,
+# n(n-1)/2 controlled phases and floor(n/2) reversals.
+addr 6 width
+load 8 6
+addr 6 input
+imm 3 40
+add 6 3
+load 0 6
+cmp 0 8
+jnz refuse
+imm 3 8
+add 6 3
+load 0 6
+cmp 0 8
+jnz refuse
+mov 1 8
+dec 1
+mul 1 8
+shr 1 1
+add 6 3
+load 0 6
+cmp 0 1
+jnz refuse
+add 6 3
+load 0 6
+mov 1 8
+shr 1 1
+cmp 0 1
+jnz refuse
+# Fixed-point normalized Fourier inputs should concentrate nearly all
+# probability at a single observed basis index. This is a documented
+# numerical acceptance check, not an entropy-backed sample.
+addr 6 input
+imm 3 88
+add 6 3
+load 0 6
+imm 3 1095275429376504627
+cmp 0 3
+jb refuse
+addr 6 input
+imm 3 96
+add 6 3
+load 0 6
+cmp 0 3
+jb refuse
+imm 3 1210567579837189324
+cmp 0 3
+ja refuse
+addr 6 input
+imm 3 112
+add 6 3
+load 8 6
+addr 6 input
+imm 2 112
+call hash_bytes
+cmp 0 8
+jnz refuse
+# Feed independently validated native QFT readout into actual native
+# restoring-division continued-fraction implementation.
+addr 6 Q
+load 0 6
+addr 6 max_den
+store 6 0
+call run_cf
+# Emit same AXRS05 64-byte period candidate as existing Resonance mode 1,
+# using mode 3 to distinguish IQFT source from user-provided y.
+addr 6 record
+imm 0 58481672607809
+store 6 0
+imm 3 8
+add 6 3
+addr 7 width
+load 0 7
+shl 0 16
+imm 3 769
+or 0 3
+store 6 0
+imm 3 8
+add 6 3
+imm 0 0
+store 6 0
+add 6 3
+addr 7 phase_y
+load 0 7
+store 6 0
+add 6 3
+addr 7 answer
+load 0 7
+store 6 0
+add 6 3
+addr 7 numerator
+load 0 7
+store 6 0
+add 6 3
+addr 7 denominator
+load 0 7
+store 6 0
+addr 6 record
+imm 2 56
+call hash_bytes
+addr 6 record
+imm 3 56
+add 6 3
+store 6 0
+addr 6 record
+imm 2 64
+jmp write_output

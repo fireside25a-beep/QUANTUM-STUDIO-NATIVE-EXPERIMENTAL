@@ -1,0 +1,183 @@
+# Deterministic streaming generator of uniform H circuits.
+# Input QRGEN3 CNF packet; output exact Lean Circuit.encode as bytes 0/1.
+# No SAT query, no sampling, no chosen witness, no host-language core.
+code
+label start
+addr 12 header
+imm 13 24
+call read_exact
+addr 12 header
+load 0 12
+imm 3 1364346675
+cmp 0 3
+jnz fail
+imm 3 8
+add 12 3
+load 15 12
+imm 0 4294967295
+cmp 15 0
+ja fail
+add 12 3
+load 14 12
+cmp 14 0
+ja fail
+label clause
+test 14 14
+jz eof_setup
+addr 12 row
+imm 13 24
+call read_exact
+addr 5 row
+imm 8 3
+imm 9 0
+label literal
+load 0 5
+imm 3 8
+add 5 3
+test 0 0
+jz padding
+test 9 9
+jnz fail
+imm 3 0
+cmp 0 3
+jge positive
+neg 0
+label positive
+cmp 0 15
+ja fail
+jmp literal_next
+label padding
+imm 9 1
+label literal_next
+dec 8
+jnz literal
+dec 14
+jmp clause
+label eof_setup
+addr 12 eofbuf
+label eof_read
+imm 0 0
+imm 7 0
+mov 6 12
+imm 2 1
+syscall
+imm 3 -4
+cmp 0 3
+jz eof_read
+test 0 0
+jnz fail
+# Initialize one chunk and H tag [false,true].
+addr 5 ones
+imm 8 4096
+imm 0 1
+label init_ones
+store8 5 0
+inc 5
+dec 8
+jnz init_ones
+addr 5 tag
+inc 5
+store8 5 0
+# width, gate count
+mov 5 15
+call emit_unary
+mov 5 15
+call emit_unary
+imm 14 0
+label gates
+cmp 14 15
+jae readout_count
+addr 12 tag
+imm 13 2
+call write_exact
+mov 5 14
+call emit_unary
+inc 14
+jmp gates
+label readout_count
+mov 5 15
+call emit_unary
+imm 14 0
+label readouts
+cmp 14 15
+jae done
+mov 5 14
+call emit_unary
+inc 14
+jmp readouts
+label done
+imm 0 60
+imm 7 0
+syscall
+# Emit k true bytes followed by one false byte (k in register 5).
+label emit_unary
+imm 3 4096
+cmp 5 3
+jb emit_tail
+addr 12 ones
+imm 13 4096
+call write_exact
+imm 3 4096
+sub 5 3
+jmp emit_unary
+label emit_tail
+addr 12 ones
+mov 13 5
+call write_exact
+addr 12 zero
+imm 13 1
+call write_exact
+ret
+label read_exact
+test 13 13
+jz read_done
+imm 0 0
+imm 7 0
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_exact
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jmp read_exact
+label read_done
+ret
+label write_exact
+test 13 13
+jz write_done
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_exact
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jmp write_exact
+label write_done
+ret
+label fail
+imm 0 60
+imm 7 65
+syscall
+bss
+label header
+space 24
+label row
+space 24
+label eofbuf
+space 8
+label ones
+space 4096
+label tag
+space 2
+label zero
+space 1

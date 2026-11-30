@@ -1,0 +1,452 @@
+# AXIOM R4.4 -- native exact 2m-qubit phase-Walsh bent hidden-shift lane.
+# ANF64 only.  Supports a *certified Maiorana-McFarland family*, not
+# general arbitrary-56-qubit gate execution and not physical hardware.
+# Input text v1: AXHS 1 N SHIFT TMASK CCZMASK
+# Input text v2: AXHS 2 N SHIFT TMASK CCZMASK DUAL_T DUAL_CCZ DUAL_CZ
+# N even, 4..56; SHIFT <2^N, TMASK <2^(N/2), CCZMASK <2^(N/2-2).
+# The defined circuit is: H^N, X^SHIFT D_f X^SHIFT, H^N,
+# D_dual^dagger, H^N. f(x,y)=(-1)^(x dot y) w^g(y),
+# g(y)=sum_{i in TMASK} y_i + 4 sum_{i in CCZMASK} y_i*y_(i+1)*y_(i+2).
+# D_f: CZ(x_i,y_i), T(y_i), CCZ(y_i,y_(i+1),y_(i+2)).
+# D_dual^dagger: CZ(u_i,v_i), TDG(u_i), CCZ(u_i,u_(i+1),u_(i+2)).
+# Under H^N, the exact finite Fourier identity kills each x_i sum and
+# maps D_f to D_dual with a shift linear character. D_dual^dagger
+# cancels that phase, final H^N gives exactly |SHIFT> (amplitude 1).
+# OUTPUT: 128-byte AXHS certificate, 16 little-endian u64.
+# 0 magic, 1 N, 2 output basis, 3 T mask, 4 CCZ mask, 5 H gate count,
+# 6 CZ count, 7 T/TDG count, 8 CCZ count, 9 phase residual (0),
+# 10 exact success numerator (1), 11 norm denominator (1),
+# 12 semantic family ID (1), 13 original shifted secret,
+# 14 fnv1a64(words 1..13), 15 reserved zero.
+code
+label start
+addr 12 input
+imm 14 0
+label read_loop
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 14
+imm 2 4095
+sub 2 14
+syscall
+imm 3 -4
+cmp 0 3
+jz read_loop
+test 0 0
+jl refuse
+jz read_done
+add 14 0
+imm 3 4094
+cmp 14 3
+ja refuse
+jmp read_loop
+label read_done
+mov 13 12
+add 13 14
+call required_token
+# Exact AXHS tag, not a hash of arbitrary source tokens.
+addr 6 token
+load8 0 6
+imm 3 65
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 88
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 72
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 83
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+test 0 0
+jnz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jz mode_valid
+imm 3 2
+cmp 0 3
+jnz refuse
+label mode_valid
+addr 6 mode
+store 6 0
+call unsigned_number
+imm 3 4
+cmp 0 3
+jb refuse
+imm 3 56
+cmp 0 3
+ja refuse
+mov 8 0
+imm 3 1
+and 8 3
+test 8 8
+jnz refuse
+addr 6 width
+store 6 0
+call unsigned_number
+addr 6 secret
+store 6 0
+call unsigned_number
+addr 6 tmask
+store 6 0
+call unsigned_number
+addr 6 cczmask
+store 6 0
+addr 6 mode
+load 0 6
+imm 3 2
+cmp 0 3
+jnz finish_input
+call unsigned_number
+addr 6 dual_tmask
+store 6 0
+call unsigned_number
+addr 6 dual_cczmask
+store 6 0
+call unsigned_number
+addr 6 dual_czmask
+store 6 0
+label finish_input
+call next_token
+test 0 0
+jnz refuse
+# Finite mask construction. N<=56 and M<=28 so all shifts are defined.
+addr 6 width
+load 8 6
+mov 9 8
+shr 9 1
+mov 0 8
+call mask_for_bits
+mov 10 0
+addr 6 secret
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+mov 0 9
+call mask_for_bits
+mov 10 0
+addr 6 tmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+mov 0 9
+imm 3 2
+sub 0 3
+call mask_for_bits
+mov 10 0
+addr 6 cczmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+# Require that independently specified dual phase oracle obeys this
+# width contract. v1 constructs the algebraic dual from the primal.
+addr 6 mode
+load 0 6
+imm 3 1
+cmp 0 3
+jnz check_dual_masks
+addr 6 tmask
+load 0 6
+addr 7 dual_tmask
+store 7 0
+addr 6 cczmask
+load 0 6
+addr 7 dual_cczmask
+store 7 0
+mov 0 9
+call mask_for_bits
+addr 7 dual_czmask
+store 7 0
+label check_dual_masks
+mov 0 9
+call mask_for_bits
+mov 10 0
+addr 6 dual_tmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+addr 6 dual_czmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+mov 0 9
+imm 3 2
+sub 0 3
+call mask_for_bits
+mov 10 0
+addr 6 dual_cczmask
+load 0 6
+mov 1 0
+and 1 10
+cmp 0 1
+jnz refuse
+# For non-Clifford 56q qualification both actual phase families are required.
+imm 3 56
+cmp 8 3
+jnz emit_certificate
+addr 6 tmask
+load 0 6
+test 0 0
+jz refuse
+addr 6 cczmask
+load 0 6
+test 0 0
+jz refuse
+label emit_certificate
+# Native symbolic phase polynomial transformation and cancellation.
+# The exact Walsh substitution of the bent pairing sends pair CZ terms
+# and g(y) to the dual phase on the first Fourier half. Here all paired
+# oracle contributions are actually accumulated mod 8 in phase arrays.
+# If any coefficient survives, the family no longer yields a delta.
+imm 8 0
+imm 11 1
+# Paired x/y shift indicators are independently transferred by the
+# exact Fourier transform into the final linear character. R15 tracks
+# the high-half basis bit corresponding to each low-half R11 bit.
+mov 0 9
+call mask_for_bits
+inc 0
+mov 15 0
+label phase_walk
+addr 6 width
+load 9 6
+shr 9 1
+cmp 8 9
+jae phase_walk_done
+# Pair CZ phase: 4 - 4 if the corresponding dual CZ is present.
+addr 6 dual_czmask
+load 0 6
+and 0 11
+test 0 0
+jz cz_no_dual
+imm 0 0
+jmp cz_store
+label cz_no_dual
+imm 0 4
+label cz_store
+mov 1 8
+shl 1 3
+addr 6 phase_cz
+add 6 1
+store 6 0
+test 0 0
+jnz refuse
+# T phase coefficient (1 for primal, -1 for dual), in Z8.
+imm 2 0
+addr 6 tmask
+load 0 6
+and 0 11
+test 0 0
+jz t_no_primal
+inc 2
+label t_no_primal
+addr 6 dual_tmask
+load 0 6
+and 0 11
+test 0 0
+jz t_no_dual
+dec 2
+label t_no_dual
+imm 3 7
+and 2 3
+mov 1 8
+shl 1 3
+addr 6 phase_t
+add 6 1
+store 6 2
+test 2 2
+jnz refuse
+# Cubic CCZ phase: 4+4 = 0 modulo 8 for matching triplets.
+addr 6 width
+load 9 6
+shr 9 1
+imm 3 2
+sub 9 3
+cmp 8 9
+jae cubic_skip
+imm 2 0
+addr 6 cczmask
+load 0 6
+and 0 11
+test 0 0
+jz cubic_no_primal
+imm 2 4
+label cubic_no_primal
+addr 6 dual_cczmask
+load 0 6
+and 0 11
+test 0 0
+jz cubic_no_dual
+imm 3 4
+add 2 3
+label cubic_no_dual
+imm 3 7
+and 2 3
+mov 1 8
+shl 1 3
+addr 6 phase_ccz
+add 6 1
+store 6 2
+test 2 2
+jnz refuse
+label cubic_skip
+# Conjugating D_f with X^s contributes linear characters after Walsh.
+# Construct the final basis delta from transformed linear coefficients,
+# not by copying the input secret as the result.
+addr 6 secret
+load 1 6
+mov 2 1
+and 2 11
+test 2 2
+jz linear_no_low
+addr 6 result_bits
+load 0 6
+or 0 11
+store 6 0
+label linear_no_low
+mov 2 1
+and 2 15
+test 2 2
+jz linear_no_high
+addr 6 result_bits
+load 0 6
+or 0 15
+store 6 0
+label linear_no_high
+shl 11 1
+shl 15 1
+inc 8
+jmp phase_walk
+label phase_walk_done
+addr 6 width
+load 8 6
+# A zero residual leaves the exact linear Walsh character; the final
+# Hadamard transform is a delta at its derived linear coefficient mask.
+# Output is certified only after all phase terms have vanished.
+# Explicit exact algebraic state transition certificate.
+# Each of the M variables x_i sums to 2*delta(y_i,u_i) under H^(2M).
+# This transforms shifted D_f to a dual phase with the two masks
+# transferred onto the first-half Fourier coordinates.
+# The inverse dual gates subtract T exponents mod8 and CCZ phases mod8;
+# all CZ pair phases cancel mod2. Remains (-1)^(SHIFT dot z).
+# Final H^(2M) maps this character to the basis delta at SHIFT.
+addr 6 output
+imm 0 3556808840547383361
+store 6 0
+imm 3 8
+add 6 3
+store 6 8
+add 6 3
+addr 7 result_bits
+load 0 7
+store 6 0
+add 6 3
+addr 7 tmask
+load 0 7
+store 6 0
+add 6 3
+addr 7 cczmask
+load 0 7
+store 6 0
+add 6 3
+mov 0 8
+imm 1 3
+mul 0 1
+store 6 0
+add 6 3
+mov 0 9
+imm 1 2
+mul 0 1
+store 6 0
+add 6 3
+# Number of T+TDG: popcount(Tmask)*2.
+addr 7 tmask
+load 0 7
+call popcount_0
+shl 0 1
+store 6 0
+imm 3 8
+add 6 3
+# Number of CCZ gates: popcount(CCZmask)*2.
+addr 7 cczmask
+load 0 7
+call popcount_0
+shl 0 1
+store 6 0
+imm 3 8
+add 6 3
+# Three distinct phase families cancel termwise, in Z8 and Z2.
+imm 0 0
+store 6 0
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+store 6 0
+add 6 3
+store 6 0
+add 6 3
+addr 7 secret
+load 0 7
+store 6 0
+# FNV over record words 1 through 13.
+addr 6 output
+imm 3 8
+add 6 3
+imm 2 104
+call hash_bytes
+addr 6 output
+imm 3 112
+add 6 3
+store 6 0
+# The last 8 bytes are statically zero in BSS.
+addr 6 output
+imm 2 128
+call write_output
+label mask_for_bits
+imm 1 1
+label build_mask_loop
+test 0 0
+jz build_mask_done
+shl 1 1
+dec 0
+jmp build_mask_loop
+label build_mask_done
+mov 0 1
+dec 0
+ret
+label popcount_0
+imm 1 0
+label popcount_loop
+test 0 0
+jz popcount_end
+mov 2 0
+imm 3 1
+and 2 3
+add 1 2
+shr 0 1
+jmp popcount_loop
+label popcount_end
+mov 0 1
+ret

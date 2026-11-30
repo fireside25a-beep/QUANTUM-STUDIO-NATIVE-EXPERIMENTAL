@@ -1,0 +1,11 @@
+QVU_STEP step=0 op=2 q0=1 q1=0 c0=0 hash=b7a663ed433068e5 classical=0
+QVU_STEP step=1 op=1 q0=0 q1=0 c0=0 hash=5147571091245d25 classical=0
+QVU_STEP step=2 op=10 q0=0 q1=1 c0=0 hash=1b4bf45461560b88 classical=0
+QVU_STEP step=3 op=1 q0=0 q1=0 c0=0 hash=bd5ba0a72c67d765 classical=0
+QVU_MEASURE step=4 qubit=0 cbit=0 draw=0 outcome=1 source=replay
+QVU_STEP step=4 op=11 q0=0 q1=0 c0=0 hash=bd5ba0a72c67d765 classical=1
+QVU_STEP step=5 op=13 q0=1 q1=0 c0=0 hash=524a4fbe3d1f7765 classical=1
+QVU_MEASURE step=6 qubit=1 cbit=1 draw=0 outcome=0 source=replay
+QVU_STEP step=6 op=11 q0=1 q1=0 c0=1 hash=524a4fbe3d1f7765 classical=1
+QVU_FINAL qubits=2 cbits=2 operations=7 classical=1 norm=1152921504606846976 seedtag=0000000000000000
+QVU_AMP index=1 re=1073741824 im=0

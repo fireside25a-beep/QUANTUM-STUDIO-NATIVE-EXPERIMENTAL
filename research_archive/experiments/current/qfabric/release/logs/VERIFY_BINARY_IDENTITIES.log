@@ -1,0 +1,9 @@
+qfabric/bin/anf-qfabric.x86_64: OK
+qfabric/bin/qfabric-exact-ccz-8.x86_64: OK
+qfabric/bin/qfabric-tableau-2048.x86_64: OK
+qfabric/bin/qfabric-teleport-rdseed.x86_64: OK
+qfabric/bin/qfabric-teleport.x86_64: OK
+qfabric/bin/teleport-cpu-feedforward.x86_64: OK
+qfabric/bin/teleport-phase-cpu-feedforward.x86_64: OK
+qfabric/bin/teleport_cpu_feedforward_qisa.x86_64: OK
+qfabric/bin/teleport_phase_cpu_feedforward_qisa.x86_64: OK

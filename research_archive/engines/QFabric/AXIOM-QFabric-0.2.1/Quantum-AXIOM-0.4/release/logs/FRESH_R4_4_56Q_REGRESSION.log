@@ -1,0 +1,20 @@
+PASS native ANF64 emitter deterministic double build and symbolic source identity
+PASS actual packet execution: n=4 shift=5 non-Clifford masks=3,0
+PASS actual packet execution: n=6 shift=43 non-Clifford masks=5,1
+PASS actual packet execution: n=8 shift=146 non-Clifford masks=12,2
+PASS actual packet execution: n=30 shift=456789123 non-Clifford masks=32767,4095
+PASS actual packet execution: n=56 shift=123456789 non-Clifford masks=268435455,67108863
+PASS actual packet execution: n=56 shift=36028797018963968 non-Clifford masks=134217728,33554432
+PASS actual packet execution: n=56 shift=0 non-Clifford masks=1,1
+PASS 27 native circuit widths: every even n from 4 to 56
+PASS bounded independent native exact-amplitude executor reads identical gate packet
+PASS independently encoded dual equivalence and refusal
+PASS native alternate queried basis executes with exact zero result
+PASS: 10 checksum-valid semantic refusals + incompatible dual + mismatched target null-amplitude
+PASS: R4.4.1 native gate-packet -> theorem executor vertical run
+PASS native symbolic packet matrix: 378 independent packet executions, 28 generic exact native crosschecks
+PASS binary integrity: packet_56_123456789.axqp
+PASS binary integrity: packet_56_123456789.axhc
+PASS binary integrity: query_other_native.axqp
+PASS binary integrity: query_other_native.axhc
+PASS R4.4.3: native exact 56q 378-case matrix, binary hashes, and historical R4.3 source pins

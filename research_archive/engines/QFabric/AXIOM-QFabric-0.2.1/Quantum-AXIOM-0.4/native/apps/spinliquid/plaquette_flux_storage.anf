@@ -1,0 +1,17 @@
+bss
+label input
+space 4096
+label token
+space 64
+label fault_count
+space 8
+label fault_sites
+space 1024
+label fault_axes
+space 1024
+label plaq_sites
+space 49152
+label defect_count
+space 8
+label record
+space 192

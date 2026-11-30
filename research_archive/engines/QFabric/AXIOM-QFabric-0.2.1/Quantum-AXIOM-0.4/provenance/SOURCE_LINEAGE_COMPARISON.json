@@ -1,0 +1,48 @@
+{
+  "exact-path/early-nonclifford": {
+    "source_anfs_in_historical_checkpoint": 15,
+    "byte_identical_in_consolidated": 12,
+    "missing": [],
+    "modified_relative_to_historical": [
+      {
+        "file": "native/path_compiler/parse.anf",
+        "old_sha256": "790bf6c526c8d356524c13609e97a0cb935c89766785a8541f659e844b12a9cc",
+        "consolidated_sha256": "d69c93c27ccc3e531ca699a4485cccc745732019f5c81a3ff85f5f7dfa860193"
+      },
+      {
+        "file": "native/path_compiler/data.anf",
+        "old_sha256": "4c618ccd8b4f8b7d401de3df3e6686091ac322cd2c2f3e1de26a2b449cb32a43",
+        "consolidated_sha256": "a885b449f51dd83a248069e62229e23ae9d4d01f4d58cd207e7c6de2955bb699"
+      },
+      {
+        "file": "native/nonclifford_paths/core.anf",
+        "old_sha256": "c6e59d79549e8e037d3e15bf5562fb17f64a0da3bac83f1f2f35bf092d97cc63",
+        "consolidated_sha256": "dee81353f51dffceef1ce91d83b0e7edc5d015e257b1f813c811323aa13df2fe"
+      }
+    ]
+  },
+  "CCX-CCZ-vertical": {
+    "source_anfs_in_historical_checkpoint": 15,
+    "byte_identical_in_consolidated": 15,
+    "missing": [],
+    "modified_relative_to_historical": []
+  },
+  "56-qubit-hidden-shift": {
+    "source_anfs_in_historical_checkpoint": 27,
+    "byte_identical_in_consolidated": 27,
+    "missing": [],
+    "modified_relative_to_historical": []
+  },
+  "native-state-spins-resonance": {
+    "source_anfs_in_historical_checkpoint": 44,
+    "byte_identical_in_consolidated": 44,
+    "missing": [],
+    "modified_relative_to_historical": []
+  },
+  "full-IQFT-dual-engine": {
+    "source_anfs_in_historical_checkpoint": 62,
+    "byte_identical_in_consolidated": 62,
+    "missing": [],
+    "modified_relative_to_historical": []
+  }
+}

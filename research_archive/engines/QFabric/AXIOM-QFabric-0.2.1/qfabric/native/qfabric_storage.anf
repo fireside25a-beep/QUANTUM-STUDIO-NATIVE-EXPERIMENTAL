@@ -1,0 +1,39 @@
+bss
+label shared_ptr
+space 8
+label worker_pid
+space 8
+label qubits_requested
+space 8
+label rdseed_supported
+space 8
+label worker_mode
+space 8
+label qfabric_profile
+space 8
+label tb_cbit
+space 8
+label tb_requested_outcome
+space 8
+label tb_measured_outcome
+space 8
+label tb_measured_denominator
+space 8
+label entropy_qubit
+space 8
+label entropy_cbit
+space 8
+label output_header
+space 80
+label cpu_tsc_start
+space 8
+label cpu_tsc_elapsed
+space 8
+label entropy_norm0_a
+space 8
+label entropy_norm0_b
+space 8
+# Independent 64-bit classical-register masks C0..C63; the original
+# 8-entry qubit mask array remains byte-identical in the signed baseline.
+label qfabric_classical_masks
+space 512

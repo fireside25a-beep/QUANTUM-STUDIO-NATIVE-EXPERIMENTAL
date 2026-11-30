@@ -1,0 +1,6 @@
+c RDSEED CPU hardware CF success
+c AXIOM_DPLL sweeps= 13727
+c AXIOM_DPLL decisions= 3071
+c AXIOM_DPLL conflicts= 3072
+Command exited with non-zero status 20
+elapsed=0.01 exit=20

@@ -1,0 +1,1084 @@
+# ANF64 AXQM05, exact bounded non-Clifford state, replay-selected measurement.
+# Ring Z[omega], omega=exp(i*pi/4), common denominator sqrt(2)^H.
+# Limits n<=8, H<=12, instructions<=1024. Refuses impossible branches.
+# THIS IS FULL multi-output state (bounded), not a large-qubit fast path.
+code
+label start
+addr 12 input
+imm 13 0
+label read_loop
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 65536
+sub 2 13
+syscall
+test 0 0
+jl reject
+jz parse_header
+add 13 0
+imm 3 65535
+cmp 13 3
+ja reject
+jmp read_loop
+label parse_header
+imm 3 64
+cmp 13 3
+jb reject
+addr 6 input
+load 0 6
+imm 3 58481571878977
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jb reject
+imm 3 8
+cmp 0 3
+ja reject
+addr 7 nqubits
+store 7 0
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jb reject
+imm 3 8
+cmp 0 3
+ja reject
+addr 7 ncbits
+store 7 0
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1024
+cmp 0 3
+ja reject
+addr 7 op_count
+store 7 0
+mov 1 0
+shl 1 5
+imm 3 64
+add 1 3
+cmp 1 13
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+cmp 0 13
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 3 6
+addr 7 payload_hash
+store 7 3
+# FNV-1a of exactly all 32-byte records; input 8th word is zero.
+addr 6 input
+imm 3 64
+add 6 3
+mov 1 13
+sub 1 3
+call fnv_bytes
+addr 6 payload_hash
+load 3 6
+cmp 0 3
+jnz reject
+# Validate operations first, including measurement outcomes and no aliases.
+imm 12 0
+label check_record
+addr 6 op_count
+load 3 6
+cmp 12 3
+jae checked
+mov 0 12
+shl 0 5
+addr 6 input
+imm 3 64
+add 6 3
+add 6 0
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+add 6 3
+load 11 6
+imm 3 1
+cmp 8 3
+jb reject
+imm 3 17
+cmp 8 3
+ja reject
+addr 6 nqubits
+load 3 6
+cmp 9 3
+jae reject
+imm 3 4
+cmp 8 3
+jz check_pair
+imm 3 10
+cmp 8 3
+jz check_pair
+imm 3 11
+cmp 8 3
+jz check_pair
+imm 3 12
+cmp 8 3
+jz check_triple
+imm 3 13
+cmp 8 3
+jz check_triple
+imm 3 14
+cmp 8 3
+jz check_class
+imm 3 15
+cmp 8 3
+jz check_class
+imm 3 16
+cmp 8 3
+jz check_if
+imm 3 17
+cmp 8 3
+jz check_if
+test 10 10
+jnz reject
+test 11 11
+jnz reject
+jmp next_check
+label check_pair
+addr 6 nqubits
+load 3 6
+cmp 10 3
+jae reject
+cmp 9 10
+jz reject
+test 11 11
+jnz reject
+jmp next_check
+label check_triple
+addr 6 nqubits
+load 3 6
+cmp 10 3
+jae reject
+cmp 11 3
+jae reject
+cmp 9 10
+jz reject
+cmp 9 11
+jz reject
+cmp 10 11
+jz reject
+jmp next_check
+label check_if
+test 11 11
+jnz reject
+jmp check_classbit
+label check_class
+imm 3 1
+cmp 11 3
+ja reject
+label check_classbit
+addr 6 ncbits
+load 3 6
+cmp 10 3
+jae reject
+label next_check
+inc 12
+jmp check_record
+label checked
+# Prepare finite mask bits and |0..0> in an exact ring.
+addr 6 nqubits
+load 1 6
+imm 0 1
+label compute_states
+shl 0 1
+dec 1
+jnz compute_states
+addr 6 nstates
+store 6 0
+addr 6 state
+imm 0 1
+store 6 0
+addr 6 masks
+imm 0 1
+imm 1 8
+imm 3 8
+label mask_next
+store 6 0
+shl 0 1
+add 6 3
+dec 1
+jnz mask_next
+imm 12 0
+label execute_next
+addr 6 op_count
+load 3 6
+cmp 12 3
+jae execution_complete
+mov 0 12
+shl 0 5
+addr 6 input
+imm 3 64
+add 6 3
+add 6 0
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+add 6 3
+load 11 6
+imm 3 1
+cmp 8 3
+jz gate_h
+imm 3 4
+cmp 8 3
+jz gate_cx
+imm 3 5
+cmp 8 3
+jz gate_x
+imm 3 6
+cmp 8 3
+jz gate_y
+imm 3 10
+cmp 8 3
+jz gate_cz
+imm 3 11
+cmp 8 3
+jz gate_swap
+imm 3 12
+cmp 8 3
+jz gate_ccz
+imm 3 13
+cmp 8 3
+jz gate_ccx
+imm 3 14
+cmp 8 3
+jz gate_measure
+imm 3 15
+cmp 8 3
+jz gate_reset
+imm 3 16
+cmp 8 3
+jz gate_if1x
+imm 3 17
+cmp 8 3
+jz gate_if0x
+imm 3 2
+cmp 8 3
+jz gate_s
+imm 3 3
+cmp 8 3
+jz gate_sdg
+imm 3 7
+cmp 8 3
+jz gate_z
+imm 3 8
+cmp 8 3
+jz gate_t
+imm 3 9
+cmp 8 3
+jz gate_tdg
+jmp reject
+label gate_done
+inc 12
+jmp execute_next
+label execution_complete
+# Final AXQO05 record: [64-byte header][4 signed i64 per basis][64-byte events].
+addr 6 output
+imm 0 58481605433409
+store 6 0
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+addr 7 nqubits
+load 0 7
+store 6 0
+add 6 3
+addr 7 op_count
+load 0 7
+store 6 0
+add 6 3
+addr 7 hcount
+load 0 7
+store 6 0
+add 6 3
+addr 7 nstates
+load 0 7
+store 6 0
+add 6 3
+addr 7 event_count
+load 0 7
+store 6 0
+# Assemble output payload and checksum.
+addr 7 nstates
+load 14 7
+shl 14 5
+addr 6 state
+addr 7 output
+imm 3 64
+add 7 3
+mov 15 14
+label copy_state
+load8 0 6
+store8 7 0
+inc 6
+inc 7
+dec 15
+jnz copy_state
+addr 6 events
+addr 3 event_count
+load 15 3
+shl 15 6
+mov 2 15
+test 2 2
+jz complete_payload
+label copy_events
+load8 0 6
+store8 7 0
+inc 6
+inc 7
+dec 2
+jnz copy_events
+label complete_payload
+mov 1 14
+add 1 15
+addr 6 output
+imm 3 64
+add 6 3
+call fnv_bytes
+addr 6 output
+imm 3 56
+add 6 3
+store 6 0
+addr 6 output
+mov 2 14
+add 2 15
+imm 3 64
+add 2 3
+call write_all
+imm 0 60
+imm 7 0
+syscall
+label fnv_bytes
+imm 0 14695981039346656037
+imm 3 1099511628211
+label fnv_loop
+test 1 1
+jz fnv_end
+load8 2 6
+xor 0 2
+mul 0 3
+inc 6
+dec 1
+jmp fnv_loop
+label fnv_end
+ret
+label write_all
+label write_again
+imm 0 1
+imm 7 1
+syscall
+test 0 0
+jle reject
+add 6 0
+sub 2 0
+jnz write_again
+ret
+label reject
+imm 0 60
+imm 7 65
+syscall
+# Exact quantum gates on bounded multi-output cyclotomic state.
+# Operations preserve execution ip in R12 and packet gate operands R8-R11.
+label gate_h
+addr 6 hcount
+load 0 6
+inc 0
+imm 3 12
+cmp 0 3
+ja reject
+store 6 0
+call mask_a
+imm 14 0
+label h_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+mov 0 14
+and 0 5
+test 0 0
+jnz h_next
+mov 15 14
+xor 15 5
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+mov 0 15
+shl 0 5
+addr 7 state
+add 7 0
+imm 4 0
+label h_coeff
+load 0 6
+load 1 7
+mov 2 0
+add 2 1
+sub 0 1
+store 6 2
+store 7 0
+imm 3 8
+add 6 3
+add 7 3
+inc 4
+imm 3 4
+cmp 4 3
+jb h_coeff
+label h_next
+inc 14
+jmp h_state
+label gate_s
+imm 15 2
+call phase_one
+jmp gate_done
+label gate_sdg
+imm 15 6
+call phase_one
+jmp gate_done
+label gate_z
+imm 15 4
+call phase_one
+jmp gate_done
+label gate_t
+imm 0 60
+mov 7 12
+syscall
+imm 15 1
+call phase_one
+jmp gate_done
+label gate_tdg
+imm 15 7
+call phase_one
+jmp gate_done
+label gate_x
+call flip_qubit
+jmp gate_done
+label gate_y
+# Y = i X Z; apply Z then X then global i. Exact phase preserved.
+imm 15 4
+call phase_one
+call flip_qubit
+imm 14 0
+imm 15 2
+label y_global
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+call rotate_entry
+inc 14
+jmp y_global
+label phase_one
+call mask_a
+imm 14 0
+label phase_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae phase_complete
+mov 0 14
+and 0 5
+test 0 0
+jz phase_skip
+call rotate_entry
+label phase_skip
+inc 14
+jmp phase_state
+label phase_complete
+ret
+# R14=basis index, R15=omega^exponent, exponent 0..7.
+label rotate_entry
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+imm 4 0
+label rotate_coefficient
+load 2 6
+mov 3 4
+add 3 15
+imm 0 7
+and 3 0
+imm 0 4
+cmp 3 0
+jb positive_phase
+neg 2
+label positive_phase
+imm 0 3
+and 3 0
+shl 3 3
+addr 7 scratch
+add 7 3
+store 7 2
+imm 3 8
+add 6 3
+inc 4
+imm 3 4
+cmp 4 3
+jb rotate_coefficient
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+addr 7 scratch
+imm 4 0
+label rotate_copy
+load 2 7
+store 6 2
+imm 3 8
+add 6 3
+add 7 3
+inc 4
+imm 3 4
+cmp 4 3
+jb rotate_copy
+ret
+label flip_qubit
+call mask_a
+imm 14 0
+label flip_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae flip_complete
+mov 0 14
+and 0 5
+test 0 0
+jnz flip_skip
+mov 15 14
+xor 15 5
+call swap_entries
+label flip_skip
+inc 14
+jmp flip_state
+label flip_complete
+ret
+label gate_cx
+call mask_a
+addr 6 mask_a_saved
+store 6 5
+call mask_b
+addr 6 mask_b_saved
+store 6 5
+imm 14 0
+label cx_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+addr 6 mask_a_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz cx_skip
+addr 6 mask_b_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jnz cx_skip
+mov 15 14
+xor 15 5
+call swap_entries
+label cx_skip
+inc 14
+jmp cx_state
+label gate_swap
+call mask_a
+addr 6 mask_a_saved
+store 6 5
+call mask_b
+addr 6 mask_b_saved
+store 6 5
+imm 14 0
+label swap_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+addr 6 mask_a_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jnz swap_skip
+addr 6 mask_b_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz swap_skip
+mov 15 14
+addr 6 mask_a_saved
+load 5 6
+xor 15 5
+addr 6 mask_b_saved
+load 5 6
+xor 15 5
+call swap_entries
+label swap_skip
+inc 14
+jmp swap_state
+label gate_ccx
+call mask_a
+addr 6 mask_a_saved
+store 6 5
+call mask_b
+addr 6 mask_b_saved
+store 6 5
+call mask_c
+addr 6 mask_c_saved
+store 6 5
+imm 14 0
+label ccx_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+addr 6 mask_a_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz ccx_skip
+addr 6 mask_b_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz ccx_skip
+addr 6 mask_c_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jnz ccx_skip
+mov 15 14
+xor 15 5
+call swap_entries
+label ccx_skip
+inc 14
+jmp ccx_state
+label gate_cz
+call mask_a
+addr 6 mask_a_saved
+store 6 5
+call mask_b
+addr 6 mask_b_saved
+store 6 5
+imm 14 0
+label cz_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+addr 6 mask_a_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz cz_skip
+addr 6 mask_b_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz cz_skip
+imm 15 4
+call rotate_entry
+label cz_skip
+inc 14
+jmp cz_state
+label gate_ccz
+call mask_a
+addr 6 mask_a_saved
+store 6 5
+call mask_b
+addr 6 mask_b_saved
+store 6 5
+call mask_c
+addr 6 mask_c_saved
+store 6 5
+imm 14 0
+label ccz_state
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae gate_done
+addr 6 mask_a_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz ccz_skip
+addr 6 mask_b_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz ccz_skip
+addr 6 mask_c_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz ccz_skip
+imm 15 4
+call rotate_entry
+label ccz_skip
+inc 14
+jmp ccz_state
+label gate_if1x
+call check_classical
+jz gate_done
+call flip_qubit
+jmp gate_done
+label gate_if0x
+call check_classical
+jnz gate_done
+call flip_qubit
+jmp gate_done
+label check_classical
+addr 6 masks
+mov 0 10
+shl 0 3
+add 6 0
+load 1 6
+addr 6 classical
+load 0 6
+and 0 1
+test 0 0
+ret
+# Mask lookup helpers; all return R5.
+label mask_a
+addr 6 masks
+mov 0 9
+shl 0 3
+add 6 0
+load 5 6
+ret
+label mask_b
+addr 6 masks
+mov 0 10
+shl 0 3
+add 6 0
+load 5 6
+ret
+label mask_c
+addr 6 masks
+mov 0 11
+shl 0 3
+add 6 0
+load 5 6
+ret
+# R14,R15 are two distinct basis indices; swap their 4-word coefficients.
+label swap_entries
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+mov 0 15
+shl 0 5
+addr 7 state
+add 7 0
+imm 4 0
+label swap_words
+load 0 6
+load 1 7
+store 6 1
+store 7 0
+imm 3 8
+add 6 3
+add 7 3
+inc 4
+imm 3 4
+cmp 4 3
+jb swap_words
+ret
+# Measurement is an exact *selected* Born branch, not a random draw.
+# The retained state is UNNORMALIZED after projection. Both joint branch
+# norms are exact A+B sqrt(2) over 2^H; later conditional gates act on it.
+# Event: [step,qubit,cbit,outcome,before_A,before_B,after_A,after_B].
+label gate_measure
+call project_measure
+jmp gate_done
+label gate_reset
+call project_measure
+test 11 11
+jz gate_done
+call flip_qubit
+jmp gate_done
+label project_measure
+imm 15 2
+call norm_all
+addr 6 norm_a
+load 0 6
+addr 7 before_a
+store 7 0
+addr 6 norm_b
+load 0 6
+addr 7 before_b
+store 7 0
+mov 15 11
+call norm_all
+addr 6 norm_a
+load 0 6
+addr 7 branch_a
+store 7 0
+addr 6 norm_b
+load 0 6
+addr 7 branch_b
+store 7 0
+addr 6 branch_a
+load 0 6
+addr 6 branch_b
+load 1 6
+or 0 1
+test 0 0
+jz reject
+# Record actual selected measurement and its exact Born weight.
+addr 6 event_count
+load 0 6
+mov 1 0
+shl 1 6
+addr 7 events
+add 7 1
+store 7 12
+imm 3 8
+add 7 3
+store 7 9
+add 7 3
+store 7 10
+add 7 3
+store 7 11
+add 7 3
+addr 6 before_a
+load 1 6
+store 7 1
+add 7 3
+addr 6 before_b
+load 1 6
+store 7 1
+add 7 3
+addr 6 branch_a
+load 1 6
+store 7 1
+add 7 3
+addr 6 branch_b
+load 1 6
+store 7 1
+addr 6 event_count
+inc 0
+store 6 0
+# Collapse/project in-place, preserving the original 2^-H denominator.
+call mask_a
+addr 6 mask_a_saved
+store 6 5
+imm 14 0
+label project_basis
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae project_classical
+addr 6 mask_a_saved
+load 5 6
+mov 0 14
+and 0 5
+test 0 0
+jz projected_zero
+imm 0 1
+label projected_zero
+cmp 0 11
+jz project_next
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+imm 1 0
+store 6 1
+imm 3 8
+add 6 3
+store 6 1
+add 6 3
+store 6 1
+add 6 3
+store 6 1
+label project_next
+inc 14
+jmp project_basis
+label project_classical
+# Classical bit b is overwritten, no stale-measurement reuse.
+addr 6 masks
+mov 0 10
+shl 0 3
+add 6 0
+load 1 6
+addr 6 classical
+load 0 6
+mov 2 1
+not 2
+and 0 2
+test 11 11
+jz project_save_classical
+or 0 1
+label project_save_classical
+store 6 0
+ret
+# Calculate exact sum |amplitude|^2 numerator as (A+B sqrt(2))/2^H.
+# R15=2 sums all; R15=0/1 sums just requested measured-qubit branch.
+label norm_all
+imm 0 0
+addr 6 norm_a
+store 6 0
+addr 6 norm_b
+store 6 0
+imm 14 0
+label norm_basis
+addr 6 nstates
+load 3 6
+cmp 14 3
+jae norm_complete
+imm 3 2
+cmp 15 3
+jz norm_include
+call mask_a
+mov 0 14
+and 0 5
+test 0 0
+jz norm_bit_zero
+imm 0 1
+label norm_bit_zero
+cmp 0 15
+jnz norm_skip
+label norm_include
+mov 0 14
+shl 0 5
+addr 6 state
+add 6 0
+load 4 6
+imm 3 8
+add 6 3
+load 5 6
+add 6 3
+load 2 6
+add 6 3
+load 7 6
+mov 6 2
+# a^2+b^2+c^2+d^2
+mov 0 4
+mul 0 4
+mov 1 5
+mul 1 5
+add 0 1
+mov 1 6
+mul 1 6
+add 0 1
+mov 1 7
+mul 1 7
+add 0 1
+addr 3 norm_a
+load 1 3
+add 1 0
+store 3 1
+# B=a*b+b*c+c*d-a*d
+mov 0 4
+mul 0 5
+mov 1 5
+mul 1 6
+add 0 1
+mov 1 6
+mul 1 7
+add 0 1
+mov 1 4
+mul 1 7
+sub 0 1
+addr 3 norm_b
+load 1 3
+add 1 0
+store 3 1
+label norm_skip
+inc 14
+jmp norm_basis
+label norm_complete
+ret
+bss
+label input
+space 65536
+label nqubits
+space 8
+label ncbits
+space 8
+label op_count
+space 8
+label payload_hash
+space 8
+label nstates
+space 8
+label hcount
+space 8
+label event_count
+space 8
+label classical
+space 8
+label masks
+space 64
+label state
+space 8192
+label scratch
+space 32
+label events
+space 65536
+label output
+space 75000
+label norm_a
+space 8
+label norm_b
+space 8
+label before_a
+space 8
+label before_b
+space 8
+label branch_a
+space 8
+label branch_b
+space 8
+label mask_a_saved
+space 8
+label mask_b_saved
+space 8
+label mask_c_saved
+space 8

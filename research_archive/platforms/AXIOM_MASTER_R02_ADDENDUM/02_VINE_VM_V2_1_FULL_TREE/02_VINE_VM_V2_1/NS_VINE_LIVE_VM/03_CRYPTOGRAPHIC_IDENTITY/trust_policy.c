@@ -1,0 +1,6 @@
+#include "trust_policy.h"
+#include <string.h>
+void vine_trust_init(vine_trust_store*s){if(s)memset(s,0,sizeof(*s));}
+int vine_trust_add(vine_trust_store*s,const uint8_t key[32],uint32_t minv,uint16_t*out){uint32_t i;if(!s||!key||!out||minv==0)return VINE_ERR_BAD;for(i=0;i<VINE_TRUST_KEYS;i++)if(s->keys[i].used&&memcmp(s->keys[i].public_key,key,32)==0){s->keys[i].minimum_package_version=minv;s->keys[i].revoked=0;*out=(uint16_t)i;return VINE_OK;}for(i=0;i<VINE_TRUST_KEYS;i++)if(!s->keys[i].used){s->keys[i].used=1;memcpy(s->keys[i].public_key,key,32);s->keys[i].minimum_package_version=minv;s->keys[i].revoked=0;s->count++;*out=(uint16_t)i;return VINE_OK;}return VINE_ERR_LIMIT;}
+int vine_trust_revoke(vine_trust_store*s,uint16_t index){if(!s||index>=VINE_TRUST_KEYS||!s->keys[index].used)return VINE_ERR_BAD;s->keys[index].revoked=1;return VINE_OK;}
+int vine_trust_verify_package(const vine_trust_store*s,const vine_signed_package*p,uint32_t caps,uint32_t vv){uint32_t i;if(!s||!p)return VINE_ERR_BAD;for(i=0;i<VINE_TRUST_KEYS;i++)if(s->keys[i].used&&memcmp(s->keys[i].public_key,p->publisher_public_key,32)==0){if(s->keys[i].revoked)return VINE_ERR_SIGNATURE;if(p->package_version<s->keys[i].minimum_package_version)return VINE_ERR_REPLAY;return vine_package_verify(p,caps,vv);}return VINE_ERR_SIGNATURE;}

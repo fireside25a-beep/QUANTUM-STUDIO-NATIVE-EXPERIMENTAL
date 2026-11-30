@@ -1,0 +1,9 @@
+{
+  "additional_runtime_files": 0,
+  "identical_redundant_runtime_files_omitted": 45,
+  "source_archives": {
+    "Quantum_AXIOM_Hpoly_2.6.1_RECONSTRUCTED.zip": "20a3a784c3c7e92b9954e5da5826ddc75634e3ee788503b6ab14c8059bb408a1",
+    "Quantum_AXIOM_Hpoly_2.6.2_Formal_Integration.zip": "e44eeb8145e08d9e0d7b98b40cd84fcd8b9f9b4fd8fe4cd308fed023a8cd2802"
+  },
+  "verified_source_manifests": 2
+}

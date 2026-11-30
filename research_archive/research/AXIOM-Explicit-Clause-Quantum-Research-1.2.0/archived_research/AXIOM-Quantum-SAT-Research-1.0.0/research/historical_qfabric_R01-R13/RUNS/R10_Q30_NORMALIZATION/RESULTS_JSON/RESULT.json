@@ -1,0 +1,18 @@
+{
+  "qubits": 18,
+  "clauses": 6,
+  "states": 262144,
+  "sat_assignments": 117649,
+  "total_probability": 0.999991421201023,
+  "observed_sat_probability": 0.678927937244467,
+  "exact_sat_probability": 0.678934156894684,
+  "sat_abs_error": 6.219650216773669e-06,
+  "max_probability_abs_error": 1.102593323264005e-06,
+  "max_amplitude_magnitude_error": 3.097573081647053e-06,
+  "independent_verifier": "PASS",
+  "normalization_deficit": 8.578798976976998e-06,
+  "normalized_sat_probability": 0.6789337616807272,
+  "normalized_sat_abs_error": 3.9521395678310256e-07,
+  "half_l1_finite_measures_not_normalized_TV": 4.585468384440267e-06,
+  "interpretation": "Q30 software amplitudes; finite-measure half-L1, not TV between normalized distributions"
+}

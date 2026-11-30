@@ -1,0 +1,585 @@
+# AXIOM native non-Clifford exact amplitude kernel (ANF64).
+# Distinct explicitly-selected AXQP03 ABI. No C compiler, external assembler,
+# floating approximation, fake measurements, or default Clifford dispatch.
+# Computes <target|U|0..0> as (c0 + c1*w + c2*w^2 + c3*w^3)/sqrt(2)^H,
+# with w=exp(i*pi/4), exact signed integer coefficients, H path-sum.
+# Budget is bound to H and operation count; unsupported workloads REFUSE.
+code
+label start
+imm 14 65
+addr 12 input
+imm 13 0
+label read_again
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 132000
+sub 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_again
+test 0 0
+jl reject
+jz read_complete
+add 13 0
+imm 3 131584
+cmp 13 3
+ja reject
+jmp read_again
+label read_complete
+imm 14 66
+imm 3 64
+cmp 13 3
+jb reject
+addr 6 input
+load 0 6
+imm 3 56282598955073
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 3
+cmp 0 3
+jnz reject
+add 6 3
+load 0 6
+test 0 0
+jz reject
+imm 3 2048
+cmp 0 3
+ja reject
+addr 7 nqubits
+store 7 0
+add 6 3
+load 0 6
+imm 3 4096
+cmp 0 3
+ja reject
+addr 7 op_count
+store 7 0
+add 6 3
+load 0 6
+cmp 0 13
+jnz reject
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz reject
+add 6 3
+load 0 6
+addr 7 payload_hash
+store 7 0
+add 6 3
+load 0 6
+test 0 0
+jnz reject
+# compute words and require exact input length
+imm 14 67
+addr 6 nqubits
+load 0 6
+imm 3 63
+add 0 3
+shr 0 6
+addr 6 nwords
+store 6 0
+mov 2 0
+shl 2 3
+addr 6 op_count
+load 1 6
+shl 1 5
+add 1 2
+imm 3 64
+add 1 3
+cmp 1 13
+jnz reject
+# target word array starts after instruction records
+addr 6 input
+add 6 3
+addr 7 op_count
+load 1 7
+shl 1 5
+add 6 1
+addr 7 target_ptr
+store 7 6
+# Ensure padding bits in last target word are zero.
+addr 7 nqubits
+load 0 7
+imm 3 63
+and 0 3
+test 0 0
+jz target_padding_ok
+mov 1 0
+addr 7 target_ptr
+load 6 7
+addr 7 nwords
+load 0 7
+dec 0
+shl 0 3
+add 6 0
+load 0 6
+shr 0 1
+test 0 0
+jnz reject
+label target_padding_ok
+# exact FNV of records+target; no unsigned wrapping ambiguity
+imm 14 68
+addr 6 input
+imm 3 64
+add 6 3
+mov 1 13
+sub 1 3
+call fnv_bytes
+addr 6 payload_hash
+load 3 6
+cmp 0 3
+jnz reject
+# Validate ALL instructions and budget before first execution.
+imm 14 69
+imm 12 0
+imm 15 0
+label validate_loop
+addr 6 op_count
+load 3 6
+cmp 12 3
+jae validate_complete
+mov 0 12
+shl 0 5
+addr 6 input
+imm 3 64
+add 6 3
+add 6 0
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+add 6 3
+load 11 6
+test 11 11
+jnz reject
+imm 3 1
+cmp 8 3
+jb reject
+imm 3 11
+cmp 8 3
+ja reject
+addr 6 nqubits
+load 3 6
+cmp 9 3
+jae reject
+imm 3 4
+cmp 8 3
+jz validate_two
+imm 3 10
+cmp 8 3
+jz validate_two
+imm 3 11
+cmp 8 3
+jz validate_two
+test 10 10
+jnz reject
+imm 3 1
+cmp 8 3
+jnz validated
+inc 15
+imm 3 20
+cmp 15 3
+ja reject
+jmp validated
+label validate_two
+addr 6 nqubits
+load 3 6
+cmp 10 3
+jae reject
+cmp 10 9
+jz reject
+label validated
+inc 12
+jmp validate_loop
+label validate_complete
+imm 14 70
+# limit total measured computational work to 35m instruction paths
+imm 14 1
+mov 3 15
+shl 14 3
+addr 6 path_count
+store 6 14
+addr 6 op_count
+load 1 6
+inc 1
+mul 1 14
+imm 3 35000000
+cmp 1 3
+ja reject
+addr 6 hcount
+store 6 15
+# Each Hadamard has two exact basis paths; evaluate each against target.
+imm 14 0
+label path_begin
+addr 6 nwords
+load 1 6
+addr 7 basis
+imm 0 0
+imm 3 8
+label clear_basis
+store 7 0
+add 7 3
+dec 1
+jnz clear_basis
+imm 13 0
+imm 15 0
+imm 12 0
+label op_loop
+addr 6 op_count
+load 3 6
+cmp 12 3
+jae path_end
+mov 0 12
+shl 0 5
+addr 6 input
+imm 3 64
+add 6 3
+add 6 0
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+imm 3 1
+cmp 8 3
+jz do_h
+imm 3 4
+cmp 8 3
+jz do_cx
+imm 3 10
+cmp 8 3
+jz do_cz
+imm 3 11
+cmp 8 3
+jz do_swap
+call get_a
+imm 3 2
+cmp 8 3
+jz do_s
+imm 3 3
+cmp 8 3
+jz do_sdg
+imm 3 5
+cmp 8 3
+jz do_x
+imm 3 6
+cmp 8 3
+jz do_y
+imm 3 7
+cmp 8 3
+jz do_z
+imm 3 8
+cmp 8 3
+jz do_t
+imm 3 9
+cmp 8 3
+jz do_tdg
+jmp reject
+label do_s
+test 0 0
+jz op_done
+imm 3 2
+add 13 3
+jmp op_done
+label do_sdg
+test 0 0
+jz op_done
+imm 3 6
+add 13 3
+jmp op_done
+label do_x
+call flip_a
+jmp op_done
+label do_y
+test 0 0
+jz y_zero
+imm 3 6
+add 13 3
+jmp y_flip
+label y_zero
+imm 3 2
+add 13 3
+label y_flip
+call flip_a
+jmp op_done
+label do_z
+test 0 0
+jz op_done
+imm 3 4
+add 13 3
+jmp op_done
+label do_t
+test 0 0
+jz op_done
+inc 13
+jmp op_done
+label do_tdg
+test 0 0
+jz op_done
+imm 3 7
+add 13 3
+jmp op_done
+label do_cx
+call get_a
+test 0 0
+jz op_done
+call flip_b
+jmp op_done
+label do_cz
+call get_a
+test 0 0
+jz op_done
+call get_b
+test 0 0
+jz op_done
+imm 3 4
+add 13 3
+jmp op_done
+label do_swap
+call get_a
+mov 11 0
+call get_b
+cmp 0 11
+jz op_done
+call flip_a
+call flip_b
+jmp op_done
+label do_h
+call get_a
+mov 11 0
+mov 0 14
+mov 3 15
+shr 0 3
+imm 3 1
+and 0 3
+mov 10 0
+inc 15
+# H output branch y contributes (-1)^(x*y)/sqrt(2).
+test 0 0
+jz h_flip_if_needed
+test 11 11
+jz h_flip_if_needed
+imm 3 4
+add 13 3
+label h_flip_if_needed
+cmp 10 11
+jz op_done
+call flip_a
+label op_done
+inc 12
+jmp op_loop
+label path_end
+# Only the requested exact basis amplitude is accumulated.
+addr 6 nwords
+load 1 6
+addr 7 basis
+addr 3 target_ptr
+load 2 3
+imm 3 8
+label compare_words
+load 0 7
+load 11 2
+cmp 0 11
+jnz next_path
+add 7 3
+add 2 3
+dec 1
+jnz compare_words
+addr 6 matched
+load 0 6
+inc 0
+store 6 0
+imm 3 7
+and 13 3
+mov 0 13
+imm 3 3
+and 0 3
+shl 0 3
+addr 6 coeff
+add 6 0
+load 0 6
+imm 3 4
+mov 1 13
+and 1 3
+test 1 1
+jnz negative_term
+inc 0
+jmp write_coeff
+label negative_term
+dec 0
+label write_coeff
+store 6 0
+label next_path
+inc 14
+addr 6 path_count
+load 0 6
+cmp 14 0
+jb path_begin
+# Fixed exact output record: header[8] + four signed cyclotomic coeffs.
+addr 6 output
+imm 0 56282632509505
+store 6 0
+imm 3 8
+add 6 3
+imm 0 3
+store 6 0
+add 6 3
+addr 7 nqubits
+load 0 7
+store 6 0
+add 6 3
+addr 7 op_count
+load 0 7
+store 6 0
+add 6 3
+addr 7 hcount
+load 0 7
+store 6 0
+add 6 3
+addr 7 path_count
+load 0 7
+store 6 0
+add 6 3
+addr 7 matched
+load 0 7
+store 6 0
+add 6 3
+addr 7 payload_hash
+load 0 7
+store 6 0
+add 6 3
+addr 7 coeff
+imm 1 4
+label copy_coeff
+load 0 7
+store 6 0
+add 6 3
+add 7 3
+dec 1
+jnz copy_coeff
+addr 6 output
+imm 2 96
+call write_all
+imm 0 60
+imm 7 0
+syscall
+# R9=a, returns 0/1 in R0; only R0,R1,R2,R3,R6 modified.
+label get_a
+mov 0 9
+shr 0 6
+shl 0 3
+addr 6 basis
+add 6 0
+load 0 6
+mov 3 9
+imm 2 63
+and 3 2
+mov 1 0
+shr 1 3
+imm 2 1
+and 1 2
+mov 0 1
+ret
+# R9=a, bit flip; preserved R8-R15.
+label flip_a
+mov 0 9
+shr 0 6
+shl 0 3
+addr 6 basis
+add 6 0
+mov 3 9
+imm 2 63
+and 3 2
+imm 1 1
+shl 1 3
+load 0 6
+xor 0 1
+store 6 0
+ret
+label get_b
+push 9
+mov 9 10
+call get_a
+pop 9
+ret
+label flip_b
+push 9
+mov 9 10
+call flip_a
+pop 9
+ret
+# R6 pointer, R1 length => R0 FNV-1a; R2,R3 scratch.
+label fnv_bytes
+imm 0 14695981039346656037
+test 1 1
+jz fnv_end
+imm 3 1099511628211
+label fnv_loop
+load8 2 6
+xor 0 2
+mul 0 3
+inc 6
+dec 1
+jnz fnv_loop
+label fnv_end
+ret
+# full write or hard failure, Linux syscall only
+label write_all
+imm 0 1
+imm 7 1
+syscall
+test 0 0
+jle reject
+add 6 0
+sub 2 0
+test 2 2
+jnz write_all
+ret
+label reject
+addr 6 debugbyte
+store8 6 14
+imm 0 1
+imm 7 2
+imm 2 1
+syscall
+imm 0 60
+imm 7 65
+syscall
+bss
+label debugbyte
+space 8
+label input
+space 132000
+label basis
+space 256
+label output
+space 96
+label coeff
+space 32
+label nqubits
+space 8
+label op_count
+space 8
+label nwords
+space 8
+label hcount
+space 8
+label path_count
+space 8
+label matched
+space 8
+label target_ptr
+space 8
+label payload_hash
+space 8

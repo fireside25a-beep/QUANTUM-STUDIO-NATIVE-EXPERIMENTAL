@@ -1,0 +1,14 @@
+{
+  "test_date_utc": "2026-11-24T12:23:59.211720+00:00",
+  "classification": "new execution after repackaging, NOT historical archived evidence",
+  "binary": "RUNS/R13_COLLISION_READOUT/BINARIES/bin/native_q_execute",
+  "binary_sha256": "39866c5e780e8501dedd5469521b51c58fb06f2c7e34500f16a2ffabed97aee3",
+  "input": "RUNS/R13_COLLISION_READOUT/BINARIES/circuits/n3_g1_reduced_CZ.qvb",
+  "qvb_sha256": "91c1a8b63379f91db796745d62800f782d7a620efc0e220df2f59c8d6684a4a0",
+  "command": "RUNS/R13_COLLISION_READOUT/BINARIES/bin/native_q_execute RUNS/R13_COLLISION_READOUT/BINARIES/circuits/n3_g1_reduced_CZ.qvb",
+  "exit_code": 0,
+  "amplitude_rows": 4,
+  "pass": true,
+  "log": "RUNS/R13_COLLISION_READOUT/TESTS/REPACKAGING_SMOKE_NATIVE_n3.log",
+  "log_sha256": "c6ad80f27ab7d5c49512e5bfea5866782bad0bc2ccc1009c716e585013484203"
+}

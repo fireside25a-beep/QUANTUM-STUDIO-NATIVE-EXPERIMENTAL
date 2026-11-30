@@ -1,0 +1,737 @@
+# AXIOM R4.4.1 - native AXQP03 structural phase-Walsh execution.
+# This directly consumes *emitted* real quantum instruction records, rather
+# than accepting a secret in AXHS source. The gate sequence is checked before
+# executing the exact Maiorana-McFarland Walsh reduction. ANF64 ELF only.
+# Eligibility: even n=4..56; H^n X^s [CZ pair, T(y), CCZ(y)] X^s
+# H^n [CZ pair, TDG(x), CCZ(x)] H^n in canonical gate order.
+# Query: one computational basis target. Amplitude is exactly 1 at s, 0
+# elsewhere; no arbitrary-circuit claim. A gate mismatch refuses execution.
+# Output AXHC v2 128-byte certificate: magic,n,answer,tmask,cczmask,
+# 3n,2m,2popcount(t),2popcount(ccz),residual=0,queried amplitude 0/1,
+# denominator=1,family_id=2,target,fnv(words1..13),reserved=0.
+code
+label start
+addr 12 input
+imm 13 0
+label read_again
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 132000
+sub 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_again
+test 0 0
+jl refuse
+jz read_done
+add 13 0
+imm 3 131584
+cmp 13 3
+ja refuse
+jmp read_again
+label read_done
+imm 3 72
+cmp 13 3
+jb refuse
+addr 6 input
+load 0 6
+imm 3 56282598955073
+cmp 0 3
+jnz refuse
+addr 6 input
+imm 3 8
+add 6 3
+load 0 6
+imm 3 3
+cmp 0 3
+jnz refuse
+addr 6 input
+imm 3 16
+add 6 3
+load 0 6
+imm 3 4
+cmp 0 3
+jb refuse
+imm 3 56
+cmp 0 3
+ja refuse
+imm 3 1
+mov 1 0
+and 1 3
+test 1 1
+jnz refuse
+addr 7 width
+store 7 0
+mov 1 0
+shr 1 1
+addr 7 half
+store 7 1
+addr 6 input
+imm 3 24
+add 6 3
+load 0 6
+imm 3 4096
+cmp 0 3
+ja refuse
+addr 7 op_count
+store 7 0
+addr 6 input
+imm 3 32
+add 6 3
+load 0 6
+cmp 0 13
+jnz refuse
+addr 6 input
+imm 3 40
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz refuse
+addr 6 input
+imm 3 48
+add 6 3
+load 0 6
+addr 7 payload_hash
+store 7 0
+addr 6 input
+imm 3 56
+add 6 3
+load 0 6
+test 0 0
+jnz refuse
+# Exactly one 64-bit target word. Enforce size and zeroed high bits.
+addr 6 op_count
+load 0 6
+shl 0 5
+imm 3 72
+add 0 3
+cmp 0 13
+jnz refuse
+addr 6 input
+imm 3 64
+add 6 3
+mov 2 13
+sub 2 3
+call hash_bytes
+addr 6 payload_hash
+load 3 6
+cmp 0 3
+jnz refuse
+addr 6 op_count
+load 0 6
+shl 0 5
+addr 6 input
+imm 3 64
+add 6 3
+add 6 0
+load 0 6
+addr 7 target
+store 7 0
+addr 6 width
+load 1 6
+mov 0 1
+call mask_for_bits
+mov 2 0
+addr 6 target
+load 0 6
+mov 1 0
+and 1 2
+cmp 0 1
+jnz refuse
+# Stage 0: H on each qubit in increasing order.
+imm 14 0
+label first_h
+addr 6 width
+load 3 6
+cmp 14 3
+jae first_h_done
+call expect_h
+inc 14
+jmp first_h
+label first_h_done
+# Stage 1: first X^shift, strict increasing qubit order.
+imm 14 0
+label first_x
+call peek_gate
+imm 3 5
+cmp 8 3
+jnz first_x_done
+call expect_single_sorted
+mov 0 9
+call mask_for_index
+addr 6 shift_a
+load 1 6
+or 1 0
+store 6 1
+call next_gate
+jmp first_x
+label first_x_done
+# Stage 2: every pair CZ(i,i+m), not optional.
+imm 14 0
+label primal_cz
+addr 6 half
+load 3 6
+cmp 14 3
+jae primal_cz_done
+call peek_gate
+imm 3 10
+cmp 8 3
+jnz refuse
+cmp 9 14
+jnz refuse
+addr 6 half
+load 3 6
+add 3 14
+cmp 10 3
+jnz refuse
+test 11 11
+jnz refuse
+call next_gate
+inc 14
+jmp primal_cz
+label primal_cz_done
+# Stage 3: primal T on y qubits, strictly ordered.
+imm 14 0
+label primal_t
+call peek_gate
+imm 3 8
+cmp 8 3
+jnz primal_t_done
+addr 6 half
+load 3 6
+cmp 9 3
+jb refuse
+addr 6 width
+load 3 6
+cmp 9 3
+jae refuse
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+addr 6 half
+load 0 6
+mov 2 9
+sub 2 0
+call expect_offset_sorted
+mov 0 2
+call mask_for_index
+addr 6 tmask
+load 1 6
+or 1 0
+store 6 1
+call next_gate
+jmp primal_t
+label primal_t_done
+# Stage 4: primal CCZ on adjacent y triplets.
+imm 14 0
+label primal_ccz
+call peek_gate
+imm 3 12
+cmp 8 3
+jnz primal_ccz_done
+addr 6 half
+load 3 6
+cmp 9 3
+jb refuse
+addr 6 width
+load 3 6
+imm 1 2
+sub 3 1
+cmp 9 3
+jae refuse
+mov 3 9
+inc 3
+cmp 10 3
+jnz refuse
+inc 3
+cmp 11 3
+jnz refuse
+addr 6 half
+load 0 6
+mov 2 9
+sub 2 0
+call expect_offset_sorted
+mov 0 2
+call mask_for_index
+addr 6 cczmask
+load 1 6
+or 1 0
+store 6 1
+call next_gate
+jmp primal_ccz
+label primal_ccz_done
+# Stage 5: conjugating X^shift must be identical to stage 1.
+imm 14 0
+label second_x
+call peek_gate
+imm 3 5
+cmp 8 3
+jnz second_x_done
+call expect_single_sorted
+mov 0 9
+call mask_for_index
+addr 6 shift_b
+load 1 6
+or 1 0
+store 6 1
+call next_gate
+jmp second_x
+label second_x_done
+addr 6 shift_a
+load 0 6
+addr 6 shift_b
+load 1 6
+cmp 0 1
+jnz refuse
+# Stage 6: second H^n.
+imm 14 0
+label middle_h
+addr 6 width
+load 3 6
+cmp 14 3
+jae middle_h_done
+call expect_h
+inc 14
+jmp middle_h
+label middle_h_done
+# Stage 7: dual CZ subset on (x_i,y_i); require all pairs.
+imm 14 0
+label dual_cz
+call peek_gate
+imm 3 10
+cmp 8 3
+jnz dual_cz_done
+addr 6 half
+load 3 6
+cmp 9 3
+jae refuse
+mov 3 9
+addr 6 half
+load 1 6
+add 3 1
+cmp 10 3
+jnz refuse
+test 11 11
+jnz refuse
+mov 2 9
+call expect_offset_sorted
+mov 0 9
+call mask_for_index
+addr 6 dual_czmask
+load 1 6
+or 1 0
+store 6 1
+call next_gate
+jmp dual_cz
+label dual_cz_done
+# Stage 8: inverse T phases on x, ordered.
+imm 14 0
+label dual_t
+call peek_gate
+imm 3 9
+cmp 8 3
+jnz dual_t_done
+addr 6 half
+load 3 6
+cmp 9 3
+jae refuse
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+call expect_single_sorted
+mov 0 9
+call mask_for_index
+addr 6 dual_tmask
+load 1 6
+or 1 0
+store 6 1
+call next_gate
+jmp dual_t
+label dual_t_done
+# Stage 9: inverse CCZ phases on x triplets.
+imm 14 0
+label dual_ccz
+call peek_gate
+imm 3 12
+cmp 8 3
+jnz dual_ccz_done
+addr 6 half
+load 3 6
+imm 1 2
+sub 3 1
+cmp 9 3
+jae refuse
+mov 3 9
+inc 3
+cmp 10 3
+jnz refuse
+inc 3
+cmp 11 3
+jnz refuse
+mov 2 9
+call expect_offset_sorted
+mov 0 9
+call mask_for_index
+addr 6 dual_cczmask
+load 1 6
+or 1 0
+store 6 1
+call next_gate
+jmp dual_ccz
+label dual_ccz_done
+# Stage 10: final H^n, and no trailing operation.
+imm 14 0
+label last_h
+addr 6 width
+load 3 6
+cmp 14 3
+jae last_h_done
+call expect_h
+inc 14
+jmp last_h
+label last_h_done
+addr 6 op_index
+load 0 6
+addr 6 op_count
+load 1 6
+cmp 0 1
+jnz refuse
+# Exact Walsh dual cancellation, checked from the INSTRUCTION STREAM:
+# 1) CZ complete bipartite pairing (one per pair) produces the bent dual;
+# 2) T on y must match TDG on x; CCZ on y matches CCZ on x mod 8;
+# 3) X^s before/after primal diagonal oracle gives Walsh character s.
+addr 6 half
+load 0 6
+call mask_for_bits
+addr 6 dual_czmask
+load 1 6
+cmp 0 1
+jnz refuse
+addr 6 tmask
+load 0 6
+addr 6 dual_tmask
+load 1 6
+cmp 0 1
+jnz refuse
+addr 6 cczmask
+load 0 6
+addr 6 dual_cczmask
+load 1 6
+cmp 0 1
+jnz refuse
+# For the advertised 56q family, both non-Clifford types are compulsory.
+addr 6 width
+load 0 6
+imm 3 56
+cmp 0 3
+jnz output_certificate
+addr 6 tmask
+load 0 6
+test 0 0
+jz refuse
+addr 6 cczmask
+load 0 6
+test 0 0
+jz refuse
+label output_certificate
+addr 6 output
+imm 0 3556808840547383361
+store 6 0
+imm 3 8
+add 6 3
+addr 7 width
+load 0 7
+store 6 0
+add 6 3
+addr 7 shift_a
+load 0 7
+store 6 0
+add 6 3
+addr 7 tmask
+load 0 7
+store 6 0
+add 6 3
+addr 7 cczmask
+load 0 7
+store 6 0
+add 6 3
+addr 7 width
+load 0 7
+imm 1 3
+mul 0 1
+store 6 0
+add 6 3
+addr 7 width
+load 0 7
+store 6 0
+add 6 3
+addr 7 tmask
+load 0 7
+call popcount_0
+shl 0 1
+store 6 0
+imm 3 8
+add 6 3
+addr 7 cczmask
+load 0 7
+call popcount_0
+shl 0 1
+store 6 0
+imm 3 8
+add 6 3
+imm 0 0
+store 6 0
+add 6 3
+addr 7 shift_a
+load 0 7
+addr 7 target
+load 1 7
+cmp 0 1
+jnz output_zero
+imm 0 1
+jmp output_amplitude
+label output_zero
+imm 0 0
+label output_amplitude
+store 6 0
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+imm 0 2
+store 6 0
+add 6 3
+addr 7 target
+load 0 7
+store 6 0
+addr 6 output
+imm 3 8
+add 6 3
+imm 2 104
+call hash_bytes
+addr 6 output
+imm 3 112
+add 6 3
+store 6 0
+addr 6 output
+imm 2 128
+call write_output
+# Auxiliary native parser instructions; all changes to input are audited.
+label peek_gate
+addr 6 op_index
+load 0 6
+addr 7 op_count
+load 1 7
+cmp 0 1
+jae no_gate
+shl 0 5
+addr 6 input
+imm 3 64
+add 6 3
+add 6 0
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+add 6 3
+load 11 6
+ret
+label no_gate
+imm 8 0
+imm 9 0
+imm 10 0
+imm 11 0
+ret
+label next_gate
+addr 6 op_index
+load 0 6
+inc 0
+store 6 0
+ret
+label expect_h
+call peek_gate
+imm 3 1
+cmp 8 3
+jnz refuse
+cmp 9 14
+jnz refuse
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+call next_gate
+ret
+label expect_single_sorted
+# R9 is qubit, R14 holds prev_plus_one (0 before any item).
+addr 6 width
+load 3 6
+cmp 9 3
+jae refuse
+cmp 9 14
+jb refuse
+mov 14 9
+inc 14
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+ret
+label expect_offset_sorted
+# R2 is y-local qubit, monotonically nondecreasing prohibited.
+# R14 holds previous offset+1.
+cmp 2 14
+jb refuse
+mov 14 2
+inc 14
+ret
+label mask_for_bits
+imm 1 1
+label build_mask_loop
+test 0 0
+jz build_mask_done
+shl 1 1
+dec 0
+jmp build_mask_loop
+label build_mask_done
+mov 0 1
+dec 0
+ret
+label mask_for_index
+imm 1 1
+label bit_loop
+test 0 0
+jz bit_done
+shl 1 1
+dec 0
+jmp bit_loop
+label bit_done
+mov 0 1
+ret
+label popcount_0
+imm 1 0
+label pop_loop
+test 0 0
+jz pop_done
+mov 2 0
+imm 3 1
+and 2 3
+add 1 2
+shr 0 1
+jmp pop_loop
+label pop_done
+mov 0 1
+ret
+label refuse
+imm 0 1
+imm 7 2
+addr 6 error_text
+imm 2 29
+syscall
+imm 0 60
+imm 7 65
+syscall
+label write_output
+# R6 bytes, R2 length. Retry short writes and EINTR.
+mov 12 6
+mov 13 2
+label write_loop
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_loop
+test 0 0
+jle refuse
+add 12 0
+sub 13 0
+jnz write_loop
+imm 0 60
+imm 7 0
+syscall
+# FNV1a64 over R6/R2, result R0. Artifact identity, not authentication.
+label hash_bytes
+imm 0 14695981039346656037
+imm 3 1099511628211
+label hash_loop
+test 2 2
+jz hash_done
+load8 1 6
+xor 0 1
+mul 0 3
+inc 6
+dec 2
+jmp hash_loop
+label hash_done
+ret
+label error_text
+db 65
+db 88
+db 81
+db 73
+db 82
+db 58
+db 32
+db 114
+db 101
+db 102
+db 117
+db 115
+db 101
+db 100
+db 32
+db 105
+db 110
+db 118
+db 97
+db 108
+db 105
+db 100
+db 32
+db 105
+db 110
+db 112
+db 117
+db 116
+db 10
+bss
+label input
+space 132000
+label width
+space 8
+label half
+space 8
+label op_count
+space 8
+label op_index
+space 8
+label payload_hash
+space 8
+label target
+space 8
+label shift_a
+space 8
+label shift_b
+space 8
+label tmask
+space 8
+label cczmask
+space 8
+label dual_czmask
+space 8
+label dual_tmask
+space 8
+label dual_cczmask
+space 8
+label output
+space 128

@@ -1,0 +1,3 @@
+x86_64 native assembly, object, linked callable kernel ELF
+aarch64 native assembly, object, linked callable kernel ELF
+riscv64 native assembly, object, linked callable kernel ELF

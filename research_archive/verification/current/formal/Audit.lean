@@ -1,0 +1,19 @@
+import AXIOM.LocalSchedules
+#print axioms AXIOM.LocalSchedules.evalClauseRepeated
+#print axioms AXIOM.LocalSchedules.evalClauseTautology
+#print axioms AXIOM.LocalSchedules.evalFormulaAppend
+#print axioms AXIOM.LocalSchedules.clauseSatisfiedOfMember
+#print axioms AXIOM.LocalSchedules.dedupInsertionPreservesFormula
+#print axioms AXIOM.LocalSchedules.dedupPreservesFormula
+#print axioms AXIOM.LocalSchedules.twoControlPhasePolynomial
+#print axioms AXIOM.LocalSchedules.threeControlPhasePolynomial
+#print axioms AXIOM.LocalSchedules.bothWorkBitsClean
+#print axioms AXIOM.LocalSchedules.chainUnique
+#print axioms AXIOM.LocalSchedules.inactiveAntecedentPhaseBlind
+#print axioms AXIOM.LocalSchedules.chainSATIffNoViolation
+#print axioms AXIOM.LocalSchedules.forcedTrueNumerators
+#print axioms AXIOM.LocalSchedules.forcedFalseNumerators
+#print axioms AXIOM.LocalSchedules.forcedNumeratorNorm
+#print axioms AXIOM.LocalSchedules.cauchyThreeIdentity
+#print axioms AXIOM.LocalSchedules.squareNonnegative
+#print axioms AXIOM.LocalSchedules.cauchyThree

@@ -1,0 +1,210 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "circuit": "analytic_H20_T_CCZ",
+      "width": 20,
+      "complex_amplitudes_compared": 1048576,
+      "backends": {
+        "C_O3": {
+          "process_ms": 25.885829,
+          "raw_vector_bytes": 16777216,
+          "raw_vector_sha256": "f1fe342ab5055b6ece80878d33a01215322dcc0ef8214e1cda561f7afcb32a41",
+          "nonzero_amplitudes_above_1e-10": 1048576,
+          "norm_squared": 1.0000000000000002,
+          "program_output": {
+            "n": 20,
+            "gates": 22,
+            "target": 7,
+            "compute_ms": 17.765193999,
+            "state_bytes": 16777216,
+            "amp_re": -0.000690533966002488,
+            "amp_im": -0.000690533966002488,
+            "prob": 9.5367431640625e-07,
+            "norm": 1
+          }
+        },
+        "NumPy": {
+          "process_ms": 887.18303,
+          "raw_vector_bytes": 16777216,
+          "raw_vector_sha256": "f1fe342ab5055b6ece80878d33a01215322dcc0ef8214e1cda561f7afcb32a41",
+          "nonzero_amplitudes_above_1e-10": 1048576,
+          "norm_squared": 1.0000000000000002,
+          "program_output": {
+            "backend": "numpy",
+            "qubits": 20,
+            "gates": 22,
+            "target": 7,
+            "compute_ms": 110.617744,
+            "state_bytes": 16777216,
+            "amp_re": -0.000690533966002488,
+            "amp_im": -0.000690533966002488,
+            "prob": 9.536743164062504e-07,
+            "norm": 1.0000000000000002
+          }
+        },
+        "PyTorch_CPU": {
+          "process_ms": 2886.000205,
+          "raw_vector_bytes": 16777216,
+          "raw_vector_sha256": "f1fe342ab5055b6ece80878d33a01215322dcc0ef8214e1cda561f7afcb32a41",
+          "nonzero_amplitudes_above_1e-10": 1048576,
+          "norm_squared": 1.0000000000000002,
+          "program_output": {
+            "backend": "torch",
+            "qubits": 20,
+            "gates": 22,
+            "target": 7,
+            "compute_ms": 341.840189,
+            "state_bytes": 16777216,
+            "amp_re": -0.000690533966002488,
+            "amp_im": -0.000690533966002488,
+            "prob": 9.536743164062504e-07,
+            "norm": 1.0000000000000002
+          }
+        }
+      },
+      "max_amplitude_disagreement": {
+        "C_vs_NumPy": 0.0,
+        "C_vs_PyTorch": 0.0,
+        "NumPy_vs_PyTorch": 0.0
+      }
+    },
+    {
+      "circuit": "actual_142_gate_AXQP03_20q",
+      "width": 20,
+      "complex_amplitudes_compared": 1048576,
+      "backends": {
+        "C_O3": {
+          "process_ms": 135.343177,
+          "raw_vector_bytes": 16777216,
+          "raw_vector_sha256": "49f41579b7d965c78f9d47fc5324a63a126c8a0073f149eb7959a4e425b952ef",
+          "nonzero_amplitudes_above_1e-10": 1,
+          "norm_squared": 1.0000000000000004,
+          "program_output": {
+            "n": 20,
+            "gates": 142,
+            "target": 703710,
+            "compute_ms": 124.381819,
+            "state_bytes": 16777216,
+            "amp_re": 1,
+            "amp_im": 0,
+            "prob": 1,
+            "norm": 1
+          }
+        },
+        "NumPy": {
+          "process_ms": 1397.835441,
+          "raw_vector_bytes": 16777216,
+          "raw_vector_sha256": "ebf6257d4ccdfbca8de2ed62e2c34d53e409bf564c718fd124617334d544288f",
+          "nonzero_amplitudes_above_1e-10": 1,
+          "norm_squared": 1.0000000000000027,
+          "program_output": {
+            "backend": "numpy",
+            "qubits": 20,
+            "gates": 142,
+            "target": 703710,
+            "compute_ms": 564.307004,
+            "state_bytes": 16777216,
+            "amp_re": 1.0000000000000013,
+            "amp_im": 5.590219421111331e-17,
+            "prob": 1.0000000000000027,
+            "norm": 1.0000000000000027
+          }
+        },
+        "PyTorch_CPU": {
+          "process_ms": 3704.967666,
+          "raw_vector_bytes": 16777216,
+          "raw_vector_sha256": "8e3dda41419bd0856272fcfc59a2241fbddbc2df0c4b62c18da0671a0da5e78c",
+          "nonzero_amplitudes_above_1e-10": 1,
+          "norm_squared": 1.0000000000000013,
+          "program_output": {
+            "backend": "torch",
+            "qubits": 20,
+            "gates": 142,
+            "target": 703710,
+            "compute_ms": 1211.372095,
+            "state_bytes": 16777216,
+            "amp_re": 1.0000000000000007,
+            "amp_im": -7.043895096431529e-18,
+            "prob": 1.0000000000000013,
+            "norm": 1.0000000000000013
+          }
+        }
+      },
+      "max_amplitude_disagreement": {
+        "C_vs_NumPy": 1.1116295334892142e-15,
+        "C_vs_PyTorch": 4.441450695025021e-16,
+        "NumPy_vs_PyTorch": 6.691012399823607e-16
+      }
+    },
+    {
+      "circuit": "general_nonclifford_20q_interference",
+      "width": 20,
+      "complex_amplitudes_compared": 1048576,
+      "backends": {
+        "C_O3": {
+          "process_ms": 36.167221,
+          "raw_vector_bytes": 16777216,
+          "raw_vector_sha256": "a0e3048280648855e51cd8d8e00875f3c443e61b014640d526ebcbb6d69d6724",
+          "nonzero_amplitudes_above_1e-10": 196608,
+          "norm_squared": 1.0000000000000129,
+          "program_output": {
+            "n": 20,
+            "gates": 29,
+            "target": 179,
+            "compute_ms": 26.977815,
+            "state_bytes": 16777216,
+            "amp_re": 0.001953125,
+            "amp_im": 0,
+            "prob": 3.81469726562501e-06,
+            "norm": 1
+          }
+        },
+        "NumPy": {
+          "process_ms": 878.177314,
+          "raw_vector_bytes": 16777216,
+          "raw_vector_sha256": "9ead2a17c6a93a837520d159baaa92342e9d439b1d31dd6d458227e16987c592",
+          "nonzero_amplitudes_above_1e-10": 196608,
+          "norm_squared": 1.0000000000000129,
+          "program_output": {
+            "backend": "numpy",
+            "qubits": 20,
+            "gates": 29,
+            "target": 179,
+            "compute_ms": 143.327691,
+            "state_bytes": 16777216,
+            "amp_re": 0.0019531250000000013,
+            "amp_im": 2.6307156010810422e-20,
+            "prob": 3.814697265625005e-06,
+            "norm": 0.9999999999998268
+          }
+        },
+        "PyTorch_CPU": {
+          "process_ms": 2990.959686,
+          "raw_vector_bytes": 16777216,
+          "raw_vector_sha256": "9ead2a17c6a93a837520d159baaa92342e9d439b1d31dd6d458227e16987c592",
+          "nonzero_amplitudes_above_1e-10": 196608,
+          "norm_squared": 1.0000000000000129,
+          "program_output": {
+            "backend": "torch",
+            "qubits": 20,
+            "gates": 29,
+            "target": 179,
+            "compute_ms": 504.22408,
+            "state_bytes": 16777216,
+            "amp_re": 0.0019531250000000013,
+            "amp_im": 2.6307156010810422e-20,
+            "prob": 3.814697265625005e-06,
+            "norm": 1.0000000000000013
+          }
+        }
+      },
+      "max_amplitude_disagreement": {
+        "C_vs_NumPy": 4.383066906218405e-19,
+        "C_vs_PyTorch": 4.383066906218405e-19,
+        "NumPy_vs_PyTorch": 0.0
+      }
+    }
+  ],
+  "scope": "All 1,048,576 complex amplitudes compared for each circuit, not only one reported probability"
+}

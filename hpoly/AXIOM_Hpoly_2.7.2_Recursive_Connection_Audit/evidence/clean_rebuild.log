@@ -1,0 +1,454 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'AXIOM.Hpoly.partition_count' depends on axioms: [propext]
+'AXIOM.Hpoly.validation_sound' depends on axioms: [propext]
+'AXIOM.Hpoly.branch_witness' depends on axioms: [propext]
+'AXIOM.Hpoly.count_positive' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.complementary_counts' depends on axioms: [propext]
+'AXIOM.Hpoly.bernoulli_nat' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.half_failure' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.quarter_failure' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.parameter_count' depends on axioms: [propext]
+PASS HpolySemantics byte-identical
+'AXIOM.Hpoly.failure_product' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.independent_amplification' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.amplified_success' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.all_reject_no_false_positive' depends on axioms: [propext]
+PASS Amplification byte-identical
+'AXIOM.Hpoly.formula_semantics' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.amplified_cnf' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.cnf_unsat_amplification' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.list_lookup_work_bound' depends on axioms: [propext, Quot.sound]
+PASS ThreeCNF byte-identical
+'AXIOM.Hpoly.repeated_circuit_resource_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Hpoly_implies_verified_decision' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Hpoly_protocol_with_resource_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BQP_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.NP_implies_coNP_containment' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Complexity byte-identical
+HornClosure.lean:129:50: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+HornClosure.lean:222:23: warning: try 'simp at hk' instead of 'simpa using hk'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+HornClosure.lean:242:17: warning: try 'simp at h' instead of 'simpa using h'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'AXIOM.Hpoly.Horn.sweep_preserves_model' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.fixed_sweep_model' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.measure_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.Horn.solver_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.Horn.horn_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HornClosure byte-identical
+'AXIOM.Hpoly.Horn.horn_clause_equivalence' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.horn_formula_equivalence' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Horn.horn_3cnf_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HornCNF byte-identical
+'AXIOM.Hpoly.Reversible.act_involutive' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Reversible.exact_inverse' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Reversible.mark_involutive' depends on axioms: [propext]
+'AXIOM.Hpoly.Reversible.mark_sound' depends on axioms: [propext, Quot.sound]
+PASS Reversible byte-identical
+AdditionalBounds.lean:30:37: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'AXIOM.Hpoly.satisfiable_iff_verified' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.verifier_work_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.independent_union_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.unique_model_uniform_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.horn_sweep_budget' depends on axioms: [propext, Quot.sound]
+PASS AdditionalBounds byte-identical
+BasisPreparation.lean:144:51: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'AXIOM.Hpoly.x_program_delta' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.delta_circuit_tickets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.basis_prepare_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BasisPreparation byte-identical
+'AXIOM.Hpoly.basis_gate_bound' depends on axioms: [propext]
+'AXIOM.Hpoly.basis_circuit_valid' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.basis_circuit_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.horn_generator_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.verified_protocol_two_thirds' depends on axioms: [propext, Quot.sound]
+PASS HornGenerator byte-identical
+'AXIOM.Hpoly.polynomial_plus_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.verifier_total_work' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.full_protocol_resource_bound' depends on axioms: [propext, Quot.sound]
+PASS ProtocolResource byte-identical
+'AXIOM.Hpoly.Tseitin.trace_characterization' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Tseitin.reduction_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Tseitin.reduction_size' depends on axioms: [propext, Quot.sound]
+PASS Tseitin byte-identical
+'AXIOM.Hpoly.polynomial_compose_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.measured_work_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.from_reduction_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.measured_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.Hpoly_implies_NPvia3CNF_union_coNPvia3CNF_subset_BQPviaMeasuredProtocol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.Hpoly_implies_NP_union_coNP_subset_BQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ConditionalClosure byte-identical
+'AXIOM.Hpoly.horn_generation_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.horn_unconditional_end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HornTotalBudget byte-identical
+'AXIOM.Hpoly.Tseitin.network_encoding_bound' depends on axioms: [propext, Quot.sound]
+PASS TseitinEncoding byte-identical
+'AXIOM.Hpoly.Horn.costed_equivalence' depends on axioms: [propext]
+'AXIOM.Hpoly.Horn.measured_sweep_budget' depends on axioms: [propext]
+'AXIOM.Hpoly.Horn.directly_counted_generation_bound' depends on axioms: [propext, Quot.sound]
+PASS HornCosted byte-identical
+'AXIOM.Hpoly.RecursiveGenerator.residual_clause_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.residual_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RecursiveGenerator byte-identical
+RecursiveSearch.lean:43:11: warning: unused variable `a`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'AXIOM.Hpoly.RecursiveGenerator.solveLeaf_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.search_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.search_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.search_leaf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.generate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.unsat_visits_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.generatedCircuit_satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RecursiveSearch byte-identical
+'AXIOM.Hpoly.RecursiveGenerator.backdoor_width_bound' depends on axioms: [propext]
+'AXIOM.Hpoly.RecursiveGenerator.residual_length_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.leaf_charge_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.generation_work_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.complete_work_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.log_backdoor_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RecursiveBudget byte-identical
+'AXIOM.Hpoly.RecursiveGenerator.search_agrees_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.rejected_subtree_visits_all' depends on axioms: [propext]
+'AXIOM.Hpoly.RecursiveGenerator.forced_true_visits_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.forced_backdoor_visits_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ForcedBranch byte-identical
+'AXIOM.Hpoly.RecursiveGenerator.forced_family_backdoor' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.forced_family_sat' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.forced_family_exact_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.forced_family_encoding' depends on axioms: [propext, Quot.sound]
+PASS ForcedFamily byte-identical
+'AXIOM.Hpoly.RecursiveGenerator.exponent_gap' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.family_outgrows_any_polynomial' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.universal_backdoor_bound_refuted' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.no_uniform_leaf_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS UniversalResourceAudit byte-identical
+UnitPruning.lean:100:8: warning: `List.filter_eq_nil` has been deprecated: use `List.filter_eq_nil_iff` instead
+'AXIOM.Hpoly.RecursiveGenerator.pruned_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.prunedCircuit_satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.pruned_log_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.forced_family_pruned_one_leaf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.forced_family_pruned_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS UnitPruning byte-identical
+'AXIOM.Hpoly.RecursiveGenerator.nonunit_pruned_exact_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.no_pruned_leaf_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PrunedAudit byte-identical
+PASS DimacsAudit byte-identical
+'AXIOM.Hpoly.RecursiveGenerator.basis_single_ticket_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.basis_normalized_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.pruned_total_circuit_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.recursive_generator_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FinalGenerator byte-identical
+'AXIOM.Hpoly.BinaryProjection.raw_project_forward' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.raw_project_backward' depends on axioms: [propext, Quot.sound]
+PASS BinaryProjection byte-identical
+'AXIOM.Hpoly.BinaryProjection.canonical_models' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.canonical_length' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.project_supported' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.solve_correct' depends on axioms: [propext, Quot.sound]
+PASS BinaryCanonical byte-identical
+'AXIOM.Hpoly.BinaryProjection.binary_generate_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.raw_project_length' depends on axioms: [propext]
+'AXIOM.Hpoly.BinaryProjection.chargedSolve_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.stage_budget_covers_candidates' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.binary_polynomial_work' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.binary_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BinaryResource byte-identical
+'AXIOM.Hpoly.BinaryProjection.free_lits_binary' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.binary_residual_equivalence' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.generateT_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.searchT_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TernaryBackdoor byte-identical
+'AXIOM.Hpoly.BinaryProjection.packed_matrix_polynomial' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.ternary_full_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.resolution_generator_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.old_adversary_one_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.old_adversary_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ResolutionFinal byte-identical
+'AXIOM.Hpoly.BinaryProjection.unit_skip' depends on axioms: [propext]
+'AXIOM.Hpoly.BinaryProjection.common_remainder_subsumes' depends on axioms: [propext]
+PASS UnitSubsumption byte-identical
+PASS ResolutionAudit byte-identical
+AXIOM.Hpoly.quarter_failure (q : Nat) (hq : q > 0) : 4 * ((q - 1) ^ q * (q - 1) ^ q) ≤ q ^ q * q ^ q
+AXIOM.Hpoly.failure_product {α : Type} (p : α → Bool) (xs : List α) (t : Nat) :
+  count (failAll p) (trials xs t) = count (fun x => !p x) xs ^ t
+AXIOM.Hpoly.independent_amplification {α : Type} (p : α → Bool) (xs : List α) (q : Nat) (hq : q > 0)
+  (hs : q * count p xs ≥ xs.length) : 4 * count (failAll p) (trials xs (2 * q)) ≤ (trials xs (2 * q)).length
+AXIOM.Hpoly.amplified_cnf (f : Formula) (xs : List (List Bool)) (q : Nat) (hq : 0 < q)
+  (hs : q * count (verifyBits f) xs ≥ xs.length) :
+  3 * (trials xs (2 * q)).length ≤ 4 * count (acceptAny (verifyBits f)) (trials xs (2 * q))
+AXIOM.Hpoly.verifyBits_sound (f : Formula) (bs : List Bool) (h : verifyBits f bs = true) : Satisfiable f
+AXIOM.Hpoly.Hpoly : Prop
+AXIOM.Hpoly.NP (L : Language) : Prop
+AXIOM.Hpoly.coNP (L : Language) : Prop
+AXIOM.Hpoly.BQP (L : Language) : Prop
+AXIOM.Hpoly.Hpoly_implies_verified_decision (h : Hpoly) : ∃ g q, VerifiedDecisionProtocol g q
+AXIOM.Hpoly.full_protocol_resource_bound (g : UniformGenerator) (q : Polynomial) (f : Formula) :
+  let L := (encodeFormula f).length;
+  let work := g.generationTime.at L + 2 * q.at L * ((g.generate (encodeFormula f)).size + verifierWork f);
+  work ≤ (g.generationTime.plus (q.twice.mul (g.circuitSize.plus verifierMajorant))).at L
+AXIOM.Hpoly.polynomial_compose_bound (p q : Polynomial) (l n : Nat) (h : l ≤ q.at n) : p.at l ≤ (p.compose q).at n
+AXIOM.Hpoly.Tseitin.trace_characterization {n w : Nat} (c : Tseitin.Network n w) (a : Assignment w) :
+  (Tseitin.clauses c).all (evalClause a) = true ↔ ∃ x, Tseitin.trace c x = a
+AXIOM.Hpoly.Tseitin.reduction_correct {n w : Nat} (c : Tseitin.Network n w) (out : Fin w) :
+  Satisfiable (Tseitin.reduce c out) ↔ ∃ x, Tseitin.trace c x out = true
+AXIOM.Hpoly.Tseitin.network_encoding_bound {n w : Nat} (c : Tseitin.Network n w) (out : Fin w) :
+  (encodeFormula (Tseitin.reduce c out)).length ≤ 32 * (n + Tseitin.gateCount c + 1) ^ 2
+AXIOM.Hpoly.measured_work_bound (p : MeasuredProgram) (x : BitString) : p.work x ≤ p.totalMajorant.at (List.length x)
+AXIOM.Hpoly.horn_unconditional_end_to_end {n : Nat} (rs : List (Horn.Rule3 n)) :
+  let f := Horn.toFormula rs;
+  let L := (encodeFormula f).length;
+  match Horn.solve (List.map Subtype.val rs) with
+  | Horn.Result.sat a =>
+    let c := basisCircuit f a;
+    let ys := trials c.tickets 2;
+    c.valid = true ∧
+      c.normalized ∧
+        0 < ys.length ∧
+          count (acceptAny (verifyBits f)) ys = ys.length ∧
+            hornGenerationWork n rs.length L + 2 * (c.size + verifierWork f) ≤ hornTotalMajorant.at L
+  | Horn.Result.unsat => ¬Satisfiable f ∧ hornGenerationWork n rs.length L ≤ hornTotalMajorant.at L
+  | Horn.Result.exhausted => False
+AXIOM.Hpoly.Hpoly_implies_NPvia3CNF_union_coNPvia3CNF_subset_BQPviaMeasuredProtocol (h : Hpoly) (L : Language) :
+  NPvia3CNF L ∨ coNPvia3CNF L → BQPviaMeasuredProtocol L
+AXIOM.Hpoly.Hpoly_implies_NP_union_coNP_subset_BQP (cook : UniformCookLevin) (compile : UniformMeasuredCompilation) :
+  Hpoly → ∀ (L : Language), NP L ∨ coNP L → BQP L
+'AXIOM.Hpoly.quarter_failure' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.failure_product' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.amplified_cnf' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Hpoly_implies_verified_decision' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.full_protocol_resource_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Tseitin.trace_characterization' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Tseitin.reduction_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Tseitin.network_encoding_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.horn_unconditional_end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.measured_work_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Hpoly_implies_NPvia3CNF_union_coNPvia3CNF_subset_BQPviaMeasuredProtocol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.Hpoly_implies_NP_union_coNP_subset_BQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOM.Hpoly.Horn.costed_equivalence {n : Nat} (rs : List (Horn.Rule n)) (fuel : Nat) (a : Assignment n) :
+  (Horn.costedSolveFrom rs fuel a).fst = Horn.solveFrom rs fuel a ∧ (Horn.costedSolveFrom rs fuel a).snd ≤ fuel
+AXIOM.Hpoly.Horn.measured_sweep_budget {n : Nat} (rs : List (Horn.Rule n)) :
+  (Horn.costedSolve rs).fst = Horn.solve rs ∧
+    (Horn.costedSolve rs).snd ≤ n + 1 ∧ (Horn.costedSolve rs).snd * rs.length ≤ (n + 1) * rs.length
+AXIOM.Hpoly.Horn.directly_counted_generation_bound {n : Nat} (rs : List (Horn.Rule3 n)) :
+  let f := Horn.toFormula rs;
+  let L := (encodeFormula f).length;
+  let k := (Horn.costedSolve (List.map Subtype.val rs)).snd;
+  L + 8 * (k * rs.length) + 4 * (n + 1) + 8 * (rs.length + 1) ≤ 24 * (L + 1) ^ 2
+'AXIOM.Hpoly.Horn.costed_equivalence' depends on axioms: [propext]
+'AXIOM.Hpoly.Horn.measured_sweep_budget' depends on axioms: [propext]
+'AXIOM.Hpoly.Horn.directly_counted_generation_bound' depends on axioms: [propext, Quot.sound]
+PASS FinalAudit byte-identical
+AXIOM.Hpoly.failure_product {α : Type} (p : α → Bool) (xs : List α) (t : Nat) :
+  count (failAll p) (trials xs t) = count (fun x => !p x) xs ^ t
+AXIOM.Hpoly.amplified_cnf (f : Formula) (xs : List (List Bool)) (q : Nat) (hq : 0 < q)
+  (hs : q * count (verifyBits f) xs ≥ xs.length) :
+  3 * (trials xs (2 * q)).length ≤ 4 * count (acceptAny (verifyBits f)) (trials xs (2 * q))
+AXIOM.Hpoly.Hpoly_implies_NP_union_coNP_subset_BQP (cook : UniformCookLevin) (compile : UniformMeasuredCompilation) :
+  Hpoly → ∀ (L : Language), NP L ∨ coNP L → BQP L
+AXIOM.Hpoly.RecursiveGenerator.residual_equivalence (f : Formula) (b a : Assignment f.width) :
+  Horn.model a (residual f b) ↔ agrees f a b ∧ evalFormula f a = true
+AXIOM.Hpoly.RecursiveGenerator.search_complete (f : Formula) (xs : List (Fin f.width)) (b a : Assignment f.width)
+  (ha : evalFormula f a = true) (hc : compatible f a b xs) : (search f xs b).witness.isSome = true
+AXIOM.Hpoly.RecursiveGenerator.generate_iff (f : Formula) : (generate f).witness.isSome = true ↔ Satisfiable f
+AXIOM.Hpoly.RecursiveGenerator.generatedCircuit_satisfies (f : Formula) (h : Satisfiable f) :
+  let c := generatedCircuit f;
+  c.valid = true ∧
+    c.normalized ∧
+      c.gates.length ≤ f.width ∧ c.readout.length = f.width ∧ c.tickets.length = 1 ∧ count (verifyBits f) c.tickets = 1
+AXIOM.Hpoly.RecursiveGenerator.complete_work_bound (f : Formula) : completeWork f ≤ 192 * 2 ^ (backdoor f).length * L2 f
+AXIOM.Hpoly.RecursiveGenerator.log_backdoor_polynomial (f : Formula) (d : Nat)
+  (hb : 2 ^ (backdoor f).length ≤ ((encodeFormula f).length + 1) ^ d) :
+  completeWork f ≤ 192 * ((encodeFormula f).length + 1) ^ (d + 2)
+AXIOM.Hpoly.RecursiveGenerator.no_uniform_leaf_polynomial :
+  ¬∃ p, ∀ (f : Formula), Satisfiable f → (generate f).leaves ≤ p.at (encodeFormula f).length
+AXIOM.Hpoly.RecursiveGenerator.pruned_correct (f : Formula) :
+  match (generatePruned f).witness with
+  | some a => evalFormula f a = true
+  | none => ¬Satisfiable f
+AXIOM.Hpoly.RecursiveGenerator.prunedCircuit_satisfies (f : Formula) (h : Satisfiable f) :
+  let c := prunedCircuit f;
+  c.valid = true ∧
+    c.normalized ∧
+      c.gates.length ≤ f.width ∧ c.readout.length = f.width ∧ c.tickets.length = 1 ∧ count (verifyBits f) c.tickets = 1
+AXIOM.Hpoly.RecursiveGenerator.pruned_complete_bound (f : Formula) :
+  prunedCompleteWork f ≤ 192 * 2 ^ (freeBackdoor f).length * L2 f
+AXIOM.Hpoly.RecursiveGenerator.pruned_log_polynomial (f : Formula) (d : Nat)
+  (hb : 2 ^ (freeBackdoor f).length ≤ ((encodeFormula f).length + 1) ^ d) :
+  prunedCompleteWork f ≤ 192 * ((encodeFormula f).length + 1) ^ (d + 2)
+AXIOM.Hpoly.RecursiveGenerator.forced_family_pruned_one_leaf (k : Nat) : (generatePruned (forcedFamily k)).leaves = 1
+AXIOM.Hpoly.RecursiveGenerator.forced_family_pruned_polynomial (k : Nat) :
+  prunedCompleteWork (forcedFamily k) ≤ 192 * ((encodeFormula (forcedFamily k)).length + 1) ^ 2
+AXIOM.Hpoly.RecursiveGenerator.no_pruned_leaf_polynomial :
+  ¬∃ p, ∀ (f : Formula), Satisfiable f → (generatePruned f).leaves ≤ p.at (encodeFormula f).length
+'AXIOM.Hpoly.failure_product' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.amplified_cnf' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.Hpoly_implies_NP_union_coNP_subset_BQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.residual_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.search_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.generate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.generatedCircuit_satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.complete_work_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.log_backdoor_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.no_uniform_leaf_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.pruned_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.prunedCircuit_satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.pruned_complete_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.pruned_log_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.forced_family_pruned_one_leaf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.forced_family_pruned_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.no_pruned_leaf_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOM.Hpoly.RecursiveGenerator.pruned_total_circuit_contract (f : Formula) :
+  let c := prunedCircuit f;
+  c.valid = true ∧
+    c.normalized ∧
+      c.gates.length ≤ f.width ∧
+        c.readout.length = f.width ∧
+          c.tickets.length = 1 ∧
+            (Satisfiable f → count (verifyBits f) c.tickets = 1) ∧ (¬Satisfiable f → count (verifyBits f) c.tickets = 0)
+AXIOM.Hpoly.RecursiveGenerator.recursive_generator_final (f : Formula) (d : Nat)
+  (hb : 2 ^ (freeBackdoor f).length ≤ ((encodeFormula f).length + 1) ^ d) :
+  let c := prunedCircuit f;
+  let ys := trials c.tickets 2;
+  c.valid = true ∧
+    c.normalized ∧
+      c.gates.length ≤ f.width ∧
+        c.readout.length = f.width ∧
+          c.tickets.length = 1 ∧
+            (Satisfiable f → count (verifyBits f) c.tickets = 1) ∧
+              (Satisfiable f → 3 * ys.length ≤ 4 * count (acceptAny (verifyBits f)) ys) ∧
+                (¬Satisfiable f → count (acceptAny (verifyBits f)) ys = 0) ∧
+                  prunedCompleteWork f ≤ 192 * ((encodeFormula f).length + 1) ^ (d + 2)
+'AXIOM.Hpoly.RecursiveGenerator.pruned_total_circuit_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.RecursiveGenerator.recursive_generator_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RecursiveFinalAudit byte-identical
+'AXIOM.Hpoly.BinaryProjection.family3_exact_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.diagonal_work_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.no_ternary_work_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.no_resolution_uniform_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.diagonal_direct_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.central_diagonal_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS DiagonalFinal byte-identical
+'AXIOM.Hpoly.BinaryProjection.all_marked_certified_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.detector_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.block_generator_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.diagonal_family_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.detected_block_sound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.block_generate_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.family3_block_one_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.BinaryProjection.block_circuit_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BlockClosure byte-identical
+CoherentUniformity.lean:109:70: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'AXIOM.Hpoly.uniform_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.uniform_circuit_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.exact_uniform_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.uniform_encoding_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.uniform_unique_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.coherent_uniform_success_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.no_uniform_state_Hpoly_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.coherent_emit_polynomial' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.coherent_dense_amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.coherent_generation_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS CoherentUniformity byte-identical
+'AXIOM.Hpoly.all_accept_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.exact_iff_unit_success' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.exact_one_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.one_round_cost' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.one_round_reduction_cost' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.exact_reduced_one_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.recursive_one_round_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.exact_verified_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.exact_measured_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OneRoundFinal byte-identical
+'AXIOM.Hpoly.circuit_one_round_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.studio_coherent_one_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.quantum_axiom_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.quantum_axiom_measured_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOM.Hpoly.exact_reduced_one_round {L : Language} (r : SATReduction L) (g : UniformGenerator)
+  (h :
+    ∀ (f : Formula),
+      Satisfiable f →
+        count (verifyBits f) (g.generate (encodeFormula f)).tickets = (g.generate (encodeFormula f)).tickets.length)
+  (x : BitString) :
+  let f := r.reduce x;
+  let xs := (g.generate (encodeFormula f)).tickets;
+  0 < xs.length ∧ ∀ (z : BitString), z ∈ xs → (verifyBits f z = true ↔ L x)
+AXIOM.Hpoly.one_round_reduction_cost {L : Language} (r : SATReduction L) (g : UniformGenerator) (x : BitString) :
+  let f := r.reduce x;
+  let l := (encodeFormula f).length;
+  r.time.at (List.length x) + (g.generationTime.at l + (g.generate (encodeFormula f)).size + verifierWork f) ≤
+    (r.time.plus ((oneRoundMajorant g).compose r.lengthBound)).at (List.length x)
+AXIOM.Hpoly.measured_work_bound (p : MeasuredProgram) (x : BitString) : p.work x ≤ p.totalMajorant.at (List.length x)
+AXIOM.Hpoly.Reversible.mark_involutive (f : Formula) (s : BitString × Bool) :
+  Reversible.mark f (Reversible.mark f s) = s
+AXIOM.Hpoly.Reversible.mark_sound (f : Formula) (bs : BitString) (h : (Reversible.mark f (bs, false)).snd = true) :
+  Satisfiable f
+AXIOM.Hpoly.recursive_one_round_final (f : Formula) :
+  let c := BinaryProjection.blockCircuit f;
+  c.valid = true ∧
+    c.normalized ∧
+      c.gates.length ≤ f.width ∧
+        c.readout.length = f.width ∧
+          c.tickets.length = 1 ∧
+            (∀ (z : BitString), z ∈ c.tickets → (verifyBits f z = true ↔ Satisfiable f)) ∧
+              BinaryProjection.blockCompleteWork f ≤
+                640 * 2 ^ (BinaryProjection.freeBlock f).length * ((encodeFormula f).length + 1) ^ 3
+PASS GeneralAudit byte-identical
+'AXIOM.Hpoly.NativeOracle.prepare_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.cleanOracle_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.nativeGates_valid' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.nativeGates_bound' depends on axioms: [propext, Quot.sound]
+PASS NativeOracle byte-identical
+'AXIOM.Hpoly.NativeOracle.compileExpr' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.formulaOracle_correct' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.formulaGates_valid' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.formulaGates_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.formulaWidth_bound' depends on axioms: [propext, Quot.sound]
+PASS FormulaNetwork byte-identical
+'AXIOM.Hpoly.NativeOracle.gate_action' depends on axioms: [propext]
+'AXIOM.Hpoly.NativeOracle.gate_sequence_amplitude' depends on axioms: [propext]
+'AXIOM.Hpoly.NativeOracle.quantum_formula_mark' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.quantum_oracle_final' depends on axioms: [propext, Quot.sound]
+PASS QuantumOracle byte-identical
+'AXIOM.Hpoly.NativeOracle.marked_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.marked_tickets_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.marked_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.markedCircuit_size' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.marked_hcount' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.marked_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.marked_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MarkedCircuit byte-identical
+'AXIOM.Hpoly.NativeOracle.marked_encoding_polynomial' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.integrated_quantum_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.NativeOracle.marked_unique_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IntegratedFinal byte-identical
+'AXIOM.Hpoly.marked_matches_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.recursive_marked_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.no_recursive_marked_Hpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.recursive_validated_postprocess_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.exact_unit_probability_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.recursive_marked_circuit_work' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.final_recursive_connection' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RecursiveConnection byte-identical
+PASS 12 native gate instances / 8190 states / 84 exact trial configurations

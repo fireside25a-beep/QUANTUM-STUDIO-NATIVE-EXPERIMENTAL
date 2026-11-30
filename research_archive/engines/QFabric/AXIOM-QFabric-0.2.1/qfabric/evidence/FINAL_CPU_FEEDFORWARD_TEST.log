@@ -1,0 +1,1 @@
+PASS: 40 native CPU→shared mmap→vQPU executions;  4 fail-closed refusals; one feedback mutation detected; two source-linked binaries

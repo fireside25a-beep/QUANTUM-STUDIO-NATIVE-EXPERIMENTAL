@@ -1,0 +1,249 @@
+# Native AXIOM reversible machine journal -> SAT entropy bridge.
+# Requires canonical forward AXHST11 with valid payload FNV1a64 and bounds.
+# Journal is emitted by ORIGINAL quantum_machine.x86_64 executing QENTROPY.
+# It does NOT prove physical qubits, only native CPU->QVM->CPU HIL data flow.
+label entropy_from_journal
+# openat(AT_FDCWD, argv path, O_RDONLY)
+imm 0 257
+imm 7 -100
+addr 3 seed_path
+load 6 3
+imm 2 0
+imm 10 0
+syscall
+test 0 0
+jl reject
+addr 3 hist_fd
+store 3 0
+addr 3 hist_got
+imm 0 0
+store 3 0
+label hist_header_read
+addr 3 hist_got
+load 8 3
+imm 3 64
+cmp 8 3
+jae hist_header_done
+imm 0 0
+addr 3 hist_fd
+load 7 3
+addr 6 hist_header
+add 6 8
+imm 2 64
+sub 2 8
+syscall
+test 0 0
+jle reject
+addr 3 hist_got
+load 8 3
+add 8 0
+store 3 8
+jmp hist_header_read
+label hist_header_done
+# magic 'AXHST11\0'
+addr 6 hist_header
+load 0 6
+imm 3 13846512103086145
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz reject
+# count 2..1026 frames
+imm 3 8
+add 6 3
+load 0 6
+imm 3 2
+cmp 0 3
+jb reject
+imm 3 1026
+cmp 0 3
+ja reject
+addr 3 hist_count
+store 3 0
+# width4096
+addr 6 hist_header
+imm 3 24
+add 6 3
+load 0 6
+imm 3 4096
+cmp 0 3
+jnz reject
+# original seed length min4192, max36928, multiple of 32 offset4160
+addr 6 hist_header
+imm 3 32
+add 6 3
+load 0 6
+imm 3 4192
+cmp 0 3
+jb reject
+imm 3 36928
+cmp 0 3
+ja reject
+addr 3 hist_seedlen
+store 3 0
+mov 1 0
+imm 3 4160
+sub 1 3
+imm 3 31
+and 1 3
+test 1 1
+jnz reject
+# recorded FNV1a64 of payload
+addr 6 hist_header
+imm 3 40
+add 6 3
+load 0 6
+addr 3 hist_expected
+store 3 0
+addr 6 hist_header
+imm 3 48
+add 6 3
+load 0 6
+test 0 0
+jnz reject
+addr 6 hist_header
+imm 3 56
+add 6 3
+load 0 6
+test 0 0
+jnz reject
+# init FNV1a64 basis
+addr 3 hist_hash
+imm 0 14695981039346656037
+store 3 0
+addr 3 hist_count
+load 0 3
+shl 0 12
+addr 3 hist_seedlen
+load 1 3
+add 0 1
+addr 3 hist_remain
+store 3 0
+label hist_hash_read_loop
+addr 3 hist_remain
+load 8 3
+test 8 8
+jz hist_hash_done
+imm 3 4096
+cmp 8 3
+jbe hist_read_small
+mov 8 3
+label hist_read_small
+imm 0 0
+addr 3 hist_fd
+load 7 3
+addr 6 hist_buf
+mov 2 8
+syscall
+test 0 0
+jle reject
+addr 3 hist_got
+store 3 0
+addr 3 hist_idx
+imm 0 0
+store 3 0
+label hist_hash_byte_loop
+addr 3 hist_idx
+load 8 3
+addr 6 hist_got
+load 9 6
+cmp 8 9
+jae hist_hash_advance
+addr 6 hist_buf
+add 6 8
+load8 8 6
+addr 3 hist_hash
+load 0 3
+xor 0 8
+imm 9 1099511628211
+mul 0 9
+store 3 0
+addr 3 hist_idx
+load 8 3
+inc 8
+store 3 8
+jmp hist_hash_byte_loop
+label hist_hash_advance
+addr 3 hist_remain
+load 0 3
+addr 6 hist_got
+load 1 6
+sub 0 1
+store 3 0
+jmp hist_hash_read_loop
+label hist_hash_done
+# no trailer allowed
+imm 0 0
+addr 3 hist_fd
+load 7 3
+addr 6 hist_buf
+imm 2 1
+syscall
+test 0 0
+jnz reject
+addr 3 hist_hash
+load 0 3
+addr 6 hist_expected
+load 1 6
+cmp 0 1
+jnz reject
+# Calculate offset of final journal state entropy word:
+# 64 + original_seed_length + (frame_count-1)*4096 + 32
+addr 3 hist_count
+load 0 3
+dec 0
+shl 0 12
+addr 3 hist_seedlen
+load 1 3
+add 0 1
+imm 3 96
+add 0 3
+addr 3 hist_offset
+store 3 0
+# seek(fd, offset, SEEK_SET)
+mov 6 0
+imm 0 8
+addr 3 hist_fd
+load 7 3
+imm 2 0
+syscall
+test 0 0
+jl reject
+addr 3 hist_offset
+load 1 3
+cmp 0 1
+jnz reject
+# read retained hardware entropy word
+imm 0 0
+addr 3 hist_fd
+load 7 3
+addr 6 hist_entropy_word
+imm 2 8
+syscall
+imm 3 8
+cmp 0 3
+jnz reject
+imm 0 3
+addr 3 hist_fd
+load 7 3
+syscall
+addr 3 hist_entropy_word
+load 0 3
+# RDSEED word must be nonzero to distinguish absent retained sample.
+test 0 0
+jz reject
+imm 3 13907095936298285211
+xor 0 3
+addr 3 rng_state
+store 3 0
+addr 3 hw_status
+imm 0 3
+store 3 0
+addr 6 hw_journal_msg
+imm 2 41
+call write_error
+ret

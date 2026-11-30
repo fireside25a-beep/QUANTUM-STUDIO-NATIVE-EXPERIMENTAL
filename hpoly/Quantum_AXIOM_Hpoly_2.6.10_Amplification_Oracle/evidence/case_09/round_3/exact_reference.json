@@ -1,0 +1,13 @@
+{
+  "n": 2,
+  "m": 4,
+  "t": 3,
+  "numerators": [
+    -64,
+    -64,
+    -64,
+    -64
+  ],
+  "denominator_squared": 16384,
+  "success": "1"
+}

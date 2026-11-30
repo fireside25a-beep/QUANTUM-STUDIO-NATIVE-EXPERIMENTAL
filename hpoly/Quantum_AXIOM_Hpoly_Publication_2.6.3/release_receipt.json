@@ -1,0 +1,25 @@
+{
+  "affine_frontier_cases": 44,
+  "byte_identical_prior_olean_objects": 16,
+  "canonical_replay_files": 7702,
+  "conditional_implication": "proved in mathematical manuscript; measured protocol formally verified",
+  "extended_cases": 333,
+  "formal_modules": 18,
+  "lean_version": "4.19.0",
+  "legacy_affine_native_replays": 6,
+  "matrices": 84,
+  "native_anf64_rebuilds_identical": 6,
+  "optional_legacy_target_builds": 9,
+  "rebuilt_qvu_traces": 50,
+  "release": "2.6.3",
+  "reversible_extended_assignments": 28663,
+  "reversible_selector_lanes": 3968,
+  "source_archives": {
+    "Quantum_AXIOM_Hpoly_2.6.1_RECONSTRUCTED.zip": "20a3a784c3c7e92b9954e5da5826ddc75634e3ee788503b6ab14c8059bb408a1",
+    "Quantum_AXIOM_Hpoly_2.6.2_Formal_Integration.zip": "e44eeb8145e08d9e0d7b98b40cd84fcd8b9f9b4fd8fe4cd308fed023a8cd2802"
+  },
+  "status": "publication-ready conditional research supplement",
+  "theorem_declarations": 1611,
+  "trust0_passed": true,
+  "universal_hpoly": "OPEN"
+}

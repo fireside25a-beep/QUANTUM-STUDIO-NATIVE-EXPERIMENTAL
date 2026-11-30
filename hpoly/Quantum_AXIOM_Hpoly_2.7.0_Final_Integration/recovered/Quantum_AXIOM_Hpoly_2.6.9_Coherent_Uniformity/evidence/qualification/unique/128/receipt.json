@@ -1,0 +1,32 @@
+{
+  "width": 128,
+  "H": 128,
+  "readouts": 128,
+  "encoded_bytes": 17155,
+  "native_ns": 744893,
+  "tableau_replay_0": {
+    "events": 128,
+    "runtime_ns": 1885070,
+    "flags": [
+      2
+    ]
+  },
+  "tableau_replay_1": {
+    "events": 128,
+    "runtime_ns": 721680,
+    "flags": [
+      2
+    ]
+  },
+  "times_ns": [
+    744893,
+    1592428,
+    905887,
+    961363,
+    827579
+  ],
+  "median_ns": 905887,
+  "models": 1,
+  "tickets": "340282366920938463463374607431768211456",
+  "cadical_ns": 2390025
+}

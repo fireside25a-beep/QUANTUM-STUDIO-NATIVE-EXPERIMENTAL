@@ -1,0 +1,155 @@
+[
+  {
+    "manifest": "hpoly/Quantum_AXIOM_NonAffine_Closure_2.5.0/SHA256SUMS.txt",
+    "pass": 3097,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/Quantum_AXIOM_Hpoly_2.6.10_Amplification_Oracle/SHA256SUMS",
+    "pass": 1379,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "research_archive/SHA256SUMS.txt",
+    "pass": 63776,
+    "historical_studio_matches": 432,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/Quantum_AXIOM_Hpoly_2.6.6_Resolution_Closure/SHA256SUMS",
+    "pass": 4712,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/Quantum_AXIOM_Hpoly_2.6.1_RECONSTRUCTED/SHA256SUMS.txt",
+    "pass": 2221,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/Quantum_AXIOM_Separator_Closure_2.6.0/SHA256SUMS.txt",
+    "pass": 623,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/Quantum_AXIOM_Hpoly_2.6.4_Conditional_Closure/SHA256SUMS.txt",
+    "pass": 2129,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/Quantum_AXIOM_Affine_Closure_2.4.0/SHA256SUMS.txt",
+    "pass": 171,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/Quantum_AXIOM_Hpoly_Publication_2.6.3/SHA256SUMS.txt",
+    "pass": 8541,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/Quantum_AXIOM_Hpoly_2.6.2_Formal_Integration/SHA256SUMS.txt",
+    "pass": 6307,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/Quantum_AXIOM_Hpoly_2.7.0_Final_Integration/SHA256SUMS",
+    "pass": 11501,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/Quantum_AXIOM_Hpoly_2.6.7_Diagonal_Final/SHA256SUMS",
+    "pass": 139,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/AXIOM_Hpoly_2.7.3_Class_Inclusion/SHA256SUMS",
+    "pass": 118,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/AXIOM_Hpoly_2.7.1_Oracle_Compiler/SHA256SUMS",
+    "pass": 813,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/Quantum_AXIOM_Hpoly_2.6.5_Recursive_Generator/SHA256SUMS.txt",
+    "pass": 4109,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/Quantum_AXIOM_Hpoly_2.6.8_Block_Contraction/SHA256SUMS",
+    "pass": 4585,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  },
+  {
+    "manifest": "hpoly/AXIOM_Hpoly_2.7.2_Recursive_Connection_Audit/SHA256SUMS",
+    "pass": 174,
+    "historical_studio_matches": 0,
+    "missing": 0,
+    "different": 0,
+    "unparsed": 0,
+    "issues": []
+  }
+]

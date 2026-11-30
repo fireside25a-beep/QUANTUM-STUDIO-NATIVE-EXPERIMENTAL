@@ -1,0 +1,47 @@
+[
+  {
+    "width": 2,
+    "clauses": 2,
+    "unsat": false,
+    "solver": "PASS",
+    "model_variables": 2
+  },
+  {
+    "width": 2,
+    "clauses": 3,
+    "unsat": true,
+    "solver": "PASS",
+    "rup_inferences": 2,
+    "cake_lpr": "PASS"
+  },
+  {
+    "width": 80,
+    "clauses": 80,
+    "unsat": false,
+    "solver": "PASS",
+    "model_variables": 80
+  },
+  {
+    "width": 80,
+    "clauses": 81,
+    "unsat": true,
+    "solver": "PASS",
+    "rup_inferences": 80,
+    "cake_lpr": "PASS"
+  },
+  {
+    "width": 2048,
+    "clauses": 2048,
+    "unsat": false,
+    "solver": "PASS",
+    "model_variables": 2048
+  },
+  {
+    "width": 2048,
+    "clauses": 2049,
+    "unsat": true,
+    "solver": "PASS",
+    "rup_inferences": 2048,
+    "cake_lpr": "PASS"
+  }
+]

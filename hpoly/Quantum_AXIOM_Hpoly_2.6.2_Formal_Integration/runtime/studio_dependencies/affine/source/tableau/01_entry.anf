@@ -1,0 +1,430 @@
+# AXQIR-S v2 exact stabilizer machine, ANF64 native-source, Linux x86-64.
+# All measurements consume a caller-supplied replay bit; NEVER fresh entropy.
+# ABI: 64-byte header, 32-byte instructions, explicit 64-bit FNV payload hash.
+code
+label start
+addr 12 input
+imm 13 0
+label read_next
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 524353
+sub 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_next
+imm 3 0
+cmp 0 3
+jl reject
+jz read_complete
+add 13 0
+imm 3 524352
+cmp 13 3
+ja reject
+jmp read_next
+label read_complete
+imm 3 64
+cmp 13 3
+jb reject
+addr 6 input
+load 0 6
+imm 3 55183137658945
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 2
+cmp 0 3
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jb reject
+imm 3 2048
+cmp 0 3
+ja reject
+addr 6 nqubits
+store 6 0
+addr 6 input
+imm 3 24
+add 6 3
+load 0 6
+imm 3 16384
+cmp 0 3
+ja reject
+addr 6 op_count
+store 6 0
+mov 1 0
+shl 1 5
+imm 3 64
+add 1 3
+cmp 1 13
+jnz reject
+addr 6 input
+imm 3 32
+add 6 3
+load 0 6
+cmp 0 13
+jnz reject
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+jnz reject
+imm 3 16
+add 6 3
+load 0 6
+imm 3 0
+cmp 0 3
+jnz reject
+# Verify FNV checksum of the entire instruction stream.
+addr 6 input
+imm 3 64
+add 6 3
+mov 1 13
+sub 1 3
+call fnv_bytes
+addr 6 input
+imm 3 48
+add 6 3
+load 3 6
+cmp 0 3
+jnz reject
+# Validate every record and operand BEFORE allocating or executing.
+imm 8 0
+label validate_next
+addr 6 op_count
+load 3 6
+cmp 8 3
+jae validate_done
+mov 0 8
+shl 0 5
+addr 6 input
+imm 3 64
+add 6 3
+add 6 0
+load 9 6
+imm 3 1
+cmp 9 3
+jb reject
+imm 3 8
+cmp 9 3
+ja reject
+imm 3 8
+add 6 3
+load 10 6
+addr 7 nqubits
+load 7 7
+cmp 10 7
+jae reject
+add 6 3
+load 11 6
+add 6 3
+load 0 6
+imm 3 4
+cmp 9 3
+jz validate_cx
+imm 3 0
+cmp 11 3
+jnz reject
+imm 3 8
+cmp 9 3
+jz validate_measure
+imm 3 0
+cmp 0 3
+jnz reject
+jmp valid_record
+label validate_measure
+imm 3 1
+cmp 0 3
+ja reject
+jmp valid_record
+label validate_cx
+cmp 11 7
+jae reject
+cmp 10 11
+jz reject
+imm 3 0
+cmp 0 3
+jnz reject
+label valid_record
+inc 8
+jmp validate_next
+label validate_done
+# mmap a dynamically sized packed 2n+1 row tableau.
+addr 6 nqubits
+load 0 6
+imm 3 63
+add 0 3
+shr 0 6
+addr 6 nwords
+store 6 0
+mov 1 0
+shl 1 3
+addr 6 zbytes
+store 6 1
+shl 1 1
+imm 3 8
+add 1 3
+addr 6 stride
+store 6 1
+addr 6 nqubits
+load 2 6
+shl 2 1
+inc 2
+mul 1 2
+addr 6 alloc_bytes
+store 6 1
+imm 0 9
+imm 7 0
+mov 6 1
+imm 2 3
+imm 10 34
+imm 8 -1
+imm 9 0
+syscall
+imm 3 -4095
+cmp 0 3
+jae reject
+addr 6 tableau
+store 6 0
+# Fill masks: [1<<0, 1<<1, ..., 1<<63].
+addr 6 masks
+imm 0 1
+imm 1 64
+imm 3 8
+label fill_masks
+store 6 0
+shl 0 1
+add 6 3
+dec 1
+jnz fill_masks
+# Initialize destabilizer X_i, stabilizer Z_i: logical |0...0>.
+imm 8 0
+label initialize_next
+addr 6 nqubits
+load 3 6
+cmp 8 3
+jae initialize_done
+mov 9 8
+call mask_for_a
+mov 0 8
+call row_address
+addr 1 off_a
+load 1 1
+add 6 1
+addr 1 mask_a
+load 1 1
+store 6 1
+mov 0 8
+addr 1 nqubits
+load 1 1
+add 0 1
+call row_address
+addr 1 zbytes
+load 1 1
+add 6 1
+addr 1 off_a
+load 1 1
+add 6 1
+addr 1 mask_a
+load 1 1
+store 6 1
+inc 8
+jmp initialize_next
+label initialize_done
+imm 12 0
+label execute_next
+addr 6 op_count
+load 3 6
+cmp 12 3
+jae execution_complete
+mov 0 12
+shl 0 5
+addr 6 input
+imm 3 64
+add 6 3
+add 6 0
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+add 6 3
+load 11 6
+addr 6 arg_a
+store 6 9
+addr 6 supplied_coin
+store 6 11
+call mask_for_a
+imm 3 4
+cmp 8 3
+jnz execute_not_cx
+call mask_for_b
+label execute_not_cx
+imm 3 8
+cmp 8 3
+jz dispatch_measure
+call gate_apply
+jmp executed_op
+label dispatch_measure
+call measure_z
+label executed_op
+inc 12
+jmp execute_next
+label execution_complete
+# Output is a canonical digest plus actual measurement events.
+addr 6 tableau
+load 6 6
+addr 1 stride
+load 1 1
+addr 2 nqubits
+load 2 2
+shl 2 1
+mul 1 2
+addr 3 tableau_bytes
+store 3 1
+call fnv_bytes
+addr 7 output_digest
+store 7 0
+addr 6 output
+imm 3 55183070550081
+store 6 3
+imm 3 8
+add 6 3
+imm 0 2
+store 6 0
+add 6 3
+addr 7 nqubits
+load 0 7
+store 6 0
+add 6 3
+addr 7 op_count
+load 0 7
+store 6 0
+add 6 3
+addr 7 event_count
+load 0 7
+store 6 0
+add 6 3
+addr 7 output_digest
+load 0 7
+store 6 0
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+addr 7 tableau_bytes
+load 0 7
+store 6 0
+addr 6 output
+imm 2 64
+call write_all
+addr 6 events
+addr 7 event_count
+load 2 7
+shl 2 5
+test 2 2
+jz successful_exit
+call write_all
+label successful_exit
+imm 0 60
+imm 7 0
+syscall
+# mask_for_a: input R9=q, does not clobber R8..R15.
+label mask_for_a
+mov 0 9
+shr 0 6
+shl 0 3
+addr 6 off_a
+store 6 0
+mov 0 9
+imm 3 63
+and 0 3
+shl 0 3
+addr 6 masks
+add 6 0
+load 0 6
+addr 6 mask_a
+store 6 0
+ret
+# mask_for_b: input R10=q, does not clobber R8..R15.
+label mask_for_b
+mov 0 10
+shr 0 6
+shl 0 3
+addr 6 off_b
+store 6 0
+mov 0 10
+imm 3 63
+and 0 3
+shl 0 3
+addr 6 masks
+add 6 0
+load 0 6
+addr 6 mask_b
+store 6 0
+ret
+# row_address: R0=row index => R6=tableau[row]; clobber R0/R1/R6.
+label row_address
+addr 6 tableau
+load 6 6
+addr 1 stride
+load 1 1
+mul 0 1
+add 6 0
+ret
+# test_xrow: R0=row index => R0 = (nonzero iff X bit of arg_a)
+label test_xrow
+call row_address
+addr 1 off_a
+load 1 1
+add 6 1
+load 0 6
+addr 1 mask_a
+load 1 1
+and 0 1
+ret
+# hash FNV-1a: R6 pointer, R1 length => R0 hash.
+label fnv_bytes
+imm 0 14695981039346656037
+test 1 1
+jz fnv_end
+imm 3 1099511628211
+label fnv_loop
+load8 2 6
+xor 0 2
+mul 0 3
+inc 6
+dec 1
+jnz fnv_loop
+label fnv_end
+ret
+# write_all: R6 pointer, R2 length (Linux write, retry EINTR).
+label write_all
+label write_loop
+imm 0 1
+imm 7 1
+syscall
+imm 3 -4
+cmp 0 3
+jz write_loop
+imm 3 0
+cmp 0 3
+jle reject
+add 6 0
+sub 2 0
+jnz write_loop
+ret
+label reject
+imm 0 60
+imm 7 74
+syscall

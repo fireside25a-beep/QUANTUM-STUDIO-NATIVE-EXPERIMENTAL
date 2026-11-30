@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\newcommand{\GF}{\mathbb F_2}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\xor}{\oplus}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{0.75in}
+{\color{teal}\large QUANTUM AXIOM RESEARCH \hfill TECHNICAL STUDY 2.4.0}
+\vspace{0.4in}
+
+{\color{navy}\Huge\bfseries Coherent Preparation of Affine Systems and a Conditioned Consequence\par}
+\vspace{0.25in}
+{\Large Deterministic native generation, independent rank certificates, stabilizer semantics and reproducibility\par}
+\vspace{0.5in}
+{\Large Alexandru Moraru\par}
+\vspace{0.1in}
+30 November 2026
+
+\vspace{0.55in}
+\hrule
+\vspace{0.2in}
+{\large\bfseries Abstract}\par
+We establish a precise affine preparation result over the binary field and evaluate a deterministic native implementation by independent algebraic, circuit, tableau, SAT and formal checks. For a consistent affine system of rank $r$ on $n$ variables, the preparation has equal positive amplitudes over exactly $2^{n-r}$ satisfying strings; inconsistent systems admit explicit linear-combination certificates. The 2,047-variable benchmark has rank 84, nullity 1,963 and a 2,048-position stabilizer execution. The optimized generator produces exactly the reference bytes in every measured trial. Six prescribed instances, including inconsistent controls, yield 90 identical canonical replays across repeated runs. CaDiCaL 2.1.2 supplies independently validated models or LRAT refutations. Thirty finite algebraic certificate propositions are checked by Lean kernel reduction. The resulting conditional complexity implication is stated separately from its unproved premise. No resolution of unrestricted 3-SAT, P versus NP, or general relations between quantum and classical complexity classes is asserted.
+
+\vfill
+\hrule
+\vspace{0.12in}
+{\small\color{graytext} Completed affine experiment $\bullet$ Explicit conditional theorem $\bullet$ Open general conjecture\par Native software simulation on x86-64; no physical quantum hardware claim.}
+\newpage
+\tableofcontents
+\vspace{0.5cm}
+\section*{Reading the evidence}
+\addcontentsline{toc}{section}{Reading the evidence}
+\begin{tabular}{p{0.24\linewidth}p{0.67\linewidth}}
+\toprule
+\textbf{Status} & \textbf{Meaning}\\\midrule
+\textcolor{teal}{Closed mathematics} & Affine uniform preparation and linear inconsistency certificate, with the proof given below.\\
+\textcolor{teal}{Verified experiment} & Exact results for the six stated input systems, checked through the executable pipeline and finite certificates.\\
+\textcolor{teal}{Conditional theorem} & The stated complexity implication follows from its explicitly quantified premise by repetition and witness checking.\\
+\textcolor{navy}{Open premise} & No construction for arbitrary 3-CNF with the required uniform polynomial resources and success guarantee is established.\\
+\bottomrule
+\end{tabular}
+
+All numerical results in this study originate in archived executions. Timing statistics are measurements, not deterministic identities or universal speed guarantees.
+\newpage
+\section{Exact mathematical closure}
+\begin{definition}[Affine system]
+Let $A\in\GF^{m\times n}$, $b\in\GF^m$, $S(A,b)=\{x\in\GF^n:Ax=b\}$, $r=\rank A$, and $r_+=\rank[A\mid b]$. The right and left nullities are $d=n-r$ and $\ell=m-r$.
+\end{definition}
+\begin{theorem}[Coherent affine preparation]
+If $r_+=r$, there is a uniform deterministic polynomial-time construction of an $n$-qubit Clifford circuit preparing
+\[
+\ket{\psi_{A,b}}=2^{-d/2}\sum_{x\in S(A,b)}\ket{x}.
+\]
+With one additional initialized ancilla, each row parity can be measured and the ancilla returned to zero without changing the data state. If $r_+>r$, an efficiently computable $u\in\GF^m$ satisfies $u^TA=0$ and $u^Tb=1$, proving $S(A,b)=\emptyset$.
+\end{theorem}
+\begin{proof}
+Gaussian elimination gives an equivalent reduced system and either a contradiction or $r$ pivot coordinates $p_1,\ldots,p_r$ and $d$ free coordinates $f_1,\ldots,f_d$. In the consistent case the solution map is $x=x_0+Kt$, $t\in\GF^d$, where $K$ has columns forming a basis of $\ker A$ and its projection onto the free coordinates is the identity. Initialize all positions in $\ket0$ and apply Hadamard on the free coordinates. For each pivot, apply $X$ when its reduced right-hand side is one and $\operatorname{CNOT}_{f_j\to p_i}$ when its reduced free coefficient is one. These gates permute computational basis strings without adding phases. Distinct $t$ give distinct $x$, so the displayed amplitudes are equal and the normalization follows. The construction uses $d$ Hadamards, at most $r$ bit flips, and at most $rd$ controlled-NOT gates. Elimination and circuit synthesis have polynomial cost in a standard explicit matrix encoding.
+
+For a row $a_i^T$, accumulate $a_i^Tx$ into a zero ancilla by CNOTs. Since that linear functional takes the same value $b_i$ for every $x\in S(A,b)$, the composite state is $\ket{\psi_{A,b}}\ket{b_i}$. Measurement gives $b_i$ with probability one and does not disturb the data. Apply $X$ when $b_i=1$ to reset. In the inconsistent case the augmented elimination produces a row $[0\mid1]$; its provenance gives $u$. For any putative $x$ satisfying $Ax=b$, one would have $0=u^TAx=u^Tb=1$, a contradiction.
+\end{proof}
+This theorem concerns affine systems; arbitrary disjunctions are not affine constraints merely because they admit Boolean representations.
+\newpage
+\section{Certificate structure and independent algebra}
+The experimental verifier uses binary integer row representations, with bit $j$ representing coefficient $a_j$. XOR is field addition. A low-column reduced-row procedure tracks the row operation matrix $U$ while a separate high-pivot procedure computes both ranks independently.
+
+\begin{lemma}[Rank certificate]
+Let the first $r$ rows of $R$ have a pivot-column submatrix $I_r$, and the remaining rows of $R$ be zero. If every row of $R$ belongs to the span of the rows of $A$ and every row of $A$ belongs to the span of the first $r$ rows of $R$, then $\rank A=r$.
+\end{lemma}
+\begin{proof}
+The identity submatrix makes the first $r$ rows independent; the zero tail gives rank exactly $r$ for $R$. The two inclusions equate the row spaces.
+\end{proof}
+
+For a concrete certificate, verify $(R\mid c)=U(A\mid b)$. For each original coefficient row $a_i$, reconstruct
+\[
+ a_i=\bigoplus_{j=1}^{r} (a_i)_{p_j} R_j.
+\]
+Together with the pivot matrix and zero tail, these identities certify the coefficient rank without trusting a particular elimination order. For the augmented rank, the first $r$ augmented rows remain independent; after subtracting their combination, any original augmented row must lie in the one-dimensional subspace supported on the right-hand-side coordinate. Hence an augmented zero-coefficient row with right-hand side one produces rank $r+1$. In the absence of such a row, the full provenance matrix $U$ is independently checked invertible, so the augmented rank is $r$.
+
+A kernel certificate consists of $d$ explicit binary vectors $k_j$ with $Ak_j=0$ and identity projection on free coordinates. Their independence and rank-nullity establish that they span the whole kernel. Similarly, the last $m-r$ rows of $U$ are independent and annihilate $A$, giving the full left kernel. The verifier checks the XOR of the original right-hand sides for each left-kernel basis vector; a nonzero coefficient proves inconsistency.
+
+\paragraph{Formal validation.}
+Lean 4.19.0 checks five finite propositions per instance by \texttt{decide}: augmented provenance, pivot identity, reverse row-span containment, zero coefficient tail, and augmented-tail status. The Lean audit reports only the standard propositional extensionality axiom on the first three families and no axioms for the final two families. These 30 checks certify the supplied concrete data. Seven earlier semantic lemmas (row operations, CNOT involution and injection, reset and contradiction) were also kernel checked; their audit reports no axioms. The general rank-nullity and circuit-amplitude argument is the mathematical proof above, not a claim that all quantum semantics or complexity theory were fully formalized in Lean.
+\newpage
+\section{Module 1: deterministic generator optimization}
+Both tested native x86-64 generator binaries retain their original semantics. On the fixed 2,047-variable input the output comprises 80,160 bytes. The baseline and optimized implementations were called in alternating order for 101 paired timed trials, with five additional warm-up pairs. Every output exactly equals the preserved reference packet (including header, operations and checksum).
+
+\begin{center}
+\input{generator_table.tex}
+\end{center}
+\textbf{Observed median ratio:} $2.545608/1.631928=1.55988$. The historical 30-trial record separately reports 1.328113 ms and 0.724118 ms for the same wide benchmark. The new data are not substituted for that earlier observation; the distributions differ with the host and system load.
+
+\fig{0.94}{generator_ecdf}
+\smallskip
+\textbf{Measurement method.} Monotonic wall-clock time encloses process startup, input transfer, computation and output capture. Quantiles use linear interpolation at index $(N-1)p$ on sorted samples; standard deviations are sample standard deviations. No trials were omitted. The test host reports x86-64, Intel Xeon Platinum 8573C, kernel 6.18.57 and Python 3.12.14. All exact values and raw samples are included.
+\newpage
+\section{Module 2: results and independent cross-checks}
+\begin{center}
+\small\input{rank_table.tex}
+\end{center}
+Here $r_+$ denotes the augmented rank, $d=n-r$, and $\ell=m-r$. The redundant instance appends the first original equation; the contradictory instance appends its negated right-hand side. Both preserve the coefficient rank. The two small cyclic systems are original fixtures; the final one is a controlled right-hand-side change.
+
+\subsection{Explicit dependencies and support}
+Use zero-based row indices. The benchmark has no nonzero left-kernel vectors. The redundant and contradictory wide instances have the same one-dimensional left kernel generated by $e_0+e_{84}$. The RHS pairing is respectively zero and one. In all three cyclic systems, the basis is $e_0+e_1+e_2+e_3$; its RHS pairing is zero for both consistent cycles and one for the altered cycle.
+
+The three wide systems have 1,963 independent right-kernel vectors. The cyclic systems have three. Every vector is supplied in exact coordinate form, with pivot/free projections and independently checked products. The consistent wide systems therefore have exactly $2^{1963}$ solutions, and the consistent cycles have eight. The contradictory systems have none, despite having the same coefficient rank and right nullity as their consistent counterparts.
+
+\subsection{Circuit and tableau semantics}
+The benchmark emits 2,503 records on 2,048 logical positions: 2,124 preparation gates and 379 check gates. The verifier reads the actual records and tracks an affine Boolean form at each data coordinate. It checks that the Hadamard block introduces exactly 1,963 independent formal bits, that X and CNOT transform those forms as specified, and that every original equation reduces symbolically to its required constant. The affine map has rank 1,963. Its columns span the kernel, so the prepared support is exactly the solution space, not a sampled subset. The independent verifier also checks the complete ancilla readout/reset suffix. The native tableau returns 84 deterministic parity events and matches the preserved reference output byte for byte. The redundant instance returns 85 deterministic events. The two cycles return four each. There is no postselection or SAT-oracle call in preparation.
+
+The solver is a classical stabilizer simulation, not a dense $2^{2048}$ state vector or physical quantum device.
+\newpage
+\section{CNF translation and solver evidence}
+Each row of these inputs has at most three nonzero coefficients. For each row with support $J$ and bit $b_i$, enumerate all assignments $z\in\GF^{|J|}$ having the wrong parity. For each such assignment include a clause
+\[
+ C_z=\bigvee_{j\in J}
+ \begin{cases}x_j,&z_j=0,\\ \neg x_j,&z_j=1.\end{cases}
+\]
+The clause is false exactly on $z$. Consequently the conjunction of the clauses for a row is equivalent to its parity condition. The implementation exhaustively validates this local equivalence before invoking the solver. No auxiliary variables or relaxation are used. Each weight-three row yields four clauses; the benchmark has 336 clauses, the two derived wide instances 340 each, and each small fixture 16.
+
+CaDiCaL 2.1.2 runs with fixed seed zero, quiet output, textual LRAT proof mode. For every SAT report, an independent parser requires all variables to be assigned and checks both the original affine equations and each CNF clause. For every UNSAT report, the native contradiction certificate is independently checked and the LRAT proof is accepted by CakeLPR, whose success message is \texttt{s VERIFIED UNSAT}. A proof-checker exit status alone is not used as evidence.
+
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+\textbf{Class} & \textbf{Cases} & \textbf{Replays} & \textbf{Evidence}\\\midrule
+Satisfiable & 4 & 60 & Exact models and tableau traces\\
+Unsatisfiable & 2 & 30 & Linear certificates and checked LRAT\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Refusal experiments}
+Five independent negative controls are included. An altered contradiction row combination was refused by the native checker (exit 65); an empty LRAT was refused by CakeLPR, which reported that the empty clause had not been derived. The native tableau rejected a packet checksum mismatch (exit 74); the model checker rejected a SAT assignment with a constrained variable flipped; and the symbolic circuit checker rejected an unsupported gate even with a recomputed checksum. All five negative controls behaved as expected.
+
+The finite suite is deliberately restricted to affine inputs. In particular the exact CNF translation preserves the affine semantics; it does not turn arbitrary 3-CNF into an affine problem.
+\newpage
+\section{Conditioned consequence and open conjecture}
+\begin{proposition}[Closed experimental consequence]
+For each of the four consistent instances in the verified suite, the emitted preparation and prescribed readouts have valid-witness probability one under the ideal Clifford semantics, and the returned witness is deterministically checkable against the original input and its equivalent CNF. For each of the two inconsistent instances, the supplied linear dependency is a sufficient refutation, independently corroborated by an accepted LRAT proof.
+\end{proposition}
+\begin{proof}
+For consistent cases the certified image has dimension $d=n-r$, lies in the affine solution space, and thus equals that space. All amplitudes are supported there; every measured data string is valid and every parity readout has the prescribed value. For inconsistent cases the certified dependency has $u^TA=0$ and $u^Tb=1$, which rules out any solution. The CNF transformation is equivalent by the local truth-table argument.
+\end{proof}
+
+\begin{conjecture}[Uniform preparation beyond the affine class]
+There exists a deterministic uniform polynomial-time algorithm $G$ and a positive polynomial $q$ such that for every explicitly encoded 3-CNF $F$ of length $L$, $G(F)$ outputs a polynomial-size quantum circuit whose designated measurement gives a candidate assignment $x$. Whenever $F$ is satisfiable, $\Pr[F(x)=1]\ge 1/q(L)$ with polynomial quantum resources and no oracle, advice, or postselection.
+\end{conjecture}
+
+\begin{theorem}[Conditioned complexity implication]
+Under the premise of the preceding open question, $\SAT\in\BQP$ and consequently $\NP\subseteq\BQP$ and $\coNP\subseteq\BQP$.
+\end{theorem}
+\begin{proof}
+Run the generated circuit independently $k=\lceil q(L)\ln3\rceil$ times, resetting the registers between attempts. Accept if any returned assignment satisfies $F$, as checked by a deterministic polynomial-time verifier. For an unsatisfiable formula rejection is certain. For a satisfiable formula the probability of failing every attempt is at most $(1-1/q(L))^k\le e^{-k/q(L)}\le1/3$ (take $q(L)\ge1$). Generation, execution and checking are polynomial, giving a bounded-error quantum decision procedure for 3-SAT. Polynomial reductions give the NP inclusion. Complement closure of BQP gives the coNP inclusion.
+\end{proof}
+The displayed implication is a theorem conditional on its premise. The premise remains open. Neither the finite affine tests nor the affine theorem imply it, and no claim about P versus NP or QMA is made. The appropriate experimental research target is a new uniform generator and an independently proved success bound for genuinely non-affine constraints, not an assumed decision result.
+\newpage
+\section{Timing distributions and reproducible execution}
+\fig{0.96}{generator_trials}
+\fig{0.91}{verification_runtime}
+Performance plots show measured executions. Native generation, symbolic circuit analysis and the tableau are distinct stages. The GF(2) stage includes construction and checking of complete kernel and provenance certificates, not merely a rank count. The solver stage includes subprocess startup. The timing of formal verification is not folded into the timings of the native computation.
+
+The included scripts retain the full nanosecond samples and summary quantiles; independent runs may differ in observed times. Deterministic comparison pertains to the packets, canonical certificates, models, proof records and tableau readouts, not wall-clock values.
+\newpage
+\section{Experimental protocol}
+\begin{enumerate}
+\item Start from the preserved native binaries, sources, libraries and fixed AXAF inputs. Verify the release's SHA-256 inventory before execution. Use Linux x86-64 with Python 3.10 or later. The large formal certificate checks require Lean 4.19.0; Matplotlib is needed only to regenerate figures.
+\item Run the generation module with 101 paired trials and five warm-up pairs. Require the entire output from both native variants to equal the preserved reference. The module fails immediately on a mismatching output.
+\item Run the independent module with 15 replays per case. The saved benchmark descriptor is reused; the rank-deficient and contradictory perturbations are constructed directly and the two cycle fixtures are read unchanged. Check both ranks and all kernel coordinates; independently read the emitted circuit or contradiction; invoke the native checker and the SAT solver. Compare all deterministic artifacts across repetitions.
+\item Run the mathematical closure module. It validates the hashes of the preceding canonical results and checks the certificate row-space identities directly. Derive exact support sizes and write the finite Lean propositions. Repeating the closure module must yield identical canonical results and identical Lean source.
+\item Run the negative controls and native tableau rebuild. Recheck the Lean sources and the axiom reports. The native tableau was rebuilt byte-identically using the recovered native ANF compiler and original source modules. Both generators and the native checker were also rebuilt from the original IR and assembly. Their ELF bytes differ from the preserved binaries, but their outputs match on all six cases. No change to the original generator semantics is required.
+\item Regenerate figures and numerical tables using the recorded samples. Compare canonical evidence, not host-dependent timings. A consumer must stop at any failed check rather than silently accepting a partial result.
+\end{enumerate}
+\subsection{Dimensions of reproducibility}
+The descriptor schema is little-endian with four 64-bit header words; each equation uses 32 coefficient words and one RHS word. The packet has eight 64-bit header words followed by 32-byte operation records. The profile in this study supports bounded native descriptors of up to 2,047 data variables, 128 rows and 16,384 circuit records. The mathematical theorem has no such fixed bound; those are implementation constraints, not complexity-theoretic bounds.
+
+MISA and affine kernels for x86-64, AArch64 and RISC-V are included as native target objects and linked ELFs with corresponding source. The ARM and RISC-V artifacts were compiled but were not qualified on physical hardware. The present execution evidence is from the x86-64 pipeline. This study does not certify all historical AXIOM functions.
+\newpage
+\section{Detailed runtime tables}
+\noindent Wide instances. All values are milliseconds; 15 observations per applicable stage. Stages not applicable to an inconsistent or consistent case are absent.
+
+\begin{center}\small\input{runtime_0.tex}\end{center}
+\vspace{0.4cm}
+\noindent The runtime samples preserve stage-specific variance. The total wall duration of a pipeline can also include input validation, file serialization, and orchestration. These are not represented as a sum of per-stage medians.
+\newpage
+\noindent Small cyclic instances, with the same trial protocol and measurement semantics.
+
+\begin{center}\small\input{runtime_3.tex}\end{center}
+\vspace{0.4cm}
+\section{Integrity and scope}
+The canonical benchmark generator packet has SHA-256:
+
+\small\texttt{316964760a618ab02b2c96b14a599dc3fe149e50c19cc05c7bf8cee83093aa18}\normalsize
+
+A replay of Module 3 reproduced its closure result and emitted Lean source byte for byte. Its observed wall runtime was 83.794 ms. A complete second execution in an isolated directory compared 43 canonical artifacts byte for byte and passed every stage. Its Lean finite-certificate compilation took 38.472 seconds, with separate semantic and axiom rechecks. Each original input, model or LRAT proof, circuit or affine refutation, and full rank certificate is retained so the conclusions can be checked without trust in the prose or charts.
+
+\textbf{Final status.} The affine construction and certificate argument are mathematically closed, and the prescribed experiment was completed. The general witness-generation hypothesis remains an open research problem. The conditional complexity implication is proved with that hypothesis explicitly stated, not with an unverified assertion of its validity.
+\end{document}

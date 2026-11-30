@@ -1,0 +1,22 @@
+{
+  "name": "duplicate",
+  "n": 2,
+  "clauses": [
+    [
+      1,
+      1,
+      2
+    ],
+    [
+      -1,
+      2,
+      2
+    ]
+  ],
+  "models": 2,
+  "tickets": 4,
+  "native_ns": 466672,
+  "cadical_ns": 2056061,
+  "cakelpr_ns": 0,
+  "encoded_bytes": 19
+}

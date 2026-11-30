@@ -1,0 +1,318 @@
+# AXIOM native circuit packet emitter (ANF64), not a C generator.
+# The circuit is H^N X^SHIFT D_f X^SHIFT H^N Ddual^dagger H^N.
+# Binary output AXQP03 v3 with arbitrary N<=56 and H=3N.
+# The pre-existing exact PATH runner may refuse H>20; that is intentional.
+# R8 opcode, R9 first, R10 second, R11 third => emit_gate; preserves R8-R15.
+# Preparation H^N
+imm 14 0
+label emit_h_first
+addr 6 width
+load 3 6
+cmp 14 3
+jae first_h_done
+imm 8 1
+mov 9 14
+imm 10 0
+imm 11 0
+call emit_gate
+inc 14
+jmp emit_h_first
+label first_h_done
+# Shift oracle wrapper X^SHIFT
+call emit_shift_x
+# Primal phase oracle: m CZ, selected T and selected CCZ.
+imm 14 0
+label primal_cz
+addr 6 width
+load 3 6
+shr 3 1
+cmp 14 3
+jae primal_cz_done
+imm 8 10
+mov 9 14
+mov 10 14
+add 10 3
+imm 11 0
+call emit_gate
+inc 14
+jmp primal_cz
+label primal_cz_done
+imm 14 0
+imm 15 1
+label primal_t
+addr 6 width
+load 3 6
+shr 3 1
+cmp 14 3
+jae primal_t_done
+addr 6 tmask
+load 0 6
+and 0 15
+test 0 0
+jz primal_t_skip
+imm 8 8
+mov 9 14
+add 9 3
+imm 10 0
+imm 11 0
+call emit_gate
+label primal_t_skip
+shl 15 1
+inc 14
+jmp primal_t
+label primal_t_done
+imm 14 0
+imm 15 1
+label primal_ccz
+addr 6 width
+load 3 6
+shr 3 1
+imm 1 2
+sub 3 1
+cmp 14 3
+jae primal_ccz_done
+addr 6 cczmask
+load 0 6
+and 0 15
+test 0 0
+jz primal_ccz_skip
+imm 8 12
+mov 9 14
+addr 6 width
+load 3 6
+shr 3 1
+add 9 3
+mov 10 9
+inc 10
+mov 11 10
+inc 11
+call emit_gate
+label primal_ccz_skip
+shl 15 1
+inc 14
+jmp primal_ccz
+label primal_ccz_done
+# Finish shifted conjugation then second Hadamard transform.
+call emit_shift_x
+imm 14 0
+label emit_h_middle
+addr 6 width
+load 3 6
+cmp 14 3
+jae middle_h_done
+imm 8 1
+mov 9 14
+imm 10 0
+imm 11 0
+call emit_gate
+inc 14
+jmp emit_h_middle
+label middle_h_done
+# Independently supplied dual phase oracle, inverse phase.
+imm 14 0
+imm 15 1
+label dual_cz
+addr 6 width
+load 3 6
+shr 3 1
+cmp 14 3
+jae dual_cz_done
+addr 6 dual_czmask
+load 0 6
+and 0 15
+test 0 0
+jz dual_cz_skip
+imm 8 10
+mov 9 14
+mov 10 14
+add 10 3
+imm 11 0
+call emit_gate
+label dual_cz_skip
+shl 15 1
+inc 14
+jmp dual_cz
+label dual_cz_done
+imm 14 0
+imm 15 1
+label dual_tdg
+addr 6 width
+load 3 6
+shr 3 1
+cmp 14 3
+jae dual_tdg_done
+addr 6 dual_tmask
+load 0 6
+and 0 15
+test 0 0
+jz dual_tdg_skip
+imm 8 9
+mov 9 14
+imm 10 0
+imm 11 0
+call emit_gate
+label dual_tdg_skip
+shl 15 1
+inc 14
+jmp dual_tdg
+label dual_tdg_done
+imm 14 0
+imm 15 1
+label dual_ccz
+addr 6 width
+load 3 6
+shr 3 1
+imm 1 2
+sub 3 1
+cmp 14 3
+jae dual_ccz_done
+addr 6 dual_cczmask
+load 0 6
+and 0 15
+test 0 0
+jz dual_ccz_skip
+imm 8 12
+mov 9 14
+mov 10 14
+inc 10
+mov 11 10
+inc 11
+call emit_gate
+label dual_ccz_skip
+shl 15 1
+inc 14
+jmp dual_ccz
+label dual_ccz_done
+imm 14 0
+label emit_h_final
+addr 6 width
+load 3 6
+cmp 14 3
+jae final_h_done
+imm 8 1
+mov 9 14
+imm 10 0
+imm 11 0
+call emit_gate
+inc 14
+jmp emit_h_final
+label final_h_done
+# One target word is enough because width<=56.
+addr 6 op_count
+load 1 6
+shl 1 5
+addr 6 packet
+imm 3 64
+add 6 3
+add 6 1
+addr 7 query_target
+load 0 7
+store 6 0
+# Header: magic, version, width, count, total bytes, query kind, hash, zero.
+addr 6 packet
+imm 0 56282598955073
+store 6 0
+imm 3 8
+add 6 3
+imm 0 3
+store 6 0
+add 6 3
+addr 7 width
+load 0 7
+store 6 0
+add 6 3
+addr 7 op_count
+load 0 7
+store 6 0
+add 6 3
+mov 1 0
+shl 1 5
+imm 3 72
+add 1 3
+store 6 1
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+# Checksum over all 32-byte records plus 8-byte target word.
+addr 6 packet
+imm 3 64
+add 6 3
+mov 2 1
+sub 2 3
+call hash_bytes
+addr 6 packet
+imm 3 48
+add 6 3
+store 6 0
+# reserved header qword already BSS-zero
+addr 6 packet
+addr 7 op_count
+load 2 7
+shl 2 5
+imm 3 72
+add 2 3
+call write_output
+# Shift X wrapper: XOR conjugation of diagonal shifted phase.
+label emit_shift_x
+imm 14 0
+imm 15 1
+label xshift_loop
+addr 6 width
+load 3 6
+cmp 14 3
+jae xshift_end
+addr 6 secret
+load 0 6
+and 0 15
+test 0 0
+jz xshift_skip
+imm 8 5
+mov 9 14
+imm 10 0
+imm 11 0
+call emit_gate
+label xshift_skip
+shl 15 1
+inc 14
+jmp xshift_loop
+label xshift_end
+ret
+# Write a valid little-endian AXQP03 32-byte quantum instruction record.
+label emit_gate
+addr 6 op_count
+load 1 6
+imm 3 4096
+cmp 1 3
+jae refuse
+shl 1 5
+addr 6 packet
+imm 3 64
+add 6 3
+add 6 1
+store 6 8
+imm 3 8
+add 6 3
+store 6 9
+add 6 3
+store 6 10
+add 6 3
+store 6 11
+addr 6 op_count
+load 1 6
+inc 1
+store 6 1
+ret
+label mask_for_bits
+imm 1 1
+label build_mask_loop
+test 0 0
+jz build_mask_done
+shl 1 1
+dec 0
+jmp build_mask_loop
+label build_mask_done
+mov 0 1
+dec 0
+ret

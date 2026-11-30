@@ -1,0 +1,282 @@
+{
+  "version": "Quantum AXIOM R3 native dense checkpoint 20261113 (NOT 2048 PolyCell)",
+  "experiment": "repeated CCZ parity cancellation versus three distinct falsifying assignments",
+  "results": [
+    {
+      "family": "duplicate",
+      "x": 0,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "0",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0021910729992669076,
+      "qvb_sha256": "f937cf378894551840dbbd2cf238486bba4dadacd4106baf820007364c6dcabd"
+    },
+    {
+      "family": "duplicate",
+      "x": 1,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "1",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0014812030003668042,
+      "qvb_sha256": "e604951c69c7ae88eb826c570020b5fa2a29984e83ca55b6c6e69de55b744df1"
+    },
+    {
+      "family": "duplicate",
+      "x": 2,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "2",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.001741027999742073,
+      "qvb_sha256": "c091695357e2ef9fb4ee4a81ae192e4dc41e3a60d021fe1ee89d50731f495b35"
+    },
+    {
+      "family": "duplicate",
+      "x": 3,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "3",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0017112660007114755,
+      "qvb_sha256": "f49ce3969706dc4680f6ea3f611b69d6576003efd6004a573a74eecd9813fa24"
+    },
+    {
+      "family": "duplicate",
+      "x": 4,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "4",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.001890841000204091,
+      "qvb_sha256": "1ac76ba0b616cfe63cfdb39c738dee380d350720853c5f28f7a4f521e12d4261"
+    },
+    {
+      "family": "duplicate",
+      "x": 5,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "5",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0017904560008901171,
+      "qvb_sha256": "fe31f4af6a044109ebc896af7d288cb218e68e477bd79617caf93a4a3920f92e"
+    },
+    {
+      "family": "duplicate",
+      "x": 6,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "6",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0015843139990465716,
+      "qvb_sha256": "ad8f92eb22afcb32a61b312e49055d1fd29e115bbc046ead8bcba47f24a788e8"
+    },
+    {
+      "family": "duplicate",
+      "x": 7,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "7",
+          "1073741826",
+          "-1"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0018358149991399841,
+      "qvb_sha256": "2420aadf4b5878431d646654282759afb0eea5e0ab7287fd36db6f4825f8bae6"
+    },
+    {
+      "family": "three_distinct",
+      "x": 0,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "0",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.002367819000937743,
+      "qvb_sha256": "e05b739a7a7f410e57a03697f851addee2739e83364f8306b64f80adc4054f08"
+    },
+    {
+      "family": "three_distinct",
+      "x": 1,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "1",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.003274693999628653,
+      "qvb_sha256": "9a8104abe30d0333a54aecb1d3479508539051ecc067a75758fc987eb0823823"
+    },
+    {
+      "family": "three_distinct",
+      "x": 2,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "2",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0019952120001107687,
+      "qvb_sha256": "edce7ab07d56b17dac8c2ffbf89cdee432ad88bba799d9fceb4d8e9d7f0e56ae"
+    },
+    {
+      "family": "three_distinct",
+      "x": 3,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "3",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.001788196999768843,
+      "qvb_sha256": "d0fb5319cff6e0ccd9b049dd9f5e576c138c9814cdedc50ec4cd057c6770a05f"
+    },
+    {
+      "family": "three_distinct",
+      "x": 4,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "4",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.001806666001357371,
+      "qvb_sha256": "4e804475a1faa82bc4efa18c415c54b5477bba2c7078bb5714d57a595d87dd80"
+    },
+    {
+      "family": "three_distinct",
+      "x": 5,
+      "expected_sign": -1,
+      "observed": [
+        [
+          "5",
+          "-1073741825",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.002694782000617124,
+      "qvb_sha256": "4c4f75aec1bd38e201672d178861cdc131087a307e46cdbba277fdb89ef4ed9e"
+    },
+    {
+      "family": "three_distinct",
+      "x": 6,
+      "expected_sign": -1,
+      "observed": [
+        [
+          "6",
+          "-1073741827",
+          "-1"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.002478980000887532,
+      "qvb_sha256": "10634d2c99ac0d8bba993a8d47757f719dfb8e0ac1f49f926dcdb3c4f7cbe92d"
+    },
+    {
+      "family": "three_distinct",
+      "x": 7,
+      "expected_sign": -1,
+      "observed": [
+        [
+          "7",
+          "-1073741830",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0052140080006211065,
+      "qvb_sha256": "ce7f86ee805d8a5522b6f50221fbba04777c698758384b5a95b11d99b39c6af0"
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "novelty_claim": false,
+  "finding": "Direct phase multiplication computes parity of clause violations, not OR. Duplicate clause on 111 cancels, despite being unsatisfied. Three mutually exclusive falsifying assignments give expected phase signs."
+}

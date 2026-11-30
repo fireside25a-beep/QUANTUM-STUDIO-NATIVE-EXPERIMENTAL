@@ -1,0 +1,296 @@
+# AXIOM-native ANF64 compiler for exact-state ABI AXQM05.
+# Source: AXQM 1 N CBITS <gate operands...> END.
+# MEASURE/RESET require explicit replay branch 0/1, IF1X/IF0X require
+# prior classical measurement. No implicit backend selection or sampling.
+code
+label start
+addr 12 input
+imm 13 0
+label read_input
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 131073
+sub 2 13
+syscall
+test 0 0
+jl refuse
+jz parse_start
+add 13 0
+imm 3 131072
+cmp 13 3
+ja refuse
+jmp read_input
+label parse_start
+addr 12 input
+add 13 12
+call required_token
+call name_lookup
+imm 3 100
+cmp 0 3
+jnz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jnz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 8
+cmp 0 3
+ja refuse
+addr 6 nqubits
+store 6 0
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 8
+cmp 0 3
+ja refuse
+addr 6 ncbits
+store 6 0
+addr 6 masks
+imm 0 1
+imm 1 8
+imm 3 8
+label build_masks
+store 6 0
+shl 0 1
+add 6 3
+dec 1
+jnz build_masks
+label read_gate
+call required_token
+call name_lookup
+imm 3 101
+cmp 0 3
+jz finish_source
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 17
+cmp 0 3
+ja refuse
+mov 8 0
+addr 6 op_count
+load 0 6
+imm 3 1024
+cmp 0 3
+jae refuse
+call unsigned_number
+addr 6 nqubits
+load 3 6
+cmp 0 3
+jae refuse
+mov 9 0
+imm 10 0
+imm 11 0
+imm 3 4
+cmp 8 3
+jz parse_pair
+imm 3 10
+cmp 8 3
+jz parse_pair
+imm 3 11
+cmp 8 3
+jz parse_pair
+imm 3 12
+cmp 8 3
+jz parse_triple
+imm 3 13
+cmp 8 3
+jz parse_triple
+imm 3 14
+cmp 8 3
+jz parse_measure
+imm 3 15
+cmp 8 3
+jz parse_measure
+imm 3 16
+cmp 8 3
+jz parse_if
+imm 3 17
+cmp 8 3
+jz parse_if
+imm 3 1
+cmp 8 3
+jnz commit_gate
+addr 6 hcount
+load 0 6
+inc 0
+imm 3 12
+cmp 0 3
+ja refuse
+store 6 0
+jmp commit_gate
+label parse_pair
+call unsigned_number
+addr 6 nqubits
+load 3 6
+cmp 0 3
+jae refuse
+cmp 0 9
+jz refuse
+mov 10 0
+jmp commit_gate
+label parse_triple
+call unsigned_number
+addr 6 nqubits
+load 3 6
+cmp 0 3
+jae refuse
+cmp 0 9
+jz refuse
+mov 10 0
+call unsigned_number
+addr 6 nqubits
+load 3 6
+cmp 0 3
+jae refuse
+cmp 0 9
+jz refuse
+cmp 0 10
+jz refuse
+mov 11 0
+jmp commit_gate
+label parse_measure
+call unsigned_number
+addr 6 ncbits
+load 3 6
+cmp 0 3
+jae refuse
+mov 10 0
+call unsigned_number
+imm 3 1
+cmp 0 3
+ja refuse
+mov 11 0
+# Set classical defined bit from this measurement effect.
+call cbit_mask
+addr 6 defined_cbits
+load 0 6
+or 0 5
+store 6 0
+jmp commit_gate
+label parse_if
+call unsigned_number
+addr 6 ncbits
+load 3 6
+cmp 0 3
+jae refuse
+mov 10 0
+call cbit_mask
+addr 6 defined_cbits
+load 0 6
+and 0 5
+test 0 0
+jz refuse
+label commit_gate
+addr 6 op_count
+load 0 6
+mov 1 0
+shl 1 5
+addr 6 records
+add 6 1
+store 6 8
+imm 3 8
+add 6 3
+store 6 9
+add 6 3
+store 6 10
+add 6 3
+store 6 11
+addr 6 op_count
+load 0 6
+inc 0
+store 6 0
+jmp read_gate
+label cbit_mask
+addr 6 masks
+mov 0 10
+shl 0 3
+add 6 0
+load 5 6
+ret
+label finish_source
+call next_token
+test 0 0
+jnz refuse
+# Serialize validated source into the exact native AXQM05 ABI.
+addr 6 output
+imm 0 58481571878977
+store 6 0
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+addr 7 nqubits
+load 0 7
+store 6 0
+add 6 3
+addr 7 ncbits
+load 0 7
+store 6 0
+add 6 3
+addr 7 op_count
+load 0 7
+store 6 0
+add 6 3
+mov 2 0
+shl 2 5
+imm 3 64
+add 2 3
+store 6 2
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+# Compiler source is a quantum-program producer, not a simulator.
+addr 7 op_count
+load 2 7
+shl 2 5
+addr 6 records
+call hash_bytes
+addr 6 output
+imm 3 56
+add 6 3
+store 6 0
+addr 7 op_count
+load 2 7
+shl 2 5
+imm 3 64
+add 2 3
+addr 6 output
+jmp write_output
+# Exact keyword lookup, padded 16-byte name plus two u64 code words.
+label name_lookup
+addr 7 op_names
+label name_next
+load8 0 7
+test 0 0
+jz refuse
+addr 6 token
+mov 2 7
+label compare_keyword
+load8 0 6
+load8 1 2
+cmp 0 1
+jnz name_mismatch
+test 0 0
+jz name_match
+inc 6
+inc 2
+jmp compare_keyword
+label name_mismatch
+imm 3 32
+add 7 3
+jmp name_next
+label name_match
+imm 3 16
+add 7 3
+load 0 7
+ret

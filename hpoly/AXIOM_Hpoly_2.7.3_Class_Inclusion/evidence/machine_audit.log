@@ -1,0 +1,7 @@
+PASS|constant-false|255|18-step budget overhead
+PASS|constant-true|255|18-step budget overhead
+PASS|first|255|18-step budget overhead
+PASS|last|255|18-step budget overhead
+PASS|early-output|255|18-step budget overhead
+PASS|priority|255|18-step budget overhead
+PASS|turnaround|255|18-step budget overhead

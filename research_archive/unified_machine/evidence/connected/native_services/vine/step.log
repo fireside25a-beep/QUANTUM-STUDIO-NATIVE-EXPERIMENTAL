@@ -1,0 +1,4 @@
+VINE_STEP_OK state=/workspace/scratch/48e9cc21f825/work/unified/Quantum_AXIOM_Unified_Research_2.1/evidence/connected/native_services/vine/state_observed.bin
+VINE_VM_STATUS version=2 logical_time=3 graph_loaded=1 graph_version=2
+graph_hash=88bad192853152d73df7685e9b118d6c079d6e7ff45968f60b9e3d068b3aa4ab history=2 events=7 snapshots=1 storage_objects=1 blueprints=2
+outputs=1 8

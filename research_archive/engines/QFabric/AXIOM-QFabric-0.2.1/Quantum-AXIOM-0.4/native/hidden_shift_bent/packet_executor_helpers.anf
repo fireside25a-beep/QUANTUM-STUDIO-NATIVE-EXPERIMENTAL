@@ -1,0 +1,106 @@
+label peek_gate
+addr 6 op_index
+load 0 6
+addr 7 op_count
+load 1 7
+cmp 0 1
+jae no_gate
+shl 0 5
+addr 6 input
+imm 3 64
+add 6 3
+add 6 0
+load 8 6
+imm 3 8
+add 6 3
+load 9 6
+add 6 3
+load 10 6
+add 6 3
+load 11 6
+ret
+label no_gate
+imm 8 0
+imm 9 0
+imm 10 0
+imm 11 0
+ret
+label next_gate
+addr 6 op_index
+load 0 6
+inc 0
+store 6 0
+ret
+label expect_h
+call peek_gate
+imm 3 1
+cmp 8 3
+jnz refuse
+cmp 9 14
+jnz refuse
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+call next_gate
+ret
+label expect_single_sorted
+# R9 is qubit, R14 holds prev_plus_one (0 before any item).
+addr 6 width
+load 3 6
+cmp 9 3
+jae refuse
+cmp 9 14
+jb refuse
+mov 14 9
+inc 14
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+ret
+label expect_offset_sorted
+# R2 is y-local qubit, monotonically nondecreasing prohibited.
+# R14 holds previous offset+1.
+cmp 2 14
+jb refuse
+mov 14 2
+inc 14
+ret
+label mask_for_bits
+imm 1 1
+label build_mask_loop
+test 0 0
+jz build_mask_done
+shl 1 1
+dec 0
+jmp build_mask_loop
+label build_mask_done
+mov 0 1
+dec 0
+ret
+label mask_for_index
+imm 1 1
+label bit_loop
+test 0 0
+jz bit_done
+shl 1 1
+dec 0
+jmp bit_loop
+label bit_done
+mov 0 1
+ret
+label popcount_0
+imm 1 0
+label pop_loop
+test 0 0
+jz pop_done
+mov 2 0
+imm 3 1
+and 2 3
+add 1 2
+shr 0 1
+jmp pop_loop
+label pop_done
+mov 0 1
+ret

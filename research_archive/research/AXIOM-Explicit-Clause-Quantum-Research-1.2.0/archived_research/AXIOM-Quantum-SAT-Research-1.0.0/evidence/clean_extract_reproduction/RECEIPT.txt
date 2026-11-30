@@ -1,0 +1,6 @@
+Source-identical ZIP clean extraction run
+Tested ZIP before adding this attestation: SHA256=b58444ddb100a22d7e05135d58cbded7d6543d26aa8e595369725cf52064d4a5
+COMPLETE_RESEARCH_REPRODUCTION_PASS
+Before integrity files checked: 2311
+After integrity files checked: 2311
+Only this attestation added after the clean test; code and proof modules unchanged.

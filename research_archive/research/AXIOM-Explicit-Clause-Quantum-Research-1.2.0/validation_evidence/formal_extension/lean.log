@@ -1,0 +1,12 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'AXIOM.flagCleanup' does not depend on any axioms
+'AXIOM.cleanFlagSelectsViolation' does not depend on any axioms
+'AXIOM.phaseIndexSat' depends on axioms: [propext]
+'AXIOM.phaseIndexViolation' depends on axioms: [propext]
+'AXIOM.sixteenCopiesVanish' depends on axioms: [propext]
+'AXIOM.sixteenEnergyVanish' depends on axioms: [propext]
+'AXIOM.sixteenNaturalMultiple' depends on axioms: [propext, Quot.sound]
+'AXIOM.threeControlDecomposition' does not depend on any axioms
+'AXIOM.threeControlUncompute' does not depend on any axioms
+'AXIOM.forcedTrueViolation' does not depend on any axioms
+'AXIOM.doubleMixerIndex' depends on axioms: [propext, Quot.sound]

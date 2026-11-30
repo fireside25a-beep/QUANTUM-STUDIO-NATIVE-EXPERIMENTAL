@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "release": "AXIOM Native Fabric G11 native quantum machine",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "execution_suites": {
+    "clifford32_native": {
+      "status": "PASS",
+      "path": "evidence/native_clifford_validation.json",
+      "sha256": "8685b362d25c30edcbcfa8d7bb8e0ccf17c2f10d8e2aa64db77c7a18378d0eb4"
+    },
+    "dense_algorithmic_programs": {
+      "status": "PASS",
+      "path": "evidence/quantum_algorithms_acceptance.json",
+      "sha256": "fb55bd079a1228da324da773a67700df5e60d3689a096dadd4ccc4603d55489b"
+    },
+    "dense_program_replays": {
+      "status": "PASS",
+      "path": "evidence/dense_program_validation.json",
+      "sha256": "e2cb6f5ddedad73fed1e7aefaf2ff9dcdf8cf1c6b4ab5e81f97f39fb7bc99731"
+    },
+    "exhaustive_tableau_faults": {
+      "status": "PASS",
+      "path": "evidence/full_memory_fault_matrix.json",
+      "sha256": "c488ae9ca527385457fabd5883508b9566217939fce7df9f2d3799738b7ff00f"
+    },
+    "state_fault_campaign": {
+      "status": "PASS",
+      "path": "evidence/fault_campaign.json",
+      "sha256": "76154e4ddd4c28d3ca0f721e0a85da706769c646ca34c951c3ee26f2eb6c11f8"
+    },
+    "basis_repetition": {
+      "status": "PASS",
+      "path": "evidence/basis_repetition_validation.json",
+      "sha256": "114108f282abb179e3dfd20e41d6b15ae1611141f9a27c3667ee2cb085643119"
+    },
+    "native_source_self_hosting": {
+      "status": "PASS",
+      "path": "evidence/native_self_hosting.json",
+      "sha256": "d9cc7a5748da9afbac9be787f98ac532b7684aa95482c7bda7a60aac0043b6f8"
+    },
+    "native_quantum_machine": {
+      "status": "PASS",
+      "path": "evidence/native_machine_acceptance.json",
+      "sha256": "763ef46bf24d05e5a1f4683355d9585718f7f872646d71d21b525c903ac4ef1d"
+    },
+    "kernel_sandbox": {
+      "status": "PASS",
+      "path": "evidence/security_platform_assurance.json",
+      "sha256": "b5f0a5632a8c0ae7dd2485a1eebcbc246422d4e49616b41da0210aad30de8655"
+    },
+    "source_only_rebuild": {
+      "status": "PASS",
+      "path": "evidence/source_only_rebuild.json",
+      "sha256": "a892581c3724cf51c33068ad70b1052f339451d510ec30c6beb2447fa391fbe3"
+    },
+    "seed_generations": {
+      "status": "PASS",
+      "path": "evidence/native_seed_generations.json",
+      "sha256": "aacb44f0882a52c499825d881f9f60e74d6b45a4b3cc9cdd6f8d4e7ea5f07ca5"
+    },
+    "mathematical_laws": {
+      "status": "PASS",
+      "path": "evidence/mathematical_laws.json",
+      "sha256": "9500ccee1f05f0eb562e97da06de6cb5bac2d6167b5159caa67b1602000611e2"
+    },
+    "closed_routine_state_lineage": {
+      "status": "PASS",
+      "path": "evidence/closed_routine_lineage.json",
+      "sha256": "336e50fec2011a30d7ede9d09b5cdc8b4d0cffab4e25abd265b940428349cb50"
+    },
+    "native_benchmark": {
+      "status": "PASS",
+      "path": "evidence/native_benchmark.json",
+      "sha256": "444036b04384f3119a462952f638502197379091c9f2c62d1c0d109d4092f481"
+    }
+  },
+  "tools": {
+    "python": "Python 3.12.14",
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "binutils": "GNU ld (GNU Binutils for Debian) 2.44",
+    "openssl": "OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)",
+    "libc": "glibc 2.41"
+  },
+  "counts": {
+    "dense_random_programs": 110,
+    "dense_random_operations": 2123,
+    "dense_measurement_events": 235,
+    "release_regression_tests": 13,
+    "direct_random_programs": 35,
+    "direct_inverse_checks": 6,
+    "single_bit_repairs": 18432,
+    "two_lane_refusals": 768,
+    "payload_bit_refusals": 1408,
+    "example_source_compiles": 13,
+    "basis_cases": 16,
+    "clean_rebuilt_outputs": 61,
+    "seed_generations": 24,
+    "complex_oracle_programs": 48,
+    "dense_inverse_programs": 48,
+    "native_compiler_generations": 3,
+    "native_machine_quantum_programs": 51,
+    "native_machine_frames_compared": 728,
+    "maximum_native_guest_depth": 16,
+    "native_journal_roundtrips": 51,
+    "native_seed_generation_restorations": 12
+  },
+  "limits": {
+    "physical_coherent_qubits_demonstrated": 0,
+    "native_source_self_hosting": true,
+    "compiler_source_language": "ANF64 native/quantum assembly",
+    "dense_site_limit": 20,
+    "clifford_sites": 32,
+    "windows_arm64_tested": false,
+    "machine_level_nesting_tested": true,
+    "uses_os_guest_virtualization": false,
+    "history_requirement": "complete retained journal including original seed and every canonical preimage",
+    "machine_gas_limit": 1024,
+    "machine_nested_guest_limit": 16
+  },
+  "release_readiness": {
+    "requested_compiler_history_nesting_additions_implemented": true,
+    "classification": "VERIFIED_NATIVE_QUANTUM_MACHINE",
+    "remaining_research_boundaries": [
+      "physical coherent-qubit behavior not demonstrated",
+      "bootstrap from exact latest previously saved trained/live SNN checkpoint not established",
+      "cross-platform backends not executed",
+      "dense Q30 engine remains a separate mathematical execution profile"
+    ],
+    "reference_sanitizer_result": {
+      "status": "BLOCKED_LEAKSANITIZER_HOST_PTRACE",
+      "exit_code": 1,
+      "cases": 195,
+      "real_snn_feedback_spikes": 195,
+      "transactional_refusals": 195,
+      "exported_state_sha256": "259efb1ee884b119caf7cf600c792d22e007996674c6d1778a3acd11a5c368c0",
+      "stderr": "CLOSED_ROUTINE_PASS cases=195 feedback_spikes=195 transactional_refusals=195\n==23679==LeakSanitizer has encountered a fatal error.\n==23679==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==23679==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+      "sanitizers_disabled": false,
+      "sanitizer_validation_complete": false
+    }
+  }
+}

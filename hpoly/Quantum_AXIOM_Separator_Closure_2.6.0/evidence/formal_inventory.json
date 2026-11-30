@@ -1,0 +1,1 @@
+{"add_relations":61668,"arithmetic_statement_sha256":"59d4ba7a42799f024ae2a7e180e80fa66703be829c6cb501b47a35be1a57c46d","arithmetic_theorems":190,"distinct_add":3275,"distinct_multiply":5767,"generic_theorems":14,"multiply_relations":272685,"proof_method":"Lean kernel reduction by decide; no native_decide"}

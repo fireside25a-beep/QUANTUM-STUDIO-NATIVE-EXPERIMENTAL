@@ -1,0 +1,10 @@
+PASS native ancilla pair 0 1 plaquettes [31, 63] 1.532
+PASS native ancilla pair 0 2 plaquettes [0, 31] 1.563
+PASS native ancilla pair 0 3 plaquettes [0, 63] 1.467
+PASS native ancilla pair 2047 1 plaquettes [31, 1023] 1.562
+PASS native ancilla pair 2047 3 plaquettes [30, 1023] 1.506
+PASS native ancilla pair 63 2 plaquettes [62, 63] 1.519
+PASS native ancilla pair 64 3 plaquettes [32, 95] 1.541
+PASS native ancilla pair 1024 1 plaquettes [543, 575] 1.483
+PASS 8 native 3072-qubit tableau circuits; total actual measurement events: 16384 negative: 8
+RUNTIME:13.11 RSS:101388

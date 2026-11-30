@@ -1,0 +1,35 @@
+{
+  "name": "random_087",
+  "n": 4,
+  "clauses": [
+    [
+      3,
+      1,
+      2
+    ],
+    [
+      4
+    ],
+    [
+      2,
+      -4
+    ],
+    [
+      1
+    ],
+    [
+      -1,
+      1,
+      1
+    ],
+    [
+      -4
+    ]
+  ],
+  "models": 0,
+  "tickets": 16,
+  "native_ns": 443181,
+  "cadical_ns": 3299093,
+  "cakelpr_ns": 3146179,
+  "encoded_bytes": 43
+}

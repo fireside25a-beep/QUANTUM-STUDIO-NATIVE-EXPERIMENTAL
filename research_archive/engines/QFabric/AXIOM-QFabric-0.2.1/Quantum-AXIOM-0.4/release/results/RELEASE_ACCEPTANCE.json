@@ -1,0 +1,53 @@
+{
+  "product": "Quantum AXIOM",
+  "version": "0.4.0",
+  "native_runtime_language": "ANF64",
+  "release_model": "one canonical source tree and exported native executables",
+  "full_native_suite": "PASS",
+  "consolidated_release_wrapper": "PASS",
+  "signed_engine": "PASS",
+  "inherited_56_qubit_regression": "PASS",
+  "inherited_CCX_CCZ_regression": "PASS",
+  "measured": {
+    "state_native_valid": 94,
+    "state_native_negative": 12,
+    "state_opcodes": 25,
+    "spinliquid_recorded_measurements": 2560,
+    "plaquette_fault_cases": 8,
+    "plaquette_measured_events": 16384,
+    "resonance_shift_cases": 312,
+    "resonance_cf_cases": 344,
+    "iqft_native_full_state_crosschecks": 13,
+    "iqft_max_q30_unit_disagreement": 7
+  },
+  "not_completed": [
+    "arbitrary full-state 56 qubits",
+    "fully general non-Clifford high-width measurement",
+    "physical spin-liquid ground-state proof or non-Abelian anyon braiding",
+    "entire 38-milestone roadmap"
+  ],
+  "separated_evidence": {
+    "tests": [
+      "tests/",
+      "QUALIFICATION/*.py"
+    ],
+    "logs": "release/logs/",
+    "results": "release/results/",
+    "raw_inputs_outputs": "QUALIFICATION/",
+    "original_evidence": "evidence/",
+    "source_lineage": "provenance/SOURCE_LINEAGE_COMPARISON.json"
+  },
+  "verification_command": "sh VERIFY_RELEASE.sh",
+  "historical_G11_extended_independent_suite": "PASS",
+  "historical_G11_extended_independent_source": "disposable copy of signed engine; no signature-affecting modifications shipped",
+  "historical_G11_stage_log": "release/logs/G11_FULL_HISTORICAL_RECHECK.log",
+  "historical_G11_imported_evidence": {
+    "logs": 49,
+    "other_source_generated_evidence_files": 54
+  },
+  "canonical_post_consolidation_fresh_archive_rerun": "PASS",
+  "canonical_post_consolidation_g11_signature_recheck": "PASS",
+  "native_source_and_binary_tree_unchanged": "PASS",
+  "corrected_latest_milestone_ledger": "roadmap/MILESTONES.json",
+  "fresh_recheck_evidence": "release/results/INDEPENDENT_0_4_RECHECK.json"
+}

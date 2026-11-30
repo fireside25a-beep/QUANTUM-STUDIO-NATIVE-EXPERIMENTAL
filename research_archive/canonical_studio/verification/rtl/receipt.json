@@ -1,0 +1,32 @@
+{
+  "source_sha256": "0684991bedfa71b5eb37503d8d8c957bf83ecde2475024aefaa2ad0c4957e07a",
+  "four_state_cases": 262144,
+  "source_reference_matches": 262144,
+  "binary_netlist_cases": 512,
+  "four_state_netlist_cases": 262144,
+  "and_gates": 11,
+  "outputs": [
+    {
+      "0": 235900,
+      "1": 4,
+      "2": 26240
+    },
+    {
+      "0": 242461,
+      "1": 1,
+      "2": 19682
+    },
+    {
+      "0": 77824,
+      "1": 28672,
+      "2": 155648
+    },
+    {
+      "1": 235900,
+      "0": 4,
+      "2": 26240
+    }
+  ],
+  "scope": "combinational scalar expression subset; no timing, physical synthesis or general HDL simulator",
+  "status": "PASS"
+}

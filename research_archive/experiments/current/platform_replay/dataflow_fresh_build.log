@@ -1,0 +1,49 @@
+make: Entering directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5'
+make -C 01_FRAMEWORK_CORE clean
+make[1]: Entering directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/01_FRAMEWORK_CORE'
+rm -f nsdf_test
+make[1]: Leaving directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/01_FRAMEWORK_CORE'
+make -C 10_X86_CRYSTALLIZER clean
+make[1]: Entering directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/10_X86_CRYSTALLIZER'
+rm -f x86_ingest valid.bin invalid.bin
+make[1]: Leaving directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/10_X86_CRYSTALLIZER'
+make -C 13_NATIVE_VM clean
+make[1]: Entering directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/13_NATIVE_VM'
+rm -f nsvm
+make[1]: Leaving directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/13_NATIVE_VM'
+make -C 15_NATIVE_GRAPHICS clean
+make[1]: Entering directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/15_NATIVE_GRAPHICS'
+rm -f ns_render frame.ppm
+make[1]: Leaving directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/15_NATIVE_GRAPHICS'
+make -C 01_FRAMEWORK_CORE all
+make[1]: Entering directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/01_FRAMEWORK_CORE'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -Isrc src/nsdf.c tests/test_nsdf.c -o nsdf_test
+./nsdf_test
+NSDF core tests passed
+make[1]: Leaving directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/01_FRAMEWORK_CORE'
+make -C 10_X86_CRYSTALLIZER all test
+make[1]: Entering directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/10_X86_CRYSTALLIZER'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic src/x86_ingest.c -o x86_ingest
+printf '\220\270\001\000\000\000\001\330\303' > valid.bin
+./x86_ingest valid.bin | grep -q CRYSTALLIZE_ACCEPTED_SUBSET
+printf '\377' > invalid.bin
+if ./x86_ingest invalid.bin >/dev/null 2>&1; then exit 1; fi
+rm -f valid.bin invalid.bin
+x86 crystallizer tests passed
+make[1]: Leaving directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/10_X86_CRYSTALLIZER'
+make -C 13_NATIVE_VM all test
+make[1]: Entering directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/13_NATIVE_VM'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I../01_FRAMEWORK_CORE/src ../01_FRAMEWORK_CORE/src/nsdf.c nsvm.c -o nsvm
+printf 'const 2\nconst 3\nadd 0 1\nmul 2 1\n' | ./nsvm | grep -q '^3=15$'
+native VM tests passed
+make[1]: Leaving directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/13_NATIVE_VM'
+make -C 15_NATIVE_GRAPHICS all test
+make[1]: Entering directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/15_NATIVE_GRAPHICS'
+cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic ns_render.c -o ns_render
+./ns_render frame.ppm
+test "$(head -c 2 frame.ppm)" = P6
+test "$(wc -c < frame.ppm)" -eq 12301
+rm -f frame.ppm
+native forward renderer tests passed
+make[1]: Leaving directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5/15_NATIVE_GRAPHICS'
+make: Leaving directory '/workspace/scratch/48e9cc21f825/work/current_runs/platform_replay/NS_NATIVE_DATAFLOW_OS_V1_5'

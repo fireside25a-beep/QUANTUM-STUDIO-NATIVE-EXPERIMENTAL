@@ -1,0 +1,9 @@
+{
+  "vertices": 1364,
+  "variables": 2046,
+  "clauses": 5456,
+  "rhs_odd": true,
+  "each_variable_occurs_in_two_xor_equations": true,
+  "attempts": 2,
+  "sha256": "1f95b6a03c6250b1c47d05383ef8de5e9aab9d1b092f58698573b779007b5752"
+}

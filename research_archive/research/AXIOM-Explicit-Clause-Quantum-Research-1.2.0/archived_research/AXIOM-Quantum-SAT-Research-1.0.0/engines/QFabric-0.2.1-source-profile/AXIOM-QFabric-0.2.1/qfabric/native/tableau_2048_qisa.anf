@@ -1,0 +1,23 @@
+# Explicit OPT-IN tableau profile, otherwise the default exact-state lane.
+# Native 2048-site entangled GHZ chain across the highest logical Q register.
+label cpu_program
+rdtsc
+imm 3 4294967295
+and 0 3
+shl 2 32
+or 0 2
+addr 6 cpu_tsc_start
+store 6 0
+qfabric
+qh Q0
+qcx Q0 Q1
+qcx Q1 Q2
+qcx Q2 Q2047
+qmeas0 C0 Q0
+qmeas0 C1 Q1
+qif1 C0 qx Q2047
+jmp finish_cpu
+label configured_width
+dq 2048
+label configured_profile
+dq 1

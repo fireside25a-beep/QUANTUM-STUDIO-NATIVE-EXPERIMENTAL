@@ -1,0 +1,19 @@
+{
+  "product": "Quantum AXIOM 0.4.0",
+  "total_regular_files": 1331,
+  "ANF64_sources": 193,
+  "exported_native_ELF": 24,
+  "log_files": 95,
+  "results_files": 78,
+  "JSON_result_files": 53,
+  "historical_full_release_archives_included": 0,
+  "signed_G11_files": 308,
+  "source_family_names": [
+    "Exact Paths",
+    "Quantum State",
+    "56-qubit Hidden Shift",
+    "SpinLiquid",
+    "Resonance"
+  ],
+  "notes": "0.4.0 final provenance correction with fresh PASS: no core, native, binary, tests or scripts changed; original historical R4.3 pin preserved; active ledger pin corrected."
+}

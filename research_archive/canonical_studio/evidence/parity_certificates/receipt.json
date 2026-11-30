@@ -1,0 +1,30 @@
+[
+  {
+    "name": "branch_0_satisfiable",
+    "clauses": 12,
+    "truth_models": 4,
+    "cadical_exit": 10,
+    "cake_verified": false
+  },
+  {
+    "name": "branch_0_contradiction",
+    "clauses": 16,
+    "truth_models": 0,
+    "cadical_exit": 20,
+    "cake_verified": true
+  },
+  {
+    "name": "branch_1_satisfiable",
+    "clauses": 12,
+    "truth_models": 4,
+    "cadical_exit": 10,
+    "cake_verified": false
+  },
+  {
+    "name": "branch_1_contradiction",
+    "clauses": 16,
+    "truth_models": 0,
+    "cadical_exit": 20,
+    "cake_verified": true
+  }
+]

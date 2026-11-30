@@ -1,0 +1,18 @@
+{
+  "process_ms": 36.167221,
+  "raw_vector_bytes": 16777216,
+  "raw_vector_sha256": "a0e3048280648855e51cd8d8e00875f3c443e61b014640d526ebcbb6d69d6724",
+  "nonzero_amplitudes_above_1e-10": 196608,
+  "norm_squared": 1.0000000000000129,
+  "program_output": {
+    "n": 20,
+    "gates": 29,
+    "target": 179,
+    "compute_ms": 26.977815,
+    "state_bytes": 16777216,
+    "amp_re": 0.001953125,
+    "amp_im": 0,
+    "prob": 3.81469726562501e-06,
+    "norm": 1
+  }
+}

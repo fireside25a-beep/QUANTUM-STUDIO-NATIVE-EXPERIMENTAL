@@ -1,0 +1,1 @@
+PASS: Permission-corrected native release regression on isolated copy, no binary content changed

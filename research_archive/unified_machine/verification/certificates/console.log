@@ -1,0 +1,6 @@
+chain_2_sat {'width': 2, 'clauses': 2, 'unsat': False, 'solver': 'PASS', 'model_variables': 2}
+chain_2_unsat {'width': 2, 'clauses': 3, 'unsat': True, 'solver': 'PASS', 'rup_inferences': 2, 'cake_lpr': 'PASS'}
+chain_80_sat {'width': 80, 'clauses': 80, 'unsat': False, 'solver': 'PASS', 'model_variables': 80}
+chain_80_unsat {'width': 80, 'clauses': 81, 'unsat': True, 'solver': 'PASS', 'rup_inferences': 80, 'cake_lpr': 'PASS'}
+chain_2048_sat {'width': 2048, 'clauses': 2048, 'unsat': False, 'solver': 'PASS', 'model_variables': 2048}
+chain_2048_unsat {'width': 2048, 'clauses': 2049, 'unsat': True, 'solver': 'PASS', 'rup_inferences': 2048, 'cake_lpr': 'PASS'}

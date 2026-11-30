@@ -1,0 +1,4 @@
+c QVM canonical journal entropy consumed
+c AXIOM_DPLL sweeps= 100001
+c AXIOM_DPLL decisions= 12545
+c AXIOM_DPLL conflicts= 12510

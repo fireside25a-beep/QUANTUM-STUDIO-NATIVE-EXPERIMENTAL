@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "build_path_tools": [
+    "dirname",
+    "mkdir",
+    "cat",
+    "chmod",
+    "mv",
+    "rm"
+  ],
+  "shell": "/bin/sh",
+  "compiler": "engine/native/selfhost/anf_stage3.x86_64",
+  "python_or_c_compiler_on_build_path": false,
+  "native_build_and_compilation_executed": true,
+  "elf_interpreter": false,
+  "binary_sha256": "3294fdab7f2e57ac0cd018ba1795c6b345e56321f15c22abe8daae9c30d03f0e"
+}

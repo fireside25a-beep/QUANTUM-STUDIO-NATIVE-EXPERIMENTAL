@@ -1,0 +1,5 @@
+Lean 4.36 compact runtime compatibility probe
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+/workspace/scratch/48e9cc21f825/validation/compact_probe.lean:1:0: error: failed to open file '/workspace/scratch/31f18da0dd4d/sources/verification/extracted/Verification_Engines_2026-11-24/lean-4.36.0-linux/lib/lean/Init.olean.private': No such file or directory
+SOURCE_PROBE_EXIT=1
+Export format compatibility: target declarations compiled with Lean 4.19; no 4.36 export generated.

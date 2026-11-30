@@ -1,0 +1,6 @@
+{
+  "shift_exact": 312,
+  "cf_candidates_exact": 344,
+  "rejected_bad_input": 8,
+  "edge_cases": 88
+}

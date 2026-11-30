@@ -1,0 +1,322 @@
+[
+  {
+    "build_path": "affine_certificate_check.o",
+    "sha256": "11db9808a81b157fd0b8db48eb6b1990695a9cef41aa75d40be4bae655031857",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "affine_certificate_check.x86_64",
+    "sha256": "13f360eb05436f19c2a6a0e3408e36222f1ae90d54ca2f55a0654a9d28e243cf",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "anf-compiler",
+    "sha256": "a7abb2690dc7d1216443a89cbbe46696566ed68629959e4facb9db0d41fb7c9f",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "axqirc.x86_64",
+    "sha256": "0474d471908ed94dcdce6a20266b7cef1bf6d61d1100e0ddda8a1811b8c29815",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "backdoor-anf64.x86_64",
+    "sha256": "3312534eef72ded8ef743b42aabe8f2e829ea6b2714f8091b2fac36742b484e5",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "dense/bin/native_q_compile",
+    "sha256": "a466c84be83902bfb1b8012ed2bb657fcc470839cfd5ee077861f1de9345a283",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "dense/bin/native_q_execute",
+    "sha256": "39866c5e780e8501dedd5469521b51c58fb06f2c7e34500f16a2ffabed97aee3",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "dense/bin/native_q_inspect",
+    "sha256": "388abb8994294d5d86a4a92571647991b23d0ade9ac1841e20ad863db72bbc79",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "dense/bin/native_q_seed",
+    "sha256": "da5fcdb476bd7aed51bbc51c9ac2741319684d9c72e0519dd0546f7f7da81fb9",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "dense/sdk/libnative_quantum_abi.a",
+    "sha256": "7f34f07da78c4172bb0ac144d6a970a3fb954de0b8ca5eff029c54614e6e96fe",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "dense/sdk/libnative_quantum_abi.so",
+    "sha256": "023d87ec2193f28d6a63e340177e06651a54b182b73cbe11637131abebf62136",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "dense/sdk/native_entropy_seed.o",
+    "sha256": "1465271fe518a0a13f7bcd6d5dd31f6113396617e256a3c831f0c02c8945686a",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "dense/sdk/native_packet_abi.o",
+    "sha256": "08693ed776764ab432ba889a6f159e2fb0cefa21b06f742b86f19fd845a6eff8",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "dense/sdk/native_packet_inspect.o",
+    "sha256": "ffd8f008c959900becce005ec0d0daca169658c5e25241ad09b0457a4949184c",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "dense/sdk/native_q_compile.o",
+    "sha256": "8eea19e86c7185f7c6184abeb59ac4d5c0c3a0a4ffde61019b994f48360b78ad",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "dense/sdk/native_q_execute.o",
+    "sha256": "d068c62cdc1922e68b28209c274d4224f0b6f2c1eb8c52ef57405f0e049bab79",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "frontier.o",
+    "sha256": "aba62abbd3e69e756162598edcee47b92a288eac52b88d4c333eb2bba72f3933",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "horn_solver.x86_64",
+    "sha256": "86f82d5fbf1238513b1481c93512f5d3cb5b20d62b3678fae77d33a2d9e63026",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/affine-aarch64.elf",
+    "sha256": "24179a93a2e4e5153656844b584ce644ce8723b3233c7b3700c0ffc829b0828c",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/affine-aarch64.o",
+    "sha256": "85351fa618c671bc443560038340f18d80d14461ce120ed8001d7b33ac5d5f9c",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/affine-aarch64.s",
+    "sha256": "9451ad853cbd9819a127221f1fe739f142610f3e42960e67b9d307acb0f9a9e1",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/affine-riscv64.elf",
+    "sha256": "5b9bb642e1cc6d0b4bf364caf2896acf1c31d6f26bcc99f31d85048075aebac0",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/affine-riscv64.o",
+    "sha256": "dd2176d7197ace7a240f6e93b0a1b433a60b5c660f342922c5a88a45d17c284a",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/affine-riscv64.s",
+    "sha256": "285a528b8513c390cbe69e972628816fe88896e35a7f056c832b67d524bae9ca",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/affine-x86_64.elf",
+    "sha256": "ee36336a5a95ae42c997534e4e5c6caa3eb121b9fef38ae2b46e2d96f6e2d70c",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/affine-x86_64.o",
+    "sha256": "445ef9e38a12d6c39ec7830c743a19793cfcc9f74a63719fc9961f863ee5315c",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/affine-x86_64.s",
+    "sha256": "0e7eaec4825923db1426b919f0e5b88d667b575999338f73a289a9ed8277aa2e",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/affine_baseline.x86_64",
+    "sha256": "bed05a9c52ea743e7170c81bac51154321b0c9ae7e16ba70d4a660a06606cd08",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/affine_bridge.o",
+    "sha256": "46dbd52cf7cbaedc1a92c4a4ec39fa50b9a05bae8fddeb1361fbfcf1011e7783",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/affine_initial-x86_64.o",
+    "sha256": "33bffe835d23fc4ed0d78c00e1b6c05dfd415de6348b98f5b4a4076a38ec895e",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/affine_initial-x86_64.s",
+    "sha256": "b9e52114cba2c9bb36603d6a518bd2b5568b9d15126811c099ad3e7b16247c05",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/affine_optimized.x86_64",
+    "sha256": "05d45c42d801e5f010d1be83cfacb9098f2871250ab43e92576842e04cd5f94f",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/frontier-aarch64.elf",
+    "sha256": "2f5784607a6be573a2d74b1fff5a398570051bc9e2629b4f71f8c30adcc36f0a",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/frontier-aarch64.o",
+    "sha256": "62770168964469c036ea39667b2f2757061a9755db1deb2adafae10b21bd770d",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/frontier-aarch64.s",
+    "sha256": "36c773df90e93827e224751a10d0aaff0d3629739857e5dc42fcacbff5941a69",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/frontier-riscv64.elf",
+    "sha256": "d5af56656f7db9e38b9b5f2f518d7810b796062864e21b76f75769e3efc9fc53",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/frontier-riscv64.o",
+    "sha256": "3d0d0f199c2927281fd22bf18f5edeade8b0954f5a8563a0f3ce50dcdd4985c1",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/frontier-riscv64.s",
+    "sha256": "94f7090da981abcafe647b3f44cdb52a118aaa28c5bd26de7a43409b7886c256",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/frontier-x86_64.elf",
+    "sha256": "5b8ff32bef05bf4ccc84b306e0a97deb23a20bf9eafc5aec8f7d915f27784883",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/frontier-x86_64.o",
+    "sha256": "71d09cdc2e02a84ce471c832cccd060c8cac895e880e98f68f41bf2edc15d870",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/frontier-x86_64.s",
+    "sha256": "1ca701fae473b4eefd0186dc0e276ea6c5e9d732df90a2fa45d0a06246caec72",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/misa-aarch64.elf",
+    "sha256": "befcb11fa91d0158c9bc319359ef5cb732669cea2b5d0b3b4e0d54218fcfbb9f",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/misa-aarch64.o",
+    "sha256": "2d5c17b426899e9e48f60c2996a46798c64e746f08743f1426bded602845026a",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/misa-aarch64.s",
+    "sha256": "980eb8da04863ac4d4b013f682adadc2911501ca3a7eeda8b4880d476ed1d63b",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "legacy_misa/misa-riscv64.elf",
+    "sha256": "3fdb4aea7c26520a8aea90457fc7676e1262a84e4a210460300c89ba8d4030c6",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/misa-riscv64.o",
+    "sha256": "3301b22c1f33f100bc3c5fad603a3aff4462b827803231b80333e47b4ef48826",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/misa-riscv64.s",
+    "sha256": "30153e1f0d0ef9c70429c013380a5d004d75d2ec2f75fbcc8eb132c73e85efca",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/misa-x86_64.elf",
+    "sha256": "e4cc7d5e8f0a0013fb265656e956052aa2fa20ec1ba9ff83e6264349a14cf57c",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/misa-x86_64.o",
+    "sha256": "d5034e08c5a2723c42848929805be7262dc65475bbe8198ccc40618628ab428d",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "legacy_misa/misa-x86_64.s",
+    "sha256": "6f350ccc149dcd7f3ff9cdd707397aa782cf2e66e1a056563c690e8118e85098",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "libqax_frontier.so",
+    "sha256": "d60a0ebdea5b4ad69bf6a77474af1ff4b1a5d0de1008e0f75654503e8a027a57",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "llvm/backdoor-aarch64.elf",
+    "sha256": "032c87243e0df8a5ab3ce6cb0fe4cdc2da9d74e2d27e4b8001aa583c5068eaa7",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "llvm/backdoor-aarch64.o",
+    "sha256": "e10ec6e8bfeca32af9c3d09370fce2326da015590cb28472ca627eb251a38953",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "llvm/backdoor-aarch64.s",
+    "sha256": "168115a30ed64c9389a36576bec014f7e63d7a486b2c058b54804a5c118f7bee",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "llvm/backdoor-riscv64.elf",
+    "sha256": "9c1a35fa063019f75440ead92c172dd2cd80c60646a05b60be51518ab2b6098e",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "llvm/backdoor-riscv64.o",
+    "sha256": "5284197e23d49fb1b4e691aa121ddbb78339ca073ce51d41e7f738f8f2a3358e",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "llvm/backdoor-riscv64.s",
+    "sha256": "ff3d1dc71086bf7f08eaafe5d9e99947eaebb3b4ab6be12a28b1712070542411",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "llvm/backdoor-x86_64.elf",
+    "sha256": "d76098d69dbe1e1711e54563097540ac7d2ba5985534e18ded35e715b1b18b60",
+    "action": "preserved new build output"
+  },
+  {
+    "build_path": "llvm/backdoor-x86_64.o",
+    "sha256": "68bc299de2288033264ad6ca9b14d2a1fe78248ede404c25f1c1629a2a7fbae5",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "llvm/backdoor-x86_64.s",
+    "sha256": "48f3a2dc0d57dc567283dcfa812fccf97c60df19e8083f388001581f3b920704",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "llvm/libqax_backdoor.so",
+    "sha256": "93a1282000b968c073f796ab1bc682aa5832bc2ed3278daa3f98b4560ebde295",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "quantum-tableau-optin",
+    "sha256": "4b6145f783d3f7044e12b50e8032edfdbf3d92114e7077fba17acd7da7cdcfc0",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "reversible64.x86_64",
+    "sha256": "9488a6b8dbf2cc630e6a2fc204706fb7c0d345e9bf160e8bdc08d78bbc5c020e",
+    "action": "already present byte-identically"
+  },
+  {
+    "build_path": "tableau.anf",
+    "sha256": "8be8ea737b5f48d3dbc4ac2ec46f213a0fb8b9a87b2864acdf2b56c4aad36c92",
+    "action": "preserved new build output"
+  }
+]

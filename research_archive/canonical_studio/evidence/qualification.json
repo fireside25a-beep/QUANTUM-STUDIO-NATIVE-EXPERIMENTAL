@@ -1,0 +1,122 @@
+{
+  "sessions": [
+    {
+      "name": "session_00",
+      "tap": 0,
+      "parity": 0,
+      "bell": 3,
+      "hidden": 123456791,
+      "phase": 0,
+      "peak": 0,
+      "site": 0,
+      "syndrome_counts": [
+        0,
+        2,
+        0
+      ],
+      "next_mode": 2,
+      "qfabric_commands": 57695,
+      "qfabric_events": 4616
+    },
+    {
+      "name": "session_01",
+      "tap": 1,
+      "parity": 1,
+      "bell": 1,
+      "hidden": 123456789,
+      "phase": 1,
+      "peak": 262144,
+      "site": 1984,
+      "syndrome_counts": [
+        0,
+        2,
+        0
+      ],
+      "next_mode": 2,
+      "qfabric_commands": 57695,
+      "qfabric_events": 4616
+    },
+    {
+      "name": "session_02",
+      "tap": 0,
+      "parity": 0,
+      "bell": 3,
+      "hidden": 123456791,
+      "phase": 0,
+      "peak": 0,
+      "site": 0,
+      "syndrome_counts": [
+        0,
+        2,
+        0
+      ],
+      "next_mode": 2,
+      "qfabric_commands": 57695,
+      "qfabric_events": 4616
+    },
+    {
+      "name": "session_03",
+      "tap": 1,
+      "parity": 1,
+      "bell": 3,
+      "hidden": 123456791,
+      "phase": 1,
+      "peak": 262144,
+      "site": 1984,
+      "syndrome_counts": [
+        0,
+        2,
+        0
+      ],
+      "next_mode": 1,
+      "qfabric_commands": 57695,
+      "qfabric_events": 4616
+    },
+    {
+      "name": "session_04",
+      "tap": 1,
+      "parity": 1,
+      "bell": 0,
+      "hidden": 123456788,
+      "phase": 1,
+      "peak": 262144,
+      "site": 1984,
+      "syndrome_counts": [
+        0,
+        2,
+        0
+      ],
+      "next_mode": 2,
+      "qfabric_commands": 57695,
+      "qfabric_events": 4616
+    }
+  ],
+  "route_cases": 7800,
+  "native_faults": [
+    {
+      "name": "fault_entropy_unavailable",
+      "exit": 65,
+      "stdout": 0,
+      "seconds": 0.001502553000136686
+    },
+    {
+      "name": "fault_worker_early_exit",
+      "exit": 65,
+      "stdout": 0,
+      "seconds": 0.0009550599997965037
+    },
+    {
+      "name": "fault_entropy_exhausted",
+      "exit": 65,
+      "stdout": 0,
+      "seconds": 0.0013414499999271357
+    },
+    {
+      "name": "injected_producer_early_exit",
+      "exit": 73,
+      "stdout": 0,
+      "seconds": 0.001373485999465629,
+      "scope": "inherited stdout and stderr reached EOF; worker did not retain either pipe"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "scan_counts": {
+    "loose_files": 31610,
+    "loose_ZIP_magic": 123,
+    "archive_containers": 139,
+    "archive_members": 69926,
+    "tar_containers": 2,
+    "tar_members": 2078,
+    "duplicate_archive": 126
+  },
+  "new_exact_missing_release_archive_matches": 0,
+  "new_missing_release_filename_candidates": 0,
+  "r02_exact_original_audit_matches": 3,
+  "qwatch_input_capsules": 93,
+  "qwatch_original_implementation_found": false,
+  "additional_g12_original_files": 151,
+  "additional_g12_distinct_content": 127,
+  "bitbucket_commit_count": 5,
+  "bitbucket_main": "9548516f77aa46e402fe83b79d357e20aff888be",
+  "qfabric_034_historical_expected_archive_sha256": "9003f4c5868ce053bcbd412e4ec0abec567307a2c6e817c66c2d54b0fc3c889c",
+  "note": "Original 0.3.4 container data is missing. Earlier branch sources are not relabelled as newer originals; archived G12 source-associated receipts are new to the master, and native QJournal and compiler rechecks are fresh."
+}

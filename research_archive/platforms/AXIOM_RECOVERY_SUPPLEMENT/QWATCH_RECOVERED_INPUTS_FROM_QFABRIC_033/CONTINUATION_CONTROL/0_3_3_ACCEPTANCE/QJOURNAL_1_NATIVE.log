@@ -1,0 +1,16 @@
+PASS native QJournal capsule/replay compilers, two independent ANF64 generations byte-identical
+PASS 8/8 original QISA Basin exact QState and 3-event journal replays
+PASS 64/64 preserved RDSEED native measured QFR outcomes journaled and replayed
+PASS 16 fresh RDSEED native executions, outcomes=0:9/1:7, complete QState and events
+PASS CPU RDTSC timing-only drift permitted; measured quantum bytes remain exact
+PASS fail-closed mismatch state_mutated
+PASS fail-closed mismatch event_mutated
+PASS fail-closed mismatch classical_mutated
+PASS fail-closed mismatch truncated
+PASS fail-closed mismatch journal_tamper
+PASS fail-closed malformed QFR wrong_version
+PASS fail-closed malformed QFR bad_state_count
+PASS fail-closed malformed QFR bad_qubit
+PASS fail-closed malformed QFR zero_denominator
+PASS fail-closed malformed QFR backwards_step
+PASS first-party native QJournal-1: 93 existing/fresh QFR records plus negative mutation/replay corpus

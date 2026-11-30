@@ -1,0 +1,2 @@
+RECHECK NonAffineSemantics.lean
+RECHECK FiniteCertificates.lean

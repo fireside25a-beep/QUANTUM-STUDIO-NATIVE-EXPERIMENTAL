@@ -1,0 +1,111 @@
+{
+  "affine_replays": [
+    {
+      "exact": true,
+      "input": "benchmark_2047.axaf",
+      "kernel": "affine_baseline",
+      "output_sha256": "316964760a618ab02b2c96b14a599dc3fe149e50c19cc05c7bf8cee83093aa18",
+      "returncode": 0
+    },
+    {
+      "exact": true,
+      "input": "live_cyclic_0.axaf",
+      "kernel": "affine_baseline",
+      "output_sha256": "9ffe2fdab626c84c530b8d634fc08c34c4a3255634d8645ae57f9e378377a7d9",
+      "returncode": 0
+    },
+    {
+      "exact": true,
+      "input": "live_cyclic_1.axaf",
+      "kernel": "affine_baseline",
+      "output_sha256": "ea1848d46fa94a87d95e5f836e880b56e8a6fb61a1086abccf7344c6462cf676",
+      "returncode": 0
+    },
+    {
+      "exact": true,
+      "input": "benchmark_2047.axaf",
+      "kernel": "affine_optimized",
+      "output_sha256": "316964760a618ab02b2c96b14a599dc3fe149e50c19cc05c7bf8cee83093aa18",
+      "returncode": 0
+    },
+    {
+      "exact": true,
+      "input": "live_cyclic_0.axaf",
+      "kernel": "affine_optimized",
+      "output_sha256": "9ffe2fdab626c84c530b8d634fc08c34c4a3255634d8645ae57f9e378377a7d9",
+      "returncode": 0
+    },
+    {
+      "exact": true,
+      "input": "live_cyclic_1.axaf",
+      "kernel": "affine_optimized",
+      "output_sha256": "ea1848d46fa94a87d95e5f836e880b56e8a6fb61a1086abccf7344c6462cf676",
+      "returncode": 0
+    }
+  ],
+  "optional_kernels": [
+    {
+      "assembly_identical": true,
+      "kernel": "affine",
+      "object_identical": true,
+      "sha256": "ee36336a5a95ae42c997534e4e5c6caa3eb121b9fef38ae2b46e2d96f6e2d70c",
+      "target": "x86_64"
+    },
+    {
+      "assembly_identical": true,
+      "kernel": "affine",
+      "object_identical": true,
+      "sha256": "24179a93a2e4e5153656844b584ce644ce8723b3233c7b3700c0ffc829b0828c",
+      "target": "aarch64"
+    },
+    {
+      "assembly_identical": false,
+      "kernel": "affine",
+      "object_identical": false,
+      "sha256": "5b9bb642e1cc6d0b4bf364caf2896acf1c31d6f26bcc99f31d85048075aebac0",
+      "target": "riscv64"
+    },
+    {
+      "assembly_identical": false,
+      "kernel": "misa",
+      "object_identical": false,
+      "sha256": "e4cc7d5e8f0a0013fb265656e956052aa2fa20ec1ba9ff83e6264349a14cf57c",
+      "target": "x86_64"
+    },
+    {
+      "assembly_identical": true,
+      "kernel": "misa",
+      "object_identical": true,
+      "sha256": "befcb11fa91d0158c9bc319359ef5cb732669cea2b5d0b3b4e0d54218fcfbb9f",
+      "target": "aarch64"
+    },
+    {
+      "assembly_identical": false,
+      "kernel": "misa",
+      "object_identical": false,
+      "sha256": "3fdb4aea7c26520a8aea90457fc7676e1262a84e4a210460300c89ba8d4030c6",
+      "target": "riscv64"
+    },
+    {
+      "assembly_identical": true,
+      "kernel": "frontier",
+      "object_identical": true,
+      "sha256": "5b8ff32bef05bf4ccc84b306e0a97deb23a20bf9eafc5aec8f7d915f27784883",
+      "target": "x86_64"
+    },
+    {
+      "assembly_identical": true,
+      "kernel": "frontier",
+      "object_identical": true,
+      "sha256": "2f5784607a6be573a2d74b1fff5a398570051bc9e2629b4f71f8c30adcc36f0a",
+      "target": "aarch64"
+    },
+    {
+      "assembly_identical": true,
+      "kernel": "frontier",
+      "object_identical": true,
+      "sha256": "d5af56656f7db9e38b9b5f2f518d7810b796062864e21b76f75769e3efc9fc53",
+      "target": "riscv64"
+    }
+  ]
+}

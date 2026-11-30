@@ -1,0 +1,2 @@
+route=CAELUM_GF2_POLYNOMIAL_PROOF
+result=20

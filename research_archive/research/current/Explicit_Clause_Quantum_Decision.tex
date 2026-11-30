@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\title{\color{navy}\bfseries Explicit-Clause Quantum Decision:\\Native Qualification and a One-Layer Obstruction}
+\author{Alexandru Moraru\\\small Quantum AXIOM / QFabric \quad Independent mathematical research}
+\date{30 November 2026 \quad Research release 2.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study uniform quantum decision for explicitly encoded Boolean 3-CNF using reversible clause penalties and local mixers. A previously proposed global finite-angle cost schedule is refuted by a duplicate-clause family. Canonicalization and individual clause phases remove that particular obstruction, but do not settle the revised polynomial-depth research question. We prove a further unconditional obstruction at depth one: for the two-variable implication component, arbitrary real clause phases and independent $X$ rotations yield satisfying probability at most $3/4$. In the prescribed sixteen-angle alphabet, the sharp optimum is $(3+2\sqrt2)/8$. Tensor products produce an explicit family with exponentially small one-layer satisfying mass. The local circuit realization, exact forced-literal construction, and conditional bounded-error implication are documented with component proofs in Lean and native ANF64-Q/AXQIR execution. Fresh qualification comprises 4,249 exact QFabric executions, 4,343 Q30 executions, 65,536 prescribed schedule combinations (16,384 distinct after symmetry), and independently checked SAT witnesses and UNSAT certificates. These experiments support the stated finite constructions; they do not establish either $\NP\subseteq\BQP$ or a separation.
+\end{abstract}
+\textbf{Keywords:} quantum circuits; explicit 3-CNF; cyclotomic arithmetic; local phase schedules; native computation; formal verification; bounded-error complexity.
+
+\vspace{4pt}
+\noindent\fcolorbox{teal}{white}{\parbox{0.94\linewidth}{\textbf{Claim boundary.} The global schedule (OQ-1) is refuted. A one-layer subclass of the addressed schedule is refuted by a new constructive obstruction. The uniform polynomial-depth generator (OQ-2) remains an open research question. No class inclusion, separation, or universal polynomial-time solver is claimed.}}
+\section{Introduction}
+A reversible implementation of a Boolean predicate does not by itself provide efficient quantum search. The problem addressed here is the missing probability guarantee: can an explicitly generated sequence of local clause phases and local mixers concentrate inverse-polynomial probability on satisfying assignments of every satisfiable formula? The distinction between a supplied circuit and a uniformly generated, successful circuit is central.
+
+This study treats the mathematical circuit model, digital native execution, and independent verification as different layers. The theoretical results are ordinary mathematical statements about ideal finite gates. The ANF64-Q and AXQIR experiments are executable evidence on a classical x86-64 host, not claims of physical quantum hardware. The compiled computation uses the preserved first-party native engines rather than a general-purpose numerical framework.
+\newpage
+\section{Input model and elementary constructions}
+\begin{definition}[Explicit formula]
+Let $F=\bigwedge_{j=1}^{m}C_j$ be an explicit 3-CNF formula of bit length $L$, with $n$ densely indexed used variables. Each clause has one to three distinct literals after repeated literals are collapsed; repeated clauses and tautological clauses may occur in the input. For an assignment $x\in\{0,1\}^n$, write $e_C(x)=1$ when every literal of $C$ is false and zero otherwise. Set
+\[
+ E_F(x)=\sum_{C\in F}e_C(x),\qquad
+ S_F=\{x:E_F(x)=0\}.
+\]
+\end{definition}
+\begin{lemma}[Sound witness predicate]
+$0\le E_F(x)\le m$, and $E_F(x)=0$ if and only if $x$ satisfies $F$.
+\end{lemma}
+\begin{proof}
+Every summand is a nonnegative Boolean violation indicator. Their sum is zero precisely when every summand is zero.
+\end{proof}
+Canonicalization collapses repeated literals, removes tautological clauses, orders each literal set, and deduplicates the clause list. For every assignment, the satisfaction predicate is unchanged: disjunction is idempotent, a literal and its negation make a tautology, and conjunction is idempotent. Sorting changes only presentation. The original variable universe remains available for witness checking. This takes polynomial time in the explicit encoding length.
+
+There are two different circuit uses of the energy. A reversible zero-energy predicate can count violations into $\lceil\log_2(m+1)\rceil$ bits, mark the zero counter, and reverse the computation. The counter never wraps. A controlled increment with a conjunction ladder has $O(\log^2(m+1))$ elementary gates per clause, giving a polynomial predicate circuit. That circuit tests a supplied assignment coherently; it does not make an efficient search algorithm.
+
+An addressed penalty layer instead applies separate phases to individual violation flags. This avoids summing duplicate penalties before choosing an angle. It also creates a larger admissible family whose global success is not guaranteed.
+\begin{proposition}[Global phase-readout mass]
+For $N=2^n$ and $s=|S_F|$, the circuit which prepares a uniform state, marks $S_F$ by a sign, and applies a final Hadamard layer has probability
+\[
+    \Pr[\text{nonzero output}]=\frac{4s(N-s)}{N^2}.
+\]
+\end{proposition}
+\begin{proof}
+The amplitude at zero is $(N-2s)/N$; unitarity gives the complement. If $s=1$, even acceptance of any nonzero outcome has probability at most $4/N$ per trial. Nonzero output is not necessarily a satisfying witness.
+\end{proof}
+The original affine-block lane is likewise restricted: complete recognized XOR blocks are reducible to Gaussian elimination over $\mathbb F_2$, with model or row-combination certificates. A general OR relation is not an affine relation projected onto its visible coordinates. For example, the three satisfying triples $100,010,110$ have ternary XOR $000$, which is not satisfying. This is a boundary of that representation, not a general lower bound on SAT algorithms.
+\newpage
+\section{The global finite-angle conjecture fails}
+Define the diagonal operator $Z_F\ket{x}=E_F(x)\ket{x}$, $B=\sum_i X_i$, and
+\[
+  \Theta=\{j\pi/8:0\le j<16\}.
+\]
+The original conjecture OQ-1 proposed a uniform polynomial-time generator of layers $e^{-i\beta B}e^{-i\gamma Z_F}$, with $\gamma,\beta\in\Theta$, whose satisfying mass is inverse polynomial for every satisfiable input.
+\begin{theorem}[Duplicate-clause obstruction]
+For each $n\ge1$, let $F_n$ repeat the clause $(x_i\vee x_i\vee x_i)$ sixteen times for every $1\le i\le n$. Every finite OQ-1 schedule has satisfying mass exactly $2^{-n}$.
+\end{theorem}
+\begin{proof}
+There is one satisfying assignment, $1^n$. The energy is $16\sum_i(1-x_i)$. For $\gamma=j\pi/8$, every computational-basis phase is
+\[
+e^{-i\gamma E_{F_n}(x)}=e^{-2\pi i j\sum_i(1-x_i)}=1.
+\]
+Every cost layer is the identity. The state $\ket{+}^{\otimes n}$ is an eigenvector of $B$ with eigenvalue $n$, so every mixer changes only global phase. The distribution remains uniform. Because $L=O(n\log(n+1))$ in a conventional binary-index explicit encoding, $2^{-n}$ is eventually smaller than the reciprocal of any fixed polynomial in $L$.
+\end{proof}
+This refutation holds for arbitrary finite depth in the restricted global finite-angle family, regardless of how the angles are chosen. It does not refute quantum computation, and it is not a claim about all possible phase alphabets or preprocessing rules. In particular, clause deduplication changes the cost operator used in this argument.
+
+\section{The addressed circuit family}
+After canonicalization, write the distinct clauses as $C_1,\ldots,C_k$, and let $Z_{C_j}\ket{x}=e_{C_j}(x)\ket{x}$. Each layer has clause indices $g_{\ell j}\in\{0,\ldots,15\}$ and variable indices $b_{\ell i}\in\{0,\ldots,15\}$. Define
+\[
+ U_\ell =
+ \left(\bigotimes_{i=1}^n e^{-i b_{\ell i}\pi X_i/8}\right)
+ \left(\prod_{j=1}^k e^{-i g_{\ell j}\pi Z_{C_j}/8}\right).
+\]
+For a schedule $\sigma$ of $p$ layers, the satisfying probability is
+\[
+ W(F,\sigma)=\sum_{x\in S_F}
+ \left|\langle x|U_p\cdots U_1|+\rangle^{\otimes n}\right|^2.
+\]
+Measuring the data bits and checking the original formula gives a one-sided witness test. A nonaccepting run gives no UNSAT certificate.
+\newpage
+\section{Uniform realization and an exact constructive case}
+\begin{theorem}[Gate realization]
+Given an explicit schedule of $p$ layers, the addressed circuit admits a uniform realization using $n+2$ qubits and $O(n+p(k+n))$ gates in a fixed alphabet containing $H,X,\mathrm{CNOT},\mathrm{Toffoli}$ and the sixteen phase gates $P_r=\operatorname{diag}(1,e^{ir\pi/8})$.
+\end{theorem}
+\begin{proof}
+For a given clause, temporarily negate the positive literal wires, leaving negative literals unchanged. The violation is now a conjunction of at most three computational-basis values. Reversible gates compute it into a flag $f$, using a second work bit $t$ for a three-control conjunction. Apply $P_{-g}$ to $f$, then reverse the computation and restore the literal wires. This multiplies precisely the violating basis states by $e^{-ig\pi/8}$ and restores both work bits to zero. By linearity the same action holds on a superposition. Each clause requires a constant number of gates and the work bits are reused.
+
+For a variable, $HP_{2b}H=e^{ib\pi/8}e^{-ib\pi X/8}$. The scalar is global, so the local mixer requires a constant number of gates. A Hadamard preparation requires $n$ gates. Counting all clauses and mixers per layer gives the stated bound. The circuit descriptions are generated by iterating explicit clauses and emitted indices, not by supplying a satisfying assignment.
+\end{proof}
+\begin{lemma}[Exact native phase identities]
+For bits $a,b,c$, the Boolean-to-integer identities
+\[
+  a+b-(a\oplus b)=2ab,
+\]
+\[
+ a+b+c-(a\oplus b)-(a\oplus c)-(b\oplus c)
+ +(a\oplus b\oplus c)=4abc
+\]
+hold by exhaustive Boolean substitution. These produce two-control phases for even eighth-root exponents and three-control sign phases using parity computation. Reversible flag computation restores both work bits.
+\end{lemma}
+The identities have component-level Lean proofs modulo eight; the circuit proof above concerns the full ideal sixteen-angle alphabet. The preserved exact native branch supports eighth-root phases. We therefore exercise every even clause phase index and all distinct local mixer indices, rather than approximating an odd sixteenth-root phase using a different gate.
+
+\begin{theorem}[Forced-literal construction]
+If a canonical formula consists solely of consistent forced literals, one addressed layer prepares every forced variable at its required value with certainty.
+\end{theorem}
+\begin{proof}
+Choose $g=12$ for every forced clause and $b=2$ for its variable. On a forced-true bit the cost state is $(i\ket0+\ket1)/\sqrt2$, and $(I-iX)/\sqrt2$ maps this to $\ket1$. For a forced-false bit the cost state is $(\ket0+i\ket1)/\sqrt2$, mapped to $\ket0$. All components factorize. Set $b=0$ on unconstrained bits, whose uniform state is allowed by the formula.
+\end{proof}
+\newpage
+\section{A new unconditional one-layer obstruction}
+The previous counterexample depends on duplicate clauses. The following obstruction persists after canonicalization, allows separate phases, and even allows arbitrary real angles at one layer.
+\begin{theorem}[Implication-component bound]\label{thm:chain}
+Let $F(x,y)=x\wedge(\neg x\vee y)$, represented as a 3-CNF by repeated literals if required. Its unique satisfying assignment is $11$. For every one-layer addressed schedule with arbitrary real clause phases and independent real mixer angles, $W(F,\sigma)\le 3/4$.
+\end{theorem}
+\begin{proof}
+The two assignments $00$ and $01$ violate exactly the first clause: the second clause is true when $x=0$. The assignment $10$ violates exactly the second clause; $11$ violates neither. Consequently the phase state has amplitudes $(u,u,v,1)/2$, in the ordered basis $00,01,10,11$, where $|u|=|v|=1$.
+
+Write $c_x=\cos\beta_x$, $s_x=\sin\beta_x$, and define $c_y,s_y$ similarly. The $11$ amplitude after $X$ rotations is
+\begin{align*}
+A_{11}&=\tfrac12\left[
+   u(-is_x)(c_y-is_y)+c_x(c_y-is_yv)\right].
+\end{align*}
+By the triangle inequality and $c_y^2+s_y^2=1$,
+\begin{align*}
+2|A_{11}|&\le |s_x|+|c_x|(|c_y|+|s_y|)\\
+            &\le |s_x|+\sqrt2|c_x|\\
+            &\le \sqrt{(1+2)(s_x^2+c_x^2)}=\sqrt3.
+\end{align*}
+Squaring yields $W=|A_{11}|^2\le3/4$. The bound does not depend on any discretization of the clause phases.
+\end{proof}
+\begin{theorem}[Sharp optimum in the sixteen-angle alphabet]\label{thm:sharp}
+If both mixers and clause phases lie in $\Theta$, the maximum of $W(F,\sigma)$ over all one-layer schedules is
+\[
+ q_*=\frac{3+2\sqrt2}{8}=0.728553390593\ldots.
+\]
+\end{theorem}
+\begin{proof}
+The bound in Theorem~\ref{thm:chain} is at most $(|s_x|+\sqrt2|c_x|)^2/4$. In the finite alphabet, symmetry reduces $\beta_x$ to $0,\pi/8,\pi/4,3\pi/8,\pi/2$. The five squared numerators respectively are
+\[
+2,\quad \tfrac52+\tfrac{\sqrt2}{4},\quad
+\tfrac32+\sqrt2,\quad \tfrac52-\tfrac{\sqrt2}{4},\quad 1.
+\]
+The largest is $\tfrac32+\sqrt2$: its difference from the second value is $-1+3\sqrt2/4>0$, and the others are smaller. This proves the upper bound $q_*$.
+
+For attainability choose $g_{x}=2$, $g_{\neg x\vee y}=12$, $b_x=6$, and $b_y=2$. Let $z=e^{i\pi/8}$. Using the equivalent $HP_{2b}H$ mixers, direct multiplication gives the $11$ numerator $4+2z^2-2z^6$ over denominator $8$. Since $z^2-z^6=\sqrt2$, its squared modulus is $(4+2\sqrt2)^2/64=q_*$. This exhibits an exact maximizing schedule.
+\end{proof}
+\newpage
+\section{Disjoint components and asymptotic consequences}
+\begin{theorem}[Tensor-product amplification of the obstruction]
+For $t\ge1$, let
+\[
+ F_t=\bigwedge_{j=1}^{t} \big[x_j\wedge(\neg x_j\vee y_j)\big]
+\]
+on pairwise disjoint variables. Every one-layer addressed schedule with arbitrary real angles obeys $W(F_t,\sigma)\le(3/4)^t$. In the fixed alphabet the sharp maximum is $q_*^t$.
+\end{theorem}
+\begin{proof}
+The preparation and every clause phase or variable mixer act in the corresponding two-variable component, so the final state is a tensor product of the component final states, up to global phase. This holds even when the classical generator chooses angles using the whole formula: once supplied, those angles only parameterize local gates. The unique global witness is $1^{2t}$. Its probability is the product of individual satisfying probabilities. Apply Theorems~\ref{thm:chain} and~\ref{thm:sharp}; attainability follows by choosing the exhibited schedule in every component.
+\end{proof}
+\fig{0.94}{chain_obstruction}
+\textbf{Figure 1.} Analytic upper bound and exact fixed-alphabet optimum as the number of components increases. The curves are mathematical formulas, not extrapolated runtime measurements.
+
+The explicit length is $O(t\log(t+1))$. For any fixed polynomial $Q$, $q_*^t<1/Q(L)$ for all sufficiently large $t$. Thus no one-layer schedule generator in this family can meet the universal inverse-polynomial satisfying-mass requirement. Even an unbounded-cost classical choice of one-layer angles cannot do so.
+
+This theorem is stronger than a single failed candidate schedule and does not rely on duplicate clauses. It remains a restricted-depth statement. Additional layers can transfer information through the implication structure; no all-depth obstruction is proved. Nor does the product argument establish a lower bound for arbitrary quantum circuits that include inter-component gates not present in the specified family.
+\newpage
+\section{The open polynomial-depth question}
+\begin{conjecture}[OQ-2: uniform addressed clause--mixer generator]
+Do there exist a deterministic polynomial-time classical generator $G$ and fixed polynomials $P,Q$, with $Q(L)\ge1$, such that for every explicit valid formula $F$ of length $L$, $G(F)$ emits an addressed schedule $\sigma$ of depth at most $P(L)$, and
+\[
+   F\in\SAT\quad\Longrightarrow\quad W(F,\sigma)\ge\frac1{Q(L)}?
+\]
+\end{conjecture}
+All preprocessing, schedule construction, circuit synthesis, workspace, repetitions, and verification count toward the complexity bound. The generator receives the formula, not uncounted advice or a satisfying witness. The quantified guarantee is over every satisfiable input, not just a benchmark corpus.
+\begin{theorem}[Conditional bounded-error implication]
+If OQ-2 holds, then $\NP\subseteq\BQP$ and $\coNP\subseteq\BQP$.
+\end{theorem}
+\begin{proof}
+Generate $\sigma$ and independently prepare, measure, and classically check the formula on each of $R=\lceil Q(L)\ln3\rceil$ trials. Unsatisfiable inputs never yield an accepting witness. For satisfiable inputs the probability of failure is at most
+\[
+ (1-W)^R\le e^{-RW}\le1/3.
+\]
+The supplied-schedule realization and classical construction are polynomial under the conjecture. Thus the 3-SAT decision problem is in $\BQP$. Polynomial-time many-one completeness of 3-SAT implies $\NP\subseteq\BQP$ \cite{cook}. Complementing the output decision bit preserves bounded error, so closure under complement also gives $\coNP\subseteq\BQP$.
+\end{proof}
+Conversely, these inclusions are equivalent to each other because bounded-error quantum decision is closed under complement; they are not shown equivalent to this restricted circuit-family conjecture. Complementing a witness-search outcome alone is not a certificate of unsatisfiability.
+\fig{0.86}{research_status}
+\textbf{Figure 2.} Proven, refuted, and open claims are deliberately separated. Red denotes an unconditional obstruction within the named model, not a universal complexity separation.
+\newpage
+\section{Native execution and mathematical qualification}
+Two preserved first-party execution lanes were rebuilt. QFabric compiles ANF64-Q directly into a native x86-64 executable with integer cyclotomic state coefficients. R3 compiles AXQIR into native packets and executes them with Q30 amplitudes. They share mathematical gate meanings but not their numerical representations.
+
+For the exact profile, let $w=e^{i\pi/4}$. Each amplitude after $h$ Hadamards is represented by
+\[
+  2^{-h/2}(a_0+a_1w+a_2w^2+a_3w^3),\qquad a_j\in\mathbb Z.
+\]
+Since $w^4=-1$, all even clause phases, all addressed mixers modulo global sign, and the chosen reversible gates can be evaluated exactly by integer coordinates over the supported profile. The independent reference applies clause phases directly by the truth predicate, followed by pairwise mixer products; it does not consume the compiled reversible gate list. Every coefficient, including work-bit amplitudes, is compared.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Qualification suite & Exact QFabric & Native R3 Q30\\
+\midrule
+Signed, mixer, forced, overlap, deep & 153 & 247\\
+Exhaustive implication grid & 4,096 & 4,096\\
+\midrule
+Total successful executions & 4,249 & 4,343\\
+Coordinates / data amplitudes checked & 280,256 & 22,588\\
+\bottomrule
+\end{tabular}
+\end{center}
+Native QFabric's original exact profile is restricted to its supported width and Hadamard budget; deeper circuits use the R3 lane. The general suite reaches width 12, 163 Hadamards and 1,310 gates on R3. No arbitrary change to the inherited runtime is made to count unsupported operations as passes. The largest observed absolute amplitude error is $2.480\times10^{-7}$, ancillary leakage $2.915\times10^{-13}$, and norm defect $9.894\times10^{-7}$. These are finite observations, not a proof of numerical error at arbitrary depth.
+\fig{0.94}{native_validation}
+\textbf{Figure 3.} Native coverage and Q30 error metrics from recorded outputs, against the independent exact coordinate oracle.
+\newpage
+\section{Exact finite grid and independent checks}
+For the full prescribed alphabet, use $\zeta=e^{i\pi/8}$ and the ring $\mathbb Z[\zeta]/(\zeta^8+1)$. We explicitly evaluate every pair of clause indices and every pair of mixer indices modulo eight; mixer indices differing by eight differ only in a global sign. The $16^4=65,536$ original combinations reduce to 16,384 distinct probability cases. Both mixers are represented by $HP_{2b}H$, even when identity, so the common amplitude denominator is $8$. Each target numerator and conjugate product is computed in integer coordinates. Integer-square-root rational intervals enclose the real cosine values, proving every recorded mass below the analytic bound. The finite maximum interval is
+\[
+ [0.7285533905930,\;0.7285533905935].
+\]
+This independently confirms the sharp analytic formula, rather than substituting an exhaustive computation for its proof.
+\fig{0.92}{chain_grid_distribution}
+\textbf{Figure 4.} Distribution across the 4,096 exact native even-clause schedules. The full ideal grid additionally includes odd phase indices; the native exact profile does not claim to execute them.
+
+The original research checkpoint was also reproduced: 12 Q30 phase circuits, 202 parity cases, four HIL journal reversals, three native compiler identity checks and 2,048 independent exact-reference clause-angle cases. The HIL critical instance remained UNKNOWN, and no unsatisfiability was inferred. The newer corpus contains 36 distinct DIMACS formulas: CaDiCaL supplies 31 satisfying models and five unsatisfiable proof traces; the Boolean witness checker validates each model, and the independent RUP-only LRAT checker and CakeLPR accept the five new UNSAT traces. A deliberately corrupted trace is rejected.
+\newpage
+\small
+\section{Formal status, limitations, and research invitation}
+The Lean modules establish Boolean satisfaction identities, deduplication preservation, reversible flag cleanup, the modular phase polynomial identities, the implication-component truth pattern, the forced-bit Gaussian-integer numerators, and an integer Cauchy sum-of-squares identity. The 26 original declarations, 11 previous extension declarations and 18 new declarations compile and are audited under Lean 4.19 with trust level zero, which typechecks imported modules. No custom axioms or admitted proofs are introduced. Standard kernel axioms reported in the audit are retained. The continuous complex-amplitude inequalities and asymptotic tensor-product theorems are ordinary mathematical proofs in this manuscript; they are not asserted to have been fully formalized in Lean.
+
+Separate toolchains are not interchangeable. The available LeanChecker and LeanChecker Paranoid 4.36 probes refuse the incomplete standard-library distribution, and independent export kernels cannot validate an export that was not produced. This is an explicit blocked validation lane, not a passed check. SystemVerilog companion sources are checked by exhaustive binary evaluation of their actual combinational source AST against an independent specification; no four-state event simulation, synthesis, hardware timing or physical execution is claimed.
+
+Important open obligations are:
+\begin{enumerate}
+\item Give a uniform polynomial-time generator, with every computational cost accounted for, for arbitrary satisfiable explicit formulas.
+\item Prove the global inverse-polynomial mass guarantee or refute all admissible polynomial-depth generators, not merely the depth-one subclass.
+\item Formalize the analytic amplitude and product-bound arguments in a suitable theorem environment, including the actual gate semantics and real inequalities.
+\item Extend the exact native representation to the full sixteenth-root phase alphabet without conflating it with the already-qualified eighth-root profile.
+\end{enumerate}
+The preservation of native source, compiled programs, independent validation data, historic negative evidence and fresh results permits transparent critique. We welcome independent constructions, counterexamples, stronger depth-sensitive bounds, and formalization. A literature and priority review and redistribution review should precede formal submission; this work makes no priority claim for standard circuit, affine or complexity arguments.
+\section*{Conclusion}
+The original global finite-angle schedule is unconditionally refuted. The addressed circuit model realizes each supplied schedule efficiently and has an exact forced-literal construction. A new sharp one-layer obstruction holds even for canonical, individually addressed clauses and extends to disjoint components. The polynomial-depth success conjecture remains open. The native execution and formal component checks support these mathematical boundaries; they are not evidence of a general polynomial-time SAT decision procedure.
+\begingroup\small\begin{thebibliography}{9}
+\bibitem{cook} S. A. Cook. The complexity of theorem-proving procedures. \emph{Proceedings of the Third Annual ACM Symposium on Theory of Computing}, 1971.
+\bibitem{nielsen} M. A. Nielsen and I. L. Chuang. \emph{Quantum Computation and Quantum Information}, 10th anniversary edition. Cambridge University Press, 2010.
+\bibitem{axiom} A. Moraru. \emph{Explicit-Clause Quantum Decision for 3-CNF: A finite-angle obstruction and a revised constructive research question}. Quantum AXIOM open research, 2026. Historical research record.
+\end{thebibliography}\endgroup
+\end{document}

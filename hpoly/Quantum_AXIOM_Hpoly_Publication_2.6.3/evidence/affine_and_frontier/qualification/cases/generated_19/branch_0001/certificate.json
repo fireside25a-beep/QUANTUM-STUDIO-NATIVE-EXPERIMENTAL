@@ -1,0 +1,1 @@
+{"augmented_rank":3,"consistent":true,"count":"2","equations":3,"free":[3],"groups":2,"kernel":["0xe"],"left_kernel_dimension":0,"particular":"0x7","pivots":[0,1,2],"rank":3,"result_sha256":"88f20ada437d2702d511472ce9ef6f6e01bad86524f55c56aeee20cebc8d4c01","rref":[["0x1",1],["0xa",1],["0xc",1]],"selector":1,"status":"affine"}

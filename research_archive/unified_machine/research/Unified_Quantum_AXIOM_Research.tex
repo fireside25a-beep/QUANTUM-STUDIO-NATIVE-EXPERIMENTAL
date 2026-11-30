@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\title{\color{navy}\bfseries Unified Quantum AXIOM:\\Exact Clause Schedules, Reversible Witnesses, and Native Measurement-Driven Composition}
+\author{Alexandru Moraru\\\small Independent scientific computation and mathematical research}
+\date{30 November 2026 \quad Research release 2.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend explicit-clause quantum decision research with a constructive theorem for unit-propagation-complete formulas and a native hybrid execution machine. A one-layer implication component has sharp finite-alphabet satisfying probability $(3+2\sqrt2)/8$, but a two-layer addressed schedule prepares its unique witness deterministically. More generally, a complete consistent unit-propagation derivation gives an exact schedule with at most one addressed layer per assigned variable. The restricted construction is polynomial because the derivation is classically computable, not because arbitrary SAT is solved. A native ANF64-Q producer and a forked worker share one ordered classical command fabric; a measured exact-state checkpoint controls a freshly initialized packed tableau. The complete 2,048-position experiment prepares and reverses every forced bit, then executes a native SpinLiquid circuit and records 4,616 measurements. A separate connected path transports actual measurements through QVU, native rational period recovery, 3,072-position plaquette circuits, Vine dataflow, and a read-only HyperTP capsule. We distinguish physical CPU entropy, ideal quantum semantics, exact digital simulation, and physical quantum hardware. The uniform polynomial-depth conjecture for general explicit 3-CNF remains open.
+\end{abstract}
+\textbf{Keywords:} local clause mixers; satisfiability; stabilizer simulation; reversible computation; native compilation; exact semantics; hardware entropy; certificate verification.
+\section{Research scope}
+A decision procedure must produce a valid witness with non-negligible probability in bounded polynomial resources, or justify a negative answer. A reversible verifier, a simulator, and an empirical optimization routine are not interchangeable. Here the mathematical model is specified first, then native realization and evidence are analyzed against that model. The work extends the preceding explicit-clause study, rather than asserting that digital wide-register simulation gives a complexity-class inclusion.
+\newpage
+\section{Computational and ideal models}
+Let $F=\bigwedge_{j=1}^{m} C_j$ be an explicit canonical Boolean formula of clause width at most three, of encoded length $L$. Let $e_j(x)$ indicate violation of clause $C_j$. For a sequence of $p$ layers the ideal evolution is
+\[
+|\psi_\sigma(F)\rangle=
+\prod_{\ell=p}^{1}\left[
+\prod_{i=1}^n e^{-i\beta_{\ell,i}X_i}
+\prod_{j=1}^m e^{-i\gamma_{\ell,j} e_j}
+\right]|+\rangle^{\otimes n}.
+\]
+Operators in each phase layer commute. A mixer with angle zero is identity. The finite alphabet consists of integer multiples of $\pi/8$, considered modulo $2\pi$. The satisfying mass is
+\[
+W(F,\sigma)=\sum_{x\models F}|\langle x|\psi_\sigma(F)\rangle|^2.
+\]
+The schedule is an explicit classical description. Uniformity requires that its generator, including reductions and input canonicalization, execute in polynomial time. A circuit can be efficiently realized for a supplied schedule without proving that a schedule of universally successful probability can be generated.
+
+\begin{definition}[Unit-propagation derivation]
+A consistent derivation is a sequence of previously unassigned variables and Boolean values, each justified by a clause with all its other literals already fixed false. A complete derivation fixes every used variable and satisfies all clauses. Its justifications can be checked by direct substitution.
+\end{definition}
+Unit propagation is a sound rule: once all other literals in a clause are false, its remaining literal must be true in every satisfying extension. An unsatisfiable residual empty clause has no satisfying extension. This rule is not complete for arbitrary Boolean formulas.
+
+\begin{lemma}[Restricted diagonal]
+On a subspace where a clause's other literals are fixed false, its violation projector equals the projector onto the false value of its remaining literal, tensored with identity on the untouched variables.
+\end{lemma}
+\begin{proof}
+Both operators are diagonal in the computational basis. They agree on every basis vector of the subspace, hence agree on its span by linearity. No substitution is performed on components outside that subspace.
+\end{proof}
+\newpage
+\section{One-variable construction}
+For a desired value $1$, the clause violation phase with $\gamma=\pi/2$ acts as $D_1=\mathrm{diag}(-i,1)=-iS$. Choose $\beta=3\pi/4$, equivalent up to a global sign to $-\pi/4$. The mixer $e^{+i\pi X/4}$ is proportional to $HS^\dagger H$. Thus on an initial $|+\rangle$ the instruction sequence is $H,S,H,S^\dagger,H$, ordered from first to last. With $H_0=\sqrt2 H$ the exact integer complex action is
+\[
+U_0=H_0 S^\dagger H_0 S H_0=
+\begin{pmatrix}0&2-2i\\2+2i&0\end{pmatrix}.
+\]
+The actual unitary is $U=U_0/\sqrt 8$.
+\begin{theorem}[Exact forced value and reversible echo]
+$U|0\rangle=(1+i)|1\rangle/\sqrt2$, $U|1\rangle=(1-i)|0\rangle/\sqrt2$, and $U^2=I$ on the entire one-qubit space.
+\end{theorem}
+\begin{proof}
+Direct multiplication gives the displayed matrix. Its off-diagonal product is $(2-2i)(2+2i)=8$. Dividing by $8$ in the square gives identity for arbitrary input, not just the two basis vectors.
+\end{proof}
+For desired value zero, conjugate by $X$, or use the opposite mixer with the appropriate clause phase. The basis change only relabels a literal and introduces no extra success condition.
+
+The symbolic integer identity $U_0(U_0s)=8s$ is audited in Lean over arbitrary integer Gaussian coordinates. This is stronger than an enumeration of two basis inputs; normalization is stated separately using ordinary complex-matrix mathematics. The proof remains independent of any execution engine.
+
+\section{Measurement and reversibility}
+A computational-basis measurement is not a reversible unitary operation. A measured deterministic eigenstate remains in the same ray, while a genuinely random projection irreversibly discards coherence between alternatives. The inverse operation in the forced chain is an inverse of the unitary preparation, not an inverse of a measurement. The experiment is designed so that both the preparation and the echo are directly observable at all positions.
+\newpage
+\section{A constructive restricted theorem}
+\begin{theorem}[Unit-propagation-complete schedules]
+If an explicit canonical formula has a complete consistent unit-propagation derivation of $n$ variable assignments, an addressed schedule with at most $n$ nontrivial layers prepares a satisfying computational-basis state with probability one. Given a derivation, the schedule and its native Clifford realization on the occupied subspace are uniformly computable in polynomial time.
+\end{theorem}
+\begin{proof}
+Induct on the derivation length. Initially every variable is in a product $|+\rangle$ state. Suppose the first $k$ variables are in their justified basis values and all remaining variables retain $|+\rangle$. Activate only the next justifying clause's phase and only its remaining variable's mixer. By the restricted diagonal lemma, this is the one-variable construction, with the polarity determined by the remaining literal. No other register changes. This creates the $(k+1)$st justified basis value, up to a global phase, and preserves the induction hypothesis. At the final stage all clauses are true by the definition of completeness. Ordinary unit-propagation and schedule emission take polynomial time in $L$. On the occupied subspace a justification reduces to a one-qubit Clifford phase; this optimization is justified by the already established invariant, not by an uncounted solution oracle.
+\end{proof}
+This theorem includes formulas for which propagated units fix every variable. It does not establish a schedule for formulas with a nonempty residual core and no available unit. Using an assignment supplied by a general SAT solver to instantiate the construction would not satisfy the uniform generator requirement.
+
+\begin{proposition}[Implication chain]
+For $n\geq1$, let
+\[
+F_n=x_1\wedge\bigwedge_{i=1}^{n-1}(\neg x_i\vee x_{i+1}).
+\]
+Then $F_n$ has the unique witness $1^n$. A schedule using $n$ addressed layers prepares that witness exactly. Appending the clause $\neg x_n$ makes the formula unsatisfiable.
+\end{proposition}
+\begin{proof}
+The first unit sets $x_1=1$. If $x_i=1$ then the next implication reduces to $x_{i+1}$, so induction forces every bit. The construction theorem gives the schedule, and the added negative unit contradicts the forced last bit.
+\end{proof}
+\newpage
+\section{Depth sensitivity and the original obstruction}
+For $F=x\wedge(\neg x\vee y)$, the previous analysis gave the continuous one-layer upper bound $3/4$, with a sharp prescribed finite-alphabet bound $q_*=(3+2\sqrt2)/8$. These are unconditional bounds within their stated depth-one model. Disjoint copies yield one-layer mass at most $q_*^t$, but that conclusion cannot be carried to depth two.
+
+\begin{proposition}[Two-layer recovery]
+For $t$ disjoint copies of the two-variable implication component, two addressed layers prepare all $2t$ variables in the satisfying basis state.
+\end{proposition}
+\begin{proof}
+In the first layer activate the unit clause of every component and its first-variable mixer, independently. The resulting first variables are all fixed to one. In the second layer activate the implication clauses and second-variable mixers. Each implication is now a unit on its own remaining variable. The product construction yields mass one.
+\end{proof}
+\fig{.90}{depth_boundary}
+\textbf{Figure 1.} Exponential depth-one mass decay coexists with an exact two-layer construction. This prevents the incorrect deduction of a polynomial-depth lower bound from the restricted obstruction.
+
+A general positive result must give a generator valid for all satisfiable inputs. A general negative result must quantify over all admissible polynomial-depth generators in the explicit model. Neither is supplied by this work.
+\newpage
+\section{Native composition architecture}
+The native implementation extends the existing ANF64-Q machine rather than introducing a second numerical backend under a common display. The producer emits aligned command words into a shared-memory single-producer/single-consumer ring. A worker consumes each sequence, applies either the exact cyclotomic or packed tableau kernel, and publishes the acknowledged sequence after its state effect. The new profile transition occurs after an explicit measurement, exports the exact integer coordinates, retains the classical result and initializes a new tableau. It is a typed measurement-and-preparation boundary, not a coherent conversion of a non-Clifford state into stabilizer form.
+\fig{.97}{native_connected_flow}
+\textbf{Figure 2.} The core experiment uses one producer and one worker. Subsequent services consume typed actual measurements. The read-only firmware capsule is a transport boundary, not a quantum executor.
+
+The finite exact witness has two data qubits and two work positions. A fifth independent qubit supplies a balanced native RDSEED measurement. Its projection leaves the conditional satisfying mass on the two data qubits unchanged. The packed register begins in $|0\rangle^{\otimes n}$ and consumes the classical measurement in its native conditional gate. This realizes forward data dependence rather than unrelated parallel benchmarks.
+\newpage
+\section{Wide-register experiment}
+For the complete 2,048-position circuit the recorded command sequence has 57,695 acknowledgments, including the final stop and the explicit profile handoff. The sequence first propagates a hardware-derived classical bit across all logical positions with reversible controlled-X operations. It observes the terminal bit, reverses the propagation, undoes the initial controlled preparation, and verifies endpoint zero values. A GHZ construction then entangles all positions and observes correlated values at the first, terminal and 80th logical positions.
+
+After correcting the resulting computational basis state to zero, the machine applies the constructive forced-chain phase and mixer sequence to all 2,048 positions. The witness measurement checks each position, not only a sample; each reports one with denominator one. The inverse sequence acts in reverse position order, and every position is again observed with result zero and denominator one. The machine next consumes the native SpinLiquid compiler emission, validates its header, payload length and checksum, and submits all 24,896 instructions through the same ring.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Core complete-run evidence & Per execution\\
+\midrule
+Acknowledged native commands & 57,695\\
+Logical tableau positions & 2,048\\
+Total measurement events & 4,616\\
+Forward forced-bit observations & 2,048\\
+Inverse zero-bit observations & 2,048\\
+SpinLiquid readout events & 512\\
+CPU RDSEED acquisitions & 517\\
+Exact checkpoint integer coordinates & 128\\
+\bottomrule
+\end{tabular}
+\end{center}
+The historical state and arithmetic kernels are preserved. New source adds a profile boundary, bounded input adapter, looped construction, event capacity and producer failure cleanup. A native separate executor reproduces the final packed digest and all relevant measurement records with actual observed values supplied only as replay coins.
+\newpage
+\section{Representation and measured scaling}
+The exact dense representation requires a number of amplitudes exponential in the width. The packed stabilizer tableau uses quadratic space and represents Clifford dynamics. A large tableau width therefore does not imply a dense universal 2,048-qubit simulator, or a physical machine with 2,048 coherent hardware qubits.
+\fig{.91}{representation_storage}
+\textbf{Figure 3.} Theoretical representation storage. The plotted dense estimate is not an allocation or an observed resident set size.
+
+\fig{.96}{native_scaling}
+\textbf{Figure 4.} Actual elapsed times for integrated native execution and original native replay, measured over widths 80 to 2,048. Scatter points are individual observations, not fitted asymptotic guarantees.
+
+The wide circuit is restricted to a Clifford profile after the handoff. The exact branch retains its independently qualified non-Clifford finite-width profile. Unsupported non-Clifford operations in the tableau phase are refused, rather than interpreted by an unreported numerical fallback.
+\newpage
+\section{Native HIL and measurement semantics}
+CPUID gates the RDSEED instruction. The exact state's entropy operation checks equality of the two branch weights before requesting a bit. The tableau phase uses hardware bits for the selected native measurement operation; for deterministic projections the result is fixed by the state regardless of the coin. A total of 517 acquisitions is recorded in the complete experiment; that count is not a claim that every acquisition creates an independent physical quantum measurement or that all bits have a proven statistical quality.
+
+The observed first bit drives a conditional $X$ and is reproduced by the endpoint fanout. Observed GHZ outcomes control reset and subsequent services. QVU uses the Linux native entropy interface for its own measurement trace. This is hardware-in-the-loop in the limited sense of an actual classical CPU entropy source participating in digital execution. The state itself is a digital exact or fixed-point representation, not a remote quantum processor. Independent native replay uses recorded measurement coins and is explicitly not fresh entropy.
+
+\section{Connected QVU and ancillary dataflow}
+A measured GHZ tap selects a two-qubit phase preparation for the preserved native QVU circuit. Native phase kickback observes the tap, then the true QVU measurement trace is parsed by the native continued-fraction component. The two witnessed cases give phase indices zero and one, with rational candidates $0/1$ and $1/4$. These are demonstrated finite arithmetic pathways, not arbitrary order finding.
+
+The measured phase index selects an endpoint fault for the 3,072-position native plaquette circuit. Each actual 38,913-record run has 2,048 measurement events. Independent Pauli-anticommutation calculations predict the changed plaquette indices. A loaded Vine dataflow graph consumes the measured phase index and produces its own persistent state and observation. An independently checked native adapter transfers three actual GHZ tap values to the HyperTP read-only capsule. BIOS code and original disk bytes outside the capsule are unchanged. This is a connected observation pipeline with explicit process and representation boundaries; no boot or freestanding quantum computation is inferred.
+\newpage
+\section{Independent mathematical verification}
+\begin{center}
+\begin{tabular}{p{.43\linewidth}p{.48\linewidth}}
+\toprule
+Independent check & Scope\\
+\midrule
+Exact integer checkpoint & All projected coordinates and exact half-norm; arithmetic target ratio\\
+Packed native reference & Entire ordered tableau experiment, digest and every observation\\
+Boolean chain model & Full propagated witness and inverse-zero observations\\
+Lean kernel & Ten additional checked declarations, including arbitrary-coordinate echo and list induction\\
+SAT and UNSAT & Six formulas, widths 2, 80 and 2,048; models, RUP traces and CakeLPR\\
+Plaquette & Independent symplectic fault syndrome for both measured phase branches\\
+Native renderer & Exact event extraction and every tile pixel against independent atlas\\
+\bottomrule
+\end{tabular}
+\end{center}
+The long native replay prompted an important implementation audit. The preserved specialized Spin reader allowed a 2.1-million-byte input envelope while retaining a smaller static buffer. The corrected reference allocates the full envelope without changing its gate or measurement arithmetic. This correction remains separate from the original source and is explicitly identified in the research evidence.
+
+An additional producer-liveness defect was exposed by malformed input: the inherited forked worker could remain alive after the producer refused a packet. The corrected integration terminates and reaps the worker on rejection. Malformed length, altered payload, trailing bytes, forbidden profile operations, and a transition without the required measurement are exercised as negative controls.
+
+Lean trust-zero compilation and axiom reporting support component theorems. The complete BQP inclusion and full continuous analytic proof are not machine-checked by these declarations. Independent export tools requiring a complete matching Lean runtime remain a qualification gap.
+\newpage
+\section{Open conjecture and contribution protocol}
+\begin{conjecture}[Uniform addressed schedule generator]
+Does there exist a deterministic polynomial-time generator $G$ and fixed polynomials $P,Q$ such that, for every satisfiable explicitly encoded formula $F$ of length $L$, $G(F)$ emits an addressed local phase-mixer schedule of depth at most $P(L)$ and $W(F,G(F))\ge 1/Q(L)$?
+\end{conjecture}
+If the generator exists, the ideal gate realization and verified witness acceptance, repeated polynomially many times, imply bounded-error membership of SAT and hence $\NP$ in $\BQP$. Closure under complement then gives the corresponding $\coNP$ inclusion. The implication is conditional. The original uniform global-angle failure, the depth-one obstruction, and the constructive unit-propagation theorem do not resolve the general question.
+
+Future work must address residual constraint cores not reducible by forced literals; prove lower bounds at greater depth or construct a uniformly efficient universal schedule; account for preparation and verification; and formalize the full real and complex semantics. Any claim based on a solution-producing classical preprocessing algorithm must count that algorithm's cost.
+
+The native platform requires a separately qualified 64-bit freestanding ABI replacing the current Linux allocation, worker, synchronization, entropy, journal and termination services. It also requires actual isolated firmware boot and complete independent proof-export verification. Existing capability and measurement records are provided for transparent independent critique.
+\section*{Conclusion}
+The research now establishes a restricted exact constructive schedule alongside a rigorous restricted obstruction. A measured native pipeline demonstrates 2,048 logical positions with full forced-bit and inverse readout, and a connected 3,072-position plaquette computation. These are meaningful computational and mathematical results precisely because their scope is bounded and reproducible. The general quantum complexity problem remains open.
+\begin{thebibliography}{9}
+\bibitem{prior} A. Moraru. \emph{Explicit-Clause Quantum Decision: Native Qualification and a One-Layer Obstruction}. Quantum AXIOM research, 2026.
+\bibitem{cook} S. A. Cook. The complexity of theorem-proving procedures. Proceedings of the Third Annual ACM Symposium on Theory of Computing, 1971.
+\bibitem{nc} M. A. Nielsen and I. L. Chuang. \emph{Quantum Computation and Quantum Information}, 10th anniversary edition. Cambridge University Press, 2010.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,34 @@
+{
+  "k": 10,
+  "n": 12,
+  "clauses": 40,
+  "times_ns": [
+    656123,
+    341052,
+    476338,
+    343870,
+    314537
+  ],
+  "median_ns": 343870,
+  "cadical_ns": 2271167,
+  "status": "SAT",
+  "route": "native_anf64_binary_projection",
+  "complete": true,
+  "backdoor": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "free_backdoor": 0,
+  "leaves": 1,
+  "projection_stages": 12,
+  "resolution_pairs": 0,
+  "witness": "0xffc"
+}

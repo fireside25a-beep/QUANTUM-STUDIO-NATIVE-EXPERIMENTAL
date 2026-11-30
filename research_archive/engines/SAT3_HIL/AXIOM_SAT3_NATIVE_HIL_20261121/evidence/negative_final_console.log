@@ -1,0 +1,95 @@
+{
+  "negative_total": 11,
+  "expected_observations": 11,
+  "rejected_mutations": 9,
+  "raw_qseed_payload_mutation_accepted": true,
+  "results": [
+    {
+      "case": "history_bitflip_0",
+      "expected_exit": 65,
+      "actual_exit": 65,
+      "no_answer": true,
+      "pass": true,
+      "contract": "integrity refusal"
+    },
+    {
+      "case": "history_bitflip_64",
+      "expected_exit": 65,
+      "actual_exit": 65,
+      "no_answer": true,
+      "pass": true,
+      "contract": "integrity refusal"
+    },
+    {
+      "case": "history_bitflip_2000",
+      "expected_exit": 65,
+      "actual_exit": 65,
+      "no_answer": true,
+      "pass": true,
+      "contract": "integrity refusal"
+    },
+    {
+      "case": "history_bitflip_24960",
+      "expected_exit": 65,
+      "actual_exit": 65,
+      "no_answer": true,
+      "pass": true,
+      "contract": "integrity refusal"
+    },
+    {
+      "case": "history_truncated",
+      "expected_exit": 65,
+      "actual_exit": 65,
+      "no_answer": true,
+      "pass": true,
+      "contract": "integrity refusal"
+    },
+    {
+      "case": "history_appended",
+      "expected_exit": 65,
+      "actual_exit": 65,
+      "no_answer": true,
+      "pass": true,
+      "contract": "integrity refusal"
+    },
+    {
+      "case": "qseed_corrupt_0",
+      "expected_exit": 65,
+      "actual_exit": 65,
+      "no_answer": true,
+      "pass": true,
+      "contract": "integrity refusal"
+    },
+    {
+      "case": "qseed_corrupt_8",
+      "expected_exit": 65,
+      "actual_exit": 65,
+      "no_answer": true,
+      "pass": true,
+      "contract": "integrity refusal"
+    },
+    {
+      "case": "qseed_corrupt_12",
+      "expected_exit": 65,
+      "actual_exit": 65,
+      "no_answer": true,
+      "pass": true,
+      "contract": "integrity refusal"
+    },
+    {
+      "case": "qseed_corrupt_16",
+      "expected_exit": 10,
+      "actual_exit": 10,
+      "no_answer": false,
+      "pass": true,
+      "contract": "QSEED entropy payload is unprotected"
+    },
+    {
+      "case": "original_qvm_seed_integrity",
+      "expected_exit": 74,
+      "actual_exit": 74,
+      "no_answer": true,
+      "pass": true
+    }
+  ]
+}

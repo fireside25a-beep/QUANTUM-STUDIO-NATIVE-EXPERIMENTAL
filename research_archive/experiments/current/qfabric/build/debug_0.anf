@@ -1,0 +1,21 @@
+# AXIOM QFabric first-party language example: quantum operations embedded in
+# the same ANF64 classical source. Compiler is ANF64 self-hosted fork.
+label cpu_program
+qfabric
+imm 0 7
+imm 1 9
+add 0 1
+imm 3 16
+cmp 0 3
+jnz reject
+qh Q0
+qt Q0
+qh Q1
+qcx Q1 Q2
+qcx Q0 Q1
+qh Q0
+qmeas0 C0 Q0
+qmeas1 C1 Q1
+qif1x C1 Q2
+qif1z C0 Q2
+jmp finish_cpu

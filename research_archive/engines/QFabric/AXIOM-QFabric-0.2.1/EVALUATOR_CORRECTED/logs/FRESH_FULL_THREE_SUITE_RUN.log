@@ -1,0 +1,48 @@
+PASS system, baselines, actual 364-gate native packet
+SUITE1 numpy batch PASS widths [4, 8, 12, 16]
+SUITE1 torch batch PASS widths [4, 8, 12]
+SUITE1 theorem family n=4: PASS
+SUITE1 theorem family n=16: PASS
+SUITE1 theorem family n=56: PASS
+SUITE1 width 24: starting
+SUITE1 width 24: native PASS
+SUITE1 width 24: compiled baseline PASS
+SUITE1 width 24: arrays deferred to in-memory batch
+SUITE1 width 20: starting
+SUITE1 width 20: native PASS
+SUITE1 width 20: compiled baseline PASS
+SUITE1 width 20: arrays deferred to in-memory batch
+SUITE1 width 16: starting
+SUITE1 width 16: native PASS
+SUITE1 width 16: compiled baseline PASS
+SUITE1 width 16: arrays deferred to in-memory batch
+SUITE1 width 12: starting
+SUITE1 width 12: native PASS
+SUITE1 width 12: compiled baseline PASS
+SUITE1 width 12: arrays deferred to in-memory batch
+SUITE1 width 8: starting
+SUITE1 width 8: native PASS
+SUITE1 width 8: compiled baseline PASS
+SUITE1 width 8: arrays deferred to in-memory batch
+SUITE1 width 6: starting
+SUITE1 width 6: native PASS
+SUITE1 width 6: compiled baseline PASS
+SUITE1 width 6: arrays deferred to in-memory batch
+SUITE1 width 4: starting
+SUITE1 width 4: native PASS
+SUITE1 width 4: compiled baseline PASS
+SUITE1 width 4: arrays deferred to in-memory batch
+SUITE1 width 30: starting
+SUITE1 width 30: native PASS
+SUITE1 width 30: compiled baseline PASS
+SUITE1 width 30: arrays deferred to in-memory batch
+SUITE1 width 56: starting
+SUITE1 width 56: native PASS
+SUITE1 width 56: compiled baseline PASS
+SUITE1 width 56: arrays deferred to in-memory batch
+PASS suite1 matched packet differential and bounded measurements
+PASS suite2 exact 24896-op tableau and 1920x1080 identical frame
+PASS suite3 native+float64+exact SymPy identical packet checks
+PASS packet checksum, checksum-valid semantic mutation, and tableau negative checks
+PASS: evidence written to /mnt/data/AXIOM_0_4_CORRECTED_REBENCH_20261113/Quantum-AXIOM-0.4/evidence/head_to_head_20261113/results/HEAD_TO_HEAD_MEASUREMENTS.json
+HARNESS_WALL_SECONDS=29.58 HARNESS_MAX_RSS_KIB=313356 EXIT=0

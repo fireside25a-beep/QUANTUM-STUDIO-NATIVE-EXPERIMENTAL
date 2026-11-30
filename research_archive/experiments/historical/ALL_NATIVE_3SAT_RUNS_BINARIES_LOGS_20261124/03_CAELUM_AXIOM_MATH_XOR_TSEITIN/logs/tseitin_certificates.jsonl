@@ -1,0 +1,6 @@
+{"engine":"CAELUM_native_0.4.1_parity","n":30,"m":80,"xor_equations":20,"native_clause_law_truth_table":"16/16","rhs_xor":1,"odd_degree_variables":0,"certificate":"UNSAT_XOR_OF_ALL_ROWS_0_EQ_1","wall_ms":0.061}
+{"engine":"CAELUM_native_0.4.1_parity","n":75,"m":200,"xor_equations":50,"native_clause_law_truth_table":"16/16","rhs_xor":1,"odd_degree_variables":0,"certificate":"UNSAT_XOR_OF_ALL_ROWS_0_EQ_1","wall_ms":0.058}
+{"engine":"CAELUM_native_0.4.1_parity","n":150,"m":400,"xor_equations":100,"native_clause_law_truth_table":"16/16","rhs_xor":1,"odd_degree_variables":0,"certificate":"UNSAT_XOR_OF_ALL_ROWS_0_EQ_1","wall_ms":0.094}
+{"engine":"CAELUM_native_0.4.1_parity","n":300,"m":800,"xor_equations":200,"native_clause_law_truth_table":"16/16","rhs_xor":1,"odd_degree_variables":0,"certificate":"UNSAT_XOR_OF_ALL_ROWS_0_EQ_1","wall_ms":0.262}
+{"engine":"CAELUM_native_0.4.1_parity","n":750,"m":2000,"xor_equations":500,"native_clause_law_truth_table":"16/16","rhs_xor":1,"odd_degree_variables":0,"certificate":"UNSAT_XOR_OF_ALL_ROWS_0_EQ_1","wall_ms":0.370}
+{"engine":"CAELUM_native_0.4.1_parity","n":2046,"m":5456,"xor_equations":1364,"native_clause_law_truth_table":"16/16","rhs_xor":1,"odd_degree_variables":0,"certificate":"UNSAT_XOR_OF_ALL_ROWS_0_EQ_1","wall_ms":0.973}

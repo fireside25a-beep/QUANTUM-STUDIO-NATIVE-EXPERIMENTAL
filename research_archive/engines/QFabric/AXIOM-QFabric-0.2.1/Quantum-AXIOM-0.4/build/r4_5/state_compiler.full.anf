@@ -1,0 +1,1049 @@
+# AXQM05 AXIOM-native compiler: AXQIR 2 STATE nqubits ncbits, then
+# OP a b c per line (zero unused operands), END. Output exact AXQM05 packet.
+# Validates full supported quantum/classical operand contracts. ANF64 only.
+code
+label start
+addr 12 input
+imm 13 0
+label read_more
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 65536
+sub 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_more
+test 0 0
+jl refuse
+jz begin_parse
+add 13 0
+imm 3 65535
+cmp 13 3
+ja refuse
+jmp read_more
+label begin_parse
+addr 12 input
+add 13 12
+call required_token
+call lookup
+imm 3 100
+cmp 0 3
+jnz refuse
+call unsigned_number
+imm 3 2
+cmp 0 3
+jnz refuse
+call required_token
+call lookup
+imm 3 101
+cmp 0 3
+jnz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 8
+cmp 0 3
+ja refuse
+addr 6 width
+store 6 0
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 8
+cmp 0 3
+ja refuse
+addr 6 ncbits
+store 6 0
+imm 14 0
+imm 15 0
+label parse_opcode
+call required_token
+call lookup
+imm 3 103
+cmp 0 3
+jz finish_parse
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 25
+cmp 0 3
+ja refuse
+mov 8 0
+imm 3 1024
+cmp 14 3
+jae refuse
+call unsigned_number
+mov 9 0
+addr 6 width
+load 3 6
+cmp 9 3
+jae refuse
+call unsigned_number
+mov 10 0
+call unsigned_number
+mov 11 0
+imm 3 12
+cmp 8 3
+jz triple_check
+imm 3 13
+cmp 8 3
+jz triple_check
+imm 3 14
+cmp 8 3
+jz measure_check
+imm 3 15
+cmp 8 3
+jz measure_check
+imm 3 16
+cmp 8 3
+jz if_check
+imm 3 17
+cmp 8 3
+jz if_check
+imm 3 18
+cmp 8 3
+jz if_check
+imm 3 19
+cmp 8 3
+jz if_check
+imm 3 20
+cmp 8 3
+jz if_check
+imm 3 21
+cmp 8 3
+jz if_check
+imm 3 22
+cmp 8 3
+jz if_check
+imm 3 23
+cmp 8 3
+jz if_check
+imm 3 24
+cmp 8 3
+jz if_check
+imm 3 25
+cmp 8 3
+jz if_check
+imm 3 4
+cmp 8 3
+jz pair_check
+imm 3 10
+cmp 8 3
+jz pair_check
+imm 3 11
+cmp 8 3
+jz pair_check
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+imm 3 1
+cmp 8 3
+jnz save_instruction
+inc 15
+imm 3 12
+cmp 15 3
+ja refuse
+jmp save_instruction
+label pair_check
+addr 6 width
+load 3 6
+cmp 10 3
+jae refuse
+cmp 9 10
+jz refuse
+test 11 11
+jnz refuse
+jmp save_instruction
+label triple_check
+addr 6 width
+load 3 6
+cmp 10 3
+jae refuse
+cmp 11 3
+jae refuse
+cmp 9 10
+jz refuse
+cmp 9 11
+jz refuse
+cmp 10 11
+jz refuse
+jmp save_instruction
+label measure_check
+imm 3 1
+cmp 11 3
+ja refuse
+jmp class_check
+label if_check
+test 11 11
+jnz refuse
+label class_check
+addr 6 ncbits
+load 3 6
+cmp 10 3
+jae refuse
+label save_instruction
+mov 0 14
+shl 0 5
+addr 6 records
+add 6 0
+store 6 8
+imm 3 8
+add 6 3
+store 6 9
+add 6 3
+store 6 10
+add 6 3
+store 6 11
+inc 14
+jmp parse_opcode
+label finish_parse
+call next_token
+test 0 0
+jnz refuse
+# Packet: magic, version, width, ncbits, count, length, policy, FNV hash.
+addr 6 output
+imm 0 58481571878977
+store 6 0
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+addr 7 width
+load 0 7
+store 6 0
+add 6 3
+addr 7 ncbits
+load 0 7
+store 6 0
+add 6 3
+store 6 14
+add 6 3
+mov 2 14
+shl 2 5
+imm 3 64
+add 2 3
+addr 7 out_length
+store 7 2
+store 6 2
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+# Final header word checksum added after copying records.
+addr 6 records
+addr 7 output
+imm 3 64
+add 7 3
+mov 2 14
+shl 2 2
+label copy_records
+test 2 2
+jz copied
+load 0 6
+store 7 0
+imm 3 8
+add 6 3
+add 7 3
+dec 2
+jmp copy_records
+label copied
+addr 6 output
+imm 3 64
+add 6 3
+mov 2 14
+shl 2 5
+call hash_bytes
+addr 7 output
+imm 3 56
+add 7 3
+store 7 0
+addr 6 output
+addr 7 out_length
+load 2 7
+jmp write_output
+# Tokenization and checked integers. R12/R13 cursor/end remain bounded.
+label required_token
+call next_token
+test 0 0
+jz refuse
+ret
+label next_token
+imm 1 0
+addr 7 token
+label skip_space
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 9
+cmp 0 3
+jz skip_one
+imm 3 10
+cmp 0 3
+jz skip_one
+imm 3 13
+cmp 0 3
+jz skip_one
+imm 3 32
+cmp 0 3
+jz skip_one
+imm 3 35
+cmp 0 3
+jz skip_comment
+jmp token_loop
+label skip_one
+inc 12
+jmp skip_space
+label skip_comment
+inc 12
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 10
+cmp 0 3
+jz skip_one
+jmp skip_comment
+label token_loop
+cmp 12 13
+jae token_end
+load8 0 12
+imm 3 9
+cmp 0 3
+jz token_end
+imm 3 10
+cmp 0 3
+jz token_end
+imm 3 13
+cmp 0 3
+jz token_end
+imm 3 32
+cmp 0 3
+jz token_end
+imm 3 33
+cmp 0 3
+jb refuse
+imm 3 126
+cmp 0 3
+ja refuse
+imm 3 63
+cmp 1 3
+jae refuse
+store8 7 0
+inc 7
+inc 1
+inc 12
+jmp token_loop
+label token_end
+imm 0 0
+store8 7 0
+mov 0 1
+ret
+label token_empty
+imm 0 0
+store8 7 0
+ret
+# Exact keyword comparison, never a collision-prone hash dispatch.
+label lookup
+addr 7 names
+label lookup_entry
+load8 0 7
+test 0 0
+jz refuse
+addr 6 token
+mov 2 7
+label compare_name
+load8 0 6
+load8 1 2
+cmp 0 1
+jnz lookup_next
+test 0 0
+jz lookup_match
+inc 6
+inc 2
+jmp compare_name
+label lookup_next
+imm 3 32
+add 7 3
+jmp lookup_entry
+label lookup_match
+imm 3 16
+add 7 3
+addr 6 target
+load 0 6
+imm 3 2
+cmp 0 3
+jnz lookup_value
+imm 3 8
+add 7 3
+label lookup_value
+load 0 7
+ret
+label unsigned_number
+call required_token
+addr 6 token
+load8 0 6
+imm 3 45
+cmp 0 3
+jz refuse
+imm 7 0
+jmp digits_begin
+label signed_number
+call required_token
+addr 6 token
+imm 7 2
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz digits_begin
+imm 7 1
+inc 6
+label digits_begin
+imm 0 0
+load8 1 6
+test 1 1
+jz refuse
+label digit_loop
+load8 1 6
+test 1 1
+jz number_done
+imm 3 48
+cmp 1 3
+jb refuse
+sub 1 3
+imm 3 9
+cmp 1 3
+ja refuse
+imm 3 1844674407370955161
+cmp 0 3
+ja refuse
+jb digit_accumulate
+imm 3 5
+cmp 1 3
+ja refuse
+label digit_accumulate
+imm 3 10
+mul 0 3
+add 0 1
+inc 6
+jmp digit_loop
+label number_done
+test 7 7
+jz number_return
+imm 3 2
+cmp 7 3
+jz signed_positive
+imm 3 65535
+cmp 0 3
+ja refuse
+neg 0
+jmp number_return
+label signed_positive
+imm 3 9223372036854775807
+cmp 0 3
+ja refuse
+label number_return
+ret
+label refuse
+imm 0 1
+imm 7 2
+addr 6 error_text
+imm 2 29
+syscall
+imm 0 60
+imm 7 65
+syscall
+label write_output
+# R6 bytes, R2 length. Retry short writes and EINTR.
+mov 12 6
+mov 13 2
+label write_loop
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_loop
+test 0 0
+jle refuse
+add 12 0
+sub 13 0
+jnz write_loop
+imm 0 60
+imm 7 0
+syscall
+# FNV1a64 over R6/R2, result R0. Artifact identity, not authentication.
+label hash_bytes
+imm 0 14695981039346656037
+imm 3 1099511628211
+label hash_loop
+test 2 2
+jz hash_done
+load8 1 6
+xor 0 1
+mul 0 3
+inc 6
+dec 2
+jmp hash_loop
+label hash_done
+ret
+label error_text
+db 65
+db 88
+db 81
+db 73
+db 82
+db 58
+db 32
+db 114
+db 101
+db 102
+db 117
+db 115
+db 101
+db 100
+db 32
+db 105
+db 110
+db 118
+db 97
+db 108
+db 105
+db 100
+db 32
+db 105
+db 110
+db 112
+db 117
+db 116
+db 10
+label names
+db 65
+db 88
+db 81
+db 73
+db 82
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 100
+dq 100
+db 83
+db 84
+db 65
+db 84
+db 69
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 101
+dq 101
+db 69
+db 78
+db 68
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 103
+dq 103
+db 72
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 1
+dq 1
+db 83
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 2
+dq 2
+db 83
+db 68
+db 71
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 3
+dq 3
+db 67
+db 88
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 4
+dq 4
+db 88
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 5
+dq 5
+db 89
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 6
+dq 6
+db 90
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 7
+dq 7
+db 84
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 8
+dq 8
+db 84
+db 68
+db 71
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 9
+dq 9
+db 67
+db 90
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 10
+dq 10
+db 83
+db 87
+db 65
+db 80
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 11
+dq 11
+db 67
+db 67
+db 90
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 12
+dq 12
+db 67
+db 67
+db 88
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 13
+dq 13
+db 77
+db 69
+db 65
+db 83
+db 85
+db 82
+db 69
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 14
+dq 14
+db 82
+db 69
+db 83
+db 69
+db 84
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 15
+dq 15
+db 73
+db 70
+db 49
+db 88
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 16
+dq 16
+db 73
+db 70
+db 48
+db 88
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 17
+dq 17
+db 73
+db 70
+db 49
+db 84
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 18
+dq 18
+db 73
+db 70
+db 48
+db 84
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 19
+dq 19
+db 73
+db 70
+db 49
+db 84
+db 68
+db 71
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 20
+dq 20
+db 73
+db 70
+db 48
+db 84
+db 68
+db 71
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 21
+dq 21
+db 73
+db 70
+db 49
+db 72
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 22
+dq 22
+db 73
+db 70
+db 48
+db 72
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 23
+dq 23
+db 73
+db 70
+db 49
+db 90
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 24
+dq 24
+db 73
+db 70
+db 48
+db 90
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 25
+dq 25
+db 0
+bss
+label target
+space 8
+label width
+space 8
+label ncbits
+space 8
+label out_length
+space 8
+label token
+space 64
+label input
+space 65536
+label records
+space 32768
+label output
+space 32832

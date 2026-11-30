@@ -1,0 +1,11 @@
+native_rebuild PASS
+study PASS
+recheck PASS
+recovery PASS
+external PASS
+emit_formal PASS
+SeparatorSemantics PASS
+FactorArithmetic PASS
+SemanticAudit PASS
+ArithmeticAudit PASS
+{'all_pass': True, 'canonical_files_compared': 477, 'external_files_compared': 8, 'native_artifacts_compared': 10, 'formal_source_identical': True}

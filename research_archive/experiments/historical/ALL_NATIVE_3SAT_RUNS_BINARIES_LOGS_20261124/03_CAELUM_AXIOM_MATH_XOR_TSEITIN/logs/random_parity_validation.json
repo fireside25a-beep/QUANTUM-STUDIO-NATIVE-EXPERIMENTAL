@@ -1,0 +1,1207 @@
+{
+  "SAT": 100,
+  "UNSAT": 100,
+  "failures": [],
+  "runs": [
+    {
+      "n": 6,
+      "trial": 0,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 0,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 1,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 1,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 2,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 2,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 3,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 3,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 4,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 4,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 5,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 5,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 6,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 6,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 7,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 7,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 8,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 8,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 9,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 9,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 10,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 10,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 11,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 11,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 12,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 12,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 13,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 13,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 14,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 14,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 15,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 15,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 16,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 16,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 17,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 17,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 18,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 18,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 6,
+      "trial": 19,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 6,
+      "trial": 19,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 0,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 0,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 1,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 1,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 2,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 2,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 3,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 3,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 4,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 4,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 5,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 5,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 6,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 6,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 7,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 7,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 8,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 8,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 9,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 9,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 10,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 10,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 11,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 11,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 12,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 12,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 13,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 13,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 14,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 14,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 15,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 15,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 16,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 16,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 17,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 17,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 18,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 18,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 10,
+      "trial": 19,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 10,
+      "trial": 19,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 0,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 0,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 1,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 1,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 2,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 2,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 3,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 3,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 4,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 4,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 5,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 5,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 6,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 6,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 7,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 7,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 8,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 8,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 9,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 9,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 10,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 10,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 11,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 11,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 12,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 12,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 13,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 13,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 14,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 14,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 15,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 15,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 16,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 16,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 17,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 17,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 18,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 18,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 16,
+      "trial": 19,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 16,
+      "trial": 19,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 0,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 0,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 1,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 1,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 2,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 2,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 3,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 3,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 4,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 4,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 5,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 5,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 6,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 6,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 7,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 7,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 8,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 8,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 9,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 9,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 10,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 10,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 11,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 11,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 12,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 12,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 13,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 13,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 14,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 14,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 15,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 15,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 16,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 16,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 17,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 17,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 18,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 18,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 32,
+      "trial": 19,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 32,
+      "trial": 19,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 0,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 0,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 1,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 1,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 2,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 2,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 3,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 3,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 4,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 4,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 5,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 5,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 6,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 6,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 7,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 7,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 8,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 8,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 9,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 9,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 10,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 10,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 11,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 11,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 12,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 12,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 13,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 13,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 14,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 14,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 15,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 15,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 16,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 16,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 17,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 17,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 18,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 18,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    },
+    {
+      "n": 64,
+      "trial": 19,
+      "expected": "SAT",
+      "certified": "SAT"
+    },
+    {
+      "n": 64,
+      "trial": 19,
+      "expected": "UNSAT",
+      "certified": "UNSAT"
+    }
+  ]
+}

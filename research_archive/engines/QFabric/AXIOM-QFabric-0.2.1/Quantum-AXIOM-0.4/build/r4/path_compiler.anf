@@ -1,0 +1,919 @@
+# AXIOM native AXQIR2 PATH source compiler, ANF64.
+# Input: AXQIR 2 PATH <nqubits> <target_count>, then TARGET <index>
+# for each selected bit, then H/S/SDG/CX/X/Y/Z/T/TDG/CZ/SWAP or
+# CCZ/CCX a b c, END. Unused operands on 1/2-qubit gates must be zero.
+# Output: canonical AXQP03 packet; no runtime dependence on external language.
+# PATH only: optional, explicitly chosen; never default or Clifford substitution.
+code
+label start
+addr 12 input
+imm 14 0
+label read_loop
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 14
+imm 2 131073
+sub 2 14
+syscall
+imm 3 -4
+cmp 0 3
+jz read_loop
+test 0 0
+jl refuse
+jz read_done
+add 14 0
+imm 3 131072
+cmp 14 3
+ja refuse
+jmp read_loop
+label read_done
+mov 13 12
+add 13 14
+call required_token
+call lookup
+imm 3 100
+cmp 0 3
+jnz refuse
+call unsigned_number
+imm 3 2
+cmp 0 3
+jnz refuse
+call required_token
+call lookup
+imm 3 101
+cmp 0 3
+jnz refuse
+# Mark pathway as opt-in; lookup selects first opcode field.
+addr 6 target
+imm 0 3
+store 6 0
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 2048
+cmp 0 3
+ja refuse
+addr 6 width
+store 6 0
+call unsigned_number
+addr 6 width
+load 3 6
+cmp 0 3
+ja refuse
+addr 6 target_count
+store 6 0
+# One-bit masks table; shift counts in ANF64 are literal immediates.
+addr 6 masks
+imm 0 1
+imm 1 64
+imm 3 8
+label init_masks
+store 6 0
+shl 0 1
+add 6 3
+dec 1
+jnz init_masks
+imm 8 0
+label read_targets
+addr 6 target_count
+load 3 6
+cmp 8 3
+jae target_list_done
+call required_token
+call lookup
+imm 3 102
+cmp 0 3
+jnz refuse
+call unsigned_number
+addr 6 width
+load 3 6
+cmp 0 3
+jae refuse
+mov 9 0
+shr 0 6
+shl 0 3
+addr 6 target_words
+add 6 0
+mov 1 9
+imm 3 63
+and 1 3
+shl 1 3
+addr 2 masks
+add 2 1
+load 1 2
+load 0 6
+mov 2 0
+and 2 1
+test 2 2
+jnz refuse
+or 0 1
+store 6 0
+inc 8
+jmp read_targets
+label target_list_done
+imm 14 0
+imm 15 0
+label parse_record
+call required_token
+call lookup
+imm 3 103
+cmp 0 3
+jz parse_done
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 13
+cmp 0 3
+ja refuse
+mov 8 0
+imm 3 4096
+cmp 14 3
+jae refuse
+call unsigned_number
+mov 9 0
+addr 6 width
+load 3 6
+cmp 9 3
+jae refuse
+call unsigned_number
+mov 10 0
+call unsigned_number
+mov 11 0
+imm 3 12
+cmp 8 3
+jz check_three
+imm 3 13
+cmp 8 3
+jz check_three
+test 11 11
+jnz refuse
+imm 3 4
+cmp 8 3
+jz check_two
+imm 3 10
+cmp 8 3
+jz check_two
+imm 3 11
+cmp 8 3
+jz check_two
+test 10 10
+jnz refuse
+imm 3 1
+cmp 8 3
+jnz store_record
+inc 15
+imm 3 20
+cmp 15 3
+ja refuse
+jmp store_record
+label check_two
+addr 6 width
+load 3 6
+cmp 10 3
+jae refuse
+cmp 9 10
+jz refuse
+jmp store_record
+label check_three
+addr 6 width
+load 3 6
+cmp 10 3
+jae refuse
+cmp 11 3
+jae refuse
+cmp 9 10
+jz refuse
+cmp 9 11
+jz refuse
+cmp 10 11
+jz refuse
+label store_record
+addr 6 records
+mov 1 14
+shl 1 5
+add 6 1
+store 6 8
+imm 3 8
+add 6 3
+store 6 9
+add 6 3
+store 6 10
+add 6 3
+store 6 11
+inc 14
+jmp parse_record
+label parse_done
+call next_token
+test 0 0
+jnz refuse
+addr 6 count
+store 6 14
+# Capacity gate enforced BEFORE writing output.
+imm 0 1
+mov 2 15
+label powers_loop
+test 2 2
+jz powers_done
+shl 0 1
+dec 2
+jmp powers_loop
+label powers_done
+mov 1 14
+inc 1
+mul 1 0
+imm 3 35000000
+cmp 1 3
+ja refuse
+# output header 8 x 64-bit words.
+addr 7 output
+imm 0 56282598955073
+store 7 0
+imm 3 8
+add 7 3
+imm 0 3
+store 7 0
+add 7 3
+addr 6 width
+load 0 6
+store 7 0
+add 7 3
+addr 6 count
+load 0 6
+store 7 0
+add 7 3
+mov 1 0
+shl 1 5
+addr 6 width
+load 0 6
+imm 3 63
+add 0 3
+shr 0 6
+addr 6 nwords
+store 6 0
+shl 0 3
+add 1 0
+imm 3 64
+add 1 3
+addr 6 out_size
+store 6 1
+store 7 1
+add 7 3
+imm 0 1
+store 7 0
+add 7 3
+imm 0 0
+store 7 0
+add 7 3
+store 7 0
+# copy admitted native instruction records
+addr 6 records
+addr 7 output
+imm 3 64
+add 7 3
+addr 3 count
+load 2 3
+shl 2 2
+label copy_instructions
+test 2 2
+jz copied_instructions
+load 0 6
+store 7 0
+imm 3 8
+add 6 3
+add 7 3
+dec 2
+jmp copy_instructions
+label copied_instructions
+addr 6 target_words
+addr 3 nwords
+load 2 3
+label copy_target
+test 2 2
+jz copied_target
+load 0 6
+store 7 0
+imm 3 8
+add 6 3
+add 7 3
+dec 2
+jmp copy_target
+label copied_target
+addr 6 output
+imm 3 64
+add 6 3
+addr 3 out_size
+load 2 3
+imm 3 64
+sub 2 3
+call hash_bytes
+addr 7 output
+imm 3 48
+add 7 3
+store 7 0
+# Explicit fixed policy field, independent of packet-copy registers.
+addr 7 output
+imm 3 40
+add 7 3
+imm 0 1
+store 7 0
+addr 6 output
+addr 3 out_size
+load 2 3
+jmp write_output
+# Tokenization and checked integers. R12/R13 cursor/end remain bounded.
+label required_token
+call next_token
+test 0 0
+jz refuse
+ret
+label next_token
+imm 1 0
+addr 7 token
+label skip_space
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 9
+cmp 0 3
+jz skip_one
+imm 3 10
+cmp 0 3
+jz skip_one
+imm 3 13
+cmp 0 3
+jz skip_one
+imm 3 32
+cmp 0 3
+jz skip_one
+imm 3 35
+cmp 0 3
+jz skip_comment
+jmp token_loop
+label skip_one
+inc 12
+jmp skip_space
+label skip_comment
+inc 12
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 10
+cmp 0 3
+jz skip_one
+jmp skip_comment
+label token_loop
+cmp 12 13
+jae token_end
+load8 0 12
+imm 3 9
+cmp 0 3
+jz token_end
+imm 3 10
+cmp 0 3
+jz token_end
+imm 3 13
+cmp 0 3
+jz token_end
+imm 3 32
+cmp 0 3
+jz token_end
+imm 3 33
+cmp 0 3
+jb refuse
+imm 3 126
+cmp 0 3
+ja refuse
+imm 3 63
+cmp 1 3
+jae refuse
+store8 7 0
+inc 7
+inc 1
+inc 12
+jmp token_loop
+label token_end
+imm 0 0
+store8 7 0
+mov 0 1
+ret
+label token_empty
+imm 0 0
+store8 7 0
+ret
+# Exact keyword comparison, never a collision-prone hash dispatch.
+label lookup
+addr 7 names
+label lookup_entry
+load8 0 7
+test 0 0
+jz refuse
+addr 6 token
+mov 2 7
+label compare_name
+load8 0 6
+load8 1 2
+cmp 0 1
+jnz lookup_next
+test 0 0
+jz lookup_match
+inc 6
+inc 2
+jmp compare_name
+label lookup_next
+imm 3 32
+add 7 3
+jmp lookup_entry
+label lookup_match
+imm 3 16
+add 7 3
+addr 6 target
+load 0 6
+imm 3 2
+cmp 0 3
+jnz lookup_value
+imm 3 8
+add 7 3
+label lookup_value
+load 0 7
+ret
+label unsigned_number
+call required_token
+addr 6 token
+load8 0 6
+imm 3 45
+cmp 0 3
+jz refuse
+imm 7 0
+jmp digits_begin
+label signed_number
+call required_token
+addr 6 token
+imm 7 2
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz digits_begin
+imm 7 1
+inc 6
+label digits_begin
+imm 0 0
+load8 1 6
+test 1 1
+jz refuse
+label digit_loop
+load8 1 6
+test 1 1
+jz number_done
+imm 3 48
+cmp 1 3
+jb refuse
+sub 1 3
+imm 3 9
+cmp 1 3
+ja refuse
+imm 3 1844674407370955161
+cmp 0 3
+ja refuse
+jb digit_accumulate
+imm 3 5
+cmp 1 3
+ja refuse
+label digit_accumulate
+imm 3 10
+mul 0 3
+add 0 1
+inc 6
+jmp digit_loop
+label number_done
+test 7 7
+jz number_return
+imm 3 2
+cmp 7 3
+jz signed_positive
+imm 3 65535
+cmp 0 3
+ja refuse
+neg 0
+jmp number_return
+label signed_positive
+imm 3 9223372036854775807
+cmp 0 3
+ja refuse
+label number_return
+ret
+label refuse
+imm 0 1
+imm 7 2
+addr 6 error_text
+imm 2 29
+syscall
+imm 0 60
+imm 7 65
+syscall
+label write_output
+# R6 bytes, R2 length. Retry short writes and EINTR.
+mov 12 6
+mov 13 2
+label write_loop
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_loop
+test 0 0
+jle refuse
+add 12 0
+sub 13 0
+jnz write_loop
+imm 0 60
+imm 7 0
+syscall
+# FNV1a64 over R6/R2, result R0. Artifact identity, not authentication.
+label hash_bytes
+imm 0 14695981039346656037
+imm 3 1099511628211
+label hash_loop
+test 2 2
+jz hash_done
+load8 1 6
+xor 0 1
+mul 0 3
+inc 6
+dec 2
+jmp hash_loop
+label hash_done
+ret
+# AXIOM native PATH symbol table and bounded static storage.
+label error_text
+db 65
+db 88
+db 81
+db 73
+db 82
+db 58
+db 32
+db 114
+db 101
+db 102
+db 117
+db 115
+db 101
+db 100
+db 32
+db 105
+db 110
+db 118
+db 97
+db 108
+db 105
+db 100
+db 32
+db 105
+db 110
+db 112
+db 117
+db 116
+db 10
+label names
+db 65
+db 88
+db 81
+db 73
+db 82
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 100
+dq 100
+db 80
+db 65
+db 84
+db 72
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 101
+dq 101
+db 84
+db 65
+db 82
+db 71
+db 69
+db 84
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 102
+dq 102
+db 69
+db 78
+db 68
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 103
+dq 103
+db 72
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 1
+dq 1
+db 83
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 2
+dq 2
+db 83
+db 68
+db 71
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 3
+dq 3
+db 67
+db 88
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 4
+dq 4
+db 88
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 5
+dq 5
+db 89
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 6
+dq 6
+db 90
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 7
+dq 7
+db 84
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 8
+dq 8
+db 84
+db 68
+db 71
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 9
+dq 9
+db 67
+db 90
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 10
+dq 10
+db 83
+db 87
+db 65
+db 80
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 11
+dq 11
+# Three-qubit non-Clifford phase and reversible controlled-controlled-X.
+db 67
+db 67
+db 90
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 12
+dq 12
+db 67
+db 67
+db 88
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+db 0
+dq 13
+dq 13
+db 0
+bss
+label target
+space 8
+label width
+space 8
+label aux
+space 8
+label seedtag
+space 8
+label count
+space 8
+label target_count
+space 8
+label token
+space 64
+label input
+space 131073
+label records
+space 131072
+label target_words
+space 256
+label masks
+space 512
+label output
+space 135232
+label nwords
+space 8
+label out_size
+space 8

@@ -1,0 +1,4 @@
+PARTIAL ORIGINAL RECOVERY — NOT THE FULL R1 RELEASE.
+The files here are original recovered bytes from AXIOM_MASTER_R02_ADDENDUM.zip under 03_STUDIO_R1_AXTM1_NEW_FILES.
+No missing runtime source or binaries were reconstructed. The full historical archive STUDIO_QUANTUM_AXIOM_R1_FULL_VOLUME_WITH_DOCS_20261116.zip was not located.
+The application, original run scripts and main QFabric 0.3.3 source tree are not present in this partial archive.

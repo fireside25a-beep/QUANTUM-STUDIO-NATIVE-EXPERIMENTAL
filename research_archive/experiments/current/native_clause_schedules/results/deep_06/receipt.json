@@ -1,0 +1,18 @@
+{
+  "case": "deep_06",
+  "data_qubits": 5,
+  "width": 7,
+  "clauses": 4,
+  "layers": 6,
+  "qfabric_hadamards": 163,
+  "ideal_mass": 0.31049513310587623,
+  "qfabric": "PROFILE_NOT_APPLICABLE",
+  "r3": "PASS",
+  "r3_gates": 1310,
+  "r3_hadamards": 163,
+  "r3_amplitudes": 32,
+  "max_abs_error": 2.052597514994583e-07,
+  "ancilla_leak": 2.6000035457940385e-13,
+  "norm_defect": 7.115661988521538e-07,
+  "r3_ms": 6.281539
+}

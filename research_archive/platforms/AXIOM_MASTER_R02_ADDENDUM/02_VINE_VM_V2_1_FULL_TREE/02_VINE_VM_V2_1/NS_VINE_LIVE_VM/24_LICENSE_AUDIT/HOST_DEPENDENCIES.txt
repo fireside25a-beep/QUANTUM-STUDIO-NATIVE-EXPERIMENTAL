@@ -1,0 +1,6 @@
+Final optimized ELF dynamic dependencies (NEEDED entries):
+vinevm: libcrypto.so.3 libc.so.6 
+vine-x86: libc.so.6 
+vine-tests: libcrypto.so.3 libc.so.6 
+vine-performance: libc.so.6 
+vine-energy: libc.so.6 

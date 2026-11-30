@@ -1,0 +1,799 @@
+# QRGEN3 native binary projection with ternary substitution.
+# Header magic 1364346675, width, clause count; signed triples.
+# Literal slot 2i positive, 2i-1 negative, 0 empty remainder.
+code
+label start
+addr 12 header
+imm 13 24
+call read_exact
+addr 0 header
+load 0 0
+imm 3 1364346675
+cmp 0 3
+jnz fail
+addr 12 header
+imm 3 8
+add 12 3
+load 14 12
+imm 0 1073741823
+cmp 14 0
+ja fail
+add 12 3
+load 15 12
+imm 0 4294967295
+cmp 15 0
+ja fail
+addr 12 n
+store 12 14
+addr 12 m
+store 12 15
+mov 5 15
+imm 0 24
+mul 5 0
+addr 12 raw_bytes
+store 12 5
+mov 6 14
+inc 6
+shl 6 3
+addr 12 array_bytes
+store 12 6
+mov 0 14
+shl 0 1
+inc 0
+addr 12 slots
+store 12 0
+mov 2 0
+mul 2 0
+addr 12 matrix_bytes
+store 12 2
+mov 3 14
+inc 3
+mul 3 0
+addr 12 history_bytes
+store 12 3
+mov 9 6
+shl 9 2
+add 9 5
+add 9 2
+add 9 3
+mov 6 9
+imm 0 9
+imm 7 0
+imm 2 3
+imm 10 34
+imm 8 -1
+imm 9 0
+syscall
+imm 3 -4095
+cmp 0 3
+jae fail
+addr 12 raw
+store 12 0
+add 0 5
+addr 12 marks
+store 12 0
+addr 3 array_bytes
+load 3 3
+add 0 3
+addr 12 choices
+store 12 0
+add 0 3
+addr 12 forced
+store 12 0
+add 0 3
+addr 12 values
+store 12 0
+add 0 3
+addr 12 matrix
+store 12 0
+addr 3 matrix_bytes
+load 3 3
+add 0 3
+addr 12 history
+store 12 0
+addr 12 raw
+load 12 12
+addr 13 raw_bytes
+load 13 13
+call read_exact
+addr 12 eofbuf
+label eof_read
+imm 0 0
+imm 7 0
+mov 6 12
+imm 2 1
+syscall
+imm 3 -4
+cmp 0 3
+jz eof_read
+test 0 0
+jnz fail
+addr 12 raw
+load 12 12
+addr 13 m
+load 13 13
+addr 15 n
+load 15 15
+addr 5 marks
+load 5 5
+label admit_clause
+test 13 13
+jz count_marks
+mov 6 12
+imm 14 3
+imm 8 0
+label admit_literal
+load 0 12
+imm 3 8
+add 12 3
+test 0 0
+jz admit_padding
+test 8 8
+jnz fail
+imm 3 0
+cmp 0 3
+jge admit_positive
+neg 0
+label admit_positive
+cmp 0 15
+ja fail
+jmp admit_next
+label admit_padding
+imm 8 1
+label admit_next
+dec 14
+jnz admit_literal
+# A nonzero third literal certifies width three.
+test 8 8
+jnz admit_next_clause
+load 0 6
+imm 3 0
+cmp 0 3
+jge mark_first
+neg 0
+label mark_first
+shl 0 3
+add 0 5
+imm 3 1
+store 0 3
+label admit_next_clause
+dec 13
+jmp admit_clause
+label count_marks
+imm 0 0
+imm 12 1
+label count_loop
+cmp 12 15
+ja count_done
+mov 3 12
+shl 3 3
+add 3 5
+load 3 3
+add 0 3
+inc 12
+jmp count_loop
+label count_done
+addr 12 k
+store 12 0
+addr 12 free_k
+store 12 0
+addr 12 raw
+load 12 12
+addr 13 m
+load 13 13
+addr 15 marks
+load 15 15
+addr 5 choices
+load 5 5
+addr 14 forced
+load 14 14
+label prune_scan
+test 13 13
+jz branch
+load 0 12
+imm 3 0
+cmp 0 3
+jle prune_next
+imm 3 8
+mov 8 12
+add 8 3
+load 9 8
+test 9 9
+jnz prune_next
+shl 0 3
+mov 8 0
+add 8 15
+load 8 8
+test 8 8
+jz prune_next
+mov 8 0
+add 8 14
+load 9 8
+test 9 9
+jnz prune_next
+imm 9 1
+store 8 9
+add 0 5
+store 0 9
+addr 0 free_k
+load 0 0
+dec 0
+addr 8 free_k
+store 8 0
+label prune_next
+imm 3 24
+add 12 3
+dec 13
+jmp prune_scan
+label branch
+addr 0 leaves
+load 0 0
+inc 0
+jz fail
+addr 12 leaves
+store 12 0
+addr 12 matrix
+load 12 12
+addr 13 matrix_bytes
+load 13 13
+imm 0 0
+label clear_matrix
+test 13 13
+jz build_units
+store8 12 0
+inc 12
+dec 13
+jmp clear_matrix
+label build_units
+addr 14 n
+load 14 14
+addr 15 marks
+load 15 15
+imm 13 1
+label unit_loop
+cmp 13 14
+ja build_clauses
+mov 0 13
+shl 0 3
+mov 8 0
+add 8 15
+load 8 8
+test 8 8
+jz unit_next
+addr 8 choices
+load 8 8
+add 8 0
+load 8 8
+mov 0 13
+shl 0 1
+test 8 8
+jnz unit_pos
+dec 0
+label unit_pos
+imm 1 0
+call insert_clause
+label unit_next
+inc 13
+jmp unit_loop
+label build_clauses
+addr 12 raw
+load 12 12
+addr 13 m
+load 13 13
+label build_clause
+test 13 13
+jz project_start
+imm 14 0
+imm 15 0
+imm 5 3
+label build_lit
+load 0 12
+imm 3 8
+add 12 3
+test 0 0
+jz build_lit_next
+imm 9 1
+imm 3 0
+cmp 0 3
+jge build_abs
+neg 0
+imm 9 0
+label build_abs
+mov 8 0
+shl 8 3
+addr 3 marks
+load 3 3
+add 3 8
+load 3 3
+test 3 3
+jz build_keep
+addr 3 choices
+load 3 3
+add 3 8
+load 3 3
+cmp 3 9
+jz build_satisfied
+jmp build_lit_next
+label build_keep
+shl 0 1
+test 9 9
+jnz build_slot
+dec 0
+label build_slot
+test 14 14
+jz build_first
+test 15 15
+jnz fail
+mov 15 0
+jmp build_lit_next
+label build_first
+mov 14 0
+label build_lit_next
+dec 5
+jnz build_lit
+mov 0 14
+mov 1 15
+call insert_clause
+jmp build_next
+label build_satisfied
+dec 5
+test 5 5
+jz build_next
+imm 3 8
+add 12 3
+jmp build_satisfied
+label build_next
+dec 13
+jmp build_clause
+# Complete projection: eliminate each variable once.
+label project_start
+addr 0 matrix
+load 0 0
+load8 0 0
+test 0 0
+jnz next_branch
+imm 12 1
+addr 13 n
+load 13 13
+addr 14 slots
+load 14 14
+addr 15 matrix
+load 15 15
+label project_var
+cmp 12 13
+ja recover_start
+addr 0 stages
+load 0 0
+inc 0
+jz fail
+addr 3 stages
+store 3 0
+mov 0 12
+shl 0 1
+mul 0 14
+add 0 15
+addr 3 rowP
+store 3 0
+sub 0 14
+addr 3 rowQ
+store 3 0
+mov 0 12
+mul 0 14
+addr 3 history
+load 3 3
+add 0 3
+mov 6 0
+addr 7 rowP
+load 7 7
+imm 8 0
+label save_history
+cmp 8 14
+jae resolve_scan_start
+load8 0 7
+store8 6 0
+inc 7
+inc 6
+inc 8
+jmp save_history
+label resolve_scan_start
+imm 5 0
+label resolve_i
+cmp 5 14
+jae erase_start
+addr 0 rowP
+load 0 0
+add 0 5
+load8 0 0
+test 0 0
+jz resolve_i_next
+imm 0 0
+addr 3 j
+store 3 0
+label resolve_j
+addr 1 j
+load 1 1
+cmp 1 14
+jae resolve_i_next
+addr 0 rowQ
+load 0 0
+add 0 1
+load8 0 0
+test 0 0
+jz resolve_j_next
+addr 0 pairs
+load 0 0
+inc 0
+jz fail
+addr 3 pairs
+store 3 0
+mov 0 5
+call insert_clause
+label resolve_j_next
+addr 0 j
+load 0 0
+inc 0
+addr 3 j
+store 3 0
+jmp resolve_j
+label resolve_i_next
+inc 5
+jmp resolve_i
+label erase_start
+addr 6 rowP
+load 6 6
+addr 7 rowQ
+load 7 7
+mov 8 12
+shl 8 1
+add 8 15
+mov 9 8
+dec 9
+imm 0 0
+imm 5 0
+label erase_loop
+cmp 5 14
+jae erase_done
+store8 6 0
+store8 7 0
+store8 8 0
+store8 9 0
+inc 6
+inc 7
+add 8 14
+add 9 14
+inc 5
+jmp erase_loop
+label erase_done
+load8 0 15
+test 0 0
+jnz next_branch
+inc 12
+jmp project_var
+# Witness recovery: choose positive iff a removed positive clause needs it.
+label recover_start
+addr 12 n
+load 12 12
+addr 14 slots
+load 14 14
+addr 15 values
+load 15 15
+label recover_var
+test 12 12
+jz verify_start
+mov 5 12
+mul 5 14
+addr 0 history
+load 0 0
+add 5 0
+imm 13 0
+label recover_scan
+cmp 13 14
+jae recover_false
+mov 0 5
+add 0 13
+load8 0 0
+test 0 0
+jz recover_next
+test 13 13
+jz recover_true
+mov 0 13
+inc 0
+shr 0 1
+shl 0 3
+add 0 15
+load 0 0
+mov 3 13
+imm 6 1
+and 3 6
+# positive false iff value=0; negative false iff value=1.
+cmp 0 3
+jz recover_true
+label recover_next
+inc 13
+jmp recover_scan
+label recover_false
+imm 0 0
+jmp recover_store
+label recover_true
+imm 0 1
+label recover_store
+mov 3 12
+shl 3 3
+add 3 15
+store 3 0
+dec 12
+jmp recover_var
+# Mandatory independent direct native verification of original clauses.
+label verify_start
+addr 12 raw
+load 12 12
+addr 13 m
+load 13 13
+addr 15 values
+load 15 15
+label verify_clause
+test 13 13
+jz sat
+imm 14 3
+imm 5 0
+label verify_lit
+load 0 12
+imm 3 8
+add 12 3
+test 0 0
+jz verify_next
+imm 9 1
+imm 3 0
+cmp 0 3
+jge verify_abs
+neg 0
+imm 9 0
+label verify_abs
+shl 0 3
+add 0 15
+load 0 0
+cmp 0 9
+jnz verify_next
+imm 5 1
+label verify_next
+dec 14
+jnz verify_lit
+test 5 5
+jz fail
+dec 13
+jmp verify_clause
+# Enumerate free marked choices in false-first lexicographic order.
+label next_branch
+addr 12 n
+load 12 12
+addr 15 marks
+load 15 15
+addr 14 forced
+load 14 14
+addr 5 choices
+load 5 5
+label carry
+test 12 12
+jz unsat
+mov 0 12
+shl 0 3
+mov 3 0
+add 3 15
+load 3 3
+test 3 3
+jz carry_next
+mov 3 0
+add 3 14
+load 3 3
+test 3 3
+jnz carry_next
+add 0 5
+load 3 0
+test 3 3
+jz carry_set
+imm 3 0
+store 0 3
+label carry_next
+dec 12
+jmp carry
+label carry_set
+imm 3 1
+store 0 3
+jmp branch
+label sat
+imm 0 1
+jmp output
+label unsat
+addr 12 values
+load 12 12
+addr 13 n
+load 13 13
+imm 3 8
+add 12 3
+imm 0 0
+label zero_result
+test 13 13
+jz output
+store 12 0
+add 12 3
+dec 13
+jmp zero_result
+label output
+addr 12 result
+store 12 0
+addr 12 result
+imm 3 8
+add 12 3
+addr 0 n
+load 0 0
+store 12 0
+add 12 3
+addr 0 k
+load 0 0
+store 12 0
+add 12 3
+addr 0 free_k
+load 0 0
+store 12 0
+add 12 3
+addr 0 leaves
+load 0 0
+store 12 0
+add 12 3
+addr 0 stages
+load 0 0
+store 12 0
+add 12 3
+addr 0 pairs
+load 0 0
+store 12 0
+addr 12 result
+imm 13 56
+call write_exact
+addr 12 marks
+load 12 12
+imm 3 8
+add 12 3
+addr 13 n
+load 13 13
+shl 13 3
+call write_exact
+addr 12 values
+load 12 12
+imm 3 8
+add 12 3
+addr 13 n
+load 13 13
+shl 13 3
+call write_exact
+imm 0 60
+imm 7 0
+syscall
+# Canonical normalized symmetric clause insertion.
+# Clobbers 0,1,2,3,6,7,8,9; preserves 5,12..15.
+label insert_clause
+cmp 0 1
+jnz insert_taut
+imm 1 0
+label insert_taut
+test 0 0
+jz insert_write
+test 1 1
+jz insert_write
+mov 2 0
+inc 2
+shr 2 1
+mov 3 1
+inc 3
+shr 3 1
+cmp 2 3
+jz insert_return
+label insert_write
+addr 6 slots
+load 6 6
+addr 7 matrix
+load 7 7
+mov 2 0
+mul 2 6
+add 2 1
+add 2 7
+imm 3 1
+store8 2 3
+mov 2 1
+mul 2 6
+add 2 0
+add 2 7
+store8 2 3
+label insert_return
+ret
+label read_exact
+test 13 13
+jz read_done
+imm 0 0
+imm 7 0
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_exact
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jmp read_exact
+label read_done
+ret
+label write_exact
+test 13 13
+jz write_done
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_exact
+test 0 0
+jle fail
+add 12 0
+sub 13 0
+jmp write_exact
+label write_done
+ret
+label fail
+imm 0 60
+imm 7 65
+syscall
+bss
+label header
+space 24
+label result
+space 56
+label eofbuf
+space 8
+label n
+space 8
+label m
+space 8
+label k
+space 8
+label free_k
+space 8
+label raw_bytes
+space 8
+label array_bytes
+space 8
+label raw
+space 8
+label marks
+space 8
+label choices
+space 8
+label forced
+space 8
+label values
+space 8
+label slots
+space 8
+label matrix_bytes
+space 8
+label history_bytes
+space 8
+label matrix
+space 8
+label history
+space 8
+label leaves
+space 8
+label stages
+space 8
+label pairs
+space 8
+label rowP
+space 8
+label rowQ
+space 8
+label j
+space 8

@@ -1,0 +1,37 @@
+{
+  "width": 12,
+  "H": 12,
+  "readouts": 12,
+  "encoded_bytes": 219,
+  "native_ns": 485452,
+  "tableau_replay_0": {
+    "events": 12,
+    "runtime_ns": 483396,
+    "flags": [
+      2
+    ]
+  },
+  "tableau_replay_1": {
+    "events": 12,
+    "runtime_ns": 351550,
+    "flags": [
+      2
+    ]
+  },
+  "dense": {
+    "amplitudes": 4096,
+    "fixed_point_amplitude": 16777214,
+    "runtime_ns": 9033293
+  },
+  "times_ns": [
+    485452,
+    672084,
+    362477,
+    644778,
+    584707
+  ],
+  "median_ns": 584707,
+  "models": 1,
+  "tickets": "4096",
+  "cadical_ns": 2541522
+}

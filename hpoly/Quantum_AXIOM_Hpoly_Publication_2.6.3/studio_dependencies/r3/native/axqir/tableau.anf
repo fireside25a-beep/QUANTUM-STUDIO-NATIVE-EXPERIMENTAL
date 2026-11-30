@@ -1,0 +1,131 @@
+# QTB1 variable-width exact stabilizer packet. Independent of G11 formats.
+label validate_tableau
+imm 3 12
+cmp 8 3
+jz zero_operands
+addr 3 width
+load 0 3
+cmp 9 0
+jae refuse
+imm 3 4
+cmp 8 3
+jz tableau_pair
+imm 3 10
+cmp 8 3
+jz tableau_measure
+imm 3 11
+cmp 8 3
+jz tableau_reset
+imm 3 13
+cmp 8 3
+jz tableau_if
+imm 3 14
+cmp 8 3
+jz tableau_if
+imm 3 1
+cmp 8 3
+jb refuse
+imm 3 7
+cmp 8 3
+ja refuse
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+jmp admitted
+label tableau_pair
+test 11 11
+jnz refuse
+cmp 10 0
+jae refuse
+cmp 9 10
+jz refuse
+jmp admitted
+label tableau_measure
+addr 3 aux
+load 0 3
+cmp 10 0
+jae refuse
+jmp tableau_draw
+label tableau_reset
+test 10 10
+jnz refuse
+label tableau_draw
+imm 3 2
+cmp 11 3
+ja refuse
+jmp admitted
+label tableau_if
+addr 3 aux
+load 0 3
+cmp 10 0
+jae refuse
+imm 3 1
+cmp 11 3
+jb refuse
+imm 3 7
+cmp 11 3
+ja refuse
+imm 3 4
+cmp 11 3
+jz refuse
+jmp admitted
+label lower_tableau
+addr 7 output
+imm 0 13845335299414081
+store 7 0
+imm 3 8
+add 7 3
+imm 0 1
+store 7 0
+add 7 3
+addr 6 width
+load 0 6
+store 7 0
+imm 3 8
+add 7 3
+addr 6 aux
+load 0 6
+store 7 0
+imm 3 8
+add 7 3
+addr 6 count
+load 0 6
+store 7 0
+imm 3 8
+add 7 3
+addr 6 seedtag
+load 0 6
+store 7 0
+addr 6 records
+addr 7 output
+imm 3 64
+add 7 3
+addr 3 count
+load 2 3
+shl 2 5
+label copy_tableau_records
+load8 0 6
+store8 7 0
+inc 6
+inc 7
+dec 2
+jnz copy_tableau_records
+addr 6 output
+imm 3 64
+add 6 3
+addr 3 count
+load 2 3
+shl 2 5
+call hash_bytes
+addr 7 output
+imm 3 56
+add 7 3
+store 7 0
+addr 3 count
+load 2 3
+shl 2 5
+imm 3 64
+add 2 3
+addr 6 output
+jmp write_output

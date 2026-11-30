@@ -1,0 +1,72 @@
+{
+  "previous_plan": {
+    "filename": "QUANTUM_AXIOM_G12_ENGINEERING_PLAN_20261113.md",
+    "sha256": "cb366c131f00408ca3411b1de9d6fc4423b13ee122b042d78bbfabb6e8b81424",
+    "included_verbatim": true
+  },
+  "dexr_review": "targeted source inspection; no execution claim",
+  "sources": [
+    {
+      "path": "dexr_reference/Dexr_Unified_3.2.0_FINAL_2026-08-26(1).zip",
+      "bytes": 391994,
+      "sha256": "da02c80824f74bd520126e97cafd5fa3e89580a982801580cbebffa28cb56692"
+    },
+    {
+      "path": "dexr_reference/dexr-1024-floating-git-games-ready(1).zip",
+      "bytes": 110535,
+      "sha256": "b7e45507cead472c99eceaf2606d12fffb714e3df732386c96937488d6b70f46"
+    },
+    {
+      "path": "dexr_reference/dexr-1024-surreal-git-games-ready.zip",
+      "bytes": 112526,
+      "sha256": "79b40cab078358e568bfc6c141c92da83d54ef8a9c68cdca0f21a9eb529bf58a"
+    },
+    {
+      "path": "dexr_reference/0/ROOT/dexr-unified-git/docs/UNIFIED_ARCHITECTURE.md",
+      "bytes": 1415,
+      "sha256": "cd68d4c55b4a380b56b970948d3b51caf194b0f59fe14652abeac3bd79a6e7fb"
+    },
+    {
+      "path": "dexr_reference/0/ROOT/dexr-unified-git/docs/FRAMEWORK_ARCHITECTURE.md",
+      "bytes": 2187,
+      "sha256": "a5a63a6833281f4aaff54d7cf85ea527a1f7545e39bc59113cebeaaa8ecf5958"
+    },
+    {
+      "path": "dexr_reference/0/ROOT/dexr-unified-git/include/dexr_match1024.h",
+      "bytes": 784,
+      "sha256": "45a807ae78c6ad0352a9cdc907bb60b0ddc5d438ea9a2b7a65e2dac871a1f66e"
+    },
+    {
+      "path": "dexr_reference/0/ROOT/dexr-unified-git/src/dexr_match1024.c",
+      "bytes": 1554,
+      "sha256": "e317dc272254761b415e592d008b8799dd448c9e0d4d1411465c36ccfff9f412"
+    },
+    {
+      "path": "dexr_reference/0/ROOT/dexr-unified-git/include/dexr_dpu.h",
+      "bytes": 881,
+      "sha256": "ed30d7207ba59c33e7f7eb1e7f4ad01a8998d83a134afab6dedd7798576d9c13"
+    },
+    {
+      "path": "dexr_reference/0/ROOT/dexr-unified-git/src/dexr_dpu.c",
+      "bytes": 4709,
+      "sha256": "1019e7de900f329dff3478e0cc0228e1de1916e140d0a7e462b98024a603c224"
+    },
+    {
+      "path": "dexr_reference/0/ROOT/dexr-unified-git/include/dexr_vertical.h",
+      "bytes": 615,
+      "sha256": "e4a7327f26436aa2664ac67ac29545f8faf10ab422e2b11dfe29d724a6137938"
+    },
+    {
+      "path": "dexr_reference/1/dexr-1024-floating/README.md",
+      "bytes": 660,
+      "sha256": "134009be083324ee8f1767697af080c406f8d8b55a17e68ea38ddafd156945d6"
+    },
+    {
+      "path": "dexr_reference/2/dexr-1024-surreal/README.md",
+      "bytes": 654,
+      "sha256": "0d375e4e5a29dcb5c619e1d4dd3f1bc8812d246a505b1744d171ac69b9e11fcf"
+    }
+  ],
+  "no_dexr_implementation_copied": true,
+  "new_implementation_status": "PLANNED"
+}

@@ -1,0 +1,11 @@
+{
+  "original_checkpoint": "AXIOM-Quantum-SAT-Research-1.0.0.zip",
+  "source_archive_sha256": "b757c21dc292c87cc818c5b828e9efdac5669dde29c9872e4ae538f604596bdb",
+  "original_checkpoint_files_preserved": 2320,
+  "new_mathematical_research_scope": "ordinary mathematical construction and open conjecture; no new experiment or Lean run",
+  "archive_byte_preservation": "all original file contents compared with source ZIP",
+  "latex_pdf_note": "PDF rendered offline; editable LaTeX generated locally, not compiled",
+  "current_release": "1.2.0",
+  "supersedes": "1.1.0",
+  "verification": "fresh logs and artifacts in validation_evidence; OQ-1 refutation and OQ-2 open"
+}

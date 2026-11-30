@@ -1,0 +1,1 @@
+{"anf64_forward_inverse_exact":true,"native_affine_branch_replays":[],"tableau_logical_width":2048,"tableau_operations":4095,"tableau_output_sha256":"9d3f7ce09b604ca5d9faa4f1f91884f4a5c617ed14a7ba1dd05d016940bba44b","tableau_readouts":2048,"tableau_runtime_ns":272409005,"witness_X_gates":2047,"witness_valid":true}

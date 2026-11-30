@@ -1,0 +1,18 @@
+{
+  "boot": {
+    "sha256": "3a679cf6fc173f13162b260ba1ef0878d63c3ff254c1fcd04b2030fd312fcd77",
+    "bytes": 512
+  },
+  "stage": {
+    "sha256": "1a8e4a2db99afce6ab468db21b9f2eede80172590aefda8ff810b8fd5bc964ee",
+    "bytes": 1455
+  },
+  "capsule": {
+    "sha256": "d53e40057e76c775ab8732238ede7c88f52e02edf83c70d71bb9a2b671be5ff7",
+    "bytes": 24
+  },
+  "raw_image": {
+    "sha256": "20ed95c74328f2013c15ed73718f759c7c89c471b5f1bf7655e90cb5fc721bc2",
+    "bytes": 1474560
+  }
+}

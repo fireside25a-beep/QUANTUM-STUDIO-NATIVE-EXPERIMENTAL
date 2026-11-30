@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/data/AXIOM_QFABRIC_FINAL_20261113/AXIOM-QFabric/qfabric/tests/verify_conditional_matrix.py", line 88, in <module>
+    if __name__ == '__main__': main()
+                               ~~~~^^
+  File "/mnt/data/AXIOM_QFABRIC_FINAL_20261113/AXIOM-QFabric/qfabric/tests/verify_conditional_matrix.py", line 75, in main
+    assert err < 1e-12, (op, polarity, measured, err)
+           ^^^^^^^^^^^
+AssertionError: ('qt', 0, 0, 0.3826834323650897)

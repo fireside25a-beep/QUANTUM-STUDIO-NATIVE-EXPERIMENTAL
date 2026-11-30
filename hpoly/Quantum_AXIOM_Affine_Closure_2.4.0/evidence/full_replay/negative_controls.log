@@ -1,0 +1,28 @@
+[
+  {
+    "control": "altered contradiction row combination",
+    "rejected": true,
+    "exit": 65,
+    "stdout": ""
+  },
+  {
+    "control": "empty LRAT",
+    "rejected": true,
+    "exit": 0,
+    "output": "c empty clause not derived at end of proof\n"
+  },
+  {
+    "control": "packet checksum mismatch",
+    "rejected": true,
+    "exit": 74
+  },
+  {
+    "control": "SAT model with one constrained variable flipped",
+    "rejected": true,
+    "coordinate_one_based": 1
+  },
+  {
+    "control": "unsupported gate with recomputed checksum",
+    "rejected": true
+  }
+]

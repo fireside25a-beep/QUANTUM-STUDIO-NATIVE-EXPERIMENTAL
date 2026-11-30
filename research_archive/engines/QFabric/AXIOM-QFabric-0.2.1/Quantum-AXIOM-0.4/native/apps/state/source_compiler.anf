@@ -1,0 +1,270 @@
+# AXQM05 AXIOM-native compiler: AXQIR 2 STATE nqubits ncbits, then
+# OP a b c per line (zero unused operands), END. Output exact AXQM05 packet.
+# Validates full supported quantum/classical operand contracts. ANF64 only.
+code
+label start
+addr 12 input
+imm 13 0
+label read_more
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 65536
+sub 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz read_more
+test 0 0
+jl refuse
+jz begin_parse
+add 13 0
+imm 3 65535
+cmp 13 3
+ja refuse
+jmp read_more
+label begin_parse
+addr 12 input
+add 13 12
+call required_token
+call lookup
+imm 3 100
+cmp 0 3
+jnz refuse
+call unsigned_number
+imm 3 2
+cmp 0 3
+jnz refuse
+call required_token
+call lookup
+imm 3 101
+cmp 0 3
+jnz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 8
+cmp 0 3
+ja refuse
+addr 6 width
+store 6 0
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 8
+cmp 0 3
+ja refuse
+addr 6 ncbits
+store 6 0
+imm 14 0
+imm 15 0
+label parse_opcode
+call required_token
+call lookup
+imm 3 103
+cmp 0 3
+jz finish_parse
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 25
+cmp 0 3
+ja refuse
+mov 8 0
+imm 3 1024
+cmp 14 3
+jae refuse
+call unsigned_number
+mov 9 0
+addr 6 width
+load 3 6
+cmp 9 3
+jae refuse
+call unsigned_number
+mov 10 0
+call unsigned_number
+mov 11 0
+imm 3 12
+cmp 8 3
+jz triple_check
+imm 3 13
+cmp 8 3
+jz triple_check
+imm 3 14
+cmp 8 3
+jz measure_check
+imm 3 15
+cmp 8 3
+jz measure_check
+imm 3 16
+cmp 8 3
+jz if_check
+imm 3 17
+cmp 8 3
+jz if_check
+imm 3 18
+cmp 8 3
+jz if_check
+imm 3 19
+cmp 8 3
+jz if_check
+imm 3 20
+cmp 8 3
+jz if_check
+imm 3 21
+cmp 8 3
+jz if_check
+imm 3 22
+cmp 8 3
+jz if_check
+imm 3 23
+cmp 8 3
+jz if_check
+imm 3 24
+cmp 8 3
+jz if_check
+imm 3 25
+cmp 8 3
+jz if_check
+imm 3 4
+cmp 8 3
+jz pair_check
+imm 3 10
+cmp 8 3
+jz pair_check
+imm 3 11
+cmp 8 3
+jz pair_check
+test 10 10
+jnz refuse
+test 11 11
+jnz refuse
+imm 3 1
+cmp 8 3
+jnz save_instruction
+inc 15
+imm 3 12
+cmp 15 3
+ja refuse
+jmp save_instruction
+label pair_check
+addr 6 width
+load 3 6
+cmp 10 3
+jae refuse
+cmp 9 10
+jz refuse
+test 11 11
+jnz refuse
+jmp save_instruction
+label triple_check
+addr 6 width
+load 3 6
+cmp 10 3
+jae refuse
+cmp 11 3
+jae refuse
+cmp 9 10
+jz refuse
+cmp 9 11
+jz refuse
+cmp 10 11
+jz refuse
+jmp save_instruction
+label measure_check
+imm 3 1
+cmp 11 3
+ja refuse
+jmp class_check
+label if_check
+test 11 11
+jnz refuse
+label class_check
+addr 6 ncbits
+load 3 6
+cmp 10 3
+jae refuse
+label save_instruction
+mov 0 14
+shl 0 5
+addr 6 records
+add 6 0
+store 6 8
+imm 3 8
+add 6 3
+store 6 9
+add 6 3
+store 6 10
+add 6 3
+store 6 11
+inc 14
+jmp parse_opcode
+label finish_parse
+call next_token
+test 0 0
+jnz refuse
+# Packet: magic, version, width, ncbits, count, length, policy, FNV hash.
+addr 6 output
+imm 0 58481571878977
+store 6 0
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+addr 7 width
+load 0 7
+store 6 0
+add 6 3
+addr 7 ncbits
+load 0 7
+store 6 0
+add 6 3
+store 6 14
+add 6 3
+mov 2 14
+shl 2 5
+imm 3 64
+add 2 3
+addr 7 out_length
+store 7 2
+store 6 2
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+# Final header word checksum added after copying records.
+addr 6 records
+addr 7 output
+imm 3 64
+add 7 3
+mov 2 14
+shl 2 2
+label copy_records
+test 2 2
+jz copied
+load 0 6
+store 7 0
+imm 3 8
+add 6 3
+add 7 3
+dec 2
+jmp copy_records
+label copied
+addr 6 output
+imm 3 64
+add 6 3
+mov 2 14
+shl 2 5
+call hash_bytes
+addr 7 output
+imm 3 56
+add 7 3
+store 7 0
+addr 6 output
+addr 7 out_length
+load 2 7
+jmp write_output

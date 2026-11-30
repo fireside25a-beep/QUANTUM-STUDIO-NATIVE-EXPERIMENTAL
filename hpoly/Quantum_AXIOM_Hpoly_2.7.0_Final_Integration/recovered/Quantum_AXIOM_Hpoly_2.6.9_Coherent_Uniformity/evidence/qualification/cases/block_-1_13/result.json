@@ -1,0 +1,27 @@
+{
+  "name": "block_-1_13",
+  "n": 3,
+  "clauses": [
+    [
+      -3,
+      -1,
+      -2
+    ],
+    [
+      -3,
+      1,
+      -2
+    ],
+    [
+      -3,
+      1,
+      2
+    ]
+  ],
+  "models": 5,
+  "tickets": 8,
+  "native_ns": 509401,
+  "cadical_ns": 1757988,
+  "cakelpr_ns": 0,
+  "encoded_bytes": 30
+}

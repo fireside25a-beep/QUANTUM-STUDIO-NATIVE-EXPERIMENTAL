@@ -1,0 +1,1 @@
+The PNG is a presentation-only layout reference computed from the saved QJournal receipt and native source layout. It is **not a frame captured from QEMU** and does not demonstrate that BIOS/native display was executed. Runtime graphics are implemented in `CONTROL/monitor16.S` and `BOOT/stage16.S` for 320×200 VGA mode 13h.

@@ -1,0 +1,38 @@
+[
+  {
+    "case": "planted_n20",
+    "n": 20,
+    "m": 85,
+    "exit": 10,
+    "independently_checked_clauses": 85,
+    "journal_reversal": "PASS",
+    "total_ms": 17.086
+  },
+  {
+    "case": "planted_2048",
+    "n": 2048,
+    "m": 8724,
+    "exit": 10,
+    "independently_checked_clauses": 8724,
+    "journal_reversal": "PASS",
+    "total_ms": 1418.126
+  },
+  {
+    "case": "contradictory_2048",
+    "n": 2048,
+    "m": 2,
+    "exit": 20,
+    "independently_checked_clauses": 2,
+    "journal_reversal": "PASS",
+    "total_ms": 11.369
+  },
+  {
+    "case": "critical_random_n200",
+    "n": 200,
+    "m": 852,
+    "exit": 0,
+    "independently_checked_clauses": null,
+    "journal_reversal": "PASS",
+    "total_ms": 5372.422
+  }
+]

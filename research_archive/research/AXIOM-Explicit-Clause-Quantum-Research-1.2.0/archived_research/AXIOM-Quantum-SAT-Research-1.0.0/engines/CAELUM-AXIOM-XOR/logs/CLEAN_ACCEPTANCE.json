@@ -1,0 +1,22 @@
+{
+  "compiler": "gcc -std=c11 -O2 -Wall -Wextra -Werror",
+  "native_binaries_build": "PASS",
+  "native_local_clause": "PASS",
+  "native_symmetric_2048": "PASS",
+  "native_unsat_2046": "PASS",
+  "native_sat_2046": "PASS",
+  "independent_certificate_verification": "PASS",
+  "original_archives_untouched": true,
+  "byte_identical_rebuild": {
+    "caelum_3sat_math": {
+      "identity": true,
+      "original_sha256": "5d71abc6d1706a76ab9a7a67a169ebdda05621e77fc4e062762a98cd19d38ae1",
+      "rebuild_sha256": "5d71abc6d1706a76ab9a7a67a169ebdda05621e77fc4e062762a98cd19d38ae1"
+    },
+    "caelum_xor3_solver": {
+      "identity": true,
+      "original_sha256": "ab0c3a3715e1de4efd8a54def47db2cfd3df410078f65fb6942fcb624a0272c2",
+      "rebuild_sha256": "ab0c3a3715e1de4efd8a54def47db2cfd3df410078f65fb6942fcb624a0272c2"
+    }
+  }
+}

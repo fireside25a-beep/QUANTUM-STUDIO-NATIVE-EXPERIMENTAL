@@ -1,0 +1,674 @@
+{
+  "name": "AXIOM QFabric 0.2.0 native CPU-side feedforward",
+  "cases": [
+    {
+      "outcome": [
+        0,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 205712,
+      "sha256": "f494e73674085c090e600244f8ebc3f46700524a4add1214b2446b1d2623002d",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 9,
+      "rdseed_count": 0,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "selected",
+      "wall_ms": 0.421594
+    },
+    {
+      "outcome": [
+        0,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 195260,
+      "sha256": "25ae28d04064c89134d9e7e9ce9a71257440a28b2b1d54dfcebc63528ddf90f5",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 0,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "selected",
+      "wall_ms": 0.452549
+    },
+    {
+      "outcome": [
+        1,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 210184,
+      "sha256": "7c54a5fb250cc1828b2cb61d9d7cbc963c12496b1e54658c440a05026fda32be",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 0,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "selected",
+      "wall_ms": 0.323959
+    },
+    {
+      "outcome": [
+        1,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 296062,
+      "sha256": "939cccb15aedbf73c659cf040b564c70d66e9a19abdf09db74e7bec1688bb5b5",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 11,
+      "rdseed_count": 0,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "selected",
+      "wall_ms": 0.411289
+    },
+    {
+      "outcome": [
+        1,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 237380,
+      "sha256": "b4e6b42d449e6bcf687bc905d7791c1889be3767d292997d8677e1c9d3fabb0c",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 11,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 0,
+      "wall_ms": 0.407823
+    },
+    {
+      "outcome": [
+        0,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 342212,
+      "sha256": "b3debcb21303264cca8c16c0c6b25f87b6245a32654c620ba9c020f524896157",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 1,
+      "wall_ms": 0.350829
+    },
+    {
+      "outcome": [
+        1,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 314028,
+      "sha256": "79e7ca919d0683addcdd3edeba770b189de97b1c3f9713c5b79b74ac1d3bc43c",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 2,
+      "wall_ms": 0.343027
+    },
+    {
+      "outcome": [
+        0,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 252798,
+      "sha256": "2e68e8fb5c6da8fa7d6ca4487f951f0803188ec0211a9a602db58b5e4342cdeb",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 9,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 3,
+      "wall_ms": 0.320294
+    },
+    {
+      "outcome": [
+        0,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 269906,
+      "sha256": "d509cbd01511fb90868108ab48e53dae31161856a576bce3be609657ee48df2a",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 4,
+      "wall_ms": 0.361635
+    },
+    {
+      "outcome": [
+        0,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 254046,
+      "sha256": "cc78e91d6304f868c9e06798e3839bf645810eca74ceeafcf5f1218974ed5097",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 5,
+      "wall_ms": 0.31036
+    },
+    {
+      "outcome": [
+        1,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 859924,
+      "sha256": "28020d3bed3de72f9e6455f8611cc00e7cbd6f0c34d5623a7637797c9a35cdbf",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 11,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 6,
+      "wall_ms": 0.733806
+    },
+    {
+      "outcome": [
+        1,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 267098,
+      "sha256": "519d052da75c25cf901401607613b0b0a7088d97d6500e9a6e5b001797531719",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 7,
+      "wall_ms": 0.427432
+    },
+    {
+      "outcome": [
+        0,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 274196,
+      "sha256": "879ff1c44b59fc20542ff1365ad9eade800d0304797ab390b46e1af6bc0f1063",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 8,
+      "wall_ms": 0.481693
+    },
+    {
+      "outcome": [
+        1,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 231920,
+      "sha256": "073df5aad39a534a6c4870093066a04ac4569718f8663d0899af9a9556383439",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 9,
+      "wall_ms": 0.386792
+    },
+    {
+      "outcome": [
+        1,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 279890,
+      "sha256": "85d15d9320a6b37f0f33fa0e79a71b5ee8125403381736b27b4e343150f67f3a",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 11,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 10,
+      "wall_ms": 0.386472
+    },
+    {
+      "outcome": [
+        0,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 295958,
+      "sha256": "d0bf8d5b16afea9f20146981782bccf4fd425a12fb0ccd1fbea2a524b20e6eb5",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 11,
+      "wall_ms": 0.423347
+    },
+    {
+      "outcome": [
+        1,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 359346,
+      "sha256": "caa6a472f20fc2bb18948a543347eff9a0a084ff4e89bedb9460fc3161d9dc0a",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 11,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 12,
+      "wall_ms": 0.402155
+    },
+    {
+      "outcome": [
+        0,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 184080,
+      "sha256": "0df545897df0f998c24f88478f22f8731aef7d25a96d604e020e97360c615857",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 9,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 13,
+      "wall_ms": 0.399772
+    },
+    {
+      "outcome": [
+        1,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 532792,
+      "sha256": "8eb825605ccb4676028746baf15cd9e4382c30b816292f41c8e588dd4c03eb5c",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 14,
+      "wall_ms": 0.54761
+    },
+    {
+      "outcome": [
+        1,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 181194,
+      "sha256": "525ae402a0e5123d0ee40733ab16ee49fca58b609a7db858657f946b6d30a1a0",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 15,
+      "wall_ms": 0.342206
+    },
+    {
+      "outcome": [
+        0,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 163930,
+      "sha256": "69e36970bc20ad59c7d45b06ead51d395c7e28e41db9d7b731b0e7802965af8c",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 9,
+      "rdseed_count": 0,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "selected",
+      "wall_ms": 0.288346
+    },
+    {
+      "outcome": [
+        0,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 233922,
+      "sha256": "254a9614fcbd7b7ff7dc9170746ab6f01115648340e5b61a1b729f6940a40345",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 0,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "selected",
+      "wall_ms": 0.310199
+    },
+    {
+      "outcome": [
+        1,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 160160,
+      "sha256": "257429e1be7d62bff5e46ce11417c1f2a626884fc37f8e9473c0afc7e90aa330",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 0,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "selected",
+      "wall_ms": 0.322878
+    },
+    {
+      "outcome": [
+        1,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 146172,
+      "sha256": "fdfaa0ecafb3173b18b0cfcef247dcec3ceba1362dd3fa9550c25aa81eca933c",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 11,
+      "rdseed_count": 0,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "selected",
+      "wall_ms": 0.285082
+    },
+    {
+      "outcome": [
+        1,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 147680,
+      "sha256": "0368a4aa495b04a8ae832dd487de0cf44e655e79498a15f287db541f5ebfeb34",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 0,
+      "wall_ms": 0.276599
+    },
+    {
+      "outcome": [
+        0,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 234520,
+      "sha256": "0dd74cc0320c4ece3debecbeeddd942a9e6c5eef56bbdb77d513a45786dc06b4",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 9,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 1,
+      "wall_ms": 0.315047
+    },
+    {
+      "outcome": [
+        1,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 172302,
+      "sha256": "e2a3a0e2d021241c29c1e6f35be9b2fc40b5a247eed55e57669b3d0c6cfe4c77",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 11,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 2,
+      "wall_ms": 0.308627
+    },
+    {
+      "outcome": [
+        1,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 203424,
+      "sha256": "8b96474b2ac1e37330b2892f4ce78a3f0a83cb53d5bc1608e250627c558cd8e7",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 11,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 3,
+      "wall_ms": 0.544436
+    },
+    {
+      "outcome": [
+        1,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 139594,
+      "sha256": "28c7ce00d7f90dd522c301d4da76085fe3c84b4ecf7c6f9b48351e6e4c421cd8",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 4,
+      "wall_ms": 0.318311
+    },
+    {
+      "outcome": [
+        0,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 148330,
+      "sha256": "7f4e839fe2748a3aa7643b82a7802dfc13da4379709aec21daa1a5610d3be455",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 9,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 5,
+      "wall_ms": 0.37114
+    },
+    {
+      "outcome": [
+        0,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 190944,
+      "sha256": "2679559197aa645206bc5c611bc391b729d2f3cc0954793d4a8e35a9d5d94fe2",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 9,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 6,
+      "wall_ms": 0.501892
+    },
+    {
+      "outcome": [
+        0,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 987922,
+      "sha256": "6064102737e9138f2265abfd521373c2f8f99af00694aaf262f1cc6e35be1242",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 7,
+      "wall_ms": 0.813414
+    },
+    {
+      "outcome": [
+        0,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 231010,
+      "sha256": "7f56ba855cb67456afb1ce6d5bf707dbeda8f45a145a6c7f1b082fcec4f9a111",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 9,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 8,
+      "wall_ms": 0.412571
+    },
+    {
+      "outcome": [
+        0,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 354380,
+      "sha256": "2b20ac567dbd0be52cd21a8fdf7cc1c8c1e00f879a6fdd4565edc6c17e3623bd",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 9,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 9,
+      "wall_ms": 0.454662
+    },
+    {
+      "outcome": [
+        0,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 309972,
+      "sha256": "d449a36373cbcb7c8025e5fb41fdf64c9577be6078dc542d4d5dad75cb56811f",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 9,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 10,
+      "wall_ms": 0.422996
+    },
+    {
+      "outcome": [
+        1,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 160914,
+      "sha256": "92d7486343a93c14da1c6eacfc4737ae63c2fdd818f2b76d950877b570223835",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 11,
+      "wall_ms": 0.474873
+    },
+    {
+      "outcome": [
+        0,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 162136,
+      "sha256": "d1c0c4d5da9ecee52b2d0628a5a86a64878565b72947a1128ba63f4014b03012",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 9,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 12,
+      "wall_ms": 0.315677
+    },
+    {
+      "outcome": [
+        1,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 240552,
+      "sha256": "96579cb218a000f460fd7b7ed5fcd3ccfc9658c5ece90185cf1be4d812bb3711",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 11,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 13,
+      "wall_ms": 0.356698
+    },
+    {
+      "outcome": [
+        0,
+        1
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 174772,
+      "sha256": "064b7a45ce04f42beaca410ac05cbaf30db4c8344ab328bdd3b59d8f42bf2cfe",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 10,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 14,
+      "wall_ms": 0.401825
+    },
+    {
+      "outcome": [
+        0,
+        0
+      ],
+      "max_abs_amplitude_error": 0.0,
+      "cycles": 247182,
+      "sha256": "e5a2a0bf11a1bc7bb1624bd8fe67f2f8f52482358fd81a22061f1d09725a92bd",
+      "exact_measurement_event_count": 2,
+      "posted_microops": 9,
+      "rdseed_count": 2,
+      "stem": "teleport_phase_cpu_feedforward",
+      "mode": "rdseed",
+      "index": 15,
+      "wall_ms": 0.406692
+    }
+  ],
+  "refusals": [
+    {
+      "program": "teleport_cpu_feedforward",
+      "case": "invalid_selector",
+      "exit": 65,
+      "stdout_bytes": 0
+    },
+    {
+      "program": "teleport_cpu_feedforward",
+      "case": "invalid_measurement_qubit",
+      "exit": 65,
+      "stdout_bytes": 0
+    },
+    {
+      "program": "teleport_phase_cpu_feedforward",
+      "case": "invalid_selector",
+      "exit": 65,
+      "stdout_bytes": 0
+    },
+    {
+      "program": "teleport_phase_cpu_feedforward",
+      "case": "invalid_measurement_qubit",
+      "exit": 65,
+      "stdout_bytes": 0
+    }
+  ],
+  "reproducible": {
+    "teleport_cpu_feedforward": "b11ef75fab2c4374313abae68f540bf12cd0ceb58cd8fc61718b21c4e3719850",
+    "teleport_phase_cpu_feedforward": "d62ca775a01480a4c336f1405b9e95905180eff44ac68fca726e7b1dd6e5ad41"
+  },
+  "negative_mutation": {
+    "disable_cpu_conditional_X_changes_quantum_state": true,
+    "max_abs_error_vs_correct_teleport": 0.2705980500730984
+  },
+  "passed_native_execution_cases": 40,
+  "passed_invalid_cases": 4,
+  "success": true
+}

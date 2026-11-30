@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this open research artifact, cite the version and distinguish the proved local statements from the open conjecture."
+title: "Explicit-Clause Quantum Decision for 3-CNF: Reversible Predicates, Restricted Results, and an Open Circuit Conjecture"
+authors:
+  - family-names: Moraru
+    given-names: Alexandru
+version: "1.1.0"
+date-released: 2026-11-29
+type: software
+abstract: "Open mathematical research artifact with source, archived evidence, formal component lemmas and a precise finite-angle circuit scheduling conjecture. No unconditional complexity-class inclusion is claimed."

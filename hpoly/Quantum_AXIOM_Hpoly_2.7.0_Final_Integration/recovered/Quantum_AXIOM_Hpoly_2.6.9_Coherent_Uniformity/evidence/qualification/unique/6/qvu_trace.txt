@@ -1,0 +1,71 @@
+QVU_STEP step=0 op=1 q0=0 q1=0 c0=0 hash=97fe7b2ab9fd8825 classical=0
+QVU_STEP step=1 op=1 q0=1 q1=0 c0=0 hash=1c9cfa133b2e4325 classical=0
+QVU_STEP step=2 op=1 q0=2 q1=0 c0=0 hash=d3a4ad29d73aaf25 classical=0
+QVU_STEP step=3 op=1 q0=3 q1=0 c0=0 hash=9258089b7e7997e5 classical=0
+QVU_STEP step=4 op=1 q0=4 q1=0 c0=0 hash=116892e1f447f425 classical=0
+QVU_STEP step=5 op=1 q0=5 q1=0 c0=0 hash=008d05c906c82425 classical=0
+QVU_FINAL qubits=6 cbits=6 operations=6 classical=0 norm=1152921487426977856 seedtag=0000000000000000
+QVU_AMP index=0 re=134217727 im=0
+QVU_AMP index=1 re=134217727 im=0
+QVU_AMP index=2 re=134217727 im=0
+QVU_AMP index=3 re=134217727 im=0
+QVU_AMP index=4 re=134217727 im=0
+QVU_AMP index=5 re=134217727 im=0
+QVU_AMP index=6 re=134217727 im=0
+QVU_AMP index=7 re=134217727 im=0
+QVU_AMP index=8 re=134217727 im=0
+QVU_AMP index=9 re=134217727 im=0
+QVU_AMP index=10 re=134217727 im=0
+QVU_AMP index=11 re=134217727 im=0
+QVU_AMP index=12 re=134217727 im=0
+QVU_AMP index=13 re=134217727 im=0
+QVU_AMP index=14 re=134217727 im=0
+QVU_AMP index=15 re=134217727 im=0
+QVU_AMP index=16 re=134217727 im=0
+QVU_AMP index=17 re=134217727 im=0
+QVU_AMP index=18 re=134217727 im=0
+QVU_AMP index=19 re=134217727 im=0
+QVU_AMP index=20 re=134217727 im=0
+QVU_AMP index=21 re=134217727 im=0
+QVU_AMP index=22 re=134217727 im=0
+QVU_AMP index=23 re=134217727 im=0
+QVU_AMP index=24 re=134217727 im=0
+QVU_AMP index=25 re=134217727 im=0
+QVU_AMP index=26 re=134217727 im=0
+QVU_AMP index=27 re=134217727 im=0
+QVU_AMP index=28 re=134217727 im=0
+QVU_AMP index=29 re=134217727 im=0
+QVU_AMP index=30 re=134217727 im=0
+QVU_AMP index=31 re=134217727 im=0
+QVU_AMP index=32 re=134217727 im=0
+QVU_AMP index=33 re=134217727 im=0
+QVU_AMP index=34 re=134217727 im=0
+QVU_AMP index=35 re=134217727 im=0
+QVU_AMP index=36 re=134217727 im=0
+QVU_AMP index=37 re=134217727 im=0
+QVU_AMP index=38 re=134217727 im=0
+QVU_AMP index=39 re=134217727 im=0
+QVU_AMP index=40 re=134217727 im=0
+QVU_AMP index=41 re=134217727 im=0
+QVU_AMP index=42 re=134217727 im=0
+QVU_AMP index=43 re=134217727 im=0
+QVU_AMP index=44 re=134217727 im=0
+QVU_AMP index=45 re=134217727 im=0
+QVU_AMP index=46 re=134217727 im=0
+QVU_AMP index=47 re=134217727 im=0
+QVU_AMP index=48 re=134217727 im=0
+QVU_AMP index=49 re=134217727 im=0
+QVU_AMP index=50 re=134217727 im=0
+QVU_AMP index=51 re=134217727 im=0
+QVU_AMP index=52 re=134217727 im=0
+QVU_AMP index=53 re=134217727 im=0
+QVU_AMP index=54 re=134217727 im=0
+QVU_AMP index=55 re=134217727 im=0
+QVU_AMP index=56 re=134217727 im=0
+QVU_AMP index=57 re=134217727 im=0
+QVU_AMP index=58 re=134217727 im=0
+QVU_AMP index=59 re=134217727 im=0
+QVU_AMP index=60 re=134217727 im=0
+QVU_AMP index=61 re=134217727 im=0
+QVU_AMP index=62 re=134217727 im=0
+QVU_AMP index=63 re=134217727 im=0

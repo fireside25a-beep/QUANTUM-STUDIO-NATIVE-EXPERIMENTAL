@@ -1,0 +1,8 @@
+{
+  "all_pass": true,
+  "canonical_files_compared": 477,
+  "byte_identical": true,
+  "excluded": "measured stage timings",
+  "count_recovery_files": 59,
+  "independent_clean_replays": 2
+}

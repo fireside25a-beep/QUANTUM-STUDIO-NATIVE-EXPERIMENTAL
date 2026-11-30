@@ -1,0 +1,150 @@
+# Native ANF64 source compiler for standalone Q30 AXIOM IQFT executor.
+# Syntax: IQFT <n=1..20> <mode=1 basis, 2 period, 3 phase> <value> <dump=0|1>
+# Emits canonical 64-byte checksum-sealed AXIQFT06 packet. No C runtime.
+code
+label start
+addr 12 input
+imm 13 0
+label read_source
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 255
+sub 2 13
+syscall
+test 0 0
+jl refuse
+jz read_done
+add 13 0
+imm 3 254
+cmp 13 3
+ja refuse
+jmp read_source
+label read_done
+addr 12 input
+add 13 12
+call required_token
+addr 6 token
+load8 0 6
+imm 3 73
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 81
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 70
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 84
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+test 0 0
+jnz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 20
+cmp 0 3
+ja refuse
+addr 6 nq
+store 6 0
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 3
+cmp 0 3
+ja refuse
+addr 6 mode
+store 6 0
+call unsigned_number
+addr 6 param
+store 6 0
+call unsigned_number
+imm 3 1
+cmp 0 3
+ja refuse
+addr 6 output_flag
+store 6 0
+call next_token
+test 0 0
+jnz refuse
+# Validate values using full computed width, no canned circuits.
+addr 6 nq
+load 1 6
+imm 0 1
+label size_loop
+shl 0 1
+dec 1
+jnz size_loop
+addr 6 dimension
+store 6 0
+addr 6 param
+load 1 6
+addr 6 mode
+load 2 6
+imm 3 2
+cmp 2 3
+jz period_check
+cmp 1 0
+jae refuse
+jmp build_header
+label period_check
+test 1 1
+jz refuse
+cmp 1 0
+ja refuse
+mov 3 1
+dec 3
+and 3 1
+test 3 3
+jnz refuse
+label build_header
+addr 6 packet_header
+imm 0 3904713537918425153
+store 6 0
+imm 3 8
+add 6 3
+imm 0 1
+store 6 0
+add 6 3
+addr 7 nq
+load 0 7
+store 6 0
+add 6 3
+addr 7 mode
+load 0 7
+addr 7 output_flag
+load 1 7
+test 1 1
+jz flag_complete
+imm 3 256
+add 0 3
+label flag_complete
+store 6 0
+imm 3 8
+add 6 3
+addr 7 param
+load 0 7
+store 6 0
+# trailing payload length and hash already zero in ELF zero-init BSS.
+addr 6 packet_header
+imm 2 56
+call hash_bytes
+addr 6 packet_header
+imm 3 56
+add 6 3
+store 6 0
+addr 6 packet_header
+imm 2 64
+jmp write_output

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite this work."
+title: "Quantum AXIOM: Theoretical Direction and Canonical Native Research"
+authors:
+  - family-names: Moraru
+    given-names: Alexandru
+version: 2.2.0
+date-released: 2026-11-30
+type: software

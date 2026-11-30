@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "passed": 31,
+    "failed": 0,
+    "not_run": 4
+  },
+  "PASS": [
+    "Independent graph oracle agrees on all 96 frames/cell values",
+    "Compiled assembly has 8 distinct cell assignments",
+    "No source mutations in the archived original",
+    "Boot signature and 512-byte first stage",
+    "Boot raw layout exact, first sector and stage2 contiguous",
+    "Native monitor fits bounded 4096 bytes",
+    "Boot emits BIOS disk READ only opcode AH=02 and INT13 exactly once",
+    "Native stage2 has zero BIOS disk interrupts",
+    "Native stage2 has zero 64-bit Linux syscall opcodes",
+    "Native stage2 does not write I/O ports explicitly",
+    "Stage2 does not contain executable format headers",
+    "Native image is bounded under VGA minimum memory",
+    "Trace shows monotonically increasing epoch and nonce",
+    "Negative compiler rejection: unknown instruction",
+    "Negative compiler rejection: forward reference",
+    "Optimized-mode (-O) rejects: forward reference",
+    "Negative compiler rejection: extra capability",
+    "Optimized-mode (-O) rejects: extra capability",
+    "Negative compiler rejection: region owner escalation",
+    "Negative compiler rejection: unbounded frame",
+    "Optimized-mode (-O) rejects: unbounded frame",
+    "Negative compiler rejection: duplicate cell name",
+    "Negative compiler rejection: remove transfer",
+    "Negative compiler rejection: invalid region destination",
+    "Negative compiler rejection: missing output",
+    "Negative compiler rejection: invalid imm",
+    "Negative compiler rejection: noncanonical symbol",
+    "Negative compiler rejection: duplicate output",
+    "Reproducible native stage binary from fresh build",
+    "Vine VM original ZIP CRC",
+    "Vine VM original files unchanged and total count 223"
+  ],
+  "FAIL": [],
+  "NOT_RUN": [
+    "QEMU/Bochs guest boot (not installed)",
+    "Real hardware startup (forbidden pending external safety review)",
+    "VM privilege separation/hardware emulation verified",
+    "Native graphics framebuffer screenshot (requires guest execution)"
+  ]
+}

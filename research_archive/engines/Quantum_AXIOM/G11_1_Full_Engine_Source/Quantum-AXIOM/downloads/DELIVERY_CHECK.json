@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "assets": [
+    {
+      "file": "axiom-g11.1-linux-x86_64.zip",
+      "extraction_verified": true,
+      "presentation_included": false,
+      "tampering_refused": true
+    },
+    {
+      "file": "axiom-g11.1-complete.zip",
+      "extraction_verified": true,
+      "presentation_included": true,
+      "tampering_refused": true
+    }
+  ],
+  "readme_svg_panels": [
+    "architecture.svg",
+    "downloads.svg",
+    "hero.svg",
+    "verification.svg"
+  ],
+  "relocatable_native_demo": "PASS",
+  "native_seed_to_three_source_compilations": "PASS",
+  "executed_next_seed": "PASS",
+  "dense_compile_inspect_execute": "PASS",
+  "complete_project_files_byte_verified": 338,
+  "complete_application_files_byte_verified": 308,
+  "git_export_project_files": 338,
+  "verified_rebuild_outputs_compared": 61
+}

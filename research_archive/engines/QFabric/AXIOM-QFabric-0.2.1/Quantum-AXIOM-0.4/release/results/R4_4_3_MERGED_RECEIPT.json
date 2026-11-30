@@ -1,0 +1,69 @@
+{
+  "archive_integrity": "See SHA256SUMS_R4_4_3.txt and outside ZIP SHA256",
+  "current_milestone_overlay": "roadmap/MILESTONES_R4_4_3.json",
+  "date": "2026-11-13",
+  "execution_architecture": "ANF64 self-hosted Linux x86-64 native ELF; classical symbolic exact hidden-shift family; no C/Rust quantum runtime",
+  "historical_pins": {
+    "roadmap/MILESTONES.json": "4cd6e6c31ef72e32286b7ab0ff76876baf74adf56b4fd1bea1a90ce28abdc0b8",
+    "roadmap/PLAN_PIN.json": "c1af2da8d1d3c9d040ece5dc5019290f526c1da9bbc4d2acdf3f8752b7aab1f5"
+  },
+  "native_executable_sha256": {
+    "build/r4_4/axhs_emitter.x86_64": "77a195ca3b93635694c52505cbd36a539060fe80ae18220ef0b11cdb54374d48",
+    "build/r4_4/packet_executor.x86_64": "b9b3984e0f7eb12fa3d3267b202351cc0f63db4deb3b083606df70dbd648f52b",
+    "build/r4_4/phase_walsh.x86_64": "4921809b5a29cfa4323677de07c3383be7224fa526b8da3d475c2188bf1f7e15"
+  },
+  "native_source_sha256": {
+    "bent_engine.anf": "c69bde583dab3fcf496da5f048670ecc7a7eebc049a10bcd4c0b2baccf34751c",
+    "emitter_gates.anf": "6f7393628443ef40436b0838ac4f666dc72b5e4a0f17c64b347269c33b246439",
+    "emitter_input.anf": "b61f2b42e20478d4e581b4f19309f76ea49789b974364ad77b0c3d13e9e6b778",
+    "emitter_storage.anf": "ae242d1d5680e41603d069c4a27c37bfefd58924766a2d14fa34d564a3553a9c",
+    "error_message.anf": "6761695d1cee1d3af58e57d43c021593e369dec41b31efe09466b6e29d6e8750",
+    "mask_helper.anf": "e34992cdbb11a76b246516670c96d7eda8796229e93aaf8d9f3a7add35f748df",
+    "packet_executor.anf": "7646a6a3c66a89c05fd5d54afa4784a55da3e7fdaae918e7c34df6fea058404d",
+    "packet_executor_helpers.anf": "8bd8af79a742e312309881a603fa2dc390fa9b903276e998609361ac0064d1f4",
+    "packet_executor_storage.anf": "fed2736aeb1a6e817d03e7bd93f6ec4701a64a9df24e4f110a223f2ba6f810a3",
+    "packet_support.anf": "f3c0c7ceb547f5e8bce4c3ecb5eac613690f6fbf0f3f55ec885f6a21d2675c2f",
+    "parse_helpers.anf": "78093fc24e3feaadd04171b8f116a335b0eda9443b25af81c1eddcc6f6a4f2d3",
+    "storage.anf": "76fe73f19d2ef40a6c797311f2d2ca15c6cdf9bfa5cf30c229adbb67888a51a1"
+  },
+  "not_proven": [
+    "arbitrary 56-qubit quantum execution",
+    "general non-Clifford measurement feedback",
+    "genuine physical qubit processing",
+    "AXHST11 56q gate-by-gate inverse history",
+    "cryptographic hardness",
+    "cross-framework speed superiority",
+    "all P00\u2013P19/Q00\u2013Q17 milestones completed",
+    "full extended historical G11 oracle campaign"
+  ],
+  "receipt_log_sha256": {
+    "R4_4_3_FULL_NATIVE_MATRIX.log": "7f34b0f5ecb50efd79898eb65c2f69a858f6e0a686755d50cc7a38eff3e1278a",
+    "R4_4_3_OLD_56Q_RECHECK.log": "5d9e549b89309d666c0d27633bb7d5e196c15ee0cf09c085fcc0b22ae953829e",
+    "R4_4_3_R4_3_RECHECK.log": "137ff6496011d77f19201482ae7cc6d48d648ae0be6828b945f6047c1f2700de"
+  },
+  "release": "R4.4.3",
+  "representative_56_qubit_case": {
+    "ccz": 52,
+    "cz": 56,
+    "gate_records": 364,
+    "hadamards": 168,
+    "queried_target_amplitude": "one at secret; zero at tested off-target",
+    "secret": 123456789,
+    "t_tdg": 56,
+    "width": 56,
+    "x": 32
+  },
+  "source_contract": "Restricted Maiorana\u2013McFarland bent hidden-shift family; gate packet source parsed and checked by native ANF64; 56q results exact only within that family",
+  "test_status": "PASS_FOR_SPECIFIED_BOUNDED_SCOPE",
+  "verified_tests": {
+    "actual_native_packet_executions": 378,
+    "even_register_widths_tested": "4 through 56 in steps of 2",
+    "extra_bin_checksum_receipts": 4,
+    "historical_r4_3_pin_check": "PASS",
+    "historical_r4_3_regression": "PASS",
+    "named_packet_cases": 7,
+    "older_56q_symbolic_test": "PASS",
+    "same_packet_independent_native_exact_path_checks": 28,
+    "semantic_malformed_packet_refusals": 10
+  }
+}

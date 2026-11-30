@@ -1,0 +1,10423 @@
+{
+  "cases": 237,
+  "sat": 149,
+  "unsat": 88,
+  "exhaustive": 18078,
+  "scaling": [
+    {
+      "width": 1,
+      "H": 1,
+      "readouts": 1,
+      "encoded_bytes": 10,
+      "native_ns": 445086,
+      "tableau_replay_0": {
+        "events": 1,
+        "runtime_ns": 970921,
+        "flags": [
+          2
+        ]
+      },
+      "tableau_replay_1": {
+        "events": 1,
+        "runtime_ns": 397475,
+        "flags": [
+          2
+        ]
+      },
+      "dense": {
+        "amplitudes": 2,
+        "fixed_point_amplitude": 759250125,
+        "runtime_ns": 1136963
+      },
+      "times_ns": [
+        445086,
+        563177,
+        4974354,
+        355450,
+        406439
+      ],
+      "median_ns": 445086,
+      "models": 1,
+      "tickets": "2",
+      "cadical_ns": 2002459
+    },
+    {
+      "width": 2,
+      "H": 2,
+      "readouts": 2,
+      "encoded_bytes": 19,
+      "native_ns": 620477,
+      "tableau_replay_0": {
+        "events": 2,
+        "runtime_ns": 326202,
+        "flags": [
+          2
+        ]
+      },
+      "tableau_replay_1": {
+        "events": 2,
+        "runtime_ns": 396867,
+        "flags": [
+          2
+        ]
+      },
+      "dense": {
+        "amplitudes": 4,
+        "fixed_point_amplitude": 536870912,
+        "runtime_ns": 1059175
+      },
+      "times_ns": [
+        620477,
+        474814,
+        315596,
+        3653403,
+        425422
+      ],
+      "median_ns": 474814,
+      "models": 1,
+      "tickets": "4",
+      "cadical_ns": 2008990
+    },
+    {
+      "width": 3,
+      "H": 3,
+      "readouts": 3,
+      "encoded_bytes": 30,
+      "native_ns": 555680,
+      "tableau_replay_0": {
+        "events": 3,
+        "runtime_ns": 333081,
+        "flags": [
+          2
+        ]
+      },
+      "tableau_replay_1": {
+        "events": 3,
+        "runtime_ns": 474988,
+        "flags": [
+          2
+        ]
+      },
+      "dense": {
+        "amplitudes": 8,
+        "fixed_point_amplitude": 379625062,
+        "runtime_ns": 1208580
+      },
+      "times_ns": [
+        555680,
+        299705,
+        331340,
+        533369,
+        274622
+      ],
+      "median_ns": 331340,
+      "models": 1,
+      "tickets": "8",
+      "cadical_ns": 1737671
+    },
+    {
+      "width": 4,
+      "H": 4,
+      "readouts": 4,
+      "encoded_bytes": 43,
+      "native_ns": 565688,
+      "tableau_replay_0": {
+        "events": 4,
+        "runtime_ns": 294898,
+        "flags": [
+          2
+        ]
+      },
+      "tableau_replay_1": {
+        "events": 4,
+        "runtime_ns": 453185,
+        "flags": [
+          2
+        ]
+      },
+      "dense": {
+        "amplitudes": 16,
+        "fixed_point_amplitude": 268435455,
+        "runtime_ns": 1076988
+      },
+      "times_ns": [
+        565688,
+        448550,
+        272976,
+        446118,
+        245286
+      ],
+      "median_ns": 446118,
+      "models": 1,
+      "tickets": "16",
+      "cadical_ns": 8362565
+    },
+    {
+      "width": 6,
+      "H": 6,
+      "readouts": 6,
+      "encoded_bytes": 75,
+      "native_ns": 568417,
+      "tableau_replay_0": {
+        "events": 6,
+        "runtime_ns": 1532216,
+        "flags": [
+          2
+        ]
+      },
+      "tableau_replay_1": {
+        "events": 6,
+        "runtime_ns": 816097,
+        "flags": [
+          2
+        ]
+      },
+      "dense": {
+        "amplitudes": 64,
+        "fixed_point_amplitude": 134217727,
+        "runtime_ns": 1358580
+      },
+      "times_ns": [
+        568417,
+        599742,
+        582170,
+        377323,
+        366397
+      ],
+      "median_ns": 568417,
+      "models": 1,
+      "tickets": "64",
+      "cadical_ns": 2003567
+    },
+    {
+      "width": 8,
+      "H": 8,
+      "readouts": 8,
+      "encoded_bytes": 115,
+      "native_ns": 381253,
+      "tableau_replay_0": {
+        "events": 8,
+        "runtime_ns": 360570,
+        "flags": [
+          2
+        ]
+      },
+      "tableau_replay_1": {
+        "events": 8,
+        "runtime_ns": 360436,
+        "flags": [
+          2
+        ]
+      },
+      "dense": {
+        "amplitudes": 256,
+        "fixed_point_amplitude": 67108862,
+        "runtime_ns": 1724223
+      },
+      "times_ns": [
+        381253,
+        453617,
+        601332,
+        265596,
+        385934
+      ],
+      "median_ns": 385934,
+      "models": 1,
+      "tickets": "256",
+      "cadical_ns": 2241046
+    },
+    {
+      "width": 10,
+      "H": 10,
+      "readouts": 10,
+      "encoded_bytes": 163,
+      "native_ns": 410165,
+      "tableau_replay_0": {
+        "events": 10,
+        "runtime_ns": 527720,
+        "flags": [
+          2
+        ]
+      },
+      "tableau_replay_1": {
+        "events": 10,
+        "runtime_ns": 455497,
+        "flags": [
+          2
+        ]
+      },
+      "dense": {
+        "amplitudes": 1024,
+        "fixed_point_amplitude": 33554430,
+        "runtime_ns": 2198481
+      },
+      "times_ns": [
+        410165,
+        585171,
+        996600,
+        424028,
+        530118
+      ],
+      "median_ns": 530118,
+      "models": 1,
+      "tickets": "1024",
+      "cadical_ns": 2703979
+    },
+    {
+      "width": 12,
+      "H": 12,
+      "readouts": 12,
+      "encoded_bytes": 219,
+      "native_ns": 485452,
+      "tableau_replay_0": {
+        "events": 12,
+        "runtime_ns": 483396,
+        "flags": [
+          2
+        ]
+      },
+      "tableau_replay_1": {
+        "events": 12,
+        "runtime_ns": 351550,
+        "flags": [
+          2
+        ]
+      },
+      "dense": {
+        "amplitudes": 4096,
+        "fixed_point_amplitude": 16777214,
+        "runtime_ns": 9033293
+      },
+      "times_ns": [
+        485452,
+        672084,
+        362477,
+        644778,
+        584707
+      ],
+      "median_ns": 584707,
+      "models": 1,
+      "tickets": "4096",
+      "cadical_ns": 2541522
+    },
+    {
+      "width": 128,
+      "H": 128,
+      "readouts": 128,
+      "encoded_bytes": 17155,
+      "native_ns": 744893,
+      "tableau_replay_0": {
+        "events": 128,
+        "runtime_ns": 1885070,
+        "flags": [
+          2
+        ]
+      },
+      "tableau_replay_1": {
+        "events": 128,
+        "runtime_ns": 721680,
+        "flags": [
+          2
+        ]
+      },
+      "times_ns": [
+        744893,
+        1592428,
+        905887,
+        961363,
+        827579
+      ],
+      "median_ns": 905887,
+      "models": 1,
+      "tickets": "340282366920938463463374607431768211456",
+      "cadical_ns": 2390025
+    },
+    {
+      "width": 1024,
+      "H": 1024,
+      "readouts": 1024,
+      "encoded_bytes": 1054723,
+      "native_ns": 9405181,
+      "tableau_replay_0": {
+        "events": 1024,
+        "runtime_ns": 23971064,
+        "flags": [
+          2
+        ]
+      },
+      "tableau_replay_1": {
+        "events": 1024,
+        "runtime_ns": 23029993,
+        "flags": [
+          2
+        ]
+      },
+      "times_ns": [
+        9405181,
+        5672118,
+        6970672,
+        4161936,
+        7641164
+      ],
+      "median_ns": 6970672,
+      "models": 1,
+      "tickets": "179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+      "cadical_ns": 4139725
+    },
+    {
+      "width": 2047,
+      "H": 2047,
+      "readouts": 2047,
+      "encoded_bytes": 4202494,
+      "native_ns": 67073393,
+      "tableau_replay_0": {
+        "events": 2047,
+        "runtime_ns": 83142841,
+        "flags": [
+          2
+        ]
+      },
+      "tableau_replay_1": {
+        "events": 2047,
+        "runtime_ns": 79144173,
+        "flags": [
+          2
+        ]
+      },
+      "times_ns": [
+        67073393,
+        15823387,
+        17819429,
+        7259650,
+        7757345
+      ],
+      "median_ns": 15823387,
+      "models": 1,
+      "tickets": "16158503035655503650357438344334975980222051334857742016065172713762327569433945446598600705761456731844358980460949009747059779575245460547544076193224141560315438683650498045875098875194826053398028819192033784138396109321309878080919047169238085235290822926018152521443787945770532904303776199561965192760957166694834171210342487393282284747428088017663161029038902829665513096354230157075129296432088558362971801859230928678799175576150822952201848806616643615613562842355410104862578550863465661734839271290328348967522998634176499319107762583194718667771801067716614802322659239302476074096777926805529798115328",
+      "cadical_ns": 2546482
+    },
+    {
+      "width": 2048,
+      "H": 2048,
+      "readouts": 2048,
+      "encoded_bytes": 4206595,
+      "native_ns": 8477982,
+      "tableau_replay_0": {
+        "events": 2048,
+        "runtime_ns": 89010503,
+        "flags": [
+          2
+        ]
+      },
+      "tableau_replay_1": {
+        "events": 2048,
+        "runtime_ns": 82085419,
+        "flags": [
+          2
+        ]
+      },
+      "times_ns": [
+        8477982,
+        11749481,
+        8347921,
+        7206238,
+        7177278
+      ],
+      "median_ns": 8347921,
+      "models": 1,
+      "tickets": "32317006071311007300714876688669951960444102669715484032130345427524655138867890893197201411522913463688717960921898019494119559150490921095088152386448283120630877367300996091750197750389652106796057638384067568276792218642619756161838094338476170470581645852036305042887575891541065808607552399123930385521914333389668342420684974786564569494856176035326322058077805659331026192708460314150258592864177116725943603718461857357598351152301645904403697613233287231227125684710820209725157101726931323469678542580656697935045997268352998638215525166389437335543602135433229604645318478604952148193555853611059596230656",
+      "cadical_ns": 8713160
+    }
+  ],
+  "results": [
+    {
+      "name": "block_-1_00",
+      "n": 3,
+      "clauses": [],
+      "models": 8,
+      "tickets": 8,
+      "native_ns": 962706,
+      "cadical_ns": 9029355,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_01",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          -1,
+          -2
+        ]
+      ],
+      "models": 7,
+      "tickets": 8,
+      "native_ns": 526316,
+      "cadical_ns": 2459630,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_02",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          -1,
+          2
+        ]
+      ],
+      "models": 7,
+      "tickets": 8,
+      "native_ns": 529345,
+      "cadical_ns": 5713046,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_03",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          -1,
+          -2
+        ],
+        [
+          -3,
+          -1,
+          2
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 682420,
+      "cadical_ns": 2276009,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_04",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          1,
+          -2
+        ]
+      ],
+      "models": 7,
+      "tickets": 8,
+      "native_ns": 771493,
+      "cadical_ns": 2411743,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_05",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          -1,
+          -2
+        ],
+        [
+          -3,
+          1,
+          -2
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 503481,
+      "cadical_ns": 2069329,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_06",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          -1,
+          2
+        ],
+        [
+          -3,
+          1,
+          -2
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 524590,
+      "cadical_ns": 2131032,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_07",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          -1,
+          -2
+        ],
+        [
+          -3,
+          -1,
+          2
+        ],
+        [
+          -3,
+          1,
+          -2
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 518484,
+      "cadical_ns": 2682594,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_08",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          1,
+          2
+        ]
+      ],
+      "models": 7,
+      "tickets": 8,
+      "native_ns": 739759,
+      "cadical_ns": 2246573,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_09",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          -1,
+          -2
+        ],
+        [
+          -3,
+          1,
+          2
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 719596,
+      "cadical_ns": 2098670,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_10",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          -1,
+          2
+        ],
+        [
+          -3,
+          1,
+          2
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 486210,
+      "cadical_ns": 2225926,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_11",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          -1,
+          -2
+        ],
+        [
+          -3,
+          -1,
+          2
+        ],
+        [
+          -3,
+          1,
+          2
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 472715,
+      "cadical_ns": 2053261,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_12",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          1,
+          -2
+        ],
+        [
+          -3,
+          1,
+          2
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 582397,
+      "cadical_ns": 2185360,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_13",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          -1,
+          -2
+        ],
+        [
+          -3,
+          1,
+          -2
+        ],
+        [
+          -3,
+          1,
+          2
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 509401,
+      "cadical_ns": 1757988,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_14",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          -1,
+          2
+        ],
+        [
+          -3,
+          1,
+          -2
+        ],
+        [
+          -3,
+          1,
+          2
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 956908,
+      "cadical_ns": 2281223,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_-1_15",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          -1,
+          -2
+        ],
+        [
+          -3,
+          -1,
+          2
+        ],
+        [
+          -3,
+          1,
+          -2
+        ],
+        [
+          -3,
+          1,
+          2
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 477725,
+      "cadical_ns": 2315765,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_00",
+      "n": 3,
+      "clauses": [],
+      "models": 8,
+      "tickets": 8,
+      "native_ns": 462508,
+      "cadical_ns": 2797432,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_01",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          -2
+        ]
+      ],
+      "models": 7,
+      "tickets": 8,
+      "native_ns": 396305,
+      "cadical_ns": 1979883,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_02",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          2
+        ]
+      ],
+      "models": 7,
+      "tickets": 8,
+      "native_ns": 379077,
+      "cadical_ns": 1890646,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_03",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          -2
+        ],
+        [
+          3,
+          -1,
+          2
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 526490,
+      "cadical_ns": 2387142,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_04",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          1,
+          -2
+        ]
+      ],
+      "models": 7,
+      "tickets": 8,
+      "native_ns": 431952,
+      "cadical_ns": 1649542,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_05",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          -2
+        ],
+        [
+          3,
+          1,
+          -2
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 533159,
+      "cadical_ns": 1927556,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_06",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          2
+        ],
+        [
+          3,
+          1,
+          -2
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 416888,
+      "cadical_ns": 1802302,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_07",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          -2
+        ],
+        [
+          3,
+          -1,
+          2
+        ],
+        [
+          3,
+          1,
+          -2
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 357720,
+      "cadical_ns": 1650582,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_08",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "models": 7,
+      "tickets": 8,
+      "native_ns": 469092,
+      "cadical_ns": 1678091,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_09",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          -2
+        ],
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 521252,
+      "cadical_ns": 1796025,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_10",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          2
+        ],
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 541022,
+      "cadical_ns": 2695819,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_11",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          -2
+        ],
+        [
+          3,
+          -1,
+          2
+        ],
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 659494,
+      "cadical_ns": 1955922,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_12",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          1,
+          -2
+        ],
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 416166,
+      "cadical_ns": 1851513,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_13",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          -2
+        ],
+        [
+          3,
+          1,
+          -2
+        ],
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 382336,
+      "cadical_ns": 1668461,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_14",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          2
+        ],
+        [
+          3,
+          1,
+          -2
+        ],
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 405553,
+      "cadical_ns": 1860387,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "block_1_15",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          -2
+        ],
+        [
+          3,
+          -1,
+          2
+        ],
+        [
+          3,
+          1,
+          -2
+        ],
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 400396,
+      "cadical_ns": 1742543,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "contradict_block",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          -2
+        ],
+        [
+          3,
+          -1,
+          2
+        ],
+        [
+          3,
+          1,
+          -2
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          -3
+        ]
+      ],
+      "models": 0,
+      "tickets": 8,
+      "native_ns": 444263,
+      "cadical_ns": 1687135,
+      "cakelpr_ns": 4078722,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "duplicate",
+      "n": 2,
+      "clauses": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          -1,
+          2,
+          2
+        ]
+      ],
+      "models": 2,
+      "tickets": 4,
+      "native_ns": 466672,
+      "cadical_ns": 2056061,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "empty",
+      "n": 0,
+      "clauses": [],
+      "models": 1,
+      "tickets": 1,
+      "native_ns": 994054,
+      "cadical_ns": 2320984,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 3
+    },
+    {
+      "name": "empty_clause",
+      "n": 0,
+      "clauses": [
+        []
+      ],
+      "models": 0,
+      "tickets": 1,
+      "native_ns": 787033,
+      "cadical_ns": 2330432,
+      "cakelpr_ns": 2114219,
+      "encoded_bytes": 3
+    },
+    {
+      "name": "mixed_00",
+      "n": 3,
+      "clauses": [],
+      "models": 8,
+      "tickets": 8,
+      "native_ns": 495054,
+      "cadical_ns": 3106856,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_01",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "models": 7,
+      "tickets": 8,
+      "native_ns": 374858,
+      "cadical_ns": 1818205,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_02",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ]
+      ],
+      "models": 7,
+      "tickets": 8,
+      "native_ns": 404241,
+      "cadical_ns": 3444280,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_03",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 521646,
+      "cadical_ns": 2003846,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_04",
+      "n": 3,
+      "clauses": [
+        [
+          -1,
+          2,
+          3
+        ]
+      ],
+      "models": 7,
+      "tickets": 8,
+      "native_ns": 536397,
+      "cadical_ns": 2274905,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_05",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 424142,
+      "cadical_ns": 2379803,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_06",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 405760,
+      "cadical_ns": 1971230,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_07",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 619117,
+      "cadical_ns": 1977798,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_08",
+      "n": 3,
+      "clauses": [
+        [
+          -1,
+          -2,
+          3
+        ]
+      ],
+      "models": 7,
+      "tickets": 8,
+      "native_ns": 691995,
+      "cadical_ns": 2215705,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_09",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 505116,
+      "cadical_ns": 2001199,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_10",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 561680,
+      "cadical_ns": 1861765,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_11",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 887244,
+      "cadical_ns": 2027079,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_12",
+      "n": 3,
+      "clauses": [
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 1033470,
+      "cadical_ns": 2059131,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_13",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 436296,
+      "cadical_ns": 4020171,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_14",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 556584,
+      "cadical_ns": 4894161,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_15",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 12541847,
+      "cadical_ns": 29971478,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_16",
+      "n": 3,
+      "clauses": [
+        [
+          -1
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 550333,
+      "cadical_ns": 2211355,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_17",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 1191321,
+      "cadical_ns": 1813366,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_18",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 426161,
+      "cadical_ns": 2150435,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_19",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 472090,
+      "cadical_ns": 1958368,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_20",
+      "n": 3,
+      "clauses": [
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 415590,
+      "cadical_ns": 2601907,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_21",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 688745,
+      "cadical_ns": 8314888,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_22",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 458414,
+      "cadical_ns": 1734125,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_23",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 458550,
+      "cadical_ns": 1856063,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_24",
+      "n": 3,
+      "clauses": [
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 489142,
+      "cadical_ns": 2336791,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_25",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 721383,
+      "cadical_ns": 5720411,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_26",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 497935,
+      "cadical_ns": 2049196,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_27",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 399195,
+      "cadical_ns": 2378084,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_28",
+      "n": 3,
+      "clauses": [
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 934975,
+      "cadical_ns": 3097938,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_29",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 971922,
+      "cadical_ns": 1778293,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_30",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 971834,
+      "cadical_ns": 1905039,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_31",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 841572,
+      "cadical_ns": 2388295,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_32",
+      "n": 3,
+      "clauses": [
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 6,
+      "tickets": 8,
+      "native_ns": 484136,
+      "cadical_ns": 3837670,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_33",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 521028,
+      "cadical_ns": 2250465,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_34",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 576097,
+      "cadical_ns": 1750692,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_35",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 563366,
+      "cadical_ns": 2444893,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_36",
+      "n": 3,
+      "clauses": [
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 457826,
+      "cadical_ns": 2314298,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_37",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 403970,
+      "cadical_ns": 1591362,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_38",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 459378,
+      "cadical_ns": 2617091,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_39",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 26283566,
+      "cadical_ns": 2147536,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_40",
+      "n": 3,
+      "clauses": [
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 5,
+      "tickets": 8,
+      "native_ns": 593383,
+      "cadical_ns": 2615035,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_41",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 555468,
+      "cadical_ns": 1988200,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_42",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 476458,
+      "cadical_ns": 1897073,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_43",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 459893,
+      "cadical_ns": 2192922,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_44",
+      "n": 3,
+      "clauses": [
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 629147,
+      "cadical_ns": 1770146,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_45",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 383983,
+      "cadical_ns": 1556924,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_46",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 398489,
+      "cadical_ns": 1772584,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_47",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 484495,
+      "cadical_ns": 1832567,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_48",
+      "n": 3,
+      "clauses": [
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 902164,
+      "cadical_ns": 2122276,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_49",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 748591,
+      "cadical_ns": 1745776,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_50",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 868088,
+      "cadical_ns": 2379813,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_51",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 1,
+      "tickets": 8,
+      "native_ns": 391331,
+      "cadical_ns": 1936586,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_52",
+      "n": 3,
+      "clauses": [
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 510014,
+      "cadical_ns": 2058081,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_53",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 1633218,
+      "cadical_ns": 4012601,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_54",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 529000,
+      "cadical_ns": 1728054,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_55",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 1,
+      "tickets": 8,
+      "native_ns": 516469,
+      "cadical_ns": 1801801,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_56",
+      "n": 3,
+      "clauses": [
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 396780,
+      "cadical_ns": 2198129,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_57",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 451528,
+      "cadical_ns": 1626538,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_58",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 364026,
+      "cadical_ns": 3353259,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_59",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 1,
+      "tickets": 8,
+      "native_ns": 385616,
+      "cadical_ns": 2120449,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_60",
+      "n": 3,
+      "clauses": [
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 3,
+      "tickets": 8,
+      "native_ns": 541789,
+      "cadical_ns": 2443471,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_61",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 451524,
+      "cadical_ns": 1764256,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_62",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 446446,
+      "cadical_ns": 1668549,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_63",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "models": 1,
+      "tickets": 8,
+      "native_ns": 834725,
+      "cadical_ns": 2509531,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "mixed_order",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -1,
+          -2
+        ],
+        [
+          3,
+          -1,
+          2
+        ],
+        [
+          3,
+          1,
+          -2
+        ],
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      "models": 4,
+      "tickets": 8,
+      "native_ns": 341310,
+      "cadical_ns": 1850573,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "paired_01",
+      "n": 2,
+      "clauses": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          2
+        ]
+      ],
+      "models": 2,
+      "tickets": 4,
+      "native_ns": 562452,
+      "cadical_ns": 2070810,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "paired_02",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -1,
+          3
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 413871,
+      "cadical_ns": 1678401,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "paired_04",
+      "n": 5,
+      "clauses": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          -1,
+          5
+        ]
+      ],
+      "models": 2,
+      "tickets": 32,
+      "native_ns": 381021,
+      "cadical_ns": 1887445,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 58
+    },
+    {
+      "name": "paired_06",
+      "n": 7,
+      "clauses": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          -1,
+          5
+        ],
+        [
+          -1,
+          6
+        ],
+        [
+          -1,
+          7
+        ]
+      ],
+      "models": 2,
+      "tickets": 128,
+      "native_ns": 667603,
+      "cadical_ns": 1761690,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 94
+    },
+    {
+      "name": "paired_08",
+      "n": 9,
+      "clauses": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          -1,
+          5
+        ],
+        [
+          -1,
+          6
+        ],
+        [
+          -1,
+          7
+        ],
+        [
+          -1,
+          8
+        ],
+        [
+          -1,
+          9
+        ]
+      ],
+      "models": 2,
+      "tickets": 512,
+      "native_ns": 396299,
+      "cadical_ns": 1695318,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_000",
+      "n": 2,
+      "clauses": [
+        [
+          -2
+        ],
+        [
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          1,
+          2,
+          -2
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          -2
+        ],
+        [
+          1,
+          2,
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 4,
+      "native_ns": 636227,
+      "cadical_ns": 1860931,
+      "cakelpr_ns": 2859159,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "random_001",
+      "n": 4,
+      "clauses": [
+        [
+          4
+        ],
+        [
+          -4
+        ],
+        [
+          -2,
+          4,
+          1
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          -1,
+          1,
+          -2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          -4
+        ],
+        [
+          4
+        ],
+        [
+          -4,
+          -1
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          2,
+          -1
+        ],
+        [
+          -2,
+          3
+        ],
+        [
+          -3
+        ],
+        [
+          -2
+        ],
+        [
+          2,
+          -4,
+          1
+        ],
+        [
+          3,
+          -1,
+          2
+        ],
+        [
+          3
+        ],
+        [
+          3,
+          -3,
+          4
+        ]
+      ],
+      "models": 0,
+      "tickets": 16,
+      "native_ns": 395965,
+      "cadical_ns": 1968754,
+      "cakelpr_ns": 2018103,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_002",
+      "n": 2,
+      "clauses": [
+        [
+          -2
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -1,
+          1,
+          -2
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          1,
+          -2,
+          -1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2,
+          -2
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          2,
+          -1
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          -1,
+          -2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          -1,
+          -1,
+          -2
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 4,
+      "native_ns": 744545,
+      "cadical_ns": 2063293,
+      "cakelpr_ns": 2901670,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "random_003",
+      "n": 7,
+      "clauses": [
+        [
+          7,
+          -3
+        ],
+        [
+          -7,
+          4,
+          -4
+        ],
+        [
+          5,
+          7,
+          3
+        ],
+        [
+          -3,
+          -7,
+          1
+        ],
+        [
+          5,
+          -5
+        ],
+        [
+          4,
+          3,
+          2
+        ],
+        [
+          3
+        ],
+        [
+          2,
+          -3
+        ],
+        [
+          -5,
+          4,
+          3
+        ],
+        [
+          -4,
+          -2
+        ],
+        [
+          7
+        ],
+        [
+          6,
+          -5,
+          -2
+        ],
+        [
+          -4,
+          1,
+          -1
+        ],
+        [
+          4,
+          2,
+          -2
+        ],
+        [
+          -5,
+          3,
+          -1
+        ],
+        [
+          -6,
+          2,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -2
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          1,
+          4
+        ],
+        [
+          2,
+          -7,
+          -6
+        ],
+        [
+          -5
+        ]
+      ],
+      "models": 0,
+      "tickets": 128,
+      "native_ns": 386213,
+      "cadical_ns": 6318139,
+      "cakelpr_ns": 2467617,
+      "encoded_bytes": 94
+    },
+    {
+      "name": "random_004",
+      "n": 9,
+      "clauses": [
+        [
+          -5,
+          -5
+        ],
+        [
+          7,
+          5,
+          -3
+        ],
+        [
+          2,
+          -6
+        ]
+      ],
+      "models": 144,
+      "tickets": 512,
+      "native_ns": 682386,
+      "cadical_ns": 2902577,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_005",
+      "n": 2,
+      "clauses": [
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          -1,
+          -2
+        ],
+        [
+          -2,
+          -1,
+          -1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          -1
+        ],
+        [
+          2
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -1,
+          -2,
+          -2
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -2,
+          -1,
+          -2
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          -2,
+          1,
+          -2
+        ],
+        [
+          1,
+          -1,
+          2
+        ]
+      ],
+      "models": 0,
+      "tickets": 4,
+      "native_ns": 475513,
+      "cadical_ns": 2240265,
+      "cakelpr_ns": 1691144,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "random_006",
+      "n": 8,
+      "clauses": [
+        [
+          6
+        ],
+        [
+          8,
+          -2
+        ],
+        [
+          -6,
+          -2,
+          -7
+        ],
+        [
+          -8,
+          8
+        ],
+        [
+          3,
+          -4
+        ],
+        [
+          8,
+          -6,
+          -8
+        ],
+        [
+          2,
+          8,
+          -7
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          -8,
+          -4
+        ],
+        [
+          -5,
+          -3
+        ],
+        [
+          -2,
+          4
+        ],
+        [
+          8,
+          -8,
+          8
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          7
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          2,
+          -6,
+          -1
+        ],
+        [
+          3,
+          -3
+        ],
+        [
+          -6
+        ],
+        [
+          8,
+          -7,
+          6
+        ],
+        [
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          5,
+          -8
+        ]
+      ],
+      "models": 0,
+      "tickets": 256,
+      "native_ns": 367162,
+      "cadical_ns": 2798091,
+      "cakelpr_ns": 3782442,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_007",
+      "n": 8,
+      "clauses": [
+        [
+          3,
+          -3
+        ],
+        [
+          4,
+          -3,
+          -5
+        ],
+        [
+          1,
+          -8,
+          3
+        ],
+        [
+          -4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          -1
+        ],
+        [
+          4,
+          -4
+        ],
+        [
+          -6
+        ],
+        [
+          3
+        ],
+        [
+          -8,
+          -5,
+          -7
+        ],
+        [
+          -5,
+          -3
+        ],
+        [
+          5,
+          -6,
+          7
+        ],
+        [
+          8
+        ],
+        [
+          -5,
+          8
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          -2
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          3,
+          -7
+        ],
+        [
+          -8
+        ],
+        [
+          -7,
+          7,
+          -6
+        ]
+      ],
+      "models": 0,
+      "tickets": 256,
+      "native_ns": 511399,
+      "cadical_ns": 2081910,
+      "cakelpr_ns": 3145779,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_008",
+      "n": 5,
+      "clauses": [
+        [
+          -2,
+          2,
+          1
+        ],
+        [
+          -3,
+          -4
+        ],
+        [
+          3
+        ],
+        [
+          -4,
+          -3
+        ],
+        [
+          -2,
+          5
+        ],
+        [
+          -2,
+          3
+        ],
+        [
+          4,
+          -2,
+          -4
+        ],
+        [
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          -5,
+          1,
+          3
+        ],
+        [
+          1,
+          5,
+          2
+        ],
+        [
+          -5,
+          -3,
+          -3
+        ],
+        [
+          -3,
+          4,
+          5
+        ],
+        [
+          -5,
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          -3
+        ],
+        [
+          3
+        ],
+        [
+          4,
+          -5,
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 32,
+      "native_ns": 578692,
+      "cadical_ns": 1923708,
+      "cakelpr_ns": 2107927,
+      "encoded_bytes": 58
+    },
+    {
+      "name": "random_009",
+      "n": 1,
+      "clauses": [
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 694569,
+      "cadical_ns": 2949233,
+      "cakelpr_ns": 1847045,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_010",
+      "n": 9,
+      "clauses": [
+        [
+          5,
+          7,
+          -9
+        ]
+      ],
+      "models": 448,
+      "tickets": 512,
+      "native_ns": 455150,
+      "cadical_ns": 4784970,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_011",
+      "n": 9,
+      "clauses": [
+        [
+          -2,
+          9,
+          6
+        ],
+        [
+          -6
+        ],
+        [
+          8
+        ],
+        [
+          2,
+          -5,
+          -2
+        ],
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          -4,
+          -8
+        ],
+        [
+          1,
+          -6,
+          -5
+        ],
+        [
+          -1,
+          -4,
+          -3
+        ],
+        [
+          -6,
+          7,
+          -6
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          -1,
+          5,
+          8
+        ],
+        [
+          -7,
+          -8,
+          -8
+        ],
+        [
+          6
+        ],
+        [
+          3
+        ],
+        [
+          -5
+        ],
+        [
+          3,
+          -9,
+          6
+        ],
+        [
+          -5
+        ],
+        [
+          -3,
+          -4
+        ],
+        [
+          -4,
+          -2
+        ],
+        [
+          3
+        ],
+        [
+          -4,
+          -6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          -1,
+          7
+        ]
+      ],
+      "models": 0,
+      "tickets": 512,
+      "native_ns": 789777,
+      "cadical_ns": 1995403,
+      "cakelpr_ns": 2398627,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_012",
+      "n": 6,
+      "clauses": [
+        [
+          -1,
+          -1,
+          -6
+        ]
+      ],
+      "models": 48,
+      "tickets": 64,
+      "native_ns": 410348,
+      "cadical_ns": 2185689,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_013",
+      "n": 6,
+      "clauses": [
+        [
+          -4,
+          -3
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          -6
+        ],
+        [
+          -5
+        ],
+        [
+          -6
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          4,
+          6,
+          -6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          -6,
+          5
+        ],
+        [
+          3,
+          -2
+        ]
+      ],
+      "models": 0,
+      "tickets": 64,
+      "native_ns": 414740,
+      "cadical_ns": 1721578,
+      "cakelpr_ns": 1641960,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_014",
+      "n": 8,
+      "clauses": [
+        [
+          -8,
+          7,
+          -4
+        ],
+        [
+          4,
+          -8,
+          -8
+        ]
+      ],
+      "models": 160,
+      "tickets": 256,
+      "native_ns": 357174,
+      "cadical_ns": 1893915,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_015",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          -2,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          -3
+        ],
+        [
+          -3,
+          -2
+        ],
+        [
+          3
+        ],
+        [
+          -2,
+          1,
+          -3
+        ],
+        [
+          -3
+        ],
+        [
+          2,
+          -2,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          -3,
+          -2
+        ],
+        [
+          -3
+        ],
+        [
+          -2
+        ],
+        [
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          2,
+          -2
+        ]
+      ],
+      "models": 0,
+      "tickets": 8,
+      "native_ns": 381552,
+      "cadical_ns": 1873690,
+      "cakelpr_ns": 1507700,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "random_016",
+      "n": 5,
+      "clauses": [
+        [
+          -1,
+          5
+        ],
+        [
+          -5,
+          5,
+          -5
+        ],
+        [
+          -3,
+          -3,
+          2
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          3,
+          -4
+        ],
+        [
+          -2,
+          -1,
+          -3
+        ],
+        [
+          -2
+        ],
+        [
+          -1,
+          -5,
+          -3
+        ],
+        [
+          3,
+          -4
+        ],
+        [
+          4
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 32,
+      "native_ns": 616468,
+      "cadical_ns": 2002996,
+      "cakelpr_ns": 1696543,
+      "encoded_bytes": 58
+    },
+    {
+      "name": "random_017",
+      "n": 9,
+      "clauses": [
+        [
+          9
+        ],
+        [
+          -5
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          -2
+        ],
+        [
+          -7
+        ],
+        [
+          -5
+        ],
+        [
+          4,
+          -8
+        ]
+      ],
+      "models": 20,
+      "tickets": 512,
+      "native_ns": 362982,
+      "cadical_ns": 1633314,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_018",
+      "n": 6,
+      "clauses": [
+        [
+          6,
+          -4
+        ],
+        [
+          -6,
+          1
+        ],
+        [
+          -4,
+          1,
+          -2
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          -4,
+          6,
+          3
+        ],
+        [
+          -3,
+          1,
+          3
+        ]
+      ],
+      "models": 12,
+      "tickets": 64,
+      "native_ns": 480833,
+      "cadical_ns": 2085736,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_019",
+      "n": 7,
+      "clauses": [
+        [
+          7,
+          4,
+          4
+        ],
+        [
+          -2,
+          -4,
+          -2
+        ],
+        [
+          6
+        ],
+        [
+          -1
+        ],
+        [
+          -6,
+          3,
+          3
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          7,
+          -1,
+          5
+        ],
+        [
+          -6,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          2,
+          4,
+          -1
+        ],
+        [
+          4,
+          -5
+        ],
+        [
+          2
+        ],
+        [
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          -7,
+          2,
+          -5
+        ],
+        [
+          -6
+        ],
+        [
+          -5
+        ],
+        [
+          7,
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 128,
+      "native_ns": 658273,
+      "cadical_ns": 2584220,
+      "cakelpr_ns": 3162545,
+      "encoded_bytes": 94
+    },
+    {
+      "name": "random_020",
+      "n": 5,
+      "clauses": [
+        [
+          4,
+          -5
+        ],
+        [
+          4
+        ],
+        [
+          5,
+          -3
+        ]
+      ],
+      "models": 12,
+      "tickets": 32,
+      "native_ns": 516800,
+      "cadical_ns": 2463014,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 58
+    },
+    {
+      "name": "random_021",
+      "n": 9,
+      "clauses": [
+        [
+          5,
+          -8
+        ],
+        [
+          -2,
+          9
+        ],
+        [
+          -8,
+          8
+        ],
+        [
+          -8,
+          2
+        ],
+        [
+          -6,
+          9,
+          7
+        ],
+        [
+          8,
+          -7,
+          2
+        ],
+        [
+          -8,
+          3,
+          3
+        ],
+        [
+          -3
+        ],
+        [
+          1,
+          -7
+        ],
+        [
+          -6,
+          -4,
+          -4
+        ]
+      ],
+      "models": 38,
+      "tickets": 512,
+      "native_ns": 516631,
+      "cadical_ns": 2128575,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_022",
+      "n": 7,
+      "clauses": [
+        [
+          4,
+          7,
+          6
+        ],
+        [
+          -5
+        ],
+        [
+          4,
+          1,
+          -1
+        ],
+        [
+          -7,
+          -6,
+          -2
+        ],
+        [
+          -5
+        ],
+        [
+          -6,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          1,
+          5,
+          7
+        ],
+        [
+          -6,
+          -7,
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 128,
+      "native_ns": 356883,
+      "cadical_ns": 2376389,
+      "cakelpr_ns": 1715294,
+      "encoded_bytes": 94
+    },
+    {
+      "name": "random_023",
+      "n": 4,
+      "clauses": [
+        [
+          -4,
+          -1
+        ],
+        [
+          3
+        ],
+        [
+          -1,
+          3,
+          -4
+        ],
+        [
+          3,
+          -1,
+          1
+        ],
+        [
+          -2
+        ],
+        [
+          -2
+        ],
+        [
+          -3,
+          -2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ]
+      ],
+      "models": 0,
+      "tickets": 16,
+      "native_ns": 460091,
+      "cadical_ns": 2264957,
+      "cakelpr_ns": 2252989,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_024",
+      "n": 8,
+      "clauses": [
+        [
+          -4,
+          5
+        ],
+        [
+          -3,
+          5
+        ],
+        [
+          1,
+          -2,
+          -4
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -5,
+          -8,
+          -2
+        ],
+        [
+          8
+        ],
+        [
+          2,
+          -3
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 256,
+      "native_ns": 454500,
+      "cadical_ns": 2208681,
+      "cakelpr_ns": 2056052,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_025",
+      "n": 3,
+      "clauses": [
+        [
+          3
+        ],
+        [
+          -1,
+          3,
+          2
+        ],
+        [
+          2
+        ],
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          -3
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          -3
+        ],
+        [
+          -1,
+          -2,
+          -2
+        ],
+        [
+          1
+        ],
+        [
+          -2,
+          1,
+          3
+        ],
+        [
+          -3,
+          -1,
+          3
+        ],
+        [
+          -2,
+          -3
+        ],
+        [
+          1,
+          -3,
+          -3
+        ],
+        [
+          -1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          3,
+          1
+        ],
+        [
+          2,
+          -3
+        ],
+        [
+          -1
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 8,
+      "native_ns": 481916,
+      "cadical_ns": 1685802,
+      "cakelpr_ns": 2307422,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "random_026",
+      "n": 1,
+      "clauses": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 447597,
+      "cadical_ns": 1968058,
+      "cakelpr_ns": 2647591,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_027",
+      "n": 4,
+      "clauses": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          -3,
+          -3
+        ],
+        [
+          2
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          2,
+          1,
+          4
+        ],
+        [
+          1,
+          -1,
+          -3
+        ],
+        [
+          -2,
+          4,
+          -4
+        ],
+        [
+          4,
+          -2,
+          3
+        ],
+        [
+          2,
+          3,
+          -4
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          -4,
+          -2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          -4,
+          -3,
+          -3
+        ],
+        [
+          -4
+        ],
+        [
+          -4,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -3,
+          -3
+        ],
+        [
+          4,
+          1,
+          3
+        ]
+      ],
+      "models": 0,
+      "tickets": 16,
+      "native_ns": 405293,
+      "cadical_ns": 1746126,
+      "cakelpr_ns": 1941965,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_028",
+      "n": 9,
+      "clauses": [
+        [
+          6,
+          -2,
+          2
+        ],
+        [
+          -4,
+          9
+        ],
+        [
+          7,
+          5,
+          -6
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 168,
+      "tickets": 512,
+      "native_ns": 613721,
+      "cadical_ns": 1667539,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_029",
+      "n": 1,
+      "clauses": [
+        [
+          1,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 348951,
+      "cadical_ns": 1678084,
+      "cakelpr_ns": 1580685,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_030",
+      "n": 1,
+      "clauses": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 613105,
+      "cadical_ns": 1547098,
+      "cakelpr_ns": 1577171,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_031",
+      "n": 6,
+      "clauses": [
+        [
+          -5,
+          -2
+        ],
+        [
+          2,
+          -3,
+          4
+        ],
+        [
+          -4
+        ],
+        [
+          -6,
+          2
+        ],
+        [
+          -1,
+          -4,
+          -4
+        ],
+        [
+          -2,
+          -4,
+          -4
+        ],
+        [
+          4,
+          -3,
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          -5
+        ],
+        [
+          5,
+          -2
+        ],
+        [
+          4,
+          6,
+          -3
+        ],
+        [
+          -3,
+          3,
+          1
+        ],
+        [
+          -6,
+          5
+        ],
+        [
+          -2,
+          1,
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          6
+        ],
+        [
+          -5,
+          -2
+        ],
+        [
+          4,
+          -4
+        ],
+        [
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          -1,
+          -4
+        ]
+      ],
+      "models": 0,
+      "tickets": 64,
+      "native_ns": 370480,
+      "cadical_ns": 1822677,
+      "cakelpr_ns": 2467842,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_032",
+      "n": 6,
+      "clauses": [
+        [
+          -6,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "models": 30,
+      "tickets": 64,
+      "native_ns": 525556,
+      "cadical_ns": 1680080,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_033",
+      "n": 1,
+      "clauses": [
+        [
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 403403,
+      "cadical_ns": 2055793,
+      "cakelpr_ns": 1846944,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_034",
+      "n": 2,
+      "clauses": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -1,
+          -2,
+          2
+        ],
+        [
+          -1
+        ],
+        [
+          -2
+        ],
+        [
+          -2
+        ],
+        [
+          2,
+          2,
+          -1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -2
+        ],
+        [
+          -2
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          2,
+          -2
+        ]
+      ],
+      "models": 0,
+      "tickets": 4,
+      "native_ns": 385972,
+      "cadical_ns": 1822663,
+      "cakelpr_ns": 3374312,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "random_035",
+      "n": 3,
+      "clauses": [
+        [
+          3,
+          2,
+          -3
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          -3
+        ],
+        [
+          1
+        ],
+        [
+          -1,
+          -1,
+          -3
+        ],
+        [
+          -1,
+          3,
+          -3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "models": 0,
+      "tickets": 8,
+      "native_ns": 402902,
+      "cadical_ns": 1892059,
+      "cakelpr_ns": 4127702,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "random_036",
+      "n": 4,
+      "clauses": [
+        [
+          -2
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          -3,
+          -2,
+          4
+        ],
+        [
+          1,
+          1,
+          -3
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          4
+        ],
+        [
+          -3,
+          3,
+          2
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          4
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          -1,
+          -3
+        ]
+      ],
+      "models": 0,
+      "tickets": 16,
+      "native_ns": 358080,
+      "cadical_ns": 1750011,
+      "cakelpr_ns": 3252610,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_037",
+      "n": 8,
+      "clauses": [
+        [
+          8,
+          -2
+        ]
+      ],
+      "models": 192,
+      "tickets": 256,
+      "native_ns": 650843,
+      "cadical_ns": 1724207,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_038",
+      "n": 6,
+      "clauses": [
+        [
+          5,
+          1,
+          -1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          5,
+          -1
+        ],
+        [
+          4,
+          -5,
+          -1
+        ],
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          -2,
+          -2
+        ],
+        [
+          -1,
+          -4,
+          -3
+        ],
+        [
+          5
+        ],
+        [
+          1,
+          5,
+          -2
+        ],
+        [
+          5,
+          -2,
+          -5
+        ],
+        [
+          -3
+        ],
+        [
+          -5
+        ],
+        [
+          -1,
+          -1,
+          3
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          5,
+          6,
+          4
+        ],
+        [
+          1
+        ],
+        [
+          -3
+        ]
+      ],
+      "models": 0,
+      "tickets": 64,
+      "native_ns": 454357,
+      "cadical_ns": 1975998,
+      "cakelpr_ns": 2117063,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_039",
+      "n": 1,
+      "clauses": [
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "models": 1,
+      "tickets": 2,
+      "native_ns": 358861,
+      "cadical_ns": 2357394,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_040",
+      "n": 8,
+      "clauses": [
+        [
+          4,
+          -3
+        ],
+        [
+          7,
+          -7,
+          3
+        ],
+        [
+          -4,
+          4
+        ],
+        [
+          7,
+          8,
+          8
+        ],
+        [
+          5
+        ],
+        [
+          3,
+          -8
+        ],
+        [
+          2
+        ],
+        [
+          -6,
+          6
+        ],
+        [
+          4
+        ],
+        [
+          -6,
+          -3
+        ],
+        [
+          -8
+        ],
+        [
+          7
+        ]
+      ],
+      "models": 6,
+      "tickets": 256,
+      "native_ns": 383059,
+      "cadical_ns": 4473660,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_041",
+      "n": 9,
+      "clauses": [
+        [
+          5,
+          6
+        ],
+        [
+          -7,
+          7,
+          -7
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          -7,
+          -2,
+          -2
+        ],
+        [
+          6
+        ],
+        [
+          1,
+          -4
+        ],
+        [
+          -6
+        ],
+        [
+          -3,
+          3,
+          -9
+        ],
+        [
+          -9,
+          -8
+        ],
+        [
+          4
+        ],
+        [
+          -8,
+          6
+        ],
+        [
+          -5,
+          -7,
+          -6
+        ],
+        [
+          9,
+          -3
+        ],
+        [
+          7,
+          -8,
+          -8
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          9,
+          -4
+        ],
+        [
+          -5
+        ]
+      ],
+      "models": 0,
+      "tickets": 512,
+      "native_ns": 604568,
+      "cadical_ns": 1878289,
+      "cakelpr_ns": 1554573,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_042",
+      "n": 2,
+      "clauses": [
+        [
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          2
+        ]
+      ],
+      "models": 0,
+      "tickets": 4,
+      "native_ns": 476119,
+      "cadical_ns": 1996576,
+      "cakelpr_ns": 2912800,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "random_043",
+      "n": 5,
+      "clauses": [
+        [
+          4
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -5,
+          -1,
+          5
+        ],
+        [
+          4,
+          -1
+        ],
+        [
+          -4
+        ],
+        [
+          3,
+          2,
+          -4
+        ],
+        [
+          -3
+        ],
+        [
+          -4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          -5,
+          5,
+          2
+        ],
+        [
+          -5
+        ]
+      ],
+      "models": 0,
+      "tickets": 32,
+      "native_ns": 406707,
+      "cadical_ns": 3492356,
+      "cakelpr_ns": 6617926,
+      "encoded_bytes": 58
+    },
+    {
+      "name": "random_044",
+      "n": 6,
+      "clauses": [
+        [
+          -4,
+          -1
+        ]
+      ],
+      "models": 48,
+      "tickets": 64,
+      "native_ns": 461903,
+      "cadical_ns": 1734767,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_045",
+      "n": 9,
+      "clauses": [
+        [
+          -9,
+          7
+        ]
+      ],
+      "models": 384,
+      "tickets": 512,
+      "native_ns": 1918655,
+      "cadical_ns": 1871586,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_046",
+      "n": 9,
+      "clauses": [
+        [
+          -1,
+          5,
+          -7
+        ],
+        [
+          -3,
+          -5,
+          -2
+        ],
+        [
+          -5,
+          -6,
+          6
+        ]
+      ],
+      "models": 384,
+      "tickets": 512,
+      "native_ns": 608098,
+      "cadical_ns": 2071537,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_047",
+      "n": 1,
+      "clauses": [
+        [
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 532331,
+      "cadical_ns": 2041946,
+      "cakelpr_ns": 1662693,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_048",
+      "n": 5,
+      "clauses": [
+        [
+          1,
+          -5
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          -3,
+          5,
+          -5
+        ],
+        [
+          -1
+        ],
+        [
+          4,
+          -2
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -3,
+          5,
+          5
+        ],
+        [
+          -2,
+          4,
+          -5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 32,
+      "native_ns": 761021,
+      "cadical_ns": 1911451,
+      "cakelpr_ns": 2549682,
+      "encoded_bytes": 58
+    },
+    {
+      "name": "random_049",
+      "n": 3,
+      "clauses": [
+        [
+          -1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          -1,
+          3
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -3,
+          1
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          -3,
+          -1,
+          1
+        ],
+        [
+          -1,
+          2
+        ]
+      ],
+      "models": 1,
+      "tickets": 8,
+      "native_ns": 378755,
+      "cadical_ns": 1644413,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "random_050",
+      "n": 8,
+      "clauses": [
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          -8
+        ],
+        [
+          6
+        ],
+        [
+          -6,
+          -6,
+          8
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          -8,
+          4,
+          -4
+        ],
+        [
+          -7,
+          -6
+        ],
+        [
+          -4,
+          7,
+          5
+        ],
+        [
+          -8
+        ],
+        [
+          -4,
+          4
+        ],
+        [
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 256,
+      "native_ns": 1048820,
+      "cadical_ns": 1806503,
+      "cakelpr_ns": 1601252,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_051",
+      "n": 3,
+      "clauses": [
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -1
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          1,
+          -1,
+          -2
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          3,
+          -2,
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 488473,
+      "cadical_ns": 1735170,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "random_052",
+      "n": 9,
+      "clauses": [
+        [
+          -6
+        ],
+        [
+          1,
+          -2,
+          -5
+        ],
+        [
+          9,
+          -4
+        ],
+        [
+          4,
+          -1,
+          -2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          -7
+        ],
+        [
+          6,
+          -5
+        ],
+        [
+          -9,
+          -5
+        ],
+        [
+          -4,
+          6
+        ],
+        [
+          -9
+        ],
+        [
+          4,
+          -1
+        ]
+      ],
+      "models": 4,
+      "tickets": 512,
+      "native_ns": 604790,
+      "cadical_ns": 3409448,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_053",
+      "n": 6,
+      "clauses": [
+        [
+          -4
+        ],
+        [
+          -1,
+          -2,
+          1
+        ]
+      ],
+      "models": 32,
+      "tickets": 64,
+      "native_ns": 581800,
+      "cadical_ns": 2648103,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_054",
+      "n": 4,
+      "clauses": [
+        [
+          -1,
+          3
+        ],
+        [
+          4,
+          -4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          -2,
+          -4,
+          -4
+        ],
+        [
+          -3,
+          1,
+          4
+        ],
+        [
+          -1,
+          -4
+        ]
+      ],
+      "models": 2,
+      "tickets": 16,
+      "native_ns": 1032755,
+      "cadical_ns": 1813307,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_055",
+      "n": 9,
+      "clauses": [
+        [
+          -9,
+          8
+        ],
+        [
+          -6
+        ],
+        [
+          4
+        ],
+        [
+          -3,
+          -1,
+          -8
+        ],
+        [
+          -6,
+          7,
+          3
+        ],
+        [
+          -6
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          -9
+        ],
+        [
+          -3,
+          -4,
+          -5
+        ],
+        [
+          7,
+          -1
+        ],
+        [
+          -8,
+          2,
+          -4
+        ],
+        [
+          9,
+          7,
+          2
+        ],
+        [
+          4,
+          -6,
+          -3
+        ],
+        [
+          -5,
+          3
+        ],
+        [
+          8,
+          -4,
+          -6
+        ],
+        [
+          3
+        ],
+        [
+          3,
+          -8
+        ],
+        [
+          -5,
+          1
+        ]
+      ],
+      "models": 7,
+      "tickets": 512,
+      "native_ns": 550256,
+      "cadical_ns": 2083839,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_056",
+      "n": 2,
+      "clauses": [
+        [
+          2,
+          2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          2
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 4,
+      "native_ns": 455645,
+      "cadical_ns": 1690093,
+      "cakelpr_ns": 2308865,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "random_057",
+      "n": 2,
+      "clauses": [
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          -2,
+          -2,
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 4,
+      "native_ns": 362183,
+      "cadical_ns": 1746894,
+      "cakelpr_ns": 2006652,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "random_058",
+      "n": 8,
+      "clauses": [
+        [
+          2,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          -3,
+          -7
+        ],
+        [
+          7,
+          6,
+          4
+        ],
+        [
+          3
+        ],
+        [
+          -8
+        ],
+        [
+          -7
+        ],
+        [
+          5
+        ],
+        [
+          -1
+        ],
+        [
+          -6
+        ],
+        [
+          2,
+          -7,
+          -8
+        ],
+        [
+          -7,
+          -7
+        ],
+        [
+          8,
+          -6,
+          -6
+        ],
+        [
+          -1
+        ],
+        [
+          5,
+          4,
+          7
+        ],
+        [
+          -2
+        ],
+        [
+          2,
+          -7
+        ],
+        [
+          -6,
+          -3
+        ],
+        [
+          -4,
+          3
+        ],
+        [
+          8,
+          8,
+          -4
+        ],
+        [
+          -2,
+          -2,
+          -3
+        ]
+      ],
+      "models": 0,
+      "tickets": 256,
+      "native_ns": 511684,
+      "cadical_ns": 2325045,
+      "cakelpr_ns": 2354261,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_059",
+      "n": 9,
+      "clauses": [
+        [
+          7
+        ],
+        [
+          -7,
+          -7
+        ],
+        [
+          -6,
+          -6
+        ],
+        [
+          6,
+          -4,
+          -6
+        ],
+        [
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          -5
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          4,
+          -9
+        ],
+        [
+          2
+        ],
+        [
+          -6,
+          -5
+        ],
+        [
+          -6,
+          -2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          -9,
+          -7
+        ],
+        [
+          -3,
+          -2
+        ],
+        [
+          3,
+          -7
+        ],
+        [
+          -1
+        ],
+        [
+          7
+        ],
+        [
+          -9
+        ],
+        [
+          1,
+          -3
+        ],
+        [
+          2
+        ],
+        [
+          -5
+        ],
+        [
+          9
+        ]
+      ],
+      "models": 0,
+      "tickets": 512,
+      "native_ns": 829196,
+      "cadical_ns": 3995263,
+      "cakelpr_ns": 2322266,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_060",
+      "n": 6,
+      "clauses": [
+        [
+          1
+        ],
+        [
+          -1,
+          -5
+        ],
+        [
+          6,
+          -3
+        ],
+        [
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          -1
+        ],
+        [
+          -2
+        ],
+        [
+          -4,
+          1
+        ],
+        [
+          6,
+          -5,
+          2
+        ],
+        [
+          -5
+        ],
+        [
+          -6,
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 64,
+      "native_ns": 747621,
+      "cadical_ns": 2129376,
+      "cakelpr_ns": 5209700,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_061",
+      "n": 3,
+      "clauses": [
+        [
+          2,
+          1,
+          -1
+        ],
+        [
+          2,
+          3,
+          -1
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 1133600,
+      "cadical_ns": 3876725,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "random_062",
+      "n": 9,
+      "clauses": [
+        [
+          3
+        ],
+        [
+          -1,
+          8,
+          5
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          -3,
+          -4,
+          -5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          -3
+        ],
+        [
+          -6
+        ]
+      ],
+      "models": 16,
+      "tickets": 512,
+      "native_ns": 1812808,
+      "cadical_ns": 3955002,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_063",
+      "n": 4,
+      "clauses": [
+        [
+          3,
+          -2,
+          -3
+        ],
+        [
+          4,
+          -3
+        ],
+        [
+          -1
+        ],
+        [
+          -4,
+          1,
+          -4
+        ],
+        [
+          -4,
+          1,
+          -3
+        ],
+        [
+          -4
+        ],
+        [
+          -3
+        ]
+      ],
+      "models": 2,
+      "tickets": 16,
+      "native_ns": 946930,
+      "cadical_ns": 2274939,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_064",
+      "n": 3,
+      "clauses": [
+        [
+          -2
+        ],
+        [
+          -3,
+          -2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "models": 2,
+      "tickets": 8,
+      "native_ns": 979367,
+      "cadical_ns": 5016421,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "random_065",
+      "n": 2,
+      "clauses": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          1,
+          1,
+          -2
+        ],
+        [
+          1
+        ],
+        [
+          -1,
+          2,
+          2
+        ],
+        [
+          -2
+        ]
+      ],
+      "models": 0,
+      "tickets": 4,
+      "native_ns": 688785,
+      "cadical_ns": 6298064,
+      "cakelpr_ns": 2355917,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "random_066",
+      "n": 9,
+      "clauses": [
+        [
+          -2,
+          -5,
+          4
+        ],
+        [
+          4,
+          -1
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          8,
+          9
+        ],
+        [
+          -4
+        ],
+        [
+          -7,
+          -5,
+          9
+        ],
+        [
+          5
+        ],
+        [
+          3
+        ],
+        [
+          -8
+        ],
+        [
+          -6,
+          7,
+          -1
+        ],
+        [
+          -4,
+          1,
+          -5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          7,
+          -9,
+          6
+        ]
+      ],
+      "models": 0,
+      "tickets": 512,
+      "native_ns": 550782,
+      "cadical_ns": 1990143,
+      "cakelpr_ns": 2234522,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_067",
+      "n": 3,
+      "clauses": [
+        [
+          -3,
+          -3,
+          1
+        ],
+        [
+          -2,
+          -3
+        ],
+        [
+          1
+        ],
+        [
+          -2,
+          3,
+          -1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          -2
+        ],
+        [
+          2,
+          2,
+          -1
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          3,
+          -1,
+          2
+        ],
+        [
+          3,
+          -3,
+          3
+        ],
+        [
+          2,
+          -1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          2,
+          -3
+        ],
+        [
+          2,
+          1,
+          -3
+        ],
+        [
+          3
+        ]
+      ],
+      "models": 0,
+      "tickets": 8,
+      "native_ns": 505310,
+      "cadical_ns": 2139481,
+      "cakelpr_ns": 1798415,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "random_068",
+      "n": 8,
+      "clauses": [
+        [
+          -1,
+          -5,
+          -1
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          3,
+          -6
+        ],
+        [
+          8,
+          -3,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          1,
+          -1,
+          -6
+        ],
+        [
+          -7,
+          6
+        ],
+        [
+          -7,
+          -2,
+          -7
+        ],
+        [
+          1
+        ],
+        [
+          2,
+          -4,
+          -4
+        ],
+        [
+          5
+        ],
+        [
+          4,
+          8,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          -2
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          -1,
+          -2
+        ],
+        [
+          -3,
+          3
+        ]
+      ],
+      "models": 0,
+      "tickets": 256,
+      "native_ns": 399389,
+      "cadical_ns": 2383428,
+      "cakelpr_ns": 1641317,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_069",
+      "n": 1,
+      "clauses": [
+        [
+          1,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 341755,
+      "cadical_ns": 1924272,
+      "cakelpr_ns": 2609958,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_070",
+      "n": 1,
+      "clauses": [
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 395971,
+      "cadical_ns": 2044935,
+      "cakelpr_ns": 2037823,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_071",
+      "n": 4,
+      "clauses": [
+        [
+          -3
+        ],
+        [
+          1
+        ],
+        [
+          -4,
+          -2
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          -3,
+          -3
+        ],
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        [
+          3,
+          -4,
+          -1
+        ],
+        [
+          3,
+          3,
+          -3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4,
+          -4
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          -1,
+          4
+        ]
+      ],
+      "models": 0,
+      "tickets": 16,
+      "native_ns": 411015,
+      "cadical_ns": 2043643,
+      "cakelpr_ns": 2181304,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_072",
+      "n": 9,
+      "clauses": [
+        [
+          -8,
+          -3,
+          -7
+        ],
+        [
+          5,
+          4,
+          7
+        ],
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          -3,
+          4
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          5
+        ],
+        [
+          -8
+        ],
+        [
+          -1
+        ],
+        [
+          -5
+        ],
+        [
+          8,
+          -7
+        ],
+        [
+          6,
+          -4
+        ],
+        [
+          -2
+        ],
+        [
+          -8
+        ],
+        [
+          -3,
+          -2
+        ]
+      ],
+      "models": 0,
+      "tickets": 512,
+      "native_ns": 430363,
+      "cadical_ns": 3629677,
+      "cakelpr_ns": 2615057,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_073",
+      "n": 5,
+      "clauses": [
+        [
+          2,
+          1
+        ],
+        [
+          -5
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -3
+        ],
+        [
+          5
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2
+        ],
+        [
+          -3
+        ],
+        [
+          5
+        ],
+        [
+          -4,
+          2
+        ],
+        [
+          -4,
+          -3
+        ],
+        [
+          -1
+        ],
+        [
+          5
+        ],
+        [
+          2
+        ],
+        [
+          -3
+        ]
+      ],
+      "models": 0,
+      "tickets": 32,
+      "native_ns": 397277,
+      "cadical_ns": 2539632,
+      "cakelpr_ns": 2213627,
+      "encoded_bytes": 58
+    },
+    {
+      "name": "random_074",
+      "n": 7,
+      "clauses": [
+        [
+          -1,
+          -3,
+          -2
+        ],
+        [
+          5,
+          -2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2
+        ],
+        [
+          -5,
+          2,
+          -6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          -1
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          6,
+          4,
+          2
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          -7
+        ],
+        [
+          -5,
+          4
+        ],
+        [
+          6,
+          -5
+        ],
+        [
+          -4,
+          2
+        ],
+        [
+          -6
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          -3,
+          5,
+          -6
+        ],
+        [
+          2
+        ],
+        [
+          -4,
+          -6,
+          -6
+        ],
+        [
+          3,
+          5,
+          -5
+        ]
+      ],
+      "models": 0,
+      "tickets": 128,
+      "native_ns": 366443,
+      "cadical_ns": 1908628,
+      "cakelpr_ns": 4148717,
+      "encoded_bytes": 94
+    },
+    {
+      "name": "random_075",
+      "n": 2,
+      "clauses": [
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          -1,
+          -2,
+          2
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          2,
+          -2
+        ]
+      ],
+      "models": 0,
+      "tickets": 4,
+      "native_ns": 432662,
+      "cadical_ns": 2065216,
+      "cakelpr_ns": 2202174,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "random_076",
+      "n": 8,
+      "clauses": [
+        [
+          -1,
+          -7,
+          -5
+        ],
+        [
+          2
+        ],
+        [
+          -2
+        ]
+      ],
+      "models": 0,
+      "tickets": 256,
+      "native_ns": 431244,
+      "cadical_ns": 2536389,
+      "cakelpr_ns": 2832535,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_077",
+      "n": 7,
+      "clauses": [
+        [
+          1
+        ],
+        [
+          -7
+        ],
+        [
+          7
+        ],
+        [
+          2,
+          3,
+          5
+        ],
+        [
+          5,
+          -1,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          7,
+          -1
+        ],
+        [
+          -6
+        ],
+        [
+          -4,
+          7
+        ],
+        [
+          -3,
+          6
+        ],
+        [
+          4
+        ],
+        [
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 128,
+      "native_ns": 665618,
+      "cadical_ns": 1932098,
+      "cakelpr_ns": 1622388,
+      "encoded_bytes": 94
+    },
+    {
+      "name": "random_078",
+      "n": 5,
+      "clauses": [
+        [
+          -4,
+          -2,
+          -1
+        ],
+        [
+          3
+        ],
+        [
+          1,
+          5,
+          -2
+        ],
+        [
+          -5
+        ],
+        [
+          -5,
+          -3,
+          -5
+        ]
+      ],
+      "models": 5,
+      "tickets": 32,
+      "native_ns": 929368,
+      "cadical_ns": 2030252,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 58
+    },
+    {
+      "name": "random_079",
+      "n": 3,
+      "clauses": [
+        [
+          -2,
+          -3
+        ],
+        [
+          -3,
+          2
+        ],
+        [
+          3,
+          -3
+        ],
+        [
+          2
+        ],
+        [
+          -3,
+          3,
+          -3
+        ],
+        [
+          -3,
+          3,
+          -2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          -3,
+          -1
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          -3,
+          3,
+          2
+        ],
+        [
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -2
+        ],
+        [
+          -2,
+          -1,
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 8,
+      "native_ns": 428209,
+      "cadical_ns": 1945890,
+      "cakelpr_ns": 1654911,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "random_080",
+      "n": 3,
+      "clauses": [
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          -1
+        ],
+        [
+          -2
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -2
+        ],
+        [
+          3,
+          -1,
+          2
+        ],
+        [
+          3,
+          -1,
+          -3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "models": 0,
+      "tickets": 8,
+      "native_ns": 513190,
+      "cadical_ns": 1738423,
+      "cakelpr_ns": 4849028,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "random_081",
+      "n": 6,
+      "clauses": [
+        [
+          -6
+        ],
+        [
+          4,
+          5,
+          -4
+        ],
+        [
+          -1,
+          -1,
+          6
+        ],
+        [
+          2,
+          -5
+        ],
+        [
+          -4,
+          -2,
+          -4
+        ],
+        [
+          6,
+          -5
+        ],
+        [
+          -1,
+          -3,
+          -2
+        ],
+        [
+          -5
+        ],
+        [
+          2,
+          -4,
+          -6
+        ],
+        [
+          5,
+          -4,
+          6
+        ],
+        [
+          3
+        ],
+        [
+          3,
+          -6,
+          -6
+        ],
+        [
+          3,
+          2,
+          2
+        ],
+        [
+          -3,
+          3
+        ],
+        [
+          -6
+        ],
+        [
+          -1,
+          6,
+          -2
+        ],
+        [
+          -1,
+          -5
+        ],
+        [
+          -3,
+          -1,
+          4
+        ],
+        [
+          -6
+        ],
+        [
+          -1
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 2,
+      "tickets": 64,
+      "native_ns": 711574,
+      "cadical_ns": 2811055,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_082",
+      "n": 8,
+      "clauses": [
+        [
+          4
+        ],
+        [
+          -4,
+          -6
+        ]
+      ],
+      "models": 64,
+      "tickets": 256,
+      "native_ns": 583203,
+      "cadical_ns": 2607577,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_083",
+      "n": 1,
+      "clauses": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 440030,
+      "cadical_ns": 2421368,
+      "cakelpr_ns": 2888670,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_084",
+      "n": 4,
+      "clauses": [
+        [
+          2,
+          1
+        ],
+        [
+          -2,
+          -3
+        ],
+        [
+          -1,
+          -3
+        ],
+        [
+          -4
+        ],
+        [
+          2
+        ]
+      ],
+      "models": 2,
+      "tickets": 16,
+      "native_ns": 755510,
+      "cadical_ns": 2151811,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_085",
+      "n": 4,
+      "clauses": [
+        [
+          -3,
+          -1,
+          3
+        ],
+        [
+          -4
+        ],
+        [
+          -2
+        ],
+        [
+          -4,
+          -4
+        ],
+        [
+          -2
+        ],
+        [
+          -3,
+          3,
+          -2
+        ],
+        [
+          -1,
+          4,
+          -4
+        ]
+      ],
+      "models": 4,
+      "tickets": 16,
+      "native_ns": 578010,
+      "cadical_ns": 2620287,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_086",
+      "n": 6,
+      "clauses": [
+        [
+          3
+        ],
+        [
+          -2
+        ],
+        [
+          -4,
+          4,
+          -5
+        ],
+        [
+          -4,
+          -6,
+          -3
+        ],
+        [
+          -6
+        ],
+        [
+          -4,
+          -1
+        ],
+        [
+          2
+        ],
+        [
+          3,
+          6,
+          -1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3
+        ],
+        [
+          -6
+        ],
+        [
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          6,
+          -2
+        ],
+        [
+          1,
+          5,
+          5
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -6,
+          -5,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          5,
+          4,
+          -5
+        ]
+      ],
+      "models": 0,
+      "tickets": 64,
+      "native_ns": 504940,
+      "cadical_ns": 2141459,
+      "cakelpr_ns": 2690502,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_087",
+      "n": 4,
+      "clauses": [
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          4
+        ],
+        [
+          2,
+          -4
+        ],
+        [
+          1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -4
+        ]
+      ],
+      "models": 0,
+      "tickets": 16,
+      "native_ns": 443181,
+      "cadical_ns": 3299093,
+      "cakelpr_ns": 3146179,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_088",
+      "n": 1,
+      "clauses": [
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 676497,
+      "cadical_ns": 2646625,
+      "cakelpr_ns": 2403043,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_089",
+      "n": 1,
+      "clauses": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 1060898,
+      "cadical_ns": 2760450,
+      "cakelpr_ns": 1479633,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_090",
+      "n": 2,
+      "clauses": [
+        [
+          2
+        ],
+        [
+          -1,
+          2,
+          -2
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          -1,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          -2,
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          2
+        ]
+      ],
+      "models": 0,
+      "tickets": 4,
+      "native_ns": 728929,
+      "cadical_ns": 1820796,
+      "cakelpr_ns": 2026541,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "random_091",
+      "n": 5,
+      "clauses": [
+        [
+          4
+        ],
+        [
+          -5
+        ],
+        [
+          -2,
+          2,
+          5
+        ],
+        [
+          -5
+        ],
+        [
+          -4,
+          -2,
+          1
+        ],
+        [
+          -2,
+          -5,
+          2
+        ],
+        [
+          -3,
+          3,
+          -1
+        ],
+        [
+          4
+        ],
+        [
+          -1,
+          -3
+        ],
+        [
+          1
+        ],
+        [
+          -1,
+          -4,
+          -5
+        ],
+        [
+          3,
+          -5,
+          -3
+        ],
+        [
+          -5,
+          5
+        ],
+        [
+          -3
+        ]
+      ],
+      "models": 2,
+      "tickets": 32,
+      "native_ns": 457990,
+      "cadical_ns": 1750916,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 58
+    },
+    {
+      "name": "random_092",
+      "n": 2,
+      "clauses": [
+        [
+          -1
+        ],
+        [
+          -2
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -1
+        ],
+        [
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 4,
+      "native_ns": 638500,
+      "cadical_ns": 1680683,
+      "cakelpr_ns": 2937757,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "random_093",
+      "n": 8,
+      "clauses": [
+        [
+          -2
+        ],
+        [
+          1
+        ],
+        [
+          -4
+        ],
+        [
+          -5
+        ],
+        [
+          -7,
+          7
+        ],
+        [
+          7,
+          8,
+          8
+        ],
+        [
+          -8,
+          2
+        ]
+      ],
+      "models": 4,
+      "tickets": 256,
+      "native_ns": 381183,
+      "cadical_ns": 1941062,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_094",
+      "n": 6,
+      "clauses": [
+        [
+          -4
+        ]
+      ],
+      "models": 32,
+      "tickets": 64,
+      "native_ns": 426356,
+      "cadical_ns": 2461059,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_095",
+      "n": 1,
+      "clauses": [
+        [
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 556219,
+      "cadical_ns": 1909165,
+      "cakelpr_ns": 1997383,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_096",
+      "n": 7,
+      "clauses": [
+        [
+          -1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          -4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          1,
+          -3
+        ],
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [
+          2
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -3,
+          -1
+        ],
+        [
+          4,
+          -3
+        ],
+        [
+          -2
+        ],
+        [
+          6
+        ],
+        [
+          2
+        ],
+        [
+          -3,
+          5
+        ],
+        [
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -4
+        ],
+        [
+          -6
+        ],
+        [
+          -4
+        ]
+      ],
+      "models": 0,
+      "tickets": 128,
+      "native_ns": 1044028,
+      "cadical_ns": 1640023,
+      "cakelpr_ns": 1719132,
+      "encoded_bytes": 94
+    },
+    {
+      "name": "random_097",
+      "n": 7,
+      "clauses": [
+        [
+          -7
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          3,
+          -3
+        ],
+        [
+          -7
+        ],
+        [
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          -5,
+          4
+        ],
+        [
+          3
+        ],
+        [
+          -7,
+          -3
+        ],
+        [
+          6
+        ],
+        [
+          3
+        ],
+        [
+          -6
+        ],
+        [
+          6
+        ],
+        [
+          2
+        ],
+        [
+          -4,
+          -1
+        ],
+        [
+          7,
+          -6
+        ]
+      ],
+      "models": 0,
+      "tickets": 128,
+      "native_ns": 651195,
+      "cadical_ns": 2102351,
+      "cakelpr_ns": 3004965,
+      "encoded_bytes": 94
+    },
+    {
+      "name": "random_098",
+      "n": 4,
+      "clauses": [
+        [
+          -3
+        ]
+      ],
+      "models": 8,
+      "tickets": 16,
+      "native_ns": 531459,
+      "cadical_ns": 2923915,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_099",
+      "n": 9,
+      "clauses": [
+        [
+          4,
+          -3
+        ],
+        [
+          9
+        ],
+        [
+          -1,
+          3
+        ]
+      ],
+      "models": 128,
+      "tickets": 512,
+      "native_ns": 711652,
+      "cadical_ns": 2073156,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_100",
+      "n": 8,
+      "clauses": [
+        [
+          -3
+        ],
+        [
+          1
+        ],
+        [
+          -4,
+          -3
+        ],
+        [
+          7
+        ],
+        [
+          -4
+        ],
+        [
+          -1,
+          8
+        ]
+      ],
+      "models": 8,
+      "tickets": 256,
+      "native_ns": 451517,
+      "cadical_ns": 2179200,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_101",
+      "n": 6,
+      "clauses": [
+        [
+          -3,
+          -3
+        ],
+        [
+          3
+        ],
+        [
+          -4,
+          5
+        ],
+        [
+          -3,
+          4
+        ],
+        [
+          5,
+          -3
+        ],
+        [
+          -6
+        ],
+        [
+          -1
+        ],
+        [
+          -5
+        ],
+        [
+          -5,
+          -2
+        ],
+        [
+          -4
+        ],
+        [
+          -6,
+          3
+        ],
+        [
+          -5,
+          -1
+        ],
+        [
+          -6
+        ],
+        [
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4
+        ],
+        [
+          -2
+        ],
+        [
+          -1,
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          5,
+          -6
+        ],
+        [
+          2,
+          -4
+        ],
+        [
+          6,
+          -5
+        ]
+      ],
+      "models": 0,
+      "tickets": 64,
+      "native_ns": 432967,
+      "cadical_ns": 1715629,
+      "cakelpr_ns": 2178162,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_102",
+      "n": 4,
+      "clauses": [
+        [
+          -1,
+          4
+        ],
+        [
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          -1
+        ],
+        [
+          -2
+        ],
+        [
+          1
+        ],
+        [
+          -4
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1
+        ],
+        [
+          -2
+        ]
+      ],
+      "models": 0,
+      "tickets": 16,
+      "native_ns": 450799,
+      "cadical_ns": 1977542,
+      "cakelpr_ns": 1597346,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_103",
+      "n": 7,
+      "clauses": [
+        [
+          -3
+        ],
+        [
+          -5,
+          -2
+        ],
+        [
+          -6,
+          -7
+        ],
+        [
+          -5,
+          -7
+        ],
+        [
+          2,
+          -4
+        ],
+        [
+          -4,
+          -1
+        ],
+        [
+          4
+        ],
+        [
+          -6
+        ],
+        [
+          1
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          -3
+        ]
+      ],
+      "models": 0,
+      "tickets": 128,
+      "native_ns": 409365,
+      "cadical_ns": 1687577,
+      "cakelpr_ns": 2313170,
+      "encoded_bytes": 94
+    },
+    {
+      "name": "random_104",
+      "n": 6,
+      "clauses": [
+        [
+          3,
+          -5
+        ],
+        [
+          -5
+        ],
+        [
+          2
+        ],
+        [
+          -4
+        ],
+        [
+          5
+        ],
+        [
+          -5,
+          3
+        ],
+        [
+          5
+        ],
+        [
+          -3,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          -6
+        ]
+      ],
+      "models": 0,
+      "tickets": 64,
+      "native_ns": 418966,
+      "cadical_ns": 1905331,
+      "cakelpr_ns": 2478938,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_105",
+      "n": 1,
+      "clauses": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 724491,
+      "cadical_ns": 2036138,
+      "cakelpr_ns": 2550471,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_106",
+      "n": 2,
+      "clauses": [
+        [
+          -2,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 1,
+      "tickets": 4,
+      "native_ns": 1871281,
+      "cadical_ns": 3494242,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "random_107",
+      "n": 5,
+      "clauses": [
+        [
+          -5
+        ],
+        [
+          -3,
+          -5
+        ],
+        [
+          4
+        ],
+        [
+          -5
+        ],
+        [
+          -5,
+          -4
+        ],
+        [
+          -3,
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          5,
+          -2
+        ]
+      ],
+      "models": 1,
+      "tickets": 32,
+      "native_ns": 560589,
+      "cadical_ns": 2749841,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 58
+    },
+    {
+      "name": "random_108",
+      "n": 4,
+      "clauses": [
+        [
+          3
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4
+        ],
+        [
+          -4,
+          -4
+        ],
+        [
+          -1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          -4
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          4,
+          -4
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          -3
+        ],
+        [
+          4
+        ],
+        [
+          3
+        ],
+        [
+          -4,
+          -4
+        ]
+      ],
+      "models": 0,
+      "tickets": 16,
+      "native_ns": 769420,
+      "cadical_ns": 3802439,
+      "cakelpr_ns": 1698029,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_109",
+      "n": 5,
+      "clauses": [
+        [
+          3
+        ],
+        [
+          1
+        ],
+        [
+          2,
+          -4
+        ],
+        [
+          3
+        ],
+        [
+          -2
+        ],
+        [
+          -1,
+          -5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          -4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "models": 0,
+      "tickets": 32,
+      "native_ns": 553687,
+      "cadical_ns": 2246347,
+      "cakelpr_ns": 1631887,
+      "encoded_bytes": 58
+    },
+    {
+      "name": "random_110",
+      "n": 1,
+      "clauses": [
+        [
+          1
+        ]
+      ],
+      "models": 1,
+      "tickets": 2,
+      "native_ns": 565068,
+      "cadical_ns": 1995361,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 10
+    },
+    {
+      "name": "random_111",
+      "n": 6,
+      "clauses": [
+        [
+          -4
+        ],
+        [
+          2
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          2
+        ],
+        [
+          -6,
+          -6
+        ],
+        [
+          -1
+        ],
+        [
+          -6,
+          -2
+        ],
+        [
+          4
+        ],
+        [
+          -4,
+          1
+        ],
+        [
+          3
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          1,
+          -6
+        ],
+        [
+          -2,
+          -4
+        ],
+        [
+          2
+        ],
+        [
+          -3,
+          4
+        ],
+        [
+          -5,
+          -3
+        ],
+        [
+          6
+        ],
+        [
+          -6,
+          -2
+        ],
+        [
+          -5
+        ],
+        [
+          -6
+        ]
+      ],
+      "models": 0,
+      "tickets": 64,
+      "native_ns": 437806,
+      "cadical_ns": 1982909,
+      "cakelpr_ns": 1663986,
+      "encoded_bytes": 75
+    },
+    {
+      "name": "random_112",
+      "n": 7,
+      "clauses": [
+        [
+          -7
+        ],
+        [
+          -2
+        ],
+        [
+          -1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          3
+        ],
+        [
+          -6
+        ],
+        [
+          -7,
+          6
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -5
+        ],
+        [
+          -6,
+          4
+        ],
+        [
+          3
+        ],
+        [
+          -6,
+          2
+        ],
+        [
+          -7,
+          -7
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7
+        ],
+        [
+          2
+        ]
+      ],
+      "models": 0,
+      "tickets": 128,
+      "native_ns": 886461,
+      "cadical_ns": 2268697,
+      "cakelpr_ns": 2006273,
+      "encoded_bytes": 94
+    },
+    {
+      "name": "random_113",
+      "n": 4,
+      "clauses": [
+        [
+          3,
+          -2
+        ],
+        [
+          4,
+          -4
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -4
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          -3,
+          -1
+        ],
+        [
+          -4
+        ]
+      ],
+      "models": 2,
+      "tickets": 16,
+      "native_ns": 413122,
+      "cadical_ns": 2162174,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_114",
+      "n": 3,
+      "clauses": [
+        [
+          3
+        ],
+        [
+          -3,
+          3
+        ],
+        [
+          -1
+        ],
+        [
+          -3,
+          -3
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -3
+        ]
+      ],
+      "models": 0,
+      "tickets": 8,
+      "native_ns": 426901,
+      "cadical_ns": 1699750,
+      "cakelpr_ns": 2115951,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "random_115",
+      "n": 4,
+      "clauses": [
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          -4
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          -2
+        ],
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        [
+          3,
+          -2
+        ]
+      ],
+      "models": 0,
+      "tickets": 16,
+      "native_ns": 2477567,
+      "cadical_ns": 2353311,
+      "cakelpr_ns": 2458510,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "random_116",
+      "n": 8,
+      "clauses": [
+        [
+          6
+        ],
+        [
+          3
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "models": 64,
+      "tickets": 256,
+      "native_ns": 436443,
+      "cadical_ns": 1969080,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_117",
+      "n": 8,
+      "clauses": [
+        [
+          -6,
+          -3
+        ],
+        [
+          3,
+          -8
+        ],
+        [
+          6
+        ],
+        [
+          1
+        ],
+        [
+          -7
+        ],
+        [
+          -6,
+          -6
+        ],
+        [
+          -6
+        ],
+        [
+          4
+        ]
+      ],
+      "models": 0,
+      "tickets": 256,
+      "native_ns": 673550,
+      "cadical_ns": 1850923,
+      "cakelpr_ns": 2441272,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_118",
+      "n": 7,
+      "clauses": [
+        [
+          -5,
+          4
+        ],
+        [
+          -1,
+          -4
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "models": 32,
+      "tickets": 128,
+      "native_ns": 433682,
+      "cadical_ns": 1690704,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 94
+    },
+    {
+      "name": "random_119",
+      "n": 3,
+      "clauses": [
+        [
+          1,
+          2
+        ],
+        [
+          -1
+        ],
+        [
+          -2
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          3
+        ],
+        [
+          -1,
+          -3
+        ],
+        [
+          -3,
+          -3
+        ],
+        [
+          -2
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          2
+        ]
+      ],
+      "models": 0,
+      "tickets": 8,
+      "native_ns": 524412,
+      "cadical_ns": 1906728,
+      "cakelpr_ns": 2086937,
+      "encoded_bytes": 30
+    },
+    {
+      "name": "random_120",
+      "n": 8,
+      "clauses": [
+        [
+          -7,
+          -8
+        ],
+        [
+          -5
+        ],
+        [
+          6
+        ],
+        [
+          4,
+          -4
+        ],
+        [
+          -7,
+          -7
+        ],
+        [
+          -4,
+          -7
+        ],
+        [
+          3
+        ],
+        [
+          -7,
+          5
+        ],
+        [
+          7
+        ],
+        [
+          8,
+          -4
+        ],
+        [
+          3,
+          -7
+        ],
+        [
+          -4,
+          6
+        ],
+        [
+          -7
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -4
+        ]
+      ],
+      "models": 0,
+      "tickets": 256,
+      "native_ns": 475693,
+      "cadical_ns": 2023881,
+      "cakelpr_ns": 1604225,
+      "encoded_bytes": 115
+    },
+    {
+      "name": "random_121",
+      "n": 9,
+      "clauses": [
+        [
+          8,
+          3
+        ],
+        [
+          4,
+          -8
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          -5
+        ],
+        [
+          8,
+          -9
+        ],
+        [
+          -6
+        ],
+        [
+          -2
+        ],
+        [
+          8
+        ],
+        [
+          -7,
+          -3
+        ]
+      ],
+      "models": 0,
+      "tickets": 512,
+      "native_ns": 488441,
+      "cadical_ns": 1652457,
+      "cakelpr_ns": 2115416,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_122",
+      "n": 2,
+      "clauses": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 4,
+      "native_ns": 563260,
+      "cadical_ns": 1883949,
+      "cakelpr_ns": 1780150,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "random_123",
+      "n": 9,
+      "clauses": [
+        [
+          9
+        ],
+        [
+          -1
+        ],
+        [
+          -1
+        ],
+        [
+          -6,
+          -3
+        ],
+        [
+          -2,
+          3
+        ],
+        [
+          -9
+        ],
+        [
+          6,
+          -8
+        ],
+        [
+          -3,
+          9
+        ],
+        [
+          3,
+          -7
+        ],
+        [
+          8
+        ],
+        [
+          -8
+        ],
+        [
+          -9,
+          -5
+        ],
+        [
+          -5,
+          -9
+        ],
+        [
+          4
+        ],
+        [
+          -1
+        ],
+        [
+          -7,
+          5
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          7
+        ]
+      ],
+      "models": 0,
+      "tickets": 512,
+      "native_ns": 543739,
+      "cadical_ns": 1842023,
+      "cakelpr_ns": 1608844,
+      "encoded_bytes": 138
+    },
+    {
+      "name": "random_124",
+      "n": 7,
+      "clauses": [
+        [
+          -5
+        ],
+        [
+          4
+        ],
+        [
+          -4,
+          7
+        ],
+        [
+          4,
+          -1
+        ],
+        [
+          -5
+        ],
+        [
+          -6,
+          6
+        ],
+        [
+          -3
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          -6,
+          6
+        ],
+        [
+          1
+        ],
+        [
+          -1,
+          -4
+        ],
+        [
+          -3,
+          -7
+        ]
+      ],
+      "models": 0,
+      "tickets": 128,
+      "native_ns": 405120,
+      "cadical_ns": 1729324,
+      "cakelpr_ns": 1837032,
+      "encoded_bytes": 94
+    },
+    {
+      "name": "random_125",
+      "n": 7,
+      "clauses": [
+        [
+          1,
+          -6
+        ],
+        [
+          -3,
+          -6
+        ],
+        [
+          3,
+          -3
+        ],
+        [
+          -7
+        ],
+        [
+          -7
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          -3,
+          -1
+        ],
+        [
+          3
+        ],
+        [
+          1,
+          -5
+        ],
+        [
+          -1,
+          -7
+        ],
+        [
+          -7,
+          5
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          6
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          -3,
+          6
+        ]
+      ],
+      "models": 0,
+      "tickets": 128,
+      "native_ns": 564599,
+      "cadical_ns": 1852339,
+      "cakelpr_ns": 4431584,
+      "encoded_bytes": 94
+    },
+    {
+      "name": "random_126",
+      "n": 5,
+      "clauses": [
+        [
+          -1,
+          -4
+        ],
+        [
+          -4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4
+        ]
+      ],
+      "models": 0,
+      "tickets": 32,
+      "native_ns": 959178,
+      "cadical_ns": 2137088,
+      "cakelpr_ns": 1542242,
+      "encoded_bytes": 58
+    },
+    {
+      "name": "random_127",
+      "n": 4,
+      "clauses": [
+        [
+          1
+        ],
+        [
+          -2,
+          4
+        ],
+        [
+          -2
+        ],
+        [
+          -1,
+          -3
+        ],
+        [
+          -4
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "models": 0,
+      "tickets": 16,
+      "native_ns": 451586,
+      "cadical_ns": 1727538,
+      "cakelpr_ns": 1615513,
+      "encoded_bytes": 43
+    },
+    {
+      "name": "repeat_anchor",
+      "n": 2,
+      "clauses": [
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          2,
+          -1,
+          1
+        ],
+        [
+          2,
+          1,
+          -1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "models": 2,
+      "tickets": 4,
+      "native_ns": 1287203,
+      "cadical_ns": 2207213,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "tautological",
+      "n": 2,
+      "clauses": [
+        [
+          1,
+          -1,
+          2
+        ],
+        [
+          -2,
+          2
+        ]
+      ],
+      "models": 4,
+      "tickets": 4,
+      "native_ns": 674913,
+      "cadical_ns": 2233872,
+      "cakelpr_ns": 0,
+      "encoded_bytes": 19
+    },
+    {
+      "name": "unit_clash",
+      "n": 1,
+      "clauses": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "models": 0,
+      "tickets": 2,
+      "native_ns": 460905,
+      "cadical_ns": 2790836,
+      "cakelpr_ns": 1963558,
+      "encoded_bytes": 10
+    }
+  ],
+  "refusals": 7
+}

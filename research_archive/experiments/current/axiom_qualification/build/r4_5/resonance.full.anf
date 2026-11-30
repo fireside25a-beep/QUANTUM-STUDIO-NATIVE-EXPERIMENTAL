@@ -1,0 +1,646 @@
+# AXIOM-Resonance exact arithmetic: native ANF64 executable.
+# INPUT: RESONANCE 1 n measured_y max_den
+#        RESONANCE 2 n cyclic_shift_k 0
+# OUTPUT: 64-byte FNV-sealed AXRS05 record; no fictitious measurement.
+code
+label start
+addr 12 input
+imm 13 0
+label read_loop
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 255
+sub 2 13
+syscall
+test 0 0
+jl refuse
+jz read_complete
+add 13 0
+imm 3 254
+cmp 13 3
+ja refuse
+jmp read_loop
+label read_complete
+addr 12 input
+add 13 12
+call required_token
+addr 6 token
+load8 0 6
+imm 3 82
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 69
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 83
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 79
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 78
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 65
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 78
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 67
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+imm 3 69
+cmp 0 3
+jnz refuse
+inc 6
+load8 0 6
+test 0 0
+jnz refuse
+call unsigned_number
+imm 3 1
+cmp 0 3
+jz mode_accepted
+imm 3 2
+cmp 0 3
+jnz refuse
+label mode_accepted
+addr 6 mode
+store 6 0
+call unsigned_number
+imm 3 1
+cmp 0 3
+jb refuse
+imm 3 52
+cmp 0 3
+ja refuse
+addr 6 width
+store 6 0
+mov 1 0
+imm 0 1
+label build_power
+shl 0 1
+dec 1
+jnz build_power
+addr 6 Q
+store 6 0
+call unsigned_number
+addr 6 given_value
+store 6 0
+call unsigned_number
+addr 6 aux
+store 6 0
+call next_token
+test 0 0
+jnz refuse
+addr 6 mode
+load 0 6
+imm 3 1
+cmp 0 3
+jnz shift_mode
+addr 6 given_value
+load 0 6
+addr 7 Q
+load 1 7
+cmp 0 1
+jae refuse
+addr 6 phase_y
+store 6 0
+addr 6 aux
+load 0 6
+test 0 0
+jz refuse
+imm 3 4294967296
+cmp 0 3
+ja refuse
+addr 6 max_den
+store 6 0
+call run_cf
+jmp output_record
+label shift_mode
+addr 6 aux
+load 0 6
+test 0 0
+jnz refuse
+addr 6 given_value
+load 0 6
+addr 6 shift_k
+store 6 0
+call run_shift
+label output_record
+addr 6 record
+imm 0 58481672607809
+store 6 0
+imm 3 8
+add 6 3
+addr 7 width
+load 0 7
+shl 0 16
+addr 7 mode
+load 1 7
+shl 1 8
+or 0 1
+imm 3 1
+or 0 3
+store 6 0
+imm 3 8
+add 6 3
+addr 7 shift_k
+load 0 7
+store 6 0
+add 6 3
+addr 7 phase_y
+load 0 7
+store 6 0
+add 6 3
+addr 7 answer
+load 0 7
+store 6 0
+add 6 3
+addr 7 numerator
+load 0 7
+store 6 0
+add 6 3
+addr 7 denominator
+load 0 7
+store 6 0
+# Hash exactly first seven u64 output fields
+addr 6 record
+imm 2 56
+call hash_bytes
+addr 6 record
+imm 3 56
+add 6 3
+store 6 0
+addr 6 record
+imm 2 64
+jmp write_output
+# ANF64 native exact unsigned restoring division and continued fractions.
+# No C/Rust/Python implementation core. Exact bounded 64-bit arithmetic.
+# Q=2^N, 1<=N<=52, 0<=Y<Q, 1<=MAX_DEN<=2^32.
+# Mode 1: reconstruct a best continued-fraction approximant p/q to Y/Q
+#         with q <= MAX_DEN.  q is a CANDIDATE, NOT necessarily period.
+# Mode 2: exact cyclic shift order of k modulo Q, Q/gcd(k,Q).
+label u64_divmod
+# input R0 dividend, R1 divisor; output R0 quotient, R1 remainder
+push 8
+push 9
+push 10
+push 11
+mov 8 0
+mov 9 1
+test 9 9
+jz refuse
+imm 10 0
+imm 11 0
+imm 2 64
+label div_next
+mov 3 10
+shr 3 63
+shl 10 1
+mov 0 8
+shr 0 63
+or 10 0
+shl 8 1
+shl 11 1
+test 3 3
+jnz div_take
+cmp 10 9
+jb div_skip
+label div_take
+sub 10 9
+inc 11
+label div_skip
+dec 2
+jnz div_next
+mov 0 11
+mov 1 10
+pop 11
+pop 10
+pop 9
+pop 8
+ret
+label run_cf
+addr 6 phase_y
+load 0 6
+addr 6 euclid_a
+store 6 0
+addr 6 Q
+load 0 6
+addr 6 euclid_b
+store 6 0
+imm 0 0
+addr 6 p_minus2
+store 6 0
+imm 0 1
+addr 6 p_minus1
+store 6 0
+addr 6 q_minus2
+store 6 0
+imm 0 0
+addr 6 q_minus1
+store 6 0
+label cf_step
+addr 6 euclid_b
+load 1 6
+test 1 1
+jz cf_done
+addr 6 euclid_a
+load 0 6
+call u64_divmod
+addr 6 partial_c
+store 6 0
+addr 6 remainder
+store 6 1
+# p = c*p_minus1 + p_minus2; q= c*q_minus1 +q_minus2
+addr 6 p_minus1
+load 0 6
+addr 7 partial_c
+load 1 7
+mul 0 1
+addr 7 p_minus2
+load 1 7
+add 0 1
+addr 6 new_p
+store 6 0
+addr 6 q_minus1
+load 0 6
+addr 7 partial_c
+load 1 7
+mul 0 1
+addr 7 q_minus2
+load 1 7
+add 0 1
+addr 6 new_q
+store 6 0
+addr 7 max_den
+load 1 7
+cmp 0 1
+ja cf_done
+addr 6 p_minus1
+load 0 6
+addr 7 p_minus2
+store 7 0
+addr 7 new_p
+load 0 7
+addr 6 p_minus1
+store 6 0
+addr 6 q_minus1
+load 0 6
+addr 7 q_minus2
+store 7 0
+addr 7 new_q
+load 0 7
+addr 6 q_minus1
+store 6 0
+addr 6 euclid_b
+load 0 6
+addr 7 euclid_a
+store 7 0
+addr 6 remainder
+load 0 6
+addr 7 euclid_b
+store 7 0
+jmp cf_step
+label cf_done
+addr 6 q_minus1
+load 0 6
+test 0 0
+jz refuse
+addr 6 answer
+store 6 0
+addr 6 denominator
+store 6 0
+addr 6 p_minus1
+load 0 6
+addr 6 numerator
+store 6 0
+ret
+label run_shift
+addr 6 shift_k
+load 0 6
+addr 6 Q
+load 1 6
+# Shift k is reduced modulo Q; Q is power of two.
+mov 3 1
+dec 3
+and 0 3
+addr 6 euclid_a
+store 6 1
+addr 6 euclid_b
+store 6 0
+label gcd_loop
+addr 6 euclid_b
+load 1 6
+test 1 1
+jz gcd_done
+addr 6 euclid_a
+load 0 6
+call u64_divmod
+addr 6 euclid_b
+load 0 6
+addr 6 euclid_a
+store 6 0
+addr 6 euclid_b
+store 6 1
+jmp gcd_loop
+label gcd_done
+addr 6 Q
+load 0 6
+addr 6 euclid_a
+load 1 6
+call u64_divmod
+test 1 1
+jnz refuse
+addr 6 answer
+store 6 0
+# No measured phase: numerator and denominator remain zero.
+ret
+# Tokenization and checked integers. R12/R13 cursor/end remain bounded.
+label required_token
+call next_token
+test 0 0
+jz refuse
+ret
+label next_token
+imm 1 0
+addr 7 token
+label skip_space
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 9
+cmp 0 3
+jz skip_one
+imm 3 10
+cmp 0 3
+jz skip_one
+imm 3 13
+cmp 0 3
+jz skip_one
+imm 3 32
+cmp 0 3
+jz skip_one
+imm 3 35
+cmp 0 3
+jz skip_comment
+jmp token_loop
+label skip_one
+inc 12
+jmp skip_space
+label skip_comment
+inc 12
+cmp 12 13
+jae token_empty
+load8 0 12
+imm 3 10
+cmp 0 3
+jz skip_one
+jmp skip_comment
+label token_loop
+cmp 12 13
+jae token_end
+load8 0 12
+imm 3 9
+cmp 0 3
+jz token_end
+imm 3 10
+cmp 0 3
+jz token_end
+imm 3 13
+cmp 0 3
+jz token_end
+imm 3 32
+cmp 0 3
+jz token_end
+imm 3 33
+cmp 0 3
+jb refuse
+imm 3 126
+cmp 0 3
+ja refuse
+imm 3 63
+cmp 1 3
+jae refuse
+store8 7 0
+inc 7
+inc 1
+inc 12
+jmp token_loop
+label token_end
+imm 0 0
+store8 7 0
+mov 0 1
+ret
+label token_empty
+imm 0 0
+store8 7 0
+ret
+# Exact keyword comparison, never a collision-prone hash dispatch.
+label unsigned_number
+call required_token
+addr 6 token
+load8 0 6
+imm 3 45
+cmp 0 3
+jz refuse
+imm 7 0
+jmp digits_begin
+label signed_number
+call required_token
+addr 6 token
+imm 7 2
+load8 0 6
+imm 3 45
+cmp 0 3
+jnz digits_begin
+imm 7 1
+inc 6
+label digits_begin
+imm 0 0
+load8 1 6
+test 1 1
+jz refuse
+label digit_loop
+load8 1 6
+test 1 1
+jz number_done
+imm 3 48
+cmp 1 3
+jb refuse
+sub 1 3
+imm 3 9
+cmp 1 3
+ja refuse
+imm 3 1844674407370955161
+cmp 0 3
+ja refuse
+jb digit_accumulate
+imm 3 5
+cmp 1 3
+ja refuse
+label digit_accumulate
+imm 3 10
+mul 0 3
+add 0 1
+inc 6
+jmp digit_loop
+label number_done
+test 7 7
+jz number_return
+imm 3 2
+cmp 7 3
+jz signed_positive
+imm 3 65535
+cmp 0 3
+ja refuse
+neg 0
+jmp number_return
+label signed_positive
+imm 3 9223372036854775807
+cmp 0 3
+ja refuse
+label number_return
+ret
+label refuse
+imm 0 1
+imm 7 2
+addr 6 error_text
+imm 2 29
+syscall
+imm 0 60
+imm 7 65
+syscall
+label write_output
+# R6 bytes, R2 length. Retry short writes and EINTR.
+mov 12 6
+mov 13 2
+label write_loop
+imm 0 1
+imm 7 1
+mov 6 12
+mov 2 13
+syscall
+imm 3 -4
+cmp 0 3
+jz write_loop
+test 0 0
+jle refuse
+add 12 0
+sub 13 0
+jnz write_loop
+imm 0 60
+imm 7 0
+syscall
+# FNV1a64 over R6/R2, result R0. Artifact identity, not authentication.
+label hash_bytes
+imm 0 14695981039346656037
+imm 3 1099511628211
+label hash_loop
+test 2 2
+jz hash_done
+load8 1 6
+xor 0 1
+mul 0 3
+inc 6
+dec 2
+jmp hash_loop
+label hash_done
+ret
+label error_text
+db 65
+db 88
+db 81
+db 73
+db 82
+db 58
+db 32
+db 114
+db 101
+db 102
+db 117
+db 115
+db 101
+db 100
+db 32
+db 105
+db 110
+db 118
+db 97
+db 108
+db 105
+db 100
+db 32
+db 105
+db 110
+db 112
+db 117
+db 116
+db 10
+bss
+label input
+space 256
+label token
+space 64
+label mode
+space 8
+label width
+space 8
+label Q
+space 8
+label given_value
+space 8
+label aux
+space 8
+label max_den
+space 8
+label phase_y
+space 8
+label shift_k
+space 8
+label euclid_a
+space 8
+label euclid_b
+space 8
+label partial_c
+space 8
+label remainder
+space 8
+label p_minus2
+space 8
+label p_minus1
+space 8
+label q_minus2
+space 8
+label q_minus1
+space 8
+label new_p
+space 8
+label new_q
+space 8
+label numerator
+space 8
+label denominator
+space 8
+label answer
+space 8
+label record
+space 64

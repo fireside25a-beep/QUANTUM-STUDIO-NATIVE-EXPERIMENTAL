@@ -1,0 +1,164 @@
+# Translate three actual GHZ taps Q0/Q2047/Q79 into the read-only HyperTP
+# three-position receipt interface. CRC detects corruption, not authenticity.
+code
+label start
+addr 12 input
+imm 13 0
+label read_next
+imm 0 0
+imm 7 0
+mov 6 12
+add 6 13
+imm 2 296537
+sub 2 13
+syscall
+test 0 0
+jl fail
+jz valid_length
+add 13 0
+imm 3 296536
+cmp 13 3
+ja fail
+jmp read_next
+label valid_length
+imm 3 296536
+cmp 13 3
+jnz fail
+addr 6 input
+load 0 6
+imm 3 355110488238
+cmp 0 3
+jnz fail
+imm 3 8
+add 6 3
+load 0 6
+imm 2 4
+cmp 0 2
+jnz fail
+add 6 3
+load 0 6
+imm 2 2048
+cmp 0 2
+jnz fail
+# Native immutable prefix copy.
+addr 6 prefix
+addr 7 capsule
+imm 14 16
+label copy_prefix
+load8 0 6
+store8 7 0
+inc 6
+inc 7
+dec 14
+jnz copy_prefix
+imm 14 0
+label tap_next
+mov 0 14
+shl 0 6
+addr 6 input
+imm 3 1368
+add 6 3
+add 6 0
+imm 3 8
+add 6 3
+load 8 6
+addr 7 taps
+mov 0 14
+shl 0 3
+add 7 0
+load 9 7
+cmp 8 9
+jnz fail
+add 6 3
+load 8 6
+mov 0 14
+imm 3 2
+add 0 3
+cmp 8 0
+jnz fail
+imm 3 8
+add 6 3
+load 0 6
+imm 3 1
+cmp 0 3
+ja fail
+addr 6 capsule
+imm 3 16
+add 6 3
+add 6 14
+store8 6 0
+inc 14
+imm 3 3
+cmp 14 3
+jb tap_next
+# CRC16-CCITT-FALSE over twenty bytes, exact native integer arithmetic.
+addr 6 capsule
+imm 0 65535
+imm 14 20
+label crc_byte
+load8 1 6
+shl 1 8
+xor 0 1
+imm 15 8
+label crc_bit
+mov 1 0
+imm 3 32768
+and 1 3
+shl 0 1
+test 1 1
+jz crc_no_polynomial
+imm 3 4129
+xor 0 3
+label crc_no_polynomial
+imm 3 65535
+and 0 3
+dec 15
+jnz crc_bit
+inc 6
+dec 14
+jnz crc_byte
+store8 6 0
+inc 6
+shr 0 8
+store8 6 0
+imm 0 1
+imm 7 1
+addr 6 capsule
+imm 2 24
+syscall
+imm 3 24
+cmp 0 3
+jnz fail
+imm 0 60
+imm 7 0
+syscall
+label fail
+imm 0 60
+imm 7 65
+syscall
+label prefix
+db 81
+db 70
+db 67
+db 80
+db 49
+db 0
+db 0
+db 0
+db 1
+db 0
+db 24
+db 0
+db 3
+db 0
+db 3
+db 0
+label taps
+dq 0
+dq 2047
+dq 79
+bss
+label input
+space 296537
+label capsule
+space 24

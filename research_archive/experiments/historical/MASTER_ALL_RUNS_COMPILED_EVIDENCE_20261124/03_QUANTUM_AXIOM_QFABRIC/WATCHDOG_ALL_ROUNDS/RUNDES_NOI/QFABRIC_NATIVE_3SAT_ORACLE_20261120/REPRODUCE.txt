@@ -1,0 +1,1 @@
+For each ccz_basis_0..7.axqir: build/r3/axqirc.x86_64 < input.axqir > output.qvb; engine/native/dense/bin/native_q_execute output.qvb > output.stdout. Compare QVU_AMP index and real sign against RESULT.json. Input 111 phase is negative, other seven positive. Original project files unchanged.

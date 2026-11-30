@@ -1,0 +1,47 @@
+[
+  {
+    "input": "contradictory_2048.cnf",
+    "n": 2048,
+    "clauses": 2,
+    "gadget_equations": 0,
+    "rank": 0,
+    "residual_d": 2048,
+    "inconsistent": false
+  },
+  {
+    "input": "critical_random_n200.cnf",
+    "n": 200,
+    "clauses": 852,
+    "gadget_equations": 0,
+    "rank": 0,
+    "residual_d": 200,
+    "inconsistent": false
+  },
+  {
+    "input": "critical_random_n500.cnf",
+    "n": 500,
+    "clauses": 2130,
+    "gadget_equations": 0,
+    "rank": 0,
+    "residual_d": 500,
+    "inconsistent": false
+  },
+  {
+    "input": "planted_2048.cnf",
+    "n": 2048,
+    "clauses": 8724,
+    "gadget_equations": 0,
+    "rank": 0,
+    "residual_d": 2048,
+    "inconsistent": false
+  },
+  {
+    "input": "planted_n20.cnf",
+    "n": 20,
+    "clauses": 85,
+    "gadget_equations": 0,
+    "rank": 0,
+    "residual_d": 20,
+    "inconsistent": false
+  }
+]

@@ -1,0 +1,35 @@
+PASS byte-identical ANF64 anf-compiler
+PASS byte-identical ANF64 backdoor-anf64.x86_64
+PASS byte-identical ANF64 horn_solver.x86_64
+PASS byte-identical ANF64 reversible64.x86_64
+PASS byte-identical ANF64 quantum-tableau-optin
+PASS byte-identical ANF64 axqirc.x86_64
+x86_64 native assembly, object, linked callable kernel ELF
+aarch64 native assembly, object, linked callable kernel ELF
+riscv64 native assembly, object, linked callable kernel ELF
+BUILT optional LLVM backdoor-aarch64.elf (serialization differs)
+PASS byte-identical optional LLVM backdoor-aarch64.o
+PASS byte-identical optional LLVM backdoor-aarch64.s
+BUILT optional LLVM backdoor-riscv64.elf (serialization differs)
+PASS byte-identical optional LLVM backdoor-riscv64.o
+PASS byte-identical optional LLVM backdoor-riscv64.s
+BUILT optional LLVM backdoor-x86_64.elf (serialization differs)
+PASS byte-identical optional LLVM backdoor-x86_64.o
+PASS byte-identical optional LLVM backdoor-x86_64.s
+PASS byte-identical optional LLVM libqax_backdoor.so
+make: Entering directory '/workspace/scratch/48e9cc21f825/native_rebuild_263/dense'
+mkdir -p sdk
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fPIC -c -o sdk/native_entropy_seed.o source/native_entropy_seed.S
+mkdir -p bin
+cc -nostdlib -no-pie -Wl,-z,noexecstack -o bin/native_q_seed sdk/native_entropy_seed.o
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fPIC -c -o sdk/native_q_compile.o source/native_q_compile.S
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fPIC -c -o sdk/native_packet_abi.o source/native_packet_abi.S
+ar rcs sdk/libnative_quantum_abi.a sdk/native_packet_abi.o
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fno-pie -no-pie -Wl,-z,noexecstack -o bin/native_q_compile sdk/native_q_compile.o sdk/libnative_quantum_abi.a
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fPIC -c -o sdk/native_q_execute.o source/native_q_execute.S
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fno-pie -no-pie -Wl,-z,noexecstack -o bin/native_q_execute sdk/native_q_execute.o
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fPIC -c -o sdk/native_packet_inspect.o source/native_packet_inspect.S
+cc -Wall -Wextra -Werror -Wa,--fatal-warnings -fno-pie -no-pie -Wl,-z,noexecstack -o bin/native_q_inspect sdk/native_packet_inspect.o sdk/libnative_quantum_abi.a
+cc -shared -Wl,-z,noexecstack -o sdk/libnative_quantum_abi.so sdk/native_packet_abi.o
+make: Leaving directory '/workspace/scratch/48e9cc21f825/native_rebuild_263/dense'
+PASS native assembly build QVU, frontier and affine certificate checker

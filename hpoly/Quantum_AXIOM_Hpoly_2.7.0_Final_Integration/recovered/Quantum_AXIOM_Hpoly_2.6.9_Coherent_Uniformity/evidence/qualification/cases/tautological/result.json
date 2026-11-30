@@ -1,0 +1,21 @@
+{
+  "name": "tautological",
+  "n": 2,
+  "clauses": [
+    [
+      1,
+      -1,
+      2
+    ],
+    [
+      -2,
+      2
+    ]
+  ],
+  "models": 4,
+  "tickets": 4,
+  "native_ns": 674913,
+  "cadical_ns": 2233872,
+  "cakelpr_ns": 0,
+  "encoded_bytes": 19
+}

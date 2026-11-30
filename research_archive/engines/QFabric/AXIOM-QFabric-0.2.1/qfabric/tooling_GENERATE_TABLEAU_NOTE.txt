@@ -1,0 +1,4 @@
+The optional tableau adapter is a source-derived ANF64 module. All source-labels
+are prefixed tb_ so they coexist in one ELF with the exact cyclotomic engine.
+The unprefixed first-party original source remains byte-for-byte intact under
+Quantum-AXIOM-0.4/native/optin_tableau_v2/. No C/Rust runtime is introduced.

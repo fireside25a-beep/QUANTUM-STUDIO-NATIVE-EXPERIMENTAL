@@ -1,0 +1,29 @@
+% Quantum AXIOM G11.1 technical manuscript.
+% Build on a complete TeX installation: pdflatex AXIOM_TECHNICAL_PAPER.tex (twice).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{graphicx,booktabs,hyperref,url}
+\title{Quantum AXIOM\\A Source Linked Technical Dossier}
+\author{Alexandru Moraru}
+\date{Engine G11, distribution g11.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Quantum AXIOM comprises a native x86-64 ANF64 compiler, a digital 32 virtual qubit stabilizer machine with bounded nested guest ownership, and a complete recorded history protocol. Three native self-compilation generations, sixteen tested guest levels and twelve fully restored seed generations are recorded in the shipped evidence. All quantum states here are digital classical representations; physical coherent qubit execution is not established.
+\end{abstract}
+\tableofcontents
+\section{Source, compiler and native machine}
+The initial constructor establishes the bootstrap. Native compiler generations parse and compile the compiler's own ANF64 source. The native compiler builds the machine and history kernels. The source contract is \url{engine/docs/ANF64.md}; the compiler is \url{engine/native/selfhost/compiler.anf}; the build is \url{engine/native/selfhost/build_selfhost.py}. The architecture diagram is documentary and does not encode physical geometry.
+\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/01_source_machine_isometric.pdf}\caption{Source to machine relationships, checked by the figure generator.}\end{figure}
+\section{Machine and guest ownership}
+The machine seed uses 32 virtual stabilizer qubits, a 4096 byte canonical state, 64 Pauli rows and 32 byte instruction records. The ISA provides QHALT, H, S, SDG, CX, X, Y, Z, QENTROPY, QEPHASE, VMCALL and VMRETURN. Calls transfer one bank between guests; parents suspend. The maximum tested depth is sixteen. The protocol and safety checks are in \url{engine/docs/MACHINE_ABI.md}.
+\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/02_guest_frames_isometric.pdf}\caption{Sixteen tested frame levels sharing one digital bank. Blocks do not represent separate physical qubit arrays.}\end{figure}
+\section{Complete recorded history}
+The history retains the original seed and all canonical states. The inverse kernel validates state links and quantum predecessors. Retained control and entropy preimages permit byte exact restoration of recorded generations. A final bank alone cannot restore unrecorded information. Twelve next seed identities link to succeeding input seeds in \url{engine/evidence/native_machine_acceptance.json}.
+\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/03_seed_history_braid.pdf}\caption{The recorded twelve generation chain. SHA prefixes identify saved entries.}\end{figure}
+\section{Execution evidence and scope}
+The acceptance report records 51 machine programs, 728 full canonical comparisons, 51 inverse round trips, 100 independent instruction encodings and maximum guest depth sixteen. These are distinct units and are not performance benchmarks. A separate dense QVU1 profile supports up to 20 virtual qubits with Q30 fixed point amplitudes and non Clifford operations; it is not the machine history profile.
+\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/04_acceptance_evidence.pdf}\caption{Executed counts from the machine acceptance report.}\end{figure}
+\section{Reproduction and limits}
+Use a fresh copy and run \texttt{bash engine/security/VERIFY\_RELEASE.sh}, \texttt{make test}, \texttt{python3 -B tooling/build\_technical\_figures.py}, and \texttt{make check}. The recorded fresh extraction rebuilt 61 outputs byte for byte. Linux x86-64 is the documented target; shipped dense binaries require glibc 2.41 or newer and entropy operations require RDSEED. Windows, ARM64, physical coherence and quantum advantage are not established. The exact latest prior trained SNN checkpoint is not established. See \url{docs/technical/RELEASE_QUALITY_MATRIX.md} and \url{engine/docs/RELEASE_COMPLETENESS_AUDIT.md}.
+\end{document}

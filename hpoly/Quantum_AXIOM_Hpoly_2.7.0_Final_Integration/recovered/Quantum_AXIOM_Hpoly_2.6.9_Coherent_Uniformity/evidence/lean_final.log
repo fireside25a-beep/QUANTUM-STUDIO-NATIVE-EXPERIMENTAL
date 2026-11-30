@@ -1,0 +1,27 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+CoherentUniformity.lean:109:70: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'AXIOM.Hpoly.uniform_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.uniform_circuit_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.exact_uniform_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.uniform_encoding_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.uniform_unique_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.coherent_uniform_success_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.no_uniform_state_Hpoly_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.coherent_emit_polynomial' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.coherent_dense_amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.coherent_generation_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS byte-identical clean Lean object
+CoherentUniformity.lean:109:70: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'AXIOM.Hpoly.uniform_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.uniform_circuit_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.exact_uniform_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.uniform_encoding_bound' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.uniform_unique_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.coherent_uniform_success_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.no_uniform_state_Hpoly_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.coherent_emit_polynomial' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.coherent_dense_amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.coherent_generation_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS independent trust-zero kernel recheck

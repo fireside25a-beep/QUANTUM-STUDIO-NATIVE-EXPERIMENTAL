@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this research or its evidence, please cite the research release."
+title: "Explicit-Clause Quantum Decision: Native Qualification and a One-Layer Obstruction"
+type: software
+authors:
+  - family-names: Moraru
+    given-names: Alexandru
+version: 2.0.0
+date-released: 2026-11-30
+abstract: "Open research on explicit-clause quantum decision, including a sharp one-layer obstruction, native qualification, component-level formal verification, and the open uniform polynomial-depth generator question."
+keywords:
+  - quantum circuits
+  - satisfiability
+  - native computation
+  - formal verification
+  - complexity theory

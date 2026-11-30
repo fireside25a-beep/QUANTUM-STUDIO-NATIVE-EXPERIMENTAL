@@ -1,0 +1,10 @@
+{
+  "source_archive": "/mnt/data/Quantum-AXIOM-0.4.0-FINAL-VERIFIED-FULL-SOURCE.zip",
+  "source_sha256": "c7bf4cf87e37c58de20bc6520b419f6592cb68b31a642490c5534edfe84b5390",
+  "original_files_compared": 1331,
+  "byte_identical_original_files": 1331,
+  "changed_original_paths": [],
+  "native_engine_source_untouched": true,
+  "benchmark_only_additions": true,
+  "date_utc": "2026-11-13T15:24:17.711078+00:00"
+}

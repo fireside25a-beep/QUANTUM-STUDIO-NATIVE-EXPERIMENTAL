@@ -1,0 +1,11 @@
+# Native projection ABI (QRGEN3)
+
+All words are unsigned 64-bit little-endian unless explicitly designated signed. Input is three words: magic 1364346675, width n, clause count m. Each clause occupies three signed 64-bit DIMACS literals with trailing zero padding. Empty clauses are three zeroes. Input ends after exactly 24 + 24m bytes. Out-of-range literals, noncanonical padding, invalid headers, truncated or trailing data, allocation failures and counter overflow are refused; process exit 65 and no result packet.
+
+The kernel's base allocation consists of raw input, four indexed arrays for marked bits, chosen bits, forced bits and recovered values, a symmetric byte clause matrix of (2n+1)^2 bytes, and a history table of (n+1)(2n+1) bytes. Admission checks ensure arithmetic fits the native ABI. Available physical memory remains a property of the execution host.
+
+Literal identifiers: positive variable i is 2i, negative i is 2i-1, and zero denotes the false remainder. An unordered normalized clause is represented symmetrically. Equal literals reduce to a unit; complementary literals are tautological and omitted. Each projection stage records the positive row, inserts the positive-negative resolvents, clears both eliminated rows and columns, and detects the empty clause. Reconstruction proceeds in reverse variable order and selects true precisely when a positive remainder is false. Native direct validation of the original clauses is mandatory before SAT emission.
+
+Output contains seven header words: SAT status (1 or 0), n, marked count, free marked count, visited leaves, projection stages, materialization attempts. Then n binary mark words and n binary witness words. On UNSAT the witness is zero-filled. Materialization attempts count actual candidate insert calls during projection; the baseline counts every pair, while the optimized path first inserts common-remainder units and skips already-subsumed pairs. It is not the total number of instructions or byte-memory accesses.
+
+The baseline is retained as a regression reference, not a parallel production engine. The qualified optimized executable is the default Studio projection route. Input, search, projection, reconstruction and native validation are performed in ANF64; Python only provides orchestration and independent qualification.

@@ -1,0 +1,62 @@
+{
+  "outcome": {
+    "input_sha256": "502abe5d8dcfa5706e4749bae2ee8ed9fe4e78879040ff9a4d89f309b7b899c4",
+    "baseline_sha256": "bc5035c9edba98508cb6499c69bfc49f7e4f588400c74207120d1ae72d24515e",
+    "optimized_sha256": "05d45c42d801e5f010d1be83cfacb9098f2871250ab43e92576842e04cd5f94f",
+    "reference_packet_sha256": "316964760a618ab02b2c96b14a599dc3fe149e50c19cc05c7bf8cee83093aa18",
+    "packet_bytes": 80160,
+    "verified_runs_per_variant": 101,
+    "warmup_per_variant": 5,
+    "all_outputs_byte_identical": true
+  },
+  "timings": {
+    "baseline": {
+      "n": 101,
+      "unit": "ns",
+      "min": 1013963,
+      "p05": 1093943.0,
+      "p25": 1217807.0,
+      "median": 1324017,
+      "mean": 1372960.7425742573,
+      "p75": 1449756.0,
+      "p95": 1739883.0,
+      "p99": 2413347.0,
+      "max": 3296998,
+      "sample_stddev": 292654.382898485
+    },
+    "optimized": {
+      "n": 101,
+      "unit": "ns",
+      "min": 513512,
+      "p05": 592103.0,
+      "p25": 653465.0,
+      "median": 743160,
+      "mean": 770662.4554455446,
+      "p75": 822801.0,
+      "p95": 1047678.0,
+      "p99": 1289694.0,
+      "max": 1581255,
+      "sample_stddev": 165106.46340464838
+    },
+    "median_ratio": 1.7816042305829163,
+    "environment": {
+      "machine": "x86_64",
+      "kernel": "6.18.57",
+      "python": "3.12.14",
+      "clock": "clock_gettime(CLOCK_MONOTONIC)",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C"
+    },
+    "method": "wall clock around subprocess incl startup, input, output; interleaved, no exclusions"
+  }
+}

@@ -1,0 +1,1 @@
+{"test":"cnf_composition","file":"/mnt/data/AXIOM_SAT_NATIVE_WORK_20261121/receipts/HIL_ACCEPTANCE_FINAL/hil_planted_n2048.cnf","n":2048,"m":8724,"assignments_sampled":64,"native_evaluations":558336,"rdseed_success":true,"hardware_attempts":1,"q_quadratization_mismatches":0,"max_local_float_error":0,"wall_ms":22.167,"pass":true}

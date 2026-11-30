@@ -1,0 +1,10 @@
+PASS analytically checked 20q target 0 C, NumPy and PyTorch CPU
+PASS analytically checked 20q target 1 C, NumPy and PyTorch CPU
+PASS analytically checked 20q target 7 C, NumPy and PyTorch CPU
+PASS analytically checked 20q target 1048575 C, NumPy and PyTorch CPU
+PASS original native packet 20q C_O3
+PASS original native packet 20q NumPy
+PASS original native packet 20q PyTorch_CPU
+PASS C OS memory tracking PEAK_RSS_KIB=16896 WALL_S=0.10
+PASS all independent 20-qubit analytical witnesses
+WITNESS_WALL=22.29 EXIT=0

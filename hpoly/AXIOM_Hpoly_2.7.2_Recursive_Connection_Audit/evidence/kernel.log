@@ -1,0 +1,7 @@
+'AXIOM.Hpoly.marked_matches_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.recursive_marked_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.no_recursive_marked_Hpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.recursive_validated_postprocess_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.exact_unit_probability_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AXIOM.Hpoly.recursive_marked_circuit_work' depends on axioms: [propext, Quot.sound]
+'AXIOM.Hpoly.final_recursive_connection' depends on axioms: [propext, Classical.choice, Quot.sound]

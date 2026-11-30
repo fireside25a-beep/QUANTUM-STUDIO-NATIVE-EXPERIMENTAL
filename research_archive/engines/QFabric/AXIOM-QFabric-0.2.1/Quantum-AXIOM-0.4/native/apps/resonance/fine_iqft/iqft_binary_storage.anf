@@ -1,0 +1,15 @@
+bss
+label binary_header
+space 32
+label binary_output
+space 48
+label trailer
+space 8
+label payload_bytes
+space 8
+label input_hash
+space 8
+label input_norm
+space 8
+label output_hash
+space 8

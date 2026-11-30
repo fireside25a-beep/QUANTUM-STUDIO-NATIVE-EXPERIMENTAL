@@ -1,0 +1,11 @@
+{
+  "name": "block_1_00",
+  "n": 3,
+  "clauses": [],
+  "models": 8,
+  "tickets": 8,
+  "native_ns": 462508,
+  "cadical_ns": 2797432,
+  "cakelpr_ns": 0,
+  "encoded_bytes": 30
+}

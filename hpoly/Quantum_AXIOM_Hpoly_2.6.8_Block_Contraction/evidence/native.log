@@ -1,0 +1,11 @@
+family 1 width 3 leaves 1 median ns 381286
+family 2 width 4 leaves 1 median ns 354219
+family 4 width 6 leaves 1 median ns 308238
+family 8 width 10 leaves 1 median ns 367649
+family 10 width 12 leaves 1 median ns 343870
+family 32 width 34 leaves 1 median ns 483272
+family 128 width 130 leaves 1 median ns 648403
+family 1024 width 1026 leaves 1 median ns 42902077
+family 2045 width 2047 leaves 1 median ns 215485064
+family 2046 width 2048 leaves 1 median ns 227092815
+{'cases': 237, 'sat': 149, 'unsat': 88, 'exhaustive': 18078, 'reversible': 18076, 'refusals': 7}

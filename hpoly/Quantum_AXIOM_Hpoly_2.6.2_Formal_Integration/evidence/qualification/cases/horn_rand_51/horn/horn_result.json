@@ -1,0 +1,1 @@
+{"branches":[],"clauses":11,"complete":true,"exact_count":null,"n":9,"native_runtime_ns":476414,"normalized_clauses":10,"packet_sha256":"43becf9bc25d5128c53e470783dba13fc67604c3eb3a5921832a0e0b600ff769","result_sha256":"1cd08c3a316f59125394432aa5cee189668975ef4c19731f29461c2d3621aeac","route":"native_anf64_horn","status":"SAT","sweeps":1,"witness":"0x0"}

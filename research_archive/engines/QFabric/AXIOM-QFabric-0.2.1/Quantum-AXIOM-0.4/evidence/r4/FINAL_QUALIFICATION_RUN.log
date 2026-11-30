@@ -1,0 +1,116 @@
+Native ANF64 build: /mnt/data/QUANTUM_AXIOM_R4_CONTINUATION_20261113/Quantum-AXIOM/build/r3/axqirc.x86_64
+AXIOM ANF64 native PATH compiler: /mnt/data/QUANTUM_AXIOM_R4_CONTINUATION_20261113/Quantum-AXIOM/build/r4/axqir_path.x86_64
+AXIOM ANF64 exact engine: /mnt/data/QUANTUM_AXIOM_R4_CONTINUATION_20261113/Quantum-AXIOM/build/r4/exact_paths.x86_64
+AXIOM optional tableau: /mnt/data/QUANTUM_AXIOM_R4_CONTINUATION_20261113/Quantum-AXIOM/build/r4/tableau/tableau.x86_64
+RELEASE CONTENT INVENTORY PASS files= 306
+ED25519 signature verified, SHA256 inventory verified. Public-key DER fingerprint: e9ed0f5fd0a775d58612d3aa929fb22c67a54137fc0adc307f454fb78b08f385
+test_01_dense_release_packet_identity (__main__.NativeIR.test_01_dense_release_packet_identity) ... ok
+test_02_machine_release_packets_and_history (__main__.NativeIR.test_02_machine_release_packets_and_history) ... ok
+test_03_native_generation_and_changed_source (__main__.NativeIR.test_03_native_generation_and_changed_source) ... ok
+test_04_random_dense_differential (__main__.NativeIR.test_04_random_dense_differential) ... ok
+test_05_random_machine_direct_compiler (__main__.NativeIR.test_05_random_machine_direct_compiler) ... ok
+test_06_refusal_corpus (__main__.NativeIR.test_06_refusal_corpus) ... ok
+test_07_boundaries_and_formatting (__main__.NativeIR.test_07_boundaries_and_formatting) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.562s
+
+OK
+{
+  "cases": 483,
+  "core_source_sha256": "609f1118ded790c6b1fd4e365c1f32a8a1adc8862d1bed1f0f7cf6a5401ef609",
+  "duration_seconds": 0.1799,
+  "limits": "max 2048 qubits, max 4096 operations, max 20 H, max 35m op-path work; not full state; no measurement/feedback",
+  "native_elf_sha256": "a56854cca2e76c607e76284d816a02d7b9afc78a07b54a1bd9a9e66a97ee50aa",
+  "native_language": "ANF64",
+  "negative_tests": [
+    "header-0",
+    "header-1",
+    "header-2",
+    "header-2",
+    "header-3",
+    "header-4",
+    "header-5",
+    "header-7",
+    "payload-bitflip",
+    "trailing-bytes",
+    "truncated",
+    "unused-operand",
+    "unknown-opcode",
+    "out-of-range-qubit",
+    "duplicate-pair",
+    "target-padding"
+  ],
+  "seed": 20261113,
+  "status": "VERIFIED_EXACT_BOUNDED",
+  "supported_output": "one requested exact basis amplitude with cyclotomic coefficients and H denominator",
+  "valid_cases": 467
+}
+{
+  "compiler_image_sha256": "94eef516c7e447e883d969b55a86d8c17030cab8b85f7ec88bada2e1282976a5",
+  "compiler_source_sha256": "28b7cc43d8390adf4421d1ae560498b4d171548c122ae7150ee4864f846de1e0",
+  "duration_seconds": 0.1453,
+  "executor_image_sha256": "a56854cca2e76c607e76284d816a02d7b9afc78a07b54a1bd9a9e66a97ee50aa",
+  "fuzz_cases": 200,
+  "native_compiler": "AXIOM ANF64",
+  "native_executor": "AXIOM ANF64",
+  "refused_sources_and_fuzz_inputs": 219,
+  "scope": "AXQIR 2 PATH opt-in exact one-target amplitude; high-level language, full wavefunction and dynamic measurement not claimed",
+  "status": "VERIFIED_EXACT_BOUNDED",
+  "valid_compiled_and_executed": 173
+}
+{"first_cases": ["opcode-0-a-0-b-0", "opcode-12-a-0-b-0", "opcode-8-a-2-b-0", "opcode-4-a-0-b-0", "opcode-10-a-1-b-1", "opcode-11-a-0-b-0", "opcode-1-a-0-b-1", "opcode-9-a-0-b-1", "unsupported-policy", "reserved", "count-mismatch", "length", "version", "magic", "padding-outside-width", "width-2049", "21-hadamards", "resource-limit"], "invalid_semantic_packets_with_correct_checksums": 318, "native_image_sha256": "a56854cca2e76c607e76284d816a02d7b9afc78a07b54a1bd9a9e66a97ee50aa", "qualification_only": true, "result": "PASS"}
+{
+  "amplitudes_checked": 1114,
+  "case_count": 4,
+  "elapsed_seconds": 0.275,
+  "native_binary_sha256": "a56854cca2e76c607e76284d816a02d7b9afc78a07b54a1bd9a9e66a97ee50aa",
+  "native_source_sha256": {
+    "native/nonclifford_paths/core.anf": "c6e59d79549e8e037d3e15bf5562fb17f64a0da3bac83f1f2f35bf092d97cc63",
+    "native/nonclifford_paths/exact_paths.anf": "609f1118ded790c6b1fd4e365c1f32a8a1adc8862d1bed1f0f7cf6a5401ef609",
+    "native/nonclifford_paths/storage.anf": "13784b3be0d4afb58b03bd3d492f749da78270242f75c85179f3518a4af85a0c"
+  },
+  "negative_packets_refused": 19,
+  "oracle": "independent exact dense full-state dictionary, cyclotomic ring Z[w]/(w^4+1)",
+  "random_circuits": 140,
+  "runtime": "ANF64-native x86-64 Linux ELF, test Python is not runtime dependency",
+  "status": "PASS",
+  "widths_tested": [
+    5,
+    31,
+    64,
+    65,
+    128,
+    256,
+    511,
+    1024,
+    2048
+  ]
+}
+{
+  "all_cases": 441,
+  "binary_sha256": "4b6145f783d3f7044e12b50e8032edfdbf3d92114e7077fba17acd7da7cdcfc0",
+  "elapsed_seconds": 0.306,
+  "exact_random_measurement_conditional_replay_only": true,
+  "measurement_events_checked": 2217,
+  "oracle": "test-only independent bounded dense complex state evolution",
+  "original_bell_defect_fixed": true,
+  "random_circuits": 425,
+  "source_sha256": {
+    "01_entry.anf": "83a0fb96b1498cf91ba1f5dc7f8ae7e6b2274dc8235230ec9f4c83d89fb8d6f7",
+    "02_tableau.anf": "1890b3cb3decaf5fc5933daae5170ec4aa144ee1ef513e2bff01c0a11d6be7ed",
+    "03_storage.anf": "007924c6f479a35239b5f3d0f26ae6776ec184685b78bcd9c98174a4cda5f123"
+  },
+  "status": "PASS",
+  "wide_ghz_widths": [
+    2,
+    3,
+    31,
+    32,
+    64,
+    65,
+    128,
+    256
+  ]
+}
+PASS: R4 bounded native-source qualification. No full R2/R3 completion implied.

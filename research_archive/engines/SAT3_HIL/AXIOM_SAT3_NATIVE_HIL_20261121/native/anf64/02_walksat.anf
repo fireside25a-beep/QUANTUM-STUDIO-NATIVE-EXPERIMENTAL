@@ -1,0 +1,469 @@
+# AXIOM native bounded 3-SAT search: make/break clause-guided WalkSAT.
+# Search is NOT brute-force assignment enumeration; is not a P=NP proof.
+# SAT emitted only after independent native whole-formula verification.
+# UNKNOWN on incomplete attempts; never assert UNSAT from stochastic search.
+label walksat_start
+addr 3 walk_total_flips
+imm 0 0
+store 3 0
+addr 3 walk_uphill
+store 3 0
+# Work budget per restart min(3000*n, 900000); restart count 8.
+mov 0 14
+imm 3 3000
+mul 0 3
+imm 3 900000
+cmp 0 3
+jbe walksat_budget_ok
+mov 0 3
+label walksat_budget_ok
+addr 3 max_flips
+store 3 0
+addr 3 max_restarts
+imm 0 8
+store 3 0
+addr 3 restart_counter
+imm 0 0
+store 3 0
+label walksat_restart
+addr 3 restart_counter
+load 0 3
+addr 6 max_restarts
+load 1 6
+cmp 0 1
+jae dpll_start
+call random_initialize
+call build_unsat
+addr 3 flip_counter
+imm 0 0
+store 3 0
+label walksat_loop
+addr 3 unsat_size
+load 0 3
+test 0 0
+jz output_sat
+addr 3 flip_counter
+load 0 3
+addr 6 max_flips
+load 1 6
+cmp 0 1
+jae walksat_next_restart
+call select_unsat_clause
+call choose_flip_var
+addr 3 unsat_size
+load 0 3
+addr 3 walk_unsat_before
+store 3 0
+call flip_update
+addr 3 walk_total_flips
+load 0 3
+inc 0
+store 3 0
+addr 3 walk_unsat_before
+load 8 3
+addr 3 unsat_size
+load 0 3
+cmp 0 8
+jbe walk_not_uphill
+addr 3 walk_uphill
+load 0 3
+inc 0
+store 3 0
+label walk_not_uphill
+addr 3 flip_counter
+load 0 3
+inc 0
+store 3 0
+jmp walksat_loop
+label walksat_next_restart
+addr 3 restart_counter
+load 0 3
+inc 0
+store 3 0
+jmp walksat_restart
+# Fresh pseudo-random assignment; RNG seeded from real CPUID-gated RDSEED
+# attempt, with a deterministic seed fallback. Correctness independent.
+label random_initialize
+addr 3 init_i
+imm 0 1
+store 3 0
+label assign_loop
+addr 3 init_i
+load 9 3
+cmp 9 14
+ja init_done
+call next_random
+imm 3 1
+and 0 3
+addr 6 assignment
+add 6 9
+store8 6 0
+addr 3 init_i
+load 0 3
+inc 0
+store 3 0
+jmp assign_loop
+label init_done
+ret
+# Build unsatisfied clause set O(3*m) and per-clause sat counts.
+label build_unsat
+addr 3 unsat_size
+imm 0 0
+store 3 0
+addr 3 scan_idx
+store 3 0
+label init_clause_loop
+addr 3 scan_idx
+load 8 3
+cmp 8 15
+jae init_clause_done
+mov 0 8
+call eval_clause
+addr 3 scan_idx
+load 8 3
+addr 6 sat_count
+add 6 8
+store8 6 0
+test 0 0
+jnz init_clause_continue
+mov 0 8
+call bag_add
+label init_clause_continue
+addr 3 scan_idx
+load 0 3
+inc 0
+store 3 0
+jmp init_clause_loop
+label init_clause_done
+ret
+# bag_add: RAX=clause index, not already present.
+label bag_add
+addr 3 unsat_size
+load 8 3
+addr 6 unsat_bag
+mov 9 8
+shl 9 3
+add 6 9
+store 6 0
+addr 6 unsat_pos
+mov 9 0
+shl 9 3
+add 6 9
+inc 8
+store 6 8
+store 3 8
+ret
+# bag_remove: RAX=clause index in bag. Swap-delete.
+label bag_remove
+addr 6 unsat_pos
+mov 9 0
+shl 9 3
+add 6 9
+load 8 6
+test 8 8
+jz reject
+imm 9 0
+store 6 9
+dec 8
+addr 3 unsat_size
+load 9 3
+dec 9
+store 3 9
+addr 6 unsat_bag
+mov 1 9
+shl 1 3
+add 6 1
+load 11 6
+addr 6 unsat_bag
+mov 1 8
+shl 1 3
+add 6 1
+store 6 11
+addr 6 unsat_pos
+mov 1 11
+shl 1 3
+add 6 1
+inc 8
+store 6 8
+ret
+label select_unsat_clause
+call next_random
+addr 3 unsat_size
+load 9 3
+xor 2 2
+div 9
+addr 6 unsat_bag
+shl 2 3
+add 6 2
+load 0 6
+addr 3 sel_clause
+store 3 0
+ret
+# Choose 1 of 3 variables; greedily minimize break count,
+# with 43.75 percent random walks to escape local minima.
+label choose_flip_var
+addr 3 sel_best
+imm 0 0
+store 3 0
+addr 3 sel_score
+imm 0 9223372036854775807
+store 3 0
+addr 3 loop_var
+imm 0 0
+store 3 0
+label choose_variable_loop
+addr 3 loop_var
+load 9 3
+imm 3 3
+cmp 9 3
+jae choose_variable_done
+addr 3 sel_clause
+load 0 3
+shl 0 1
+addr 6 sel_clause
+load 3 6
+add 0 3
+add 0 9
+shl 0 3
+addr 6 literals
+add 6 0
+load 0 6
+test 0 0
+jge choose_var_abs
+neg 0
+label choose_var_abs
+addr 3 sel_var
+store 3 0
+call calculate_break
+addr 3 sel_score
+load 1 3
+cmp 0 1
+jae choose_variable_continue
+store 3 0
+addr 6 sel_var
+load 0 6
+addr 6 sel_best
+store 6 0
+label choose_variable_continue
+addr 3 loop_var
+load 0 3
+inc 0
+store 3 0
+jmp choose_variable_loop
+label choose_variable_done
+# If any free move found, always use it.
+addr 3 sel_score
+load 0 3
+test 0 0
+jz select_greedy
+call next_random
+imm 3 15
+and 0 3
+imm 3 7
+cmp 0 3
+ja select_greedy
+# random walk among three literals
+call next_random
+xor 2 2
+imm 9 3
+div 9
+addr 3 sel_clause
+load 0 3
+mov 9 0
+shl 9 1
+add 0 9
+add 0 2
+shl 0 3
+addr 6 literals
+add 6 0
+load 0 6
+test 0 0
+jge choose_random_abs
+neg 0
+label choose_random_abs
+addr 3 sel_best
+store 3 0
+label select_greedy
+addr 3 sel_best
+load 0 3
+addr 3 sel_var
+store 3 0
+ret
+# Toggle selected candidate temporarily, inspect all incident clauses.
+# visit_epoch avoids duplicated variable occurrences in a clause.
+label calculate_break
+addr 3 sel_var
+load 8 3
+addr 6 assignment
+add 6 8
+load8 0 6
+imm 3 1
+xor 0 3
+store8 6 0
+addr 3 sel_break
+imm 0 0
+store 3 0
+call reset_visit_epoch
+addr 3 sel_var
+load 0 3
+shl 0 3
+addr 6 heads
+add 6 0
+load 0 6
+addr 3 occ_cursor
+store 3 0
+label break_occ_loop
+addr 3 occ_cursor
+load 0 3
+test 0 0
+jz break_done
+dec 0
+xor 2 2
+imm 9 3
+div 9
+addr 3 eval_clause_idx
+store 3 0
+call should_visit
+# RAX=1 if new clause, else 0
+test 0 0
+jz break_occ_next
+addr 3 eval_clause_idx
+load 0 3
+call eval_clause
+test 0 0
+jnz break_occ_next
+# Current hypothetical zero, and original was nonzero.
+addr 3 eval_clause_idx
+load 8 3
+addr 6 sat_count
+add 6 8
+load8 0 6
+test 0 0
+jz break_occ_next
+addr 6 sel_break
+load 0 6
+inc 0
+store 6 0
+label break_occ_next
+call occurrence_advance
+jmp break_occ_loop
+label break_done
+addr 3 sel_var
+load 8 3
+addr 6 assignment
+add 6 8
+load8 0 6
+imm 3 1
+xor 0 3
+store8 6 0
+addr 3 sel_break
+load 0 3
+ret
+# Flip selected variable permanently; update only clauses incident to it.
+label flip_update
+addr 3 sel_var
+load 8 3
+addr 6 assignment
+add 6 8
+load8 0 6
+imm 3 1
+xor 0 3
+store8 6 0
+call reset_visit_epoch
+addr 3 sel_var
+load 0 3
+shl 0 3
+addr 6 heads
+add 6 0
+load 0 6
+addr 3 occ_cursor
+store 3 0
+label flip_occ_loop
+addr 3 occ_cursor
+load 0 3
+test 0 0
+jz flip_done
+dec 0
+xor 2 2
+imm 9 3
+div 9
+addr 3 eval_clause_idx
+store 3 0
+call should_visit
+test 0 0
+jz flip_occ_next
+addr 3 eval_clause_idx
+load 0 3
+call eval_clause
+addr 3 new_count
+store 3 0
+addr 3 eval_clause_idx
+load 8 3
+addr 6 sat_count
+add 6 8
+load8 0 6
+addr 3 old_count
+store 3 0
+addr 3 new_count
+load 0 3
+store8 6 0
+addr 3 old_count
+load 0 3
+test 0 0
+jz was_unsat
+addr 3 new_count
+load 0 3
+test 0 0
+jnz flip_occ_next
+addr 3 eval_clause_idx
+load 0 3
+call bag_add
+jmp flip_occ_next
+label was_unsat
+addr 3 new_count
+load 0 3
+test 0 0
+jz flip_occ_next
+addr 3 eval_clause_idx
+load 0 3
+call bag_remove
+label flip_occ_next
+call occurrence_advance
+jmp flip_occ_loop
+label flip_done
+ret
+# New epoch, compare visit epoch for clause id global eval_clause_idx.
+label reset_visit_epoch
+addr 3 epoch
+load 0 3
+inc 0
+store 3 0
+ret
+label should_visit
+addr 3 eval_clause_idx
+load 0 3
+shl 0 3
+addr 6 visit_epoch
+add 6 0
+load 8 6
+addr 3 epoch
+load 0 3
+cmp 8 0
+jz already_seen
+store 6 0
+imm 0 1
+ret
+label already_seen
+imm 0 0
+ret
+# Linked 1-based occurrence node -> next occurrence.
+label occurrence_advance
+addr 3 occ_cursor
+load 0 3
+dec 0
+shl 0 3
+addr 6 occ_next
+add 6 0
+load 0 6
+store 3 0
+ret

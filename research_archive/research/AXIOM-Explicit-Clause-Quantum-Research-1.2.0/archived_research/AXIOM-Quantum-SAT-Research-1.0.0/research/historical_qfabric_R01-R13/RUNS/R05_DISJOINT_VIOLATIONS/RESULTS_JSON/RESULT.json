@@ -1,0 +1,146 @@
+{
+  "version": "Quantum AXIOM R3 20261113, not QFabric 2048",
+  "formula": "(x0 OR x1 OR x2) AND (NOT x0 OR NOT x1 OR NOT x2)",
+  "construction": "CCZ on 111 plus X-conjugated CCZ on 000; violations disjoint; phase -1 on 000 and 111, +1 otherwise",
+  "results": [
+    {
+      "x": 0,
+      "satisfies": false,
+      "expected_sign": -1,
+      "observed": [
+        [
+          "0",
+          "-1073741825",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0021595360012724996,
+      "qvb_sha256": "19010c110f6d89186f934edbff41c7dc507b4d8faa878599937d13dd31502bf2"
+    },
+    {
+      "x": 1,
+      "satisfies": true,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "1",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.001781465998647036,
+      "qvb_sha256": "6bb627dccc37f50a656fa2f987e61870790e384457fb963341567d2a77cb7cdb"
+    },
+    {
+      "x": 2,
+      "satisfies": true,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "2",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0016977560007944703,
+      "qvb_sha256": "910a9a8aee72e9445b0c617ea9970937bed6f6e84635495987d7853ba580333a"
+    },
+    {
+      "x": 3,
+      "satisfies": true,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "3",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0015327569999499246,
+      "qvb_sha256": "feed7fa0cb62ecd6c739ccc8d9d165fd9dbe1a3c44964141c71d64b1b909f1c8"
+    },
+    {
+      "x": 4,
+      "satisfies": true,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "4",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0016303390002576634,
+      "qvb_sha256": "27c9dc6131e0743c496c9aa408f3d7607762874a9388757f6c549ec0a9d7b40a"
+    },
+    {
+      "x": 5,
+      "satisfies": true,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "5",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.00149568200140493,
+      "qvb_sha256": "59c45aa45852815fe6c43f92246f84b5b92aa803b1a55e1d015c3e6375d3fbcb"
+    },
+    {
+      "x": 6,
+      "satisfies": true,
+      "expected_sign": 1,
+      "observed": [
+        [
+          "6",
+          "1073741824",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0016461199993500486,
+      "qvb_sha256": "867028c7a7d37370698d680c0eb848bace60ef0584fe5e3f5d7a0dd12f5968c7"
+    },
+    {
+      "x": 7,
+      "satisfies": false,
+      "expected_sign": -1,
+      "observed": [
+        [
+          "7",
+          "-1073741825",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "compiler_rc": 0,
+      "executor_rc": 0,
+      "seconds": 0.0016463570027553942,
+      "qvb_sha256": "ed1fd593cbb1c1f41c178cb20870668199951ea69220981e744f3e099baff0e1"
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "claim": "2-clause exact truth-table phase classifier only; NOT a general SAT solver or physical QPU measurement"
+}
